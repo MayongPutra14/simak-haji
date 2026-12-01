@@ -52,6 +52,9 @@ import {
   ScanQrPage,
   UserMaterialPage,
   UserAttendancePage,
+  FinanceDashboardPage,
+  PaymentObligationsPage,
+  PaymentHistoryPage,
 } from '../pages/user/index';
 
 // ATTENDANCE (ADMIN & LEADER)
@@ -203,6 +206,14 @@ export default function AppRoutes() {
             <Route path="events" element={<UserSchedulePage />} />
             <Route path="scan" element={<ScanQrPage />} />
             <Route path="attendance" element={<UserAttendancePage />} />
+
+            {/* JAMAAH FINANCE */}
+            <Route path="finance" element={<FinanceDashboardPage />} />
+            <Route
+              path="finance/obligations"
+              element={<PaymentObligationsPage />}
+            />
+            <Route path="finance/history" element={<PaymentHistoryPage />} />
           </Route>
 
           {/* FULL SCREEN MATERIAL PDF */}

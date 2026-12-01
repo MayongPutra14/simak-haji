@@ -222,23 +222,23 @@ logic anywhere else.
 
 ### 2.5 Barrels, pages, routing, navigation
 
-- [ ] Create `src/components/user/finance/index.js` — export the shared + page sections (single barrel).
-- [ ] Create `src/pages/user/FinanceDashboardPage.jsx` — `useFinanceSummary` + 4 dashboard sections;
+- [x] Create `src/components/user/finance/index.js` — export the shared + page sections (single barrel).
+- [x] Create `src/pages/user/FinanceDashboardPage.jsx` — `useFinanceSummary` + 4 dashboard sections;
       links to `/user/finance/obligations` and `/user/finance/history`.
-- [ ] Create `src/pages/user/PaymentObligationsPage.jsx` — page owns filter + page state, calls
+- [x] Create `src/pages/user/PaymentObligationsPage.jsx` — page owns filter + page state, calls
       `usePaymentObligations`, renders stat cards → filters → section → modal.
-- [ ] Create `src/pages/user/PaymentHistoryPage.jsx` — same pattern with `usePaymentHistory`.
-- [ ] Update `src/pages/user/index.js` — export the 3 pages (keep existing exports untouched).
-- [ ] Update `src/routes/AppRoutes.jsx` — add nested routes `finance`, `finance/obligations`,
+- [x] Create `src/pages/user/PaymentHistoryPage.jsx` — same pattern with `usePaymentHistory`.
+- [x] Update `src/pages/user/index.js` — export the 3 pages (keep existing exports untouched).
+- [x] Update `src/routes/AppRoutes.jsx` — add nested routes `finance`, `finance/obligations`,
       `finance/history` inside the existing `path="user"` block; import from `../pages/user/index`.
-- [ ] Update `src/utils/helpers/navbar.js` — for role `user`, set finance `path: '/user/finance'` and
+- [x] Update `src/utils/helpers/navbar.js` — for role `user`, set finance `path: '/user/finance'` and
       add `subItems` (Dashboard Keuangan, Kewajiban Pembayaran, Riwayat Pembayaran). Leave the
       admin/leader branch as `/maintenance`.
-- [ ] Update `src/components/ui/global/Navigation.jsx` — render an expandable group only when
+- [x] Update `src/components/ui/global/Navigation.jsx` — render an expandable group only when
       `item.subItems` exists (desktop sidebar; auto-expand when a child route is active); mobile keeps
       a single link to `item.path`. Items without `subItems` must be byte-for-byte behaviourally
       unchanged.
-- [ ] Do **not** add an "Absensi"-style item to `featureMenu.js`; the sidebar/bottom nav is the entry point.
+- [x] Do **not** add an "Absensi"-style item to `featureMenu.js`; the sidebar/bottom nav is the entry point.
 
 **Output:** all three pages reachable for `user` only; admin/leader navigation unchanged; build green.
 
