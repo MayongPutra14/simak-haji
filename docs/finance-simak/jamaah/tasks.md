@@ -184,19 +184,19 @@ logic anywhere else.
 
 ### 2.3 Payment Obligations components
 
-- [ ] `src/components/user/finance/obligations/ObligationFilters.jsx` — search (max 100), Kategori and
+- [x] `src/components/user/finance/obligations/ObligationFilters.jsx` — search (max 100), Kategori and
       Status selects via `InlineFilterBar`, "Atur Ulang" button; controlled by props only.
-- [ ] `src/components/user/finance/obligations/ObligationTable.jsx` — global `Table` (No, Nama Item,
+- [x] `src/components/user/finance/obligations/ObligationTable.jsx` — global `Table` (No, Nama Item,
       Kategori, Total Kewajiban, Telah Dibayar, Sisa Tagihan, Status, Aksi "Detail").
-- [ ] `src/features/finance/PaymentObligationColumns.jsx` — column config; right-align money cells;
+- [x] `src/features/finance/PaymentObligationColumns.jsx` — column config; right-align money cells;
       money via `formatIDR`.
-- [ ] `src/components/user/finance/obligations/ObligationCard.jsx` — mobile card with the same fields
+- [x] `src/components/user/finance/obligations/ObligationCard.jsx` — mobile card with the same fields
       and a "Detail" trigger.
-- [ ] `src/components/user/finance/obligations/ObligationTotalsBar.jsx` — "Total Keseluruhan" from
+- [x] `src/components/user/finance/obligations/ObligationTotalsBar.jsx` — "Total Keseluruhan" from
       `filteredSummary`; hides when `filteredSummary.itemCount === 0`; notes it reflects the active filter.
-- [ ] `src/components/user/finance/obligations/ObligationSection.jsx` — table at `md+`, cards below
+- [x] `src/components/user/finance/obligations/ObligationSection.jsx` — table at `md+`, cards below
       `md`, totals bar, pagination, empty/loading/error states.
-- [ ] `src/components/user/finance/obligations/ObligationDetailModal.jsx` — read-only: name,
+- [x] `src/components/user/finance/obligations/ObligationDetailModal.jsx` — read-only: name,
       description, category, amount, paid, remaining, status, dueDate, lastPaymentAt; closes on
       backdrop/Escape/button; no form, no submit. Use `createPortal` (global `Modal` is alert-only).
 
