@@ -166,19 +166,19 @@ logic anywhere else.
 
 ### 2.2 Dashboard components
 
-- [ ] `src/components/user/finance/dashboard/FinanceSummaryCards.jsx` — 4 cards: Sisa Kewajiban
+- [x] `src/components/user/finance/dashboard/FinanceSummaryCards.jsx` — 4 cards: Sisa Kewajiban
       (+ `nextDueDate`), Total Kewajiban (+ item count), Total Dibayar (+ `paidPercentage`),
       Kurs Referensi SAR (rate + `rateDate` + `source`, `isStale` chip).
-- [ ] `src/components/user/finance/dashboard/PaymentStatusBreakdown.jsx` — 3 tiles: Lunas /
+- [x] `src/components/user/finance/dashboard/PaymentStatusBreakdown.jsx` — 3 tiles: Lunas /
       Dibayar Sebagian / Belum Lunas counts + total item chip.
-- [ ] `src/components/user/finance/dashboard/ObligationPreviewTable.jsx` — desktop table (No, Komponen,
+- [x] `src/components/user/finance/dashboard/ObligationPreviewTable.jsx` — desktop table (No, Komponen,
       Kategori, Total, Dibayar, Sisa, Status) + footer link "Buka Seluruh Kewajiban".
-- [ ] `src/components/user/finance/dashboard/ObligationPreviewCard.jsx` — mobile equivalent.
-- [ ] `src/components/user/finance/dashboard/RecentTransactionList.jsx` — date chip (month/day),
+- [x] `src/components/user/finance/dashboard/ObligationPreviewCard.jsx` — mobile equivalent.
+- [x] `src/components/user/finance/dashboard/RecentTransactionList.jsx` — date chip (month/day),
       item name, notes, method, reference, recordedBy, `+Rp` amount, status badge, link
       "Lihat Semua Riwayat Pembayaran".
-- [ ] `src/features/finance/ObligationPreviewColumns.jsx` — column config for `Table`.
-- [ ] Empty/absent rate: `exchangeRate === null` renders a neutral "Kurs belum tersedia" row, never `Rp 0`.
+- [x] `src/features/finance/ObligationPreviewColumns.jsx` — column config for `Table`.
+- [x] Empty/absent rate: `exchangeRate === null` renders a neutral "Kurs belum tersedia" row, never `Rp 0`.
 
 **Output:** dashboard section renders any contract-shaped summary without page logic.
 
