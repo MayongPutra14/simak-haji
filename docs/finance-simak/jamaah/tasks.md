@@ -112,33 +112,33 @@ logic anywhere else.
 
 ### 1.5 Mock dataset
 
-- [ ] Create `src/data/mock/finance.js` exporting `MOCK_FINANCE_SUMMARY`, `MOCK_OBLIGATIONS`,
+- [x] Create `src/data/mock/finance.js` exporting `MOCK_FINANCE_SUMMARY`, `MOCK_OBLIGATIONS`,
       `MOCK_TRANSACTIONS`, `MOCK_EXCHANGE_RATE`, `MOCK_HISTORY_YEARS`.
-- [ ] Obligations: 5 rows, numeric IDR only — 45.000.000 (paid 34.500.000, partial), 6.000.000
+- [x] Obligations: 5 rows, numeric IDR only — 45.000.000 (paid 34.500.000, partial), 6.000.000
       (paid 0, unpaid), 4.500.000, 1.750.000, 1.250.000 (all paid). Totals: 58.500.000 / 42.000.000 /
       16.500.000.
-- [ ] Transactions: 4 verified rows — 15.000.000 (SAR 3.529,41 @ 4.250), 19.500.000 (SAR 4.588,24 @
+- [x] Transactions: 4 verified rows — 15.000.000 (SAR 3.529,41 @ 4.250), 19.500.000 (SAR 4.588,24 @
       4.250), 3.000.000, 4.500.000; references `TRX-2025…`; one `pending` row for status coverage.
-- [ ] Exchange rate: `{ base: 'SAR', quote: 'IDR', rate: 4250, rateDate: '2025-03-10', source: 'frankfurter', isStale: false }`.
-- [ ] Add `mockFinanceResponse(action, params)` that applies search/category/status/year, pagination,
+- [x] Exchange rate: `{ base: 'SAR', quote: 'IDR', rate: 4250, rateDate: '2025-03-10', source: 'frankfurter', isStale: false }`.
+- [x] Add `mockFinanceResponse(action, params)` that applies search/category/status/year, pagination,
       `summary` vs `filteredSummary`, and returns the exact contract envelope (`status: 'success'`).
-- [ ] No `Math.random`, no `Date.now()` in render paths; deterministic ordering per contract §5.2/§5.3.
+- [x] No `Math.random`, no `Date.now()` in render paths; deterministic ordering per contract §5.2/§5.3.
 
 **Output:** mock returns contract-shaped data for all 4 actions, including `[]` and empty-page cases.
 
 ### 1.6 Data hooks (mock-backed)
 
-- [ ] `src/hooks/user/useFinanceSummary.js` → `{ summary, isLoading, error, refetch }`; gated by
+- [x] `src/hooks/user/useFinanceSummary.js` → `{ summary, isLoading, error, refetch }`; gated by
       `userId` like `useMyAttendance`; `isSubscribed` cleanup guard; `requestId` refetch.
-- [ ] `src/hooks/user/usePaymentObligations.js` → `{ items, summary, filteredSummary, pagination,
+- [x] `src/hooks/user/usePaymentObligations.js` → `{ items, summary, filteredSummary, pagination,
   isLoading, error, refetch }`; accepts `{ search, category, status, page, perPage }`; keeps the
       previous page visible while loading a new page.
-- [ ] `src/hooks/user/usePaymentHistory.js` → `{ items, summary, filterOptions, pagination, isLoading,
+- [x] `src/hooks/user/usePaymentHistory.js` → `{ items, summary, filterOptions, pagination, isLoading,
   error, refetch }`; accepts `{ search, category, year, page, perPage }`.
-- [ ] `src/hooks/user/useSarRate.js` → `{ rate, isLoading, error, refetch }` (used only for manual refresh).
-- [ ] All hooks read the mock branch behind one flag (`FINANCE_USE_MOCK` in `constant.js`, default `true`).
-- [ ] Normalize via `finance.js` before returning; never expose raw snake_case to components.
-- [ ] No pagination/filter logic inside `useMemo` in the hooks — the server/mock owns it.
+- [x] `src/hooks/user/useSarRate.js` → `{ rate, isLoading, error, refetch }` (used only for manual refresh).
+- [x] All hooks read the mock branch behind one flag (`FINANCE_USE_MOCK` in `constant.js`, default `true`).
+- [x] Normalize via `finance.js` before returning; never expose raw snake_case to components.
+- [x] No pagination/filter logic inside `useMemo` in the hooks — the server/mock owns it.
 
 **Output:** components consume only camelCase contract objects; Phase 3 is a flag flip.
 
