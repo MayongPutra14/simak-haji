@@ -359,3 +359,45 @@ export const CARD_TONES = {
     hintIcon: 'text-white',
   },
 };
+
+// JAMAAH FINANCE (docs/finance-simak/jamaah/api-contract.md §4.1)
+export const FINANCE_ALL_VALUE = 'all';
+
+export const FINANCE_PER_PAGE = 10;
+
+export const FINANCE_SEARCH_MAX = 100;
+
+// API ENUM MAPS — VALUES MUST MATCH THE CONTRACT EXACTLY
+export const FINANCE_CATEGORY = {
+  PILGRIM_PAYMENT: 'pilgrim_payment',
+  HOLY_LAND_PAYMENT: 'holy_land_payment',
+};
+
+export const OBLIGATION_STATUS = {
+  PAID: 'paid',
+  PARTIAL: 'partial',
+  UNPAID: 'unpaid',
+};
+
+export const TRANSACTION_STATUS = {
+  VERIFIED: 'verified',
+  PENDING: 'pending',
+  REJECTED: 'rejected',
+};
+
+// OBLIGATION STATUS TABS (ORDER = UNPAID → PARTIAL → PAID)
+export const FINANCE_STATUS_TABS = [
+  { value: FINANCE_ALL_VALUE, label: 'Semua Status' },
+  { value: OBLIGATION_STATUS.UNPAID, label: 'Belum Lunas' },
+  { value: OBLIGATION_STATUS.PARTIAL, label: 'Dibayar Sebagian' },
+  { value: OBLIGATION_STATUS.PAID, label: 'Lunas' },
+];
+
+export const FINANCE_CATEGORY_OPTIONS = [
+  { value: FINANCE_ALL_VALUE, label: 'Semua Kategori' },
+  { value: FINANCE_CATEGORY.PILGRIM_PAYMENT, label: 'Pembayaran Jamaah' },
+  {
+    value: FINANCE_CATEGORY.HOLY_LAND_PAYMENT,
+    label: 'Pembayaran Tanah Suci',
+  },
+];

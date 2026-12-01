@@ -1,4 +1,5 @@
 import axios from 'axios';
+import { FINANCE_ALL_VALUE, FINANCE_PER_PAGE } from '../helpers/constant';
 
 const BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
@@ -198,4 +199,95 @@ export const attendanceAPI = async (payload) => {
   const response = await api.post('user.php', bodyPayload);
 
   return response.data;
+};
+
+// JAMAAH FINANCE — READ-ONLY ACTIONS (docs/finance-simak/jamaah/api-contract.md §5)
+// NO user_id AND NO QUERY STRING: THE PHP SESSION IDENTIFIES THE CALLER.
+export const getMyFinanceSummary = async ({
+  previewLimit = 5,
+  recentLimit = 5,
+} = {}) => {
+  try {
+    const response = await api.post('user.php', {
+      action: 'get_my_finance_summary',
+      previewLimit,
+      recentLimit,
+    });
+
+    return response.data;
+  } catch (error) {
+    const message =
+      error.response?.data?.message || 'Gagal memuat ringkasan keuangan.';
+
+    throw new Error(message, { cause: error });
+  }
+};
+
+export const getMyPaymentObligations = async ({
+  search = '',
+  category = FINANCE_ALL_VALUE,
+  status = FINANCE_ALL_VALUE,
+  page = 1,
+  perPage = FINANCE_PER_PAGE,
+} = {}) => {
+  try {
+    const response = await api.post('user.php', {
+      action: 'get_my_payment_obligations',
+      search,
+      category,
+      status,
+      page,
+      perPage,
+    });
+
+    return response.data;
+  } catch (error) {
+    const message =
+      error.response?.data?.message || 'Gagal memuat kewajiban pembayaran.';
+
+    throw new Error(message, { cause: error });
+  }
+};
+
+export const getMyPaymentHistory = async ({
+  search = '',
+  category = FINANCE_ALL_VALUE,
+  year = FINANCE_ALL_VALUE,
+  page = 1,
+  perPage = FINANCE_PER_PAGE,
+} = {}) => {
+  try {
+    const response = await api.post('user.php', {
+      action: 'get_my_payment_history',
+      search,
+      category,
+      year,
+      page,
+      perPage,
+    });
+
+    return response.data;
+  } catch (error) {
+    const message =
+      error.response?.data?.message || 'Gagal memuat riwayat pembayaran.';
+
+    throw new Error(message, { cause: error });
+  }
+};
+
+export const getSarIdrRate = async () => {
+  try {
+    const response = await api.post('user.php', {
+      action: 'get_exchange_rate',
+      base: 'SAR',
+      quote: 'IDR',
+    });
+
+    return response.data;
+  } catch (error) {
+    const message =
+      error.response?.data?.message || 'Gagal memuat kurs referensi.';
+
+    throw new Error(message, { cause: error });
+  }
 };

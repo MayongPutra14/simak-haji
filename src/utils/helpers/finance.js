@@ -1,7 +1,7 @@
 /**
  * FINANCE HELPERS (JAMAAH)
  * Pure functions only — no React, no JSX, no data fetching.
- * Contract: docs/fincance-simak/jamaah/api-contract.md (money §4, payloads §5, objects §6).
+ * Contract: docs/finance-simak/jamaah/api-contract.md (money §4, payloads §5, objects §6).
  * This module is the single source of display formatting and payload normalization
  * for the finance pages; components must never format money themselves.
  */

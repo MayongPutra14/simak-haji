@@ -1,9 +1,9 @@
 # Tasks — Jamaah Finance (Frontend)
 
 **Scope:** Jamaah (`user`) only. Three pages: Finance Dashboard, Payment Obligations, Payment History.  
-**Contract:** `docs/fincance-simak/jamaah/api-contract.md` (authoritative for fields, enums, money types).  
-**PRD:** `docs/fincance-simak/prd-finance-feture-en-v2.md` §5.3, §6, §7.3–§7.5, §7.8, §8.  
-**Mockups:** `docs/fincance-simak/jamaah/*.html` (visual reference only; layout is adapted to `UserLayout`).  
+**Contract:** `docs/finance-simak/jamaah/api-contract.md` (authoritative for fields, enums, money types).  
+**PRD:** `docs/finance-simak/prd-finance-feture-en-v2.md` §5.3, §6, §7.3–§7.5, §7.8, §8.  
+**Mockups:** `docs/finance-simak/jamaah/*.html` (visual reference only; layout is adapted to `UserLayout`).  
 **Backend:** separate PHP repository — no PHP, SQL, or endpoint work in this repo.  
 **Branch:** `client`. Commits: `feat:`, `chore:`, `refactor:`.  
 **File Naming Rule**: All newly created files for this feature must include the word finance (e.g., `financeService.js`, `FinanceBalanceCard.jsx`, `useFinanceData.js`).  
@@ -83,30 +83,30 @@ logic anywhere else.
 
 ### 1.3 Constants & date formatting
 
-- [ ] Append to `src/utils/helpers/constant.js`: `FINANCE_ALL_VALUE = 'all'`,
+- [x] Append to `src/utils/helpers/constant.js`: `FINANCE_ALL_VALUE = 'all'`,
       `FINANCE_PER_PAGE = 10`, `FINANCE_SEARCH_MAX = 100`,
       `FINANCE_CATEGORY`, `OBLIGATION_STATUS`, `TRANSACTION_STATUS` enum maps,
       `FINANCE_STATUS_TABS` / `FINANCE_CATEGORY_OPTIONS` (value + Indonesian label).
-- [ ] Append to `src/utils/helpers/dateConversion.js`:
+- [x] Append to `src/utils/helpers/dateConversion.js`:
       `formatDateTimeWib(iso)` → `"10 Mar 2025 • 14.22 WIB"`,
       `formatMonthShort(iso)` → `"Mar"`, `formatDayNumber(iso)` → `"10"`.
-- [ ] Do not rename or edit existing exports in either file.
+- [x] Do not rename or edit existing exports in either file.
 
 **Output:** constants consumed by pages/hooks; no string literals duplicated across components.
 
 ### 1.4 API client
 
-- [ ] In `src/utils/user/api.js`, add `getMyFinanceSummary({ previewLimit, recentLimit })` →
+- [x] In `src/utils/user/api.js`, add `getMyFinanceSummary({ previewLimit, recentLimit })` →
       `action: 'get_my_finance_summary'`.
-- [ ] Add `getMyPaymentObligations({ search, category, status, page, perPage })` →
+- [x] Add `getMyPaymentObligations({ search, category, status, page, perPage })` →
       `action: 'get_my_payment_obligations'`.
-- [ ] Add `getMyPaymentHistory({ search, category, year, page, perPage })` →
+- [x] Add `getMyPaymentHistory({ search, category, year, page, perPage })` →
       `action: 'get_my_payment_history'`.
-- [ ] Add `getSarIdrRate()` → `action: 'get_exchange_rate'`, body `{ base: 'SAR', quote: 'IDR' }`.
-- [ ] All four: `api.post('user.php', payload)`, no `user_id`, no query string.
-- [ ] Throw `new Error(error.response?.data?.message || '<Indonesian fallback>')` on non-2xx, matching
+- [x] Add `getSarIdrRate()` → `action: 'get_exchange_rate'`, body `{ base: 'SAR', quote: 'IDR' }`.
+- [x] All four: `api.post('user.php', payload)`, no `user_id`, no query string.
+- [x] Throw `new Error(error.response?.data?.message || '<Indonesian fallback>')` on non-2xx, matching
       the `getMyAttendance` pattern; keep the returned envelope untouched for the hook.
-- [ ] Do not touch existing exports (`loginApi`, `getMyAttendance`, …).
+- [x] Do not touch existing exports (`loginApi`, `getMyAttendance`, …).
 
 **Output:** 4 exported functions; `api` instance reused (no second axios client).
 
@@ -131,10 +131,10 @@ logic anywhere else.
 - [ ] `src/hooks/user/useFinanceSummary.js` → `{ summary, isLoading, error, refetch }`; gated by
       `userId` like `useMyAttendance`; `isSubscribed` cleanup guard; `requestId` refetch.
 - [ ] `src/hooks/user/usePaymentObligations.js` → `{ items, summary, filteredSummary, pagination,
-    isLoading, error, refetch }`; accepts `{ search, category, status, page, perPage }`; keeps the
+  isLoading, error, refetch }`; accepts `{ search, category, status, page, perPage }`; keeps the
       previous page visible while loading a new page.
 - [ ] `src/hooks/user/usePaymentHistory.js` → `{ items, summary, filterOptions, pagination, isLoading,
-    error, refetch }`; accepts `{ search, category, year, page, perPage }`.
+  error, refetch }`; accepts `{ search, category, year, page, perPage }`.
 - [ ] `src/hooks/user/useSarRate.js` → `{ rate, isLoading, error, refetch }` (used only for manual refresh).
 - [ ] All hooks read the mock branch behind one flag (`FINANCE_USE_MOCK` in `constant.js`, default `true`).
 - [ ] Normalize via `finance.js` before returning; never expose raw snake_case to components.
@@ -325,7 +325,7 @@ logic anywhere else.
 - [ ] `git status` contains only finance files + whitelisted shared files + `docs/task.md`.
 - [ ] Mock file, mock flags, and dead helpers removed; no `console.log` left in the feature.
 - [ ] Add a "Finance — Jamaah" section to `docs/task.md` and tick completed items.
-- [ ] Update `docs/fincance-simak/jamaah/api-contract.md` only if the implementation deviates from it.
+- [ ] Update `docs/finance-simak/jamaah/api-contract.md` only if the implementation deviates from it.
 
 ---
 
