@@ -1,11 +1,13 @@
 # Tasks — Jamaah Finance (Frontend)
 
-**Scope:** Jamaah (`user`) only. Three pages: Finance Dashboard, Payment Obligations, Payment History.
-**Contract:** `docs/fincance-simak/jamaah/api-contract.md` (authoritative for fields, enums, money types).
-**PRD:** `docs/fincance-simak/prd-finance-feture-en-v2.md` §5.3, §6, §7.3–§7.5, §7.8, §8.
-**Mockups:** `docs/fincance-simak/jamaah/*.html` (visual reference only; layout is adapted to `UserLayout`).
-**Backend:** separate PHP repository — no PHP, SQL, or endpoint work in this repo.
-**Branch:** `client`. Commits: `feat:`, `chore:`, `refactor:`.
+**Scope:** Jamaah (`user`) only. Three pages: Finance Dashboard, Payment Obligations, Payment History.  
+**Contract:** `docs/fincance-simak/jamaah/api-contract.md` (authoritative for fields, enums, money types).  
+**PRD:** `docs/fincance-simak/prd-finance-feture-en-v2.md` §5.3, §6, §7.3–§7.5, §7.8, §8.  
+**Mockups:** `docs/fincance-simak/jamaah/*.html` (visual reference only; layout is adapted to `UserLayout`).  
+**Backend:** separate PHP repository — no PHP, SQL, or endpoint work in this repo.  
+**Branch:** `client`. Commits: `feat:`, `chore:`, `refactor:`.  
+**File Naming Rule**: All newly created files for this feature must include the word finance (e.g., `financeService.js`, `FinanceBalanceCard.jsx`, `useFinanceData.js`).  
+**Folder Grouping Rule**: If a part of the feature generates more than 2 component files (such as UI components for a breakdown or payment history), they must be grouped into a dedicated subfolder such as **src/components/finance/jamaah/** or **src/features/finance/components/**.
 
 ## Rules (read before starting)
 
@@ -34,11 +36,11 @@
 
 ## Routes
 
-| Path | Page component |
-| ---- | -------------- |
-| `/user/finance` | `FinanceDashboardPage` (default after login to Keuangan) |
-| `/user/finance/obligations` | `PaymentObligationsPage` |
-| `/user/finance/history` | `PaymentHistoryPage` |
+| Path                        | Page component                                           |
+| --------------------------- | -------------------------------------------------------- |
+| `/user/finance`             | `FinanceDashboardPage` (default after login to Keuangan) |
+| `/user/finance/obligations` | `PaymentObligationsPage`                                 |
+| `/user/finance/history`     | `PaymentHistoryPage`                                     |
 
 All three stay inside the existing `ProtectedRoute user` + `RequiredCompletedIdentity` + `UserLayout`
 branch. No new layout, no new guard, no full-screen page.
@@ -49,32 +51,32 @@ branch. No new layout, no new guard, no full-screen page.
 
 ### 1.1 Contract & shape freeze
 
-- [ ] Re-read `api-contract.md` §5 and list the 4 actions and their params in the implementation notes.
-- [ ] Freeze enum values: `category` (`pilgrim_payment` \| `holy_land_payment`), obligation `status`
+- [x] Re-read `api-contract.md` §5 and list the 4 actions and their params in the implementation notes.
+- [x] Freeze enum values: `category` (`pilgrim_payment` \| `holy_land_payment`), obligation `status`
       (`paid` \| `partial` \| `unpaid`), transaction `status` (`verified` \| `pending` \| `rejected`).
-- [ ] Freeze object shapes `Obligation` and `Transaction` (§6.1, §6.2) and confirm no field additions.
-- [ ] Confirm `get_my_finance_summary` + `get_my_payment_obligations` never need an obligation-detail call.
-- [ ] Note the backend key strategy: responses are camelCase; normalizers must tolerate snake_case.
+- [x] Freeze object shapes `Obligation` and `Transaction` (§6.1, §6.2) and confirm no field additions.
+- [x] Confirm `get_my_finance_summary` + `get_my_payment_obligations` never need an obligation-detail call.
+- [x] Note the backend key strategy: responses are camelCase; normalizers must tolerate snake_case.
 
 **Output:** no code; a short "shape freeze" note at the bottom of this file if anything deviates.
 
 ### 1.2 Currency / finance helpers
 
-- [ ] Create `src/utils/helpers/finance.js` (pure functions only, no React, no JSX).
-- [ ] `formatIDR(value)` → `"Rp 45.000.000"`; returns `"-"` for `null`/`undefined`/`NaN`.
-- [ ] `formatNumberID(value)` → `"45.000.000"` for non-currency numbers.
-- [ ] `formatPercentage(value)` → `"71,8%"` (id-ID decimal comma, 1 decimal).
-- [ ] `formatDecimal(value, digits = 2)` → id-ID decimal (`"3.529,41"`).
-- [ ] `formatSarAmount(value)` → `"SAR 3.529,41"`.
-- [ ] `formatSarIdrPair(originalAmount, rate)` → `"SAR 3.529,41 ≈ Rp 15.000.000"`.
-- [ ] `getCategoryMeta(category)` → `{ label, toneClass }` ("Pembayaran Jamaah" / "Pembayaran Tanah Suci").
-- [ ] `getObligationStatusMeta(status)` → `{ label, toneClass, iconKey }` (Lunas / Dibayar Sebagian / Belum Lunas).
-- [ ] `getTransactionStatusMeta(status)` → `{ label, toneClass, iconKey }`.
-- [ ] `normalizeObligation(row)` + `normalizeObligationList(rows)` (tolerant `payment_item_id`, `amount_idr`, `paid_amount`, `remaining_amount`, `last_payment_at`).
-- [ ] `normalizeTransaction(row)` + `normalizeTransactionList(rows)` (tolerant `reference_no`, `payment_item_name`, `original_currency`, `exchange_rate`, `paid_at`, `recorded_by`).
-- [ ] `normalizeSummary(data)` and `normalizePagination(meta)` with safe defaults (`[]`, `0`, `1`).
-- [ ] `pickNextDueDateLabel(date)` using an existing date helper (no Hijri conversion; label stays Gregorian).
-- [ ] `clampPage(page, totalPages)` → keeps pagination valid after a filter change.
+- [x] Create `src/utils/helpers/finance.js` (pure functions only, no React, no JSX).
+- [x] `formatIDR(value)` → `"Rp 45.000.000"`; returns `"-"` for `null`/`undefined`/`NaN`.
+- [x] `formatNumberID(value)` → `"45.000.000"` for non-currency numbers.
+- [x] `formatPercentage(value)` → `"71,8%"` (id-ID decimal comma, 1 decimal).
+- [x] `formatDecimal(value, digits = 2)` → id-ID decimal (`"3.529,41"`).
+- [x] `formatSarAmount(value)` → `"SAR 3.529,41"`.
+- [x] `formatSarIdrPair(originalAmount, rate)` → `"SAR 3.529,41 ≈ Rp 15.000.000"`.
+- [x] `getCategoryMeta(category)` → `{ label, toneClass }` ("Pembayaran Jamaah" / "Pembayaran Tanah Suci").
+- [x] `getObligationStatusMeta(status)` → `{ label, toneClass, iconKey }` (Lunas / Dibayar Sebagian / Belum Lunas).
+- [x] `getTransactionStatusMeta(status)` → `{ label, toneClass, iconKey }`.
+- [x] `normalizeObligation(row)` + `normalizeObligationList(rows)` (tolerant `payment_item_id`, `amount_idr`, `paid_amount`, `remaining_amount`, `last_payment_at`).
+- [x] `normalizeTransaction(row)` + `normalizeTransactionList(rows)` (tolerant `reference_no`, `payment_item_name`, `original_currency`, `exchange_rate`, `paid_at`, `recorded_by`).
+- [x] `normalizeSummary(data)` and `normalizePagination(meta)` with safe defaults (`[]`, `0`, `1`).
+- [x] `pickNextDueDateLabel(date)` using an existing date helper (no Hijri conversion; label stays Gregorian).
+- [x] `clampPage(page, totalPages)` → keeps pagination valid after a filter change.
 
 **Output:** one helper module, every export covered by a comment showing input → output. No formatting
 logic anywhere else.
@@ -129,10 +131,10 @@ logic anywhere else.
 - [ ] `src/hooks/user/useFinanceSummary.js` → `{ summary, isLoading, error, refetch }`; gated by
       `userId` like `useMyAttendance`; `isSubscribed` cleanup guard; `requestId` refetch.
 - [ ] `src/hooks/user/usePaymentObligations.js` → `{ items, summary, filteredSummary, pagination,
-      isLoading, error, refetch }`; accepts `{ search, category, status, page, perPage }`; keeps the
+    isLoading, error, refetch }`; accepts `{ search, category, status, page, perPage }`; keeps the
       previous page visible while loading a new page.
 - [ ] `src/hooks/user/usePaymentHistory.js` → `{ items, summary, filterOptions, pagination, isLoading,
-      error, refetch }`; accepts `{ search, category, year, page, perPage }`.
+    error, refetch }`; accepts `{ search, category, year, page, perPage }`.
 - [ ] `src/hooks/user/useSarRate.js` → `{ rate, isLoading, error, refetch }` (used only for manual refresh).
 - [ ] All hooks read the mock branch behind one flag (`FINANCE_USE_MOCK` in `constant.js`, default `true`).
 - [ ] Normalize via `finance.js` before returning; never expose raw snake_case to components.
@@ -333,3 +335,30 @@ logic anywhere else.
 - Organizational zone finance, consolidated summaries, Holy Land report, audit log.
 - Exchange-rate conversion UI, payment gateway, proof upload, PDF/print/export.
 - New auth, new layout, new guard, or a second axios client.
+
+---
+
+## Phase 1.1 — Implementation Notes (Shape Freeze)
+
+All four actions are `POST user.php`, JSON body, no query string, no `user_id`, no `Authorization` header.
+
+| Action                       | Params (body)                                                                                                                                                       |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `get_my_finance_summary`     | `previewLimit` (1–20, default 5), `recentLimit` (1–20, default 5)                                                                                                   |
+| `get_my_payment_obligations` | `search` (≤100), `category` (`all` \| `pilgrim_payment` \| `holy_land_payment`), `status` (`all` \| `paid` \| `partial` \| `unpaid`), `page` (≥1), `perPage` (5–50) |
+| `get_my_payment_history`     | `search` (≤100), `category` (same as above), `year` (`all` \| 4-digit), `page` (≥1), `perPage` (5–50)                                                               |
+| `get_exchange_rate`          | `base` (`SAR`), `quote` (`IDR`)                                                                                                                                     |
+
+- **Enums frozen:** `category` = `pilgrim_payment` \| `holy_land_payment`; obligation `status` =
+  `paid` \| `partial` \| `unpaid`; transaction `status` = `verified` \| `pending` \| `rejected`.
+  The frontend adds no third value.
+- **Shapes frozen:** `Obligation` (§6.1) and `Transaction` (§6.2) keep exactly the documented
+  fields — no additions or renames; money stays a raw integer IDR `number`; missing values stay `null`.
+- **No obligation-detail call:** the detail modal reads the row already returned by
+  `get_my_payment_obligations` (also available in `previewObligations`), so there is no fifth action.
+- **Key strategy:** responses are camelCase; `normalizeObligation` / `normalizeTransaction` /
+  `normalizeSummary` / `normalizePagination` also accept the snake_case twins (`payment_item_id`,
+  `amount_idr`, `paid_amount`, `remaining_amount`, `last_payment_at`, `reference_no`,
+  `payment_item_name`, `original_currency`, `exchange_rate`, `paid_at`, `recorded_by`,
+  `total_pages`) so a DB-shaped payload never blanks the UI.
+- **Deviations:** none.
