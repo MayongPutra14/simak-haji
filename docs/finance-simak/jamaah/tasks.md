@@ -148,18 +148,18 @@ logic anywhere else.
 
 ### 2.1 Shared finance primitives
 
-- [ ] Create `src/components/user/finance/FinanceStatCards.jsx` — config-driven 1/3/4 cards
+- [x] Create `src/components/user/finance/FinanceStatCards.jsx` — config-driven 1/3/4 cards
       (label, value, helper text, icon, tone: emerald / orange / rose / slate); numbers only via
       `finance.js`; `aria-label` on the value.
-- [ ] Create `src/components/user/finance/FinanceBadges.jsx` — `CategoryBadge`,
+- [x] Create `src/components/user/finance/FinanceBadges.jsx` — `CategoryBadge`,
       `ObligationStatusBadge`, `TransactionStatusBadge`; text + icon + colour (PRD §11.1).
-- [ ] Create `src/components/user/finance/FinanceState.jsx` — `FinanceLoadingState` (skeleton for
+- [x] Create `src/components/user/finance/FinanceState.jsx` — `FinanceLoadingState` (skeleton for
       cards + list), `FinanceEmptyState` (icon, title, description, optional reset action),
       `FinanceErrorState` (message + retry) in **one** file.
-- [ ] Create `src/components/user/finance/FinancePagination.jsx` — "Menampilkan X–Y dari N",
+- [x] Create `src/components/user/finance/FinancePagination.jsx` — "Menampilkan X–Y dari N",
       prev/next, page indicator, `aria-current="page"`, disables at bounds.
-- [ ] Create `src/components/user/finance/FinancePageHeader.jsx` — title, subtitle, optional back link.
-- [ ] Reuse `src/components/ui/global/Table.jsx`, `InlineFilterBar.jsx`, `BackButton.jsx`;
+- [x] Create `src/components/user/finance/FinancePageHeader.jsx` — title, subtitle, optional back link.
+- [x] Reuse `src/components/ui/global/Table.jsx`, `InlineFilterBar.jsx`, `BackButton.jsx`;
       do not modify them.
 
 **Output:** 5 shared files; no page-specific data fetching inside them.
