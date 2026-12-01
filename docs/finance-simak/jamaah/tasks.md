@@ -204,19 +204,19 @@ logic anywhere else.
 
 ### 2.4 Payment History components
 
-- [ ] `src/components/user/finance/history/HistoryFilters.jsx` — search, Kategori, Tahun (from
+- [x] `src/components/user/finance/history/HistoryFilters.jsx` — search, Kategori, Tahun (from
       `filterOptions.years`, never hardcoded), "Atur Ulang".
-- [ ] `src/components/user/finance/history/HistorySummaryCards.jsx` — Total Pembayaran Tercatat,
+- [x] `src/components/user/finance/history/HistorySummaryCards.jsx` — Total Pembayaran Tercatat,
       Jumlah Transaksi, Pembayaran Terakhir (item + date) from `summary`.
-- [ ] `src/components/user/finance/history/HistoryTable.jsx` — global `Table` (No, Tanggal & Waktu,
+- [x] `src/components/user/finance/history/HistoryTable.jsx` — global `Table` (No, Tanggal & Waktu,
       No. Referensi, Item Pembayaran, Kategori, Metode, Nominal, Status).
-- [ ] `src/features/finance/PaymentHistoryColumns.jsx` — date/time in WIB, FX sub-label
+- [x] `src/features/finance/PaymentHistoryColumns.jsx` — date/time in WIB, FX sub-label
       `SAR x ≈ Rp y` when `originalCurrency` is set, `+Rp` amount, status badge.
-- [ ] `src/components/user/finance/history/HistoryCard.jsx` — mobile card (date chip, item, reference,
+- [x] `src/components/user/finance/history/HistoryCard.jsx` — mobile card (date chip, item, reference,
       method, amount, status).
-- [ ] `src/components/user/finance/history/HistorySection.jsx` — table/cards switch + pagination +
+- [x] `src/components/user/finance/history/HistorySection.jsx` — table/cards switch + pagination +
       loading/empty/error.
-- [ ] `pending` and `rejected` rows render but never look "verified"; no amount is summed client-side.
+- [x] `pending` and `rejected` rows render but never look "verified"; no amount is summed client-side.
 
 **Output:** full history list from `items` only; `summary` numbers are never recomputed.
 
