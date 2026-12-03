@@ -1,10 +1,10 @@
 import FinanceStatCards from '../FinanceStatCards';
-import {
-  IconClip,
-  IconHistory,
-  IconWallet,
-} from '../../../../utils/helpers/decorations';
 import { formatDateTimeWib } from '../../../../utils/helpers/dateConversion';
+import {
+  IconHistoryArrow,
+  IconmoneyBag,
+  IconReceiptOutline,
+} from '../../../../utils/helpers/decorations';
 
 /**
  * The three history metric cards from contract §5.3:
@@ -23,7 +23,7 @@ export default function HistorySummaryCards({ summary }) {
       value: source.totalPaid,
       format: 'idr',
       tone: 'emerald',
-      icon: IconWallet,
+      icon: IconmoneyBag,
       helper: 'Akumulasi seluruh transaksi terverifikasi',
     },
     {
@@ -32,7 +32,7 @@ export default function HistorySummaryCards({ summary }) {
       value: source.transactionCount ?? 0,
       format: 'number',
       tone: 'orange',
-      icon: IconClip,
+      icon: IconReceiptOutline,
       helper: 'Transaksi terverifikasi yang tercatat',
     },
     {
@@ -41,7 +41,7 @@ export default function HistorySummaryCards({ summary }) {
       value: lastPayment ? lastPayment.amount : 'Belum ada pembayaran',
       format: lastPayment ? 'idr' : 'text',
       tone: 'slate',
-      icon: IconHistory,
+      icon: IconHistoryArrow,
       helper: lastPayment ? (
         <span className="flex flex-col gap-1">
           <span className="line-clamp-2">

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { usePaymentHistory } from '../../hooks/user/usePaymentHistory';
+import BackButton from '../../components/ui/global/BackButton';
 import {
   HistoryFilters,
   HistorySection,
@@ -9,7 +10,6 @@ import {
   FINANCE_ALL_VALUE,
   FINANCE_PER_PAGE,
 } from '../../utils/helpers/constant';
-import BackButton from '../../components/ui/global/BackButton';
 
 const DEFAULT_FILTERS = {
   search: '',

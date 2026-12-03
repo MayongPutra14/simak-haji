@@ -46,7 +46,7 @@ export default function ObligationFilters({
       aria-label="Filter kewajiban pembayaran"
       className="mb-4 rounded-2xl border border-slate-100 bg-white p-4 shadow-sm lg:p-5"
     >
-      <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
+      <div className="flex flex-col gap-3">
         {/* SEARCH INPUT — MAX LENGTH COMES FROM THE CONTRACT (100) */}
         <div className="relative min-w-0 flex-1">
           <IconSearch
@@ -62,7 +62,7 @@ export default function ObligationFilters({
             onChange={(event) => onChange?.('search', event.target.value)}
             placeholder="Cari nama item pembayaran..."
             aria-label="Cari nama item pembayaran"
-            className="h-11 w-full rounded-xl border border-slate-200 bg-white pl-10 pr-10 text-sm text-slate-700 placeholder:text-slate-400 transition-colors focus:border-sea-green-500 focus:outline-none focus:ring-2 focus:ring-sea-green-200 disabled:cursor-not-allowed disabled:opacity-60"
+            className="h-11 w-full rounded-xl border border-slate-200 bg-white pl-10 pr-10 text-sm text-slate-700 placeholder:text-slate-400 transition-colors focus:border-sea-green-500 focus:outline-none focus:ring-2 focus:ring-sea-green-200 disabled:cursor-not-allowed disabled:opacity-60 [&::-webkit-search-cancel-button]:appearance-none"
           />
 
           {search && (
@@ -76,7 +76,8 @@ export default function ObligationFilters({
             </button>
           )}
         </div>
-        <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+
+        <div className="max-w-fit flex flex-col gap-2 sm:flex-row sm:items-center">
           {/* SELECTS COME FROM THE GLOBAL BAR; ITS OWN RESET STAYS OFF */}
           <InlineFilterBar filters={inlineFilters} />
 
@@ -97,4 +98,3 @@ export default function ObligationFilters({
     </section>
   );
 }
-

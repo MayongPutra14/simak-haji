@@ -14,8 +14,8 @@ const DATE_ACCENT_CLASS = {
 };
 
 const AMOUNT_CLASS = {
-  [TRANSACTION_STATUS.VERIFIED]: 'text-sea-green-700',
-  [TRANSACTION_STATUS.PENDING]: 'text-galliano-700',
+  [TRANSACTION_STATUS.VERIFIED]: 'text-sea-green-600',
+  [TRANSACTION_STATUS.PENDING]: 'text-yellow-600',
   [TRANSACTION_STATUS.REJECTED]: 'text-rose-600 line-through',
 };
 
@@ -44,6 +44,7 @@ export const getPaymentHistoryColumns = () => [
   {
     key: 'paidAt',
     header: 'Tanggal & Waktu',
+    isSticky: true,
     className: 'whitespace-nowrap',
     render: (transaction) => (
       <span
@@ -51,7 +52,7 @@ export const getPaymentHistoryColumns = () => [
           DATE_ACCENT_CLASS[transaction.status] ?? 'border-slate-300'
         }`}
       >
-        <span className="block text-xs font-semibold text-slate-800">
+        <span className="block text-xs font-semibold text-slate-700">
           {formatDateTimeWib(transaction.paidAt)}
         </span>
       </span>
@@ -73,12 +74,12 @@ export const getPaymentHistoryColumns = () => [
     className: 'min-w-52',
     render: (transaction) => (
       <div className="flex flex-col">
-        <span className="text-sm font-semibold wrap-break-words text-slate-800">
+        <span className="text-sm font-semibold wrap-break-words text-slate-700">
           {transaction.paymentItemName || '-'}
         </span>
 
         {transaction.notes && (
-          <span className="mt-0.5 text-xs text-slate-500">
+          <span className="mt-0.5 text-xs text-slate-400">
             {transaction.notes}
           </span>
         )}
@@ -100,15 +101,15 @@ export const getPaymentHistoryColumns = () => [
   {
     key: 'amount',
     header: 'Nominal',
-    align: 'right',
+    align: 'left',
     className: 'whitespace-nowrap',
     render: (transaction) => {
       const fxLabel = getFxLabel(transaction);
 
       return (
-        <div className="flex flex-col items-end gap-0.5">
+        <div className="flex flex-col gap-0.5">
           <span
-            className={`text-sm font-bold tabular-nums ${
+            className={`text-sm font-semibold ${
               AMOUNT_CLASS[transaction.status] ?? 'text-slate-700'
             }`}
           >
@@ -117,7 +118,7 @@ export const getPaymentHistoryColumns = () => [
           </span>
 
           {fxLabel && (
-            <span className="text-[10px] font-medium text-slate-500">
+            <span className="text-[10px] font-medium text-slate-400">
               {fxLabel}
             </span>
           )}

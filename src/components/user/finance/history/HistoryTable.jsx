@@ -23,6 +23,7 @@ export default function HistoryTable({
         currentPage={currentPage}
         itemsPerPage={perPage}
         isLoading={isLoading}
+        stickyBgClass="bg-sea-green-500"
         headerBgClass="bg-sea-green-500 text-white"
         emptyMessage="Tidak ada transaksi yang cocok dengan filter."
       />

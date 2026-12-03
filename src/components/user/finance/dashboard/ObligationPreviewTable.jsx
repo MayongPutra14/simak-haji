@@ -49,6 +49,7 @@ export default function ObligationPreviewTable({ obligations = [] }) {
           data={rows}
           rowKey="id"
           itemsPerPage={Math.max(rows.length, 1)}
+          stickyBgClass="bg-sea-green-500"
           headerBgClass="bg-sea-green-500 text-white"
           emptyMessage="Belum ada kewajiban pembayaran."
         />
