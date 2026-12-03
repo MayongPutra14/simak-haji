@@ -53,6 +53,29 @@ export function FinanceLoadingState({
 }
 
 /**
+ * Inline busy banner for a refetch / pagination while the previous rows stay visible.
+ * Example: <FinanceBusyState label="Memperbarui daftar kewajiban..." />
+ */
+export function FinanceBusyState({
+  label = 'Memperbarui data...',
+  className = '',
+}) {
+  return (
+    <div
+      role="status"
+      aria-live="polite"
+      className={`flex items-center gap-2 rounded-xl border border-sea-green-200/70 bg-sea-green-50/70 px-3 py-2 text-xs font-medium text-sea-green-700 ${className}`}
+    >
+      <span
+        className="h-3.5 w-3.5 shrink-0 animate-spin rounded-full border-2 border-sea-green-600 border-t-transparent"
+        aria-hidden="true"
+      />
+      {label}
+    </div>
+  );
+}
+
+/**
  * Empty result for a list page. The reset action only renders when the caller
  * passes `onReset`, so the button never does nothing.
  * Example: <FinanceEmptyState onReset={resetFilters} isFilterActive />

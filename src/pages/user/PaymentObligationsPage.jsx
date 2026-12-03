@@ -1,6 +1,8 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
+import { useDebouncedValue } from '../../hooks/global/useDebouncedValue';
 import { usePaymentObligations } from '../../hooks/user/usePaymentObligations';
 import {
+  FinanceLoadingState,
   FinanceStatCards,
   ObligationDetailModal,
   ObligationFilters,
@@ -15,10 +17,10 @@ import {
   FINANCE_ALL_VALUE,
   FINANCE_PER_PAGE,
 } from '../../utils/helpers/constant';
-import { formatNumberID } from '../../utils/helpers/finance';
+import { clampPage, formatNumberID } from '../../utils/helpers/finance';
 import BackButton from '../../components/ui/global/BackButton';
 
-const DEFAULT_FILTERS = {
+const DEFAULT_FINANCE_FILTERS = {
   search: '',
   category: FINANCE_ALL_VALUE,
   status: FINANCE_ALL_VALUE,
@@ -33,8 +35,13 @@ const DEFAULT_FILTERS = {
  * Example: <Route path="finance/obligations" element={<PaymentObligationsPage />} />
  */
 export default function PaymentObligationsPage() {
-  const [filters, setFilters] = useState(DEFAULT_FILTERS);
+  const [filters, setFilters] = useState(DEFAULT_FINANCE_FILTERS);
   const [selectedObligation, setSelectedObligation] = useState(null);
+  const listTopRef = useRef(null);
+  const debouncedSearch = useDebouncedValue(filters.search);
+
+  // AN EMPTY SEARCH COMMITS IMMEDIATELY SO "ATUR ULANG" ISSUES ONE REQUEST
+  const effectiveSearch = filters.search.trim() ? debouncedSearch.trim() : '';
 
   const {
     items,
@@ -44,7 +51,7 @@ export default function PaymentObligationsPage() {
     isLoading,
     error,
     refetch,
-  } = usePaymentObligations(filters);
+  } = usePaymentObligations({ ...filters, search: effectiveSearch });
 
   const summarySource = summary ?? {};
 
@@ -79,51 +86,75 @@ export default function PaymentObligationsPage() {
   ];
 
   const isFilterActive =
-    filters.search !== DEFAULT_FILTERS.search ||
-    filters.category !== DEFAULT_FILTERS.category ||
-    filters.status !== DEFAULT_FILTERS.status;
+    filters.search !== DEFAULT_FINANCE_FILTERS.search ||
+    filters.category !== DEFAULT_FINANCE_FILTERS.category ||
+    filters.status !== DEFAULT_FINANCE_FILTERS.status;
 
   // ANY FILTER CHANGE RETURNS TO THE FIRST PAGE
   const handleFilterChange = (key, value) =>
     setFilters((previous) => ({ ...previous, [key]: value, page: 1 }));
 
-  const handleResetFilters = () => setFilters(DEFAULT_FILTERS);
+  // ONE STATE UPDATE → ONE REFETCH; THE DEBOUNCED SEARCH IS ALSO COMMITTED EMPTY
+  const handleResetFilters = () => setFilters(DEFAULT_FINANCE_FILTERS);
+
+  // SCROLL ONLY WHEN THE PAGE CHANGES, NEVER ON FILTER / SEARCH EDITS
+  const handlePageChange = (nextPage) => {
+    const currentPage = pagination?.page ?? filters.page;
+    const targetPage = clampPage(nextPage, pagination?.totalPages);
+
+    if (targetPage === currentPage) return;
+
+    setFilters((previous) => ({ ...previous, page: targetPage }));
+
+    requestAnimationFrame(() => {
+      listTopRef.current?.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start',
+      });
+    });
+  };
 
   return (
     <div className="min-h-screen bg-slate-50 pb-8">
       <main className="mx-auto w-[95%] pb-6 pt-4 md:w-[98%] md:pt-6">
         <BackButton />
 
-        {summary && <FinanceStatCards cards={cards} />}
+        {isLoading && !summary && items.length === 0 ? (
+          <FinanceLoadingState cardCount={3} rows={5} />
+        ) : (
+          <>
+            {summary && <FinanceStatCards cards={cards} />}
 
-        <ObligationFilters
-          filters={filters}
-          onChange={handleFilterChange}
-          onReset={handleResetFilters}
-          isFilterActive={isFilterActive}
-          isLoading={isLoading}
-        />
+            <ObligationFilters
+              filters={filters}
+              onChange={handleFilterChange}
+              onReset={handleResetFilters}
+              isFilterActive={isFilterActive}
+              isLoading={isLoading}
+            />
 
-        <ObligationSection
-          items={items}
-          filteredSummary={filteredSummary}
-          pagination={pagination}
-          isLoading={isLoading}
-          error={error}
-          isFilterActive={isFilterActive}
-          onRetry={refetch}
-          onReset={handleResetFilters}
-          onPageChange={(page) =>
-            setFilters((previous) => ({ ...previous, page }))
-          }
-          onDetail={setSelectedObligation}
-        />
+            <div ref={listTopRef} className="scroll-mt-24">
+              <ObligationSection
+                items={items}
+                filteredSummary={filteredSummary}
+                pagination={pagination}
+                isLoading={isLoading}
+                error={error}
+                isFilterActive={isFilterActive}
+                onRetry={refetch}
+                onReset={handleResetFilters}
+                onPageChange={handlePageChange}
+                onDetail={setSelectedObligation}
+              />
+            </div>
 
-        <ObligationDetailModal
-          isOpen={Boolean(selectedObligation)}
-          obligation={selectedObligation}
-          onClose={() => setSelectedObligation(null)}
-        />
+            <ObligationDetailModal
+              isOpen={Boolean(selectedObligation)}
+              obligation={selectedObligation}
+              onClose={() => setSelectedObligation(null)}
+            />
+          </>
+        )}
       </main>
     </div>
   );

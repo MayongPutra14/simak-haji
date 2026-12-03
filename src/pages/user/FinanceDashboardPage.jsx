@@ -1,5 +1,6 @@
 import { useAuth } from '../../features/auth/useAuth';
 import { useFinanceSummary } from '../../hooks/user/useFinanceSummary';
+import { useSarRate } from '../../hooks/user/useSarRate';
 import BackButton from '../../components/ui/global/BackButton';
 import {
   FinanceErrorState,
@@ -21,6 +22,14 @@ export default function FinanceDashboardPage() {
   const { user } = useAuth();
   const { summary, isLoading, error, refetch } = useFinanceSummary(user?.id);
 
+  // RATE IS A SEPARATE, MANUAL REFRESH: A FAILURE ONLY AFFECTS THE RATE CARD
+  const {
+    rate,
+    isLoading: isRateLoading,
+    error: rateError,
+    refetch: refetchRate,
+  } = useSarRate();
+
   if (!user) return null;
 
   return (
@@ -33,7 +42,13 @@ export default function FinanceDashboardPage() {
           <FinanceErrorState message={error} onRetry={refetch} />
         ) : summary ? (
           <div className="flex flex-col gap-4">
-            <FinanceSummaryCards summary={summary} />
+            <FinanceSummaryCards
+              summary={summary}
+              rate={rate}
+              isRateLoading={isRateLoading}
+              rateError={rateError}
+              onRefreshRate={refetchRate}
+            />
             <PaymentStatusBreakdown totals={summary.totals} />
             <ObligationPreviewTable obligations={summary.previewObligations} />
             <ObligationPreviewCard obligations={summary.previewObligations} />

@@ -248,23 +248,23 @@ logic anywhere else.
 
 ### 3.1 Filter, search, pagination state
 
-- [ ] `DEFAULT_FINANCE_FILTERS` in each page: `{ search: '', category: 'all', status|year: 'all', page: 1, perPage: 10 }`.
-- [ ] Add `src/hooks/global/useDebouncedValue.js` (300 ms) and use it for `search` before the hook call.
-- [ ] Reset `page` to `1` on every filter/search change; clamp with `clampPage` after a refetch.
-- [ ] "Atur Ulang" restores defaults and triggers one request, not one per field.
-- [ ] `refetch` keeps the current filters and page; scroll to the list top on page change only.
+- [x] `DEFAULT_FINANCE_FILTERS` in each page: `{ search: '', category: 'all', status|year: 'all', page: 1, perPage: 10 }`.
+- [x] Add `src/hooks/global/useDebouncedValue.js` (300 ms) and use it for `search` before the hook call.
+- [x] Reset `page` to `1` on every filter/search change; clamp with `clampPage` after a refetch.
+- [x] "Atur Ulang" restores defaults and triggers one request, not one per field.
+- [x] `refetch` keeps the current filters and page; scroll to the list top on page change only.
 
 **Output:** one source of truth per page; no duplicated filter state in child components.
 
 ### 3.2 Loading, empty, error, rate fallback
 
-- [ ] First load → skeleton; refetch/pagination → keep data, show inline busy state, disable controls.
-- [ ] Empty (`items.length === 0`) → `FinanceEmptyState`; filter-aware copy + reset action.
-- [ ] Error → `FinanceErrorState` with the backend `message` verbatim + retry.
-- [ ] `401` renders the API message verbatim (e.g. "Sesi login tidak valid, silakan login kembali."); no redirect loop.
-- [ ] Rate failure (`exchangeRate === null` or `useSarRate` error) degrades only the rate card; the rest
+- [x] First load → skeleton; refetch/pagination → keep data, show inline busy state, disable controls.
+- [x] Empty (`items.length === 0`) → `FinanceEmptyState`; filter-aware copy + reset action.
+- [x] Error → `FinanceErrorState` with the backend `message` verbatim + retry.
+- [x] `401` renders the API message verbatim (e.g. "Sesi login tidak valid, silakan login kembali."); no redirect loop.
+- [x] Rate failure (`exchangeRate === null` or `useSarRate` error) degrades only the rate card; the rest
       of the dashboard still renders.
-- [ ] Guard against stale responses (request id / `isSubscribed`) so a slow page never overwrites a
+- [x] Guard against stale responses (request id / `isSubscribed`) so a slow page never overwrites a
       newer filter result.
 
 **Output:** all states verified against mock, then again against the real API.

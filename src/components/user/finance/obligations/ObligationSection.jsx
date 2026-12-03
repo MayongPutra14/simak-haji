@@ -1,4 +1,5 @@
 import {
+  FinanceBusyState,
   FinanceEmptyState,
   FinanceErrorState,
   FinanceLoadingState,
@@ -57,25 +58,36 @@ export default function ObligationSection({
   return (
     <section
       aria-label="Daftar kewajiban pembayaran"
+      aria-busy={isLoading}
       className="flex flex-col gap-3"
     >
-      <div className="rounded-2xl border border-slate-100 bg-white p-3 shadow-sm lg:p-4">
-        <ObligationTable
-          items={items}
-          isLoading={isLoading}
-          currentPage={pagination?.page ?? 1}
-          perPage={pagination?.perPage ?? 10}
-          onDetail={onDetail}
-        />
+      {isLoading && (
+        <FinanceBusyState label="Memperbarui daftar kewajiban..." />
+      )}
 
-        <div className="flex flex-col gap-2.5 md:hidden">
-          {items.map((obligation) => (
-            <ObligationCard
-              key={obligation.id}
-              obligation={obligation}
-              onDetail={onDetail}
-            />
-          ))}
+      <div className="rounded-2xl border border-slate-100 bg-white p-3 shadow-sm lg:p-4">
+        <div
+          className={
+            isLoading ? 'pointer-events-none opacity-60 transition-opacity' : ''
+          }
+        >
+          <ObligationTable
+            items={items}
+            isLoading={false}
+            currentPage={pagination?.page ?? 1}
+            perPage={pagination?.perPage ?? 10}
+            onDetail={onDetail}
+          />
+
+          <div className="flex flex-col gap-2.5 md:hidden">
+            {items.map((obligation) => (
+              <ObligationCard
+                key={obligation.id}
+                obligation={obligation}
+                onDetail={onDetail}
+              />
+            ))}
+          </div>
         </div>
 
         <ObligationTotalsBar filteredSummary={filteredSummary} />

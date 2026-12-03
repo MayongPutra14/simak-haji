@@ -26,18 +26,24 @@ export default function ObligationFilters({
   const category = filters.category ?? 'all';
   const status = filters.status ?? 'all';
 
+  // IGNORE CHANGES WHILE A REQUEST IS IN FLIGHT; THE SELECTS HAVE NO DISABLED PROP
+  const handleChange = (key, value) => {
+    if (isLoading) return;
+    onChange?.(key, value);
+  };
+
   const inlineFilters = [
     {
       key: 'category',
       value: category,
       options: FINANCE_CATEGORY_OPTIONS,
-      onChange: (value) => onChange?.('category', value),
+      onChange: (value) => handleChange('category', value),
     },
     {
       key: 'status',
       value: status,
       options: FINANCE_STATUS_TABS,
-      onChange: (value) => onChange?.('status', value),
+      onChange: (value) => handleChange('status', value),
     },
   ];
 
@@ -59,7 +65,7 @@ export default function ObligationFilters({
             value={search}
             maxLength={FINANCE_SEARCH_MAX}
             disabled={isLoading}
-            onChange={(event) => onChange?.('search', event.target.value)}
+            onChange={(event) => handleChange('search', event.target.value)}
             placeholder="Cari nama item pembayaran..."
             aria-label="Cari nama item pembayaran"
             className="h-11 w-full rounded-xl border border-slate-200 bg-white pl-10 pr-10 text-sm text-slate-700 placeholder:text-slate-400 transition-colors focus:border-sea-green-500 focus:outline-none focus:ring-2 focus:ring-sea-green-200 disabled:cursor-not-allowed disabled:opacity-60 [&::-webkit-search-cancel-button]:appearance-none"
@@ -68,9 +74,10 @@ export default function ObligationFilters({
           {search && (
             <button
               type="button"
-              onClick={() => onChange?.('search', '')}
+              onClick={() => handleChange('search', '')}
+              disabled={isLoading}
               aria-label="Hapus pencarian"
-              className="absolute right-2.5 top-1/2 flex h-7 w-7 -translate-y-1/2 cursor-pointer items-center justify-center rounded-lg text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-600"
+              className="absolute right-2.5 top-1/2 flex h-7 w-7 -translate-y-1/2 cursor-pointer items-center justify-center rounded-lg text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-600 disabled:cursor-not-allowed disabled:opacity-50"
             >
               <IconClose className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -79,7 +86,12 @@ export default function ObligationFilters({
 
         <div className="max-w-fit flex flex-col gap-2 sm:flex-row sm:items-center">
           {/* SELECTS COME FROM THE GLOBAL BAR; ITS OWN RESET STAYS OFF */}
-          <InlineFilterBar filters={inlineFilters} />
+          <div
+            aria-disabled={isLoading}
+            className={isLoading ? 'pointer-events-none opacity-60' : undefined}
+          >
+            <InlineFilterBar filters={inlineFilters} />
+          </div>
 
           {/* CONDITIONAL RENDER: Button only appears when one of the filters is active. */}
           {isFilterActive && (

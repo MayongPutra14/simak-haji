@@ -6,6 +6,7 @@ import {
   FINANCE_USE_MOCK,
 } from '../../utils/helpers/constant';
 import {
+  clampPage,
   normalizeObligationList,
   normalizePagination,
   normalizeSummary,
@@ -39,6 +40,9 @@ export const usePaymentObligations = ({
   const [error, setError] = useState(null);
   const [requestId, setRequestId] = useState(0);
 
+  // CLAMP AFTER EACH RESPONSE SO A SHRUNKEN RESULT SET NEVER KEEPS A DEAD PAGE
+  const safePage = clampPage(page, pagination.totalPages);
+
   // ALLOW THE PAGE TO RETRY AFTER A FAILED REQUEST
   const refetch = useCallback(
     () => setRequestId((previous) => previous + 1),
@@ -52,7 +56,7 @@ export const usePaymentObligations = ({
       setIsLoading(true);
       setError(null);
 
-      const params = { search, category, status, page, perPage };
+      const params = { search, category, status, page: safePage, perPage };
 
       try {
         const response = await (FINANCE_USE_MOCK
@@ -85,7 +89,7 @@ export const usePaymentObligations = ({
     return () => {
       isSubscribed = false;
     };
-  }, [search, category, status, page, perPage, requestId]);
+  }, [search, category, status, safePage, perPage, requestId]);
 
   return {
     items,

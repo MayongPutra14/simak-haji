@@ -1,6 +1,7 @@
 import FinanceStatCards from '../FinanceStatCards';
 import {
   IconCheckCircle,
+  IconRefresh,
   IconTrendingUp,
   IconWallet,
   IconmoneyBag,
@@ -17,7 +18,29 @@ import {
  * Build the SAR rate card. A missing rate must degrade to a neutral label —
  * never `Rp 0` and never a fabricated value (contract §5.4, FR-56).
  */
-const buildRateCard = (exchangeRate) => {
+const buildRateCard = (
+  exchangeRate,
+  { isRateLoading = false, rateError = '', onRefreshRate } = {},
+) => {
+  const refreshButton = onRefreshRate ? (
+    <button
+      type="button"
+      onClick={onRefreshRate}
+      disabled={isRateLoading}
+      className="mt-1 inline-flex w-fit cursor-pointer items-center gap-1 rounded-lg bg-white/15 px-2 py-1 text-[10px] font-semibold text-white transition-colors hover:bg-white/25 disabled:cursor-not-allowed disabled:opacity-60"
+    >
+      <IconRefresh
+        className={`h-3 w-3 ${isRateLoading ? 'animate-spin' : ''}`}
+        aria-hidden="true"
+      />
+      {isRateLoading ? 'Memperbarui...' : 'Perbarui kurs'}
+    </button>
+  ) : null;
+
+  const errorNote = rateError ? (
+    <span className="text-[10px] font-semibold text-rose-100">{rateError}</span>
+  ) : null;
+
   if (!exchangeRate) {
     return {
       key: 'exchangeRate',
@@ -26,7 +49,17 @@ const buildRateCard = (exchangeRate) => {
       format: 'text',
       tone: 'slate',
       icon: IconTrendingUp,
-      helper: 'Nilai tukar SAR ke IDR belum dapat dimuat saat ini.',
+      helper: (
+        <span className="flex flex-col gap-1">
+          <span>
+            {rateError
+              ? 'Nilai tukar gagal dimuat, data keuangan lainnya tetap tersedia.'
+              : 'Nilai tukar SAR ke IDR belum dapat dimuat saat ini.'}
+          </span>
+          {errorNote}
+          {refreshButton}
+        </span>
+      ),
     };
   }
 
@@ -57,6 +90,8 @@ const buildRateCard = (exchangeRate) => {
             </span>
           )}
         </span>
+        {errorNote}
+        {refreshButton}
       </span>
     ),
   };
@@ -67,7 +102,13 @@ const buildRateCard = (exchangeRate) => {
  * paid and the SAR reference rate. Data comes from `normalizeSummary`.
  * Example: <FinanceSummaryCards summary={summary} />
  */
-export default function FinanceSummaryCards({ summary }) {
+export default function FinanceSummaryCards({
+  summary,
+  rate,
+  isRateLoading = false,
+  rateError = '',
+  onRefreshRate,
+}) {
   const totals = summary?.totals ?? {};
 
   const cards = [
@@ -101,7 +142,11 @@ export default function FinanceSummaryCards({ summary }) {
         ? `Batas: ${pickNextDueDateLabel(totals.nextDueDate)}`
         : 'Tidak ada jatuh tempo aktif',
     },
-    buildRateCard(summary?.exchangeRate ?? null),
+    buildRateCard(rate ?? summary?.exchangeRate ?? null, {
+      isRateLoading,
+      rateError,
+      onRefreshRate,
+    }),
   ];
 
   return <FinanceStatCards cards={cards} />;
