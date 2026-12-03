@@ -1,5 +1,5 @@
 import {
-  IconAlertCircle,
+  IconAlertCircleFill,
   IconCheckCircleFill,
   IconInsights,
   IconTimeLapes,
@@ -14,10 +14,10 @@ const TILE_TONES = {
     label: 'text-sea-green-800',
   },
   partial: {
-    tile: 'border-galliano-100 bg-galliano-50/70',
-    icon: 'bg-galliano-400 text-galliano-900',
-    count: 'text-galliano-700',
-    label: 'text-galliano-800',
+    tile: 'border-yellow-100 bg-yellow-50/70',
+    icon: 'bg-yellow-400 text-white',
+    count: 'text-yellow-700',
+    label: 'text-yellow-800',
   },
   unpaid: {
     tile: 'border-rose-100 bg-rose-50/70',
@@ -39,7 +39,7 @@ const STATUS_TILES = [
     key: 'unpaidItems',
     label: 'Belum Lunas',
     tone: 'unpaid',
-    icon: IconAlertCircle,
+    icon: IconAlertCircleFill,
   },
 ];
 
@@ -50,9 +50,6 @@ const STATUS_TILES = [
  */
 export default function PaymentStatusBreakdown({ totals }) {
   const counts = totals ?? {};
-  const totalItems =
-    counts.totalItems ??
-    STATUS_TILES.reduce((sum, tile) => sum + (counts[tile.key] ?? 0), 0);
 
   return (
     <section
@@ -66,18 +63,14 @@ export default function PaymentStatusBreakdown({ totals }) {
           </span>
 
           <div className="min-w-0">
-            <h2 className="text-base font-bold leading-tight text-slate-800 lg:text-lg">
+            <h2 className="text-base font-bold leading-tight text-slate-700 lg:text-lg">
               Status Pembayaran Komponen
             </h2>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-slate-400">
               Distribusi kepatuhan pos tagihan pembiayaan Anda.
             </p>
           </div>
         </div>
-
-        <span className="inline-flex w-fit items-center rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">
-          Total: {formatNumberID(totalItems)} Pos Tagihan
-        </span>
       </div>
 
       <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">

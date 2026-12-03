@@ -14,28 +14,28 @@ const VALUE_FORMATTERS = {
 // CARD TONES (emerald / orange / rose / slate) — TOKENS COME FROM src/index.css
 const TONE_CLASS = {
   emerald: {
-    card: 'border-transparent bg-linear-to-br from-sea-green-500 to-sea-green-700 hover:shadow-sea-green-600/30',
+    card: 'border-transparent bg-emerald-300 border-emerald-200 hover:shadow-sea-green-600/40',
     label: 'text-white/90',
     value: 'text-white',
     helper: 'text-white/80',
     iconWrap: 'border-white/20 bg-white/15 backdrop-blur-xs text-white',
   },
   orange: {
-    card: 'border-transparent bg-linear-to-br from-orange-400 to-orange-600 hover:shadow-orange-600/30',
+    card: 'border-transparent bg-gradient-to-br from-orange-400 to-amber-500 border-transparent hover:shadow-orange-600/40',
     label: 'text-white/90',
     value: 'text-white',
     helper: 'text-white/80',
     iconWrap: 'border-white/20 bg-white/15 backdrop-blur-xs text-white',
   },
   rose: {
-    card: 'border-transparent bg-linear-to-br from-rose-500 to-rose-700 hover:shadow-rose-600/30',
+    card: 'border-transparent bg-gradient-to-br from-pink-500 to-rose-600 border-transparent hover:shadow-pink-600/40',
     label: 'text-white/90',
     value: 'text-white',
     helper: 'text-white/80',
     iconWrap: 'border-white/20 bg-white/15 backdrop-blur-xs text-white',
   },
   slate: {
-    card: 'border-transparent bg-linear-to-br from-slate-600 to-slate-800 hover:shadow-slate-600/30',
+    card: 'border-transparent bg-gradient-to-br from-slate-500 to-slate-600 border-transparent hover:shadow-slate-600/40',
     label: 'text-white/90',
     value: 'text-white',
     helper: 'text-white/80',
@@ -70,7 +70,7 @@ export default function FinanceStatCards({ cards = [], className = '' }) {
   return (
     <section
       aria-label="Ringkasan keuangan"
-      className={`mb-4 grid gap-3 sm:gap-4 ${gridClass} ${className}`}
+      className={`mb-4 grid gap-3 sm:gap-2 ${gridClass} ${className}`}
     >
       {safeCards.map((card, index) => {
         const {
@@ -95,7 +95,7 @@ export default function FinanceStatCards({ cards = [], className = '' }) {
           <article
             key={key}
             aria-label={label}
-            className={`flex flex-col justify-between rounded-2xl border p-4 shadow-sm transition-transform duration-200 hover:-translate-y-0.5 md:p-5 ${style.card}`}
+            className={`flex flex-col justify-between rounded-2xl border p-4 shadow-md transition-shadow duration-300  hover:shadow-xl md:p-5 ${style.card}`}
           >
             <div className="mb-3 flex items-center justify-between gap-2">
               <p className={`text-xs font-semibold md:text-sm ${style.label}`}>

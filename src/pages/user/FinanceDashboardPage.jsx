@@ -1,9 +1,9 @@
 import { useAuth } from '../../features/auth/useAuth';
 import { useFinanceSummary } from '../../hooks/user/useFinanceSummary';
+import BackButton from '../../components/ui/global/BackButton';
 import {
   FinanceErrorState,
   FinanceLoadingState,
-  FinancePageHeader,
   FinanceSummaryCards,
   ObligationPreviewCard,
   ObligationPreviewTable,
@@ -24,25 +24,21 @@ export default function FinanceDashboardPage() {
   if (!user) return null;
 
   return (
-    <div className="min-h-screen bg-slate-50 pb-8">
-      <main className="mx-auto w-[95%] pb-6 pt-4 md:w-[98%] md:pt-6">
-        <FinancePageHeader
-          title="Dashboard Keuangan"
-          subtitle="Ringkasan kewajiban, status pembayaran, dan riwayat setoran Anda."
-        />
-
+    <div className="min-h-screen ">
+      <main className="mx-auto w-[95%] p-4 mt-4 md:w-[98%]  rounded-xl shadow-md bg-white">
+        <BackButton />
         {isLoading && !summary ? (
           <FinanceLoadingState cardCount={4} rows={4} />
         ) : error ? (
           <FinanceErrorState message={error} onRetry={refetch} />
         ) : summary ? (
-          <>
+          <div className="flex flex-col gap-4">
             <FinanceSummaryCards summary={summary} />
             <PaymentStatusBreakdown totals={summary.totals} />
             <ObligationPreviewTable obligations={summary.previewObligations} />
             <ObligationPreviewCard obligations={summary.previewObligations} />
             <RecentTransactionList transactions={summary.recentTransactions} />
-          </>
+          </div>
         ) : null}
       </main>
     </div>

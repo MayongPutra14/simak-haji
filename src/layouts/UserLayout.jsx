@@ -7,7 +7,7 @@ export default function UserLayout() {
     <article className="flex flex-col min-h-screen md:flex-row">
       <Navigation role="user" />
 
-      <div className="flex flex-col flex-1 transition-all duration-300 md:pl-55">
+      <div className="flex flex-col flex-1 min-w-0 transition-all duration-300 md:pl-55">
         <Header />
 
         <div className="w-full flex-1 pt-0 pb-20  min-h-screen bg-slate-50">

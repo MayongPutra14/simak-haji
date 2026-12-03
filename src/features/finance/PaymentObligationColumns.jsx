@@ -2,6 +2,7 @@ import {
   CategoryBadge,
   ObligationStatusBadge,
 } from '../../components/user/finance/FinanceBadges';
+import { IconEye } from '../../utils/helpers/decorations';
 import { formatIDR } from '../../utils/helpers/finance';
 
 /**
@@ -41,22 +42,21 @@ export const getPaymentObligationColumns = ({ onDetail } = {}) => {
       key: 'amount',
       header: 'Total Kewajiban',
       align: 'right',
-      className: 'whitespace-nowrap font-semibold text-slate-800 tabular-nums',
+      className: 'whitespace-nowrap font-semibold text-slate-800',
       render: (obligation) => formatIDR(obligation.amount),
     },
     {
       key: 'paidAmount',
       header: 'Telah Dibayar',
       align: 'right',
-      className:
-        'whitespace-nowrap font-semibold text-sea-green-700 tabular-nums',
+      className: 'whitespace-nowrap font-semibold text-sea-green-500',
       render: (obligation) => formatIDR(obligation.paidAmount),
     },
     {
       key: 'remainingAmount',
       header: 'Sisa Tagihan',
       align: 'right',
-      className: 'whitespace-nowrap font-bold tabular-nums',
+      className: 'whitespace-nowrap font-bold',
       render: (obligation) => (
         <span
           className={
@@ -92,8 +92,9 @@ export const getPaymentObligationColumns = ({ onDetail } = {}) => {
             onDetail(obligation);
           }}
           aria-label={`Lihat detail ${obligation.name || 'kewajiban'}`}
-          className="inline-flex cursor-pointer items-center rounded-lg bg-sea-green-50 px-3 py-1.5 text-xs font-semibold text-sea-green-700 transition-colors hover:bg-sea-green-600 hover:text-white"
+          className="inline-flex gap-1.5 cursor-pointer items-center rounded-lg bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-600 hover:text-white"
         >
+          <IconEye className="w-3 h-3" />
           Detail
         </button>
       ),

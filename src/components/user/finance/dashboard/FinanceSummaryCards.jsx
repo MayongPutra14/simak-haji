@@ -1,9 +1,9 @@
 import FinanceStatCards from '../FinanceStatCards';
 import {
-  IconBalance,
-  IconCheckCircleFill,
+  IconCheckCircle,
   IconTrendingUp,
   IconWallet,
+  IconmoneyBag,
 } from '../../../../utils/helpers/decorations';
 import { formatShortDate } from '../../../../utils/helpers/dateConversion';
 import {
@@ -72,6 +72,25 @@ export default function FinanceSummaryCards({ summary }) {
 
   const cards = [
     {
+      key: 'totalObligation',
+      label: 'Total Kewajiban',
+      value: totals.totalObligation ?? 0,
+      format: 'idr',
+      tone: 'emerald',
+      icon: IconmoneyBag,
+      helper: `${formatNumberID(totals.totalItems ?? 0)} pos tagihan`,
+    },
+
+    {
+      key: 'totalPaid',
+      label: 'Total Dibayar',
+      value: totals.totalPaid ?? 0,
+      format: 'idr',
+      tone: 'orange',
+      icon: IconCheckCircle,
+      helper: `${formatPercentage(totals.paidPercentage ?? 0)} dari total kewajiban`,
+    },
+    {
       key: 'totalOutstanding',
       label: 'Sisa Kewajiban',
       value: totals.totalOutstanding ?? 0,
@@ -81,24 +100,6 @@ export default function FinanceSummaryCards({ summary }) {
       helper: totals.nextDueDate
         ? `Batas: ${pickNextDueDateLabel(totals.nextDueDate)}`
         : 'Tidak ada jatuh tempo aktif',
-    },
-    {
-      key: 'totalObligation',
-      label: 'Total Kewajiban',
-      value: totals.totalObligation ?? 0,
-      format: 'idr',
-      tone: 'emerald',
-      icon: IconBalance,
-      helper: `${formatNumberID(totals.totalItems ?? 0)} pos tagihan`,
-    },
-    {
-      key: 'totalPaid',
-      label: 'Total Dibayar',
-      value: totals.totalPaid ?? 0,
-      format: 'idr',
-      tone: 'orange',
-      icon: IconCheckCircleFill,
-      helper: `${formatPercentage(totals.paidPercentage ?? 0)} dari total kewajiban`,
     },
     buildRateCard(summary?.exchangeRate ?? null),
   ];

@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { usePaymentObligations } from '../../hooks/user/usePaymentObligations';
 import {
-  FinancePageHeader,
   FinanceStatCards,
   ObligationDetailModal,
   ObligationFilters,
@@ -17,6 +16,7 @@ import {
   FINANCE_PER_PAGE,
 } from '../../utils/helpers/constant';
 import { formatNumberID } from '../../utils/helpers/finance';
+import BackButton from '../../components/ui/global/BackButton';
 
 const DEFAULT_FILTERS = {
   search: '',
@@ -92,11 +92,7 @@ export default function PaymentObligationsPage() {
   return (
     <div className="min-h-screen bg-slate-50 pb-8">
       <main className="mx-auto w-[95%] pb-6 pt-4 md:w-[98%] md:pt-6">
-        <FinancePageHeader
-          title="Kewajiban Pembayaran"
-          subtitle="Daftar komponen pembiayaan dan status pelunasan Anda."
-          backTo="/user/finance"
-        />
+        <BackButton />
 
         {summary && <FinanceStatCards cards={cards} />}
 

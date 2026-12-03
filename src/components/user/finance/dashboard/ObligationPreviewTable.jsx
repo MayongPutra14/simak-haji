@@ -1,11 +1,11 @@
-import { Link } from 'react-router';
 import Table from '../../../ui/global/Table';
 import { OBLIGATION_PREVIEW_COLUMNS } from '../../../../features/finance/ObligationPreviewColumns';
+import Button from '../../../ui/global/Button';
+import { formatNumberID } from '../../../../utils/helpers/finance';
 import {
   IconArrowRight,
-  IconClip,
+  IconReceiptOutline,
 } from '../../../../utils/helpers/decorations';
-import { formatNumberID } from '../../../../utils/helpers/finance';
 
 /**
  * Desktop (md+) obligation preview: heading, global `Table`, footer link to the
@@ -23,14 +23,14 @@ export default function ObligationPreviewTable({ obligations = [] }) {
       <header className="flex flex-col gap-3 border-b border-slate-100 p-4 sm:flex-row sm:items-center sm:justify-between lg:p-5">
         <div className="flex items-center gap-3">
           <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-sea-green-50 text-sea-green-700">
-            <IconClip className="h-5 w-5" aria-hidden="true" />
+            <IconReceiptOutline className="h-5 w-5" aria-hidden="true" />
           </span>
 
           <div className="min-w-0">
-            <h2 className="text-base font-bold leading-tight text-slate-800 lg:text-lg">
+            <h2 className="text-base font-bold leading-tight text-slate-700 lg:text-lg">
               Daftar Kewajiban Pembayaran
             </h2>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-slate-400">
               Rincian pembiayaan paket perjalanan Anda.
             </p>
           </div>
@@ -55,13 +55,14 @@ export default function ObligationPreviewTable({ obligations = [] }) {
       </div>
 
       <footer className="flex items-center justify-end border-t border-slate-100 px-4 py-3 lg:px-5">
-        <Link
+        <Button
           to="/user/finance/obligations"
-          className="inline-flex items-center gap-1.5 rounded-xl bg-sea-green-50 px-4 py-2 text-sm font-semibold text-sea-green-700 transition-colors hover:bg-sea-green-600 hover:text-white focus:outline-none focus:ring-2 focus:ring-sea-green-300"
+          variant="outline"
+          className="inline-flex items-center gap-1.5 rounded-xl bg-sea-green-50 px-4 py-2 text-sm text-sea-green-700 transition-colors hover:bg-sea-green-600 hover:text-white focus:outline-none focus:ring-2 focus:ring-sea-green-300"
         >
-          Buka Seluruh Kewajiban
+          Lihat Seluruh Kewajiban
           <IconArrowRight className="h-4 w-4" aria-hidden="true" />
-        </Link>
+        </Button>
       </footer>
     </section>
   );

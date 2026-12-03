@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { usePaymentHistory } from '../../hooks/user/usePaymentHistory';
 import {
-  FinancePageHeader,
   HistoryFilters,
   HistorySection,
   HistorySummaryCards,
@@ -10,6 +9,7 @@ import {
   FINANCE_ALL_VALUE,
   FINANCE_PER_PAGE,
 } from '../../utils/helpers/constant';
+import BackButton from '../../components/ui/global/BackButton';
 
 const DEFAULT_FILTERS = {
   search: '',
@@ -52,12 +52,7 @@ export default function PaymentHistoryPage() {
   return (
     <div className="min-h-screen bg-slate-50 pb-8">
       <main className="mx-auto w-[95%] pb-6 pt-4 md:w-[98%] md:pt-6">
-        <FinancePageHeader
-          title="Riwayat Pembayaran"
-          subtitle="Catatan transaksi setoran yang telah diverifikasi maupun menunggu verifikasi."
-          backTo="/user/finance"
-        />
-
+        <BackButton />
         {summary && <HistorySummaryCards summary={summary} />}
 
         <HistoryFilters

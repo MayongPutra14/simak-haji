@@ -45,7 +45,7 @@ export default function FinancePagination({
   return (
     <nav
       aria-label="Navigasi halaman keuangan"
-      className={`flex flex-col items-center justify-between gap-3 rounded-2xl border border-slate-200/80 bg-slate-50 px-4 py-3 sm:flex-row sm:px-6 ${className}`}
+      className={`flex flex-col items-center justify-between gap-3 rounded-2xl border border-slate-200/80 bg-white px-4 py-3 sm:flex-row sm:px-6 ${className}`}
     >
       <p className="text-xs text-slate-500 sm:text-sm">
         Menampilkan{' '}

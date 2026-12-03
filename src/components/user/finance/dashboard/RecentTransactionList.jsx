@@ -1,15 +1,16 @@
-import { Link } from 'react-router';
 import { TransactionStatusBadge } from '../FinanceBadges';
 import { FinanceEmptyState } from '../FinanceState';
+import Button from '../../../ui/global/Button';
+import { formatIDR } from '../../../../utils/helpers/finance';
 import {
   IconArrowRight,
   IconHistory,
+  IconHistoryArrow,
 } from '../../../../utils/helpers/decorations';
 import {
   formatDayNumber,
   formatMonthShort,
 } from '../../../../utils/helpers/dateConversion';
-import { formatIDR } from '../../../../utils/helpers/finance';
 
 /**
  * Recent transaction ledger for the dashboard (contract §5.1 `recentTransactions`).
@@ -27,26 +28,27 @@ export default function RecentTransactionList({ transactions = [] }) {
       <header className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-3">
           <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-sea-green-50 text-sea-green-700">
-            <IconHistory className="h-5 w-5" aria-hidden="true" />
+            <IconHistoryArrow className="h-5 w-5" aria-hidden="true" />
           </span>
 
           <div className="min-w-0">
-            <h2 className="text-base font-bold leading-tight text-slate-800 lg:text-lg">
+            <h2 className="text-base font-bold leading-tight text-slate-700 lg:text-lg">
               Riwayat Pembayaran Terbaru
             </h2>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-slate-400">
               Transaksi setoran yang telah dicatat Bendahara SIMAK.
             </p>
           </div>
         </div>
 
-        <Link
+        <Button
           to="/user/finance/history"
-          className="inline-flex w-fit items-center gap-1.5 rounded-xl bg-sea-green-50 px-4 py-2 text-sm font-semibold text-sea-green-700 transition-colors hover:bg-sea-green-600 hover:text-white focus:outline-none focus:ring-2 focus:ring-sea-green-300"
+          variant="outline"
+          className="inline-flex w-fit items-center gap-1.5 rounded-xl bg-sea-green-50 px-4 py-2 text-sm text-sea-green-700 transition-colors hover:bg-sea-green-600 hover:text-white focus:outline-none focus:ring-2 focus:ring-sea-green-300"
         >
           Lihat Semua Riwayat Pembayaran
           <IconArrowRight className="h-4 w-4" aria-hidden="true" />
-        </Link>
+        </Button>
       </header>
 
       {rows.length === 0 ? (
@@ -64,18 +66,18 @@ export default function RecentTransactionList({ transactions = [] }) {
             >
               <div className="flex min-w-0 items-start gap-3.5">
                 {/* CALENDAR DAY CHIP — MONTH ABOVE, DAY BELOW */}
-                <div className="flex h-12 w-12 shrink-0 flex-col items-center justify-center rounded-xl bg-sea-green-100/80 text-sea-green-800">
-                  <span className="text-[10px] font-bold uppercase tracking-wider">
+                <div className="flex h-12 w-12 shrink-0 flex-col items-center justify-center rounded-xl bg-sea-green-900 text-white shadow-xs">
+                  <span className="text-[9px] font-semibold tracking-widest text-sea-green-200 uppercase">
                     {formatMonthShort(transaction.paidAt)}
                   </span>
-                  <span className="text-base font-bold leading-none">
+                  <span className="mt-0.5 text-base font-bold leading-none tabular-nums">
                     {formatDayNumber(transaction.paidAt)}
                   </span>
                 </div>
 
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
-                    <p className="min-w-0 text-sm font-semibold wrap-break-words text-slate-800">
+                    <p className="min-w-0 text-sm font-semibold wrap-break-words text-slate-700">
                       {transaction.paymentItemName || 'Pembayaran'}
                     </p>
 
@@ -83,12 +85,12 @@ export default function RecentTransactionList({ transactions = [] }) {
                   </div>
 
                   {transaction.notes && (
-                    <p className="mt-1 text-xs leading-5 text-slate-500">
+                    <p className="mt-1 text-xs leading-5 text-slate-400">
                       {transaction.notes}
                     </p>
                   )}
 
-                  <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-slate-500">
+                  <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-slate-400">
                     {transaction.method && <span>{transaction.method}</span>}
 
                     <span>Ref: {transaction.referenceNo || '-'}</span>
@@ -103,7 +105,7 @@ export default function RecentTransactionList({ transactions = [] }) {
               </div>
 
               <div className="shrink-0 border-t border-slate-200/70 pt-2.5 md:border-0 md:pt-0">
-                <p className="text-sm font-bold tracking-tight text-sea-green-700 md:text-base">
+                <p className="text-sm font-semibold text-sea-green-600 md:text-base">
                   +{formatIDR(transaction.amount)}
                 </p>
               </div>

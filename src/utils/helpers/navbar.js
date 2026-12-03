@@ -11,24 +11,30 @@ import {
   IconWalletFill,
   IconPeopleOutline,
   IconPeopleFill,
+  IconTrendingUp,
+  IconReceiptOutline,
+  IconHistoryArrow,
 } from './decorations';
 
 // JAMAAH FINANCE SUBMENU (USER / JAMAAH ONLY)
 const FINANCE_SUB_ITEMS = [
   {
     id: 'finance-dashboard',
-    label: 'Dashboard Keuangan',
+    label: 'Ringkasan',
     path: '/user/finance',
+    IconOutline: IconTrendingUp,
   },
   {
     id: 'finance-obligations',
-    label: 'Kewajiban Pembayaran',
+    label: 'Tagihan',
     path: '/user/finance/obligations',
+    IconOutline: IconReceiptOutline,
   },
   {
     id: 'finance-history',
-    label: 'Riwayat Pembayaran',
+    label: 'Riwayat',
     path: '/user/finance/history',
+    IconOutline: IconHistoryArrow,
   },
 ];
 

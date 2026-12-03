@@ -192,24 +192,17 @@ function SidebarNavGroup({ item }) {
                 end={subItem.path === path}
                 className={({ isActive }) =>
                   joinClass(
-                    'flex items-center gap-2 rounded-lg px-3 py-2 text-xs transition-colors',
+                    'flex items-center gap-2  px-3 py-2 text-xs transition-colors',
                     isActive
-                      ? 'bg-sea-green-700/60 font-semibold text-white'
+                      ? 'border-l-4 border-sea-green-400 font-semibold text-white'
                       : 'font-medium text-sea-green-200/80 hover:bg-sea-green-900/60 hover:text-white',
                   )
                 }
               >
-                {({ isActive }) => (
-                  <>
-                    <span
-                      className={joinClass(
-                        'h-1.5 w-1.5 shrink-0 rounded-full',
-                        isActive ? 'bg-white' : 'bg-sea-green-400',
-                      )}
-                    />
-                    <span>{subItem.label}</span>
-                  </>
-                )}
+                <>
+                  <span>{<subItem.IconOutline />}</span>
+                  <span>{subItem.label}</span>
+                </>
               </NavLink>
             </li>
           ))}

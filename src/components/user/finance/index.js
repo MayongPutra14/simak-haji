@@ -11,7 +11,6 @@ export {
   FinanceLoadingState,
 } from './FinanceState';
 export { default as FinancePagination } from './FinancePagination';
-export { default as FinancePageHeader } from './FinancePageHeader';
 
 // DASHBOARD SECTIONS
 export { default as FinanceSummaryCards } from './dashboard/FinanceSummaryCards';

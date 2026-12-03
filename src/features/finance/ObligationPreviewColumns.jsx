@@ -16,12 +16,12 @@ export const OBLIGATION_PREVIEW_COLUMNS = [
     className: 'min-w-56',
     render: (obligation) => (
       <div className="flex flex-col">
-        <span className="text-sm font-semibold wrap-break-words text-slate-800">
+        <span className="text-sm font-semibold wrap-break-words text-slate-700">
           {obligation.name || '-'}
         </span>
 
         {obligation.description && (
-          <span className="mt-0.5 text-xs text-slate-500">
+          <span className="mt-0.5 text-xs text-slate-400">
             {obligation.description}
           </span>
         )}
@@ -37,26 +37,26 @@ export const OBLIGATION_PREVIEW_COLUMNS = [
   {
     key: 'amount',
     header: 'Total',
-    align: 'right',
-    className: 'whitespace-nowrap font-semibold text-slate-800',
+    align: 'left',
+    className: 'whitespace-nowrap font-semibold text-slate-700',
     render: (obligation) => formatIDR(obligation.amount),
   },
   {
     key: 'paidAmount',
     header: 'Dibayar',
-    align: 'right',
-    className: 'whitespace-nowrap font-semibold text-sea-green-700',
+    align: 'left',
+    className: 'whitespace-nowrap font-semibold text-sea-green-600',
     render: (obligation) => formatIDR(obligation.paidAmount),
   },
   {
     key: 'remainingAmount',
     header: 'Sisa',
-    align: 'right',
-    className: 'whitespace-nowrap font-bold',
+    align: 'left',
+    className: 'whitespace-nowrap font-semibold',
     render: (obligation) => (
       <span
         className={
-          obligation.remainingAmount > 0 ? 'text-rose-600' : 'text-slate-400'
+          obligation.remainingAmount > 0 ? 'text-rose-600' : 'text-slate-500'
         }
       >
         {formatIDR(obligation.remainingAmount)}

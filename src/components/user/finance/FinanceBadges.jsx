@@ -2,7 +2,7 @@ import {
   IconAlertCircle,
   IconCancelCircle,
   IconCategory,
-  IconCheckCircleFill,
+  IconCheckCircle,
   IconClock,
   IconMecah,
   IconTimeLapes,
@@ -16,7 +16,7 @@ import {
 
 // ICON KEYS COME FROM finance.js META (check / half / clock / alert / close)
 const STATUS_ICONS = {
-  check: IconCheckCircleFill,
+  check: IconCheckCircle,
   half: IconTimeLapes,
   clock: IconClock,
   alert: IconAlertCircle,
