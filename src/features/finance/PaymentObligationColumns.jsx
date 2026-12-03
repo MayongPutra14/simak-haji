@@ -20,12 +20,12 @@ export const getPaymentObligationColumns = ({ onDetail } = {}) => {
       className: 'min-w-56',
       render: (obligation) => (
         <div className="flex flex-col">
-          <span className="text-sm font-semibold wrap-break-words text-slate-800">
+          <span className="text-sm font-semibold wrap-break-words text-slate-700">
             {obligation.name || '-'}
           </span>
 
           {obligation.description && (
-            <span className="mt-0.5 text-xs text-slate-500">
+            <span className="mt-0.5 text-xs text-slate-400">
               {obligation.description}
             </span>
           )}
@@ -41,26 +41,26 @@ export const getPaymentObligationColumns = ({ onDetail } = {}) => {
     {
       key: 'amount',
       header: 'Total Kewajiban',
-      align: 'right',
-      className: 'whitespace-nowrap font-semibold text-slate-800',
+      align: 'left',
+      className: 'whitespace-nowrap font-semibold text-slate-700',
       render: (obligation) => formatIDR(obligation.amount),
     },
     {
       key: 'paidAmount',
       header: 'Telah Dibayar',
-      align: 'right',
-      className: 'whitespace-nowrap font-semibold text-sea-green-500',
+      align: 'left',
+      className: 'whitespace-nowrap font-semibold text-sea-green-600',
       render: (obligation) => formatIDR(obligation.paidAmount),
     },
     {
       key: 'remainingAmount',
       header: 'Sisa Tagihan',
-      align: 'right',
-      className: 'whitespace-nowrap font-bold',
+      align: 'left',
+      className: 'whitespace-nowrap font-semibold',
       render: (obligation) => (
         <span
           className={
-            obligation.remainingAmount > 0 ? 'text-rose-600' : 'text-slate-400'
+            obligation.remainingAmount > 0 ? 'text-rose-600' : 'text-slate-500'
           }
         >
           {formatIDR(obligation.remainingAmount)}
@@ -92,9 +92,9 @@ export const getPaymentObligationColumns = ({ onDetail } = {}) => {
             onDetail(obligation);
           }}
           aria-label={`Lihat detail ${obligation.name || 'kewajiban'}`}
-          className="inline-flex gap-1.5 cursor-pointer items-center rounded-lg bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-600 hover:text-white"
+          className="inline-flex gap-1.5 cursor-pointer items-center rounded-lg bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-600 hover:text-white"
         >
-          <IconEye className="w-3 h-3" />
+          <IconEye className="w-4 h-4" />
           Detail
         </button>
       ),

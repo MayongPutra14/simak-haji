@@ -7,8 +7,8 @@ import {
   ObligationSection,
 } from '../../components/user/finance/index';
 import {
-  IconBalance,
-  IconCheckCircleFill,
+  IconmoneyBag,
+  IconCheckCircle,
   IconWallet,
 } from '../../utils/helpers/decorations';
 import {
@@ -55,7 +55,7 @@ export default function PaymentObligationsPage() {
       value: summarySource.totalObligation,
       format: 'idr',
       tone: 'emerald',
-      icon: IconBalance,
+      icon: IconmoneyBag,
       helper: `${formatNumberID(summarySource.totalItems ?? 0)} pos tagihan`,
     },
     {
@@ -64,7 +64,7 @@ export default function PaymentObligationsPage() {
       value: summarySource.totalPaid,
       format: 'idr',
       tone: 'orange',
-      icon: IconCheckCircleFill,
+      icon: IconCheckCircle,
       helper: `${formatNumberID(summarySource.paidItems ?? 0)} pos lunas`,
     },
     {

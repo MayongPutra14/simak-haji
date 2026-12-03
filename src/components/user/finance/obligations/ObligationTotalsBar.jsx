@@ -19,18 +19,24 @@ export default function ObligationTotalsBar({
       key: 'totalObligation',
       label: 'Total Kewajiban',
       value: summary.totalObligation,
-      valueClass: 'text-slate-900',
+      cardClass: 'border-slate-200/80 bg-white',
+      labelClass: 'text-slate-500',
+      valueClass: 'text-slate-700',
     },
     {
       key: 'totalPaid',
       label: 'Telah Dibayar',
       value: summary.totalPaid,
-      valueClass: 'text-sea-green-700',
+      cardClass: 'border-sea-green-200/70 bg-sea-green-50/60',
+      labelClass: 'text-sea-green-700',
+      valueClass: 'text-sea-green-600',
     },
     {
       key: 'totalOutstanding',
       label: 'Sisa Tagihan',
       value: summary.totalOutstanding,
+      cardClass: 'border-rose-200/70 bg-rose-50/60',
+      labelClass: 'text-rose-700',
       valueClass: 'text-rose-600',
     },
   ];
@@ -38,24 +44,34 @@ export default function ObligationTotalsBar({
   return (
     <div
       aria-label="Total keseluruhan sesuai filter"
-      className={`mt-3 flex flex-col gap-3 rounded-xl border border-slate-200 bg-slate-50 p-4 lg:flex-row lg:items-center lg:justify-between ${className}`}
+      className={`mt-4 flex flex-col gap-4 rounded-2xl border border-slate-200/90 bg-slate-50/70 p-4 lg:flex-row lg:items-center lg:justify-between ${className}`}
     >
+      {/* Info Summary Left */}
       <div className="min-w-0">
-        <p className="text-sm font-bold text-slate-800">Total Keseluruhan</p>
-        <p className="text-[11px] leading-4 text-slate-500">
-          Menjumlahkan {formatNumberID(summary.itemCount)} item sesuai filter
-          yang aktif.
+        <div className="flex items-center gap-2">
+          <p className="text-sm font-bold text-slate-700">Total Keseluruhan</p>
+        </div>
+        <p className="mt-0.5 text-xs text-slate-400">
+          Rekapitulasi dari{' '}
+          <span className="font-semibold text-slate-600">
+            {formatNumberID(summary.itemCount)} item
+          </span>{' '}
+          sesuai filter aktif
         </p>
       </div>
 
-      <dl className="grid grid-cols-3 gap-3 sm:gap-5">
+      {/* Metric Three Cards */}
+      <dl className="grid grid-cols-1 gap-2.5 sm:grid-cols-3 lg:w-auto lg:min-w-130">
         {totals.map((total) => (
-          <div key={total.key} className="min-w-0 text-left lg:text-right">
-            <dt className="text-[10px] font-semibold uppercase text-slate-400">
+          <div
+            key={total.key}
+            className={`rounded-xl border px-3.5 py-2.5 shadow-2xs transition-colors ${total.cardClass}`}
+          >
+            <dt className={`text-[11px] font-medium ${total.labelClass}`}>
               {total.label}
             </dt>
             <dd
-              className={`mt-0.5 text-xs font-bold tabular-nums sm:text-sm ${total.valueClass}`}
+              className={`mt-1 text-sm font-extrabold tracking-tight tabular-nums sm:text-base ${total.valueClass}`}
             >
               {formatIDR(total.value)}
             </dd>

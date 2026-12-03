@@ -76,22 +76,25 @@ export default function ObligationFilters({
             </button>
           )}
         </div>
-
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
           {/* SELECTS COME FROM THE GLOBAL BAR; ITS OWN RESET STAYS OFF */}
           <InlineFilterBar filters={inlineFilters} />
 
-          <button
-            type="button"
-            onClick={onReset}
-            disabled={!isFilterActive || isLoading}
-            className="inline-flex h-9 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-xs font-bold text-slate-600 transition-colors hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-40"
-          >
-            <IconRefresh className="h-4 w-4" aria-hidden="true" />
-            Atur Ulang
-          </button>
+          {/* CONDITIONAL RENDER: Button only appears when one of the filters is active. */}
+          {isFilterActive && (
+            <button
+              type="button"
+              onClick={onReset}
+              disabled={isLoading}
+              className="inline-flex py-3 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-xl border border-rose-200 bg-rose-50 px-4 text-xs font-bold text-rose-600 transition-all hover:bg-rose-100 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              <IconRefresh className="h-4 w-4" aria-hidden="true" />
+              Reset Filter
+            </button>
+          )}
         </div>
       </div>
     </section>
   );
 }
+

@@ -24,6 +24,7 @@ export default function ObligationTable({
         currentPage={currentPage}
         itemsPerPage={perPage}
         isLoading={isLoading}
+        stickyBgClass="bg-sea-green-500"
         headerBgClass="bg-sea-green-500 text-white"
         emptyMessage="Tidak ada kewajiban pembayaran yang cocok dengan filter."
         onRowClick={onDetail}
