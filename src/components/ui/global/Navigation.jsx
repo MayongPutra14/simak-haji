@@ -1,8 +1,29 @@
-import { NavLink, useNavigate } from 'react-router';
-import { IconLogout } from '../../../utils/helpers/decorations';
+import { useState } from 'react';
+import { NavLink, useLocation, useNavigate } from 'react-router';
+import {
+  IconChevronDown,
+  IconLogout,
+} from '../../../utils/helpers/decorations';
 import getNavItems from '../../../utils/helpers/navbar';
 import SimakLogo from '../../../assets/images/simak-logo.webp';
 import { useAuth } from '../../../features/auth/useAuth';
+
+// JOIN CLASSES WITHOUT MULTILINE TEMPLATE INTERPOLATION (KEEPS PRETTIER AND ESLINT ALIGNED)
+const joinClass = (...classes) => classes.filter(Boolean).join(' ');
+
+const SIDEBAR_ITEM_BASE_CLASS =
+  'flex items-center gap-3 rounded-xl px-4 py-3 text-sm transition-all duration-300';
+const SIDEBAR_ITEM_ACTIVE_CLASS =
+  'bg-linear-to-r from-sea-green-600 to-sea-green-400 text-white shadow-lg shadow-sea-green-950/50 scale-[1.02]';
+const SIDEBAR_ITEM_IDLE_CLASS =
+  'text-sea-green-200/80 hover:bg-sea-green-900/60 hover:text-white';
+
+const PRIMARY_ITEM_BASE_CLASS =
+  'relative flex flex-col items-center justify-center transition-transform duration-200 ease-in-out cursor-pointer group -top-6 active:scale-95';
+const PRIMARY_ITEM_ACTIVE_CLASS =
+  'bg-linear-to-tr from-sea-green-500 via-sea-green-400 to-sea-green-300 text-sea-green-950 scale-110 shadow-sea-green-500/40 ring-2 ring-sea-green-400';
+const PRIMARY_ITEM_IDLE_CLASS =
+  'bg-linear-to-tr from-sea-green-600 to-sea-green-500 text-white hover:scale-105';
 
 export default function Navigation({ role = 'user' }) {
   const navItems = getNavItems(role);
@@ -71,6 +92,11 @@ export default function Navigation({ role = 'user' }) {
 function SidebarNavItem({ item }) {
   const { path, label, IconOutline, IconFill } = item;
 
+  // EXPANDABLE GROUP ONLY WHEN THE ITEM HAS SUB-ITEMS; EVERY OTHER ITEM KEEPS ITS LINK
+  if (Array.isArray(item.subItems) && item.subItems.length > 0) {
+    return <SidebarNavGroup item={item} />;
+  }
+
   const isExact =
     path === '/admin/home' || path === '/leader/home' || path === '/user/home';
 
@@ -78,14 +104,12 @@ function SidebarNavItem({ item }) {
     <NavLink
       to={path}
       end={isExact}
-      className={({ isActive }) => `
-        flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-300 text-sm 
-        ${
-    isActive
-      ? 'bg-linear-to-r from-sea-green-600 to-sea-green-400 text-white shadow-lg shadow-sea-green-950/50 scale-[1.02]'
-      : 'text-sea-green-200/80 hover:text-white hover:bg-sea-green-900/60'
-    }
-      `}
+      className={({ isActive }) =>
+        joinClass(
+          SIDEBAR_ITEM_BASE_CLASS,
+          isActive ? SIDEBAR_ITEM_ACTIVE_CLASS : SIDEBAR_ITEM_IDLE_CLASS,
+        )
+      }
     >
       {({ isActive }) => {
         const Icon = isActive ? IconFill : IconOutline;
@@ -99,6 +123,92 @@ function SidebarNavItem({ item }) {
         );
       }}
     </NavLink>
+  );
+}
+
+// A CHILD PATH IS ACTIVE ON ITS EXACT ROUTE; NESTED PATHS ALSO MATCH, EXCEPT THE PARENT'S OWN PATH
+function isChildRouteActive(childPath, parentPath, pathname) {
+  if (pathname === childPath) return true;
+
+  return childPath !== parentPath && pathname.startsWith(`${childPath}/`);
+}
+
+/**
+ * EXPANDABLE DESKTOP SIDEBAR GROUP (ITEMS WITH `subItems`)
+ */
+function SidebarNavGroup({ item }) {
+  const { path, label, IconOutline, IconFill, subItems } = item;
+  const { pathname } = useLocation();
+
+  // MANUAL TOGGLE IS SCOPED TO THE CURRENT ROUTE; A ROUTE CHANGE RE-APPLIES AUTO-EXPAND
+  const [manualState, setManualState] = useState({
+    pathname: null,
+    isOpen: false,
+  });
+
+  const hasActiveChild = subItems.some((subItem) =>
+    isChildRouteActive(subItem.path, path, pathname),
+  );
+  const isFollowingRoute = manualState.pathname !== pathname;
+  const isOpen = isFollowingRoute ? hasActiveChild : manualState.isOpen;
+  const Icon = hasActiveChild ? IconFill : IconOutline;
+  const submenuId = `sidebar-submenu-${item.id}`;
+
+  return (
+    <div>
+      <button
+        type="button"
+        onClick={() => setManualState({ pathname, isOpen: !isOpen })}
+        aria-expanded={isOpen}
+        aria-controls={submenuId}
+        className={joinClass(
+          'flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm transition-all duration-300',
+          hasActiveChild
+            ? 'bg-linear-to-r from-sea-green-600 to-sea-green-400 text-white shadow-lg shadow-sea-green-950/50'
+            : 'text-sea-green-200/80 hover:bg-sea-green-900/60 hover:text-white',
+        )}
+      >
+        <Icon
+          className={joinClass(
+            'h-5 w-5 shrink-0',
+            hasActiveChild ? 'text-white' : 'text-sea-green-300',
+          )}
+        />
+        <span className="flex-1 text-left">{label}</span>
+        <IconChevronDown
+          className={joinClass(
+            'h-4 w-4 shrink-0 transition-transform duration-200',
+            isOpen && 'rotate-180',
+          )}
+        />
+      </button>
+
+      {isOpen && (
+        <ul id={submenuId} className="mt-1 space-y-1 pl-4">
+          {subItems.map((subItem) => (
+            <li key={subItem.id}>
+              <NavLink
+                to={subItem.path}
+                end={subItem.path === path}
+                className={({ isActive }) =>
+                  joinClass(
+                    'flex items-center gap-2  px-3 py-2 text-xs transition-colors',
+                    isActive
+                      ? 'border-l-4 border-sea-green-400 font-semibold text-white'
+                      : 'font-medium text-sea-green-200/80 hover:bg-sea-green-900/60 hover:text-white',
+                  )
+                }
+              >
+                <>
+                  <span>{<subItem.IconOutline />}</span>
+                  <span>{subItem.label}</span>
+                </>
+              </NavLink>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
   );
 }
 
@@ -177,25 +287,16 @@ function PrimaryNavItem({ item }) {
   const { path, label, IconOutline, IconFill } = item;
 
   return (
-    <NavLink
-      to={path}
-      end
-      className="relative flex flex-col items-center justify-center transition-transform duration-200 ease-in-out cursor-pointer group -top-6 active:scale-95"
-    >
+    <NavLink to={path} end className={PRIMARY_ITEM_BASE_CLASS}>
       {({ isActive }) => {
         const Icon = isActive ? IconFill : IconOutline;
         return (
           <>
             <div
-              className={`
-                p-3.5 rounded-full shadow-xl border-4 border-sea-green-800
-                transition-all duration-300 ease-out
-                ${
-          isActive
-            ? 'bg-linear-to-tr from-sea-green-500 via-sea-green-400 to-sea-green-300 text-sea-green-950 scale-110 shadow-sea-green-500/40 ring-2 ring-sea-green-400'
-            : 'bg-linear-to-tr from-sea-green-600 to-sea-green-500 text-white hover:scale-105'
-          }
-              `}
+              className={joinClass(
+                'rounded-full border-4 border-sea-green-800 p-3.5 shadow-xl transition-all duration-300 ease-out',
+                isActive ? PRIMARY_ITEM_ACTIVE_CLASS : PRIMARY_ITEM_IDLE_CLASS,
+              )}
             >
               <Icon className="w-6 h-6 stroke-2" />
             </div>

@@ -100,3 +100,68 @@ export function parseDateTimeForInput(dateTimeString) {
     time: formattedTime,
   };
 }
+
+// JAMA AH FINANCE: WIB TIMESTAMPS ALWAYS RENDER IN ASIA/JAKARTA
+const FINANCE_TIME_ZONE = 'Asia/Jakarta';
+
+const parseFinanceDate = (iso) => {
+  if (!iso) return null;
+
+  const dateObj = new Date(String(iso).replace(' ', 'T'));
+  if (Number.isNaN(dateObj.getTime())) return null;
+
+  return dateObj;
+};
+
+/**
+ * Date + WIB time for finance tables and cards.
+ * Example: '2025-03-10T14:22:00+07:00' become '10 Mar 2025 • 14.22 WIB'
+ */
+export function formatDateTimeWib(iso) {
+  const dateObj = parseFinanceDate(iso);
+  if (!dateObj) return '-';
+
+  const datePart = new Intl.DateTimeFormat('id-ID', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+    timeZone: FINANCE_TIME_ZONE,
+  }).format(dateObj);
+
+  const timePart = new Intl.DateTimeFormat('id-ID', {
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false,
+    timeZone: FINANCE_TIME_ZONE,
+  }).format(dateObj);
+
+  return `${datePart} • ${timePart} WIB`;
+}
+
+/**
+ * Short month label for the finance date chip.
+ * Example: '2025-03-10' become 'Mar'
+ */
+export function formatMonthShort(iso) {
+  const dateObj = parseFinanceDate(iso);
+  if (!dateObj) return '-';
+
+  return new Intl.DateTimeFormat('id-ID', {
+    month: 'short',
+    timeZone: FINANCE_TIME_ZONE,
+  }).format(dateObj);
+}
+
+/**
+ * Day number for the finance date chip.
+ * Example: '2025-03-10' become '10'
+ */
+export function formatDayNumber(iso) {
+  const dateObj = parseFinanceDate(iso);
+  if (!dateObj) return '-';
+
+  return new Intl.DateTimeFormat('id-ID', {
+    day: 'numeric',
+    timeZone: FINANCE_TIME_ZONE,
+  }).format(dateObj);
+}

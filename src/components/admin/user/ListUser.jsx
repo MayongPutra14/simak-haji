@@ -206,7 +206,7 @@ export default function ListUser({
 
   const paginationPages = getPaginationPages(currentPage, totalPages);
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen bg-white">
       <div className="space-y-6 w-[95%] md:w-[98%] mx-auto p-4 my-4 shadow-md rounded-xl">
         {/* HEADER AREA: Inline Filter & Button Add */}
         <section className="flex flex-col w-full gap-3 md:flex-row md:items-center md:justify-between">

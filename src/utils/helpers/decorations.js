@@ -10,10 +10,12 @@ import {
   LuBookOpen as IconBookOpen2,
   LuPhone as IconPhone,
   LuListFilter as IcontFilterList,
+  LuHistory as IconHistoryArrow,
 } from 'react-icons/lu';
 import {
   BsTextParagraph as IconParagraph,
   BsQuestionCircle as IconQuestion,
+  BsExclamationCircleFill as IconAlertCircleFill,
 } from 'react-icons/bs';
 import {
   HiStatusOnline as IconOnline,
@@ -66,8 +68,10 @@ import {
   TbArrowNarrowLeft as IconArrowLeft,
   TbArrowNarrowRight as IconArrowRight,
   TbAdjustmentsHorizontal as IconAdjust,
+  TbMoneybag as IconmoneyBag,
 } from 'react-icons/tb';
 import {
+  IoReceiptOutline as IconReceiptOutline,
   IoLogOutOutline as IconLogout,
   IoDocument as IconDocsFill,
   IoGridOutline as IconMore,
@@ -134,6 +138,10 @@ export const bgImage = {
 };
 
 export {
+  IconAlertCircleFill,
+  IconHistoryArrow,
+  IconReceiptOutline,
+  IconmoneyBag,
   IconCancelCircle,
   IconCalendarMonth,
   IcontFilterList,

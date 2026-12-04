@@ -11,7 +11,32 @@ import {
   IconWalletFill,
   IconPeopleOutline,
   IconPeopleFill,
+  IconTrendingUp,
+  IconReceiptOutline,
+  IconHistoryArrow,
 } from './decorations';
+
+// JAMAAH FINANCE SUBMENU (USER / JAMAAH ONLY)
+const FINANCE_SUB_ITEMS = [
+  {
+    id: 'finance-dashboard',
+    label: 'Ringkasan',
+    path: '/user/finance',
+    IconOutline: IconTrendingUp,
+  },
+  {
+    id: 'finance-obligations',
+    label: 'Tagihan',
+    path: '/user/finance/obligations',
+    IconOutline: IconReceiptOutline,
+  },
+  {
+    id: 'finance-history',
+    label: 'Riwayat',
+    path: '/user/finance/history',
+    IconOutline: IconHistoryArrow,
+  },
+];
 
 export default function getNavItems(role) {
   const commonItems = {
@@ -42,9 +67,10 @@ export default function getNavItems(role) {
     finance: {
       id: 'finance',
       label: 'Keuangan',
-      path: role === 'admin' ? '/maintenance' : '/maintenance',
+      path: role === 'user' ? '/user/finance' : '/maintenance',
       IconOutline: IconWalletOutline,
       IconFill: IconWalletFill,
+      ...(role === 'user' ? { subItems: FINANCE_SUB_ITEMS } : {}),
     },
     profile: {
       id: 'profile',

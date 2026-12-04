@@ -2,6 +2,7 @@ import { EVENT_FILTER_TABS } from '../../utils/helpers/constant';
 import {
   IconSearch,
   IconClose,
+  IconRefresh,
 } from '../../utils/helpers/decorations';
 
 export default function UserEventFilterBar({
@@ -68,8 +69,9 @@ export default function UserEventFilterBar({
           <button
             type="button"
             onClick={onReset}
-            className="px-3.5 py-2 text-xs font-bold text-rose-600 bg-rose-50 border border-rose-200 rounded-xl hover:bg-rose-100 shrink-0 transition-all cursor-pointer shadow-sm active:scale-95"
+            className="inline-flex gap-2 px-3.5 py-2 text-xs font-bold text-rose-600 bg-rose-50 border border-rose-200 rounded-xl hover:bg-rose-100 shrink-0 transition-all cursor-pointer shadow-sm active:scale-95"
           >
+            <IconRefresh className="h-4 w-4" aria-hidden="true" />
             Reset Filter
           </button>
         )}

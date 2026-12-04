@@ -6,6 +6,9 @@ import IdentityPage from './IdentityPage';
 import ScanQrPage from './ScanQrPage';
 import UserMaterialPage from './UserMaterialPage';
 import UserAttendancePage from './UserAttendancePage';
+import FinanceDashboardPage from './FinanceDashboardPage';
+import PaymentObligationsPage from './PaymentObligationsPage';
+import PaymentHistoryPage from './PaymentHistoryPage';
 
 export {
   UserLayout,
@@ -16,4 +19,7 @@ export {
   ScanQrPage,
   UserMaterialPage,
   UserAttendancePage,
+  FinanceDashboardPage,
+  PaymentObligationsPage,
+  PaymentHistoryPage,
 };
