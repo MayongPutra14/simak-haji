@@ -37,27 +37,21 @@ export default function ObligationCard({ obligation, onDetail }) {
 
       <dl className="mt-3 grid grid-cols-3 gap-2 border-t border-slate-100 pt-2.5">
         <div className="min-w-0">
-          <dt className="text-[10px] font-semibold  text-slate-400">
-            Total
-          </dt>
+          <dt className="text-[10px] font-semibold  text-slate-400">Total</dt>
           <dd className="mt-0.5 text-xs font-semibold text-slate-700">
             {formatIDR(obligation.amount)}
           </dd>
         </div>
 
         <div className="min-w-0">
-          <dt className="text-[10px] font-semibold  text-slate-400">
-            Dibayar
-          </dt>
+          <dt className="text-[10px] font-semibold  text-slate-400">Dibayar</dt>
           <dd className="mt-0.5 text-xs font-semibold text-sea-green-600">
             {formatIDR(obligation.paidAmount)}
           </dd>
         </div>
 
         <div className="min-w-0">
-          <dt className="text-[10px] font-semibold  text-slate-400">
-            Sisa
-          </dt>
+          <dt className="text-[10px] font-semibold  text-slate-400">Sisa</dt>
           <dd
             className={`mt-0.5 text-xs font-bold ${
               obligation.remainingAmount > 0

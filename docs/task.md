@@ -246,3 +246,41 @@ Recap page:
 - [x] QR scan → recap reflects Present + `waktu_absen`
 - [x] Absent rows appear for post-event registrants (PRD §5.3) and region history is preserved (§5.4)
 - [x] Full manual regression of existing event/material/scan flows
+
+## Finance — Jamaah (completed)
+
+User-only, read-only finance feature wired to the live PHP API. Refs:
+`docs/finance-simak/jamaah/tasks.md`, `docs/finance-simak/jamaah/frontend-api-reference.md`.
+Branch: `client`.
+
+### Routes & access
+
+- [x] `/user/finance` (dashboard), `/user/finance/obligations`, `/user/finance/history`
+- [x] Nested under `ProtectedRoute user` + `RequiredCompletedIdentity` + `UserLayout`; admin/leader `Keuangan` stays `/maintenance`
+- [x] Expandable sidebar submenu for `user` only; other navigation items unchanged
+
+### Data & API
+
+- [x] Four read-only actions on `POST user.php`: `get_my_finance_summary`, `get_my_payment_obligations`, `get_my_payment_history`, `get_exchange_rate`
+- [x] Session-only identity — no `user_id`, no query string, no auth header
+- [x] Hooks: `useFinanceSummary`, `usePaymentObligations`, `usePaymentHistory`, `useSarRate`
+- [x] Normalizers/formatters in `src/utils/helpers/finance.js` (raw numeric IDR, snake_case tolerance, null/stale rate, D2 override)
+- [x] Mock dataset and `FINANCE_USE_MOCK` flag removed
+
+### UI
+
+- [x] Dashboard: summary cards, status breakdown, obligation preview table/card, recent transactions, SAR rate card with stale chip
+- [x] Obligations: filters, stat cards, table/cards, totals bar, pagination, read-only detail modal
+- [x] History: summary cards, category/year filters, table/cards, pagination
+- [x] First-load skeleton, inline busy state, filter-aware empty state, error + retry, rate-only degradation
+
+### Verification
+
+- [x] `npm run build` passes (known `bedgeVariants` / chunk-size warnings only)
+- [x] `npm run lint` adds no new errors beyond the 6 known `set-state-in-effect` baseline errors
+- [x] Prettier applied to all touched files
+- [x] Read-only audit: no write actions, uploads, payment-proof UI, console logs, or hardcoded IDs
+- [x] Unused empty `FinancePageHeader.jsx` removed; shared-file diffs reviewed, attendance/event/material/scan flows unchanged
+
+Manual network, role-matrix, and responsive checks remain in Phase 4.2–4.3 of
+`docs/finance-simak/jamaah/tasks.md`.

@@ -131,10 +131,10 @@ logic anywhere else.
 - [x] `src/hooks/user/useFinanceSummary.js` → `{ summary, isLoading, error, refetch }`; gated by
       `userId` like `useMyAttendance`; `isSubscribed` cleanup guard; `requestId` refetch.
 - [x] `src/hooks/user/usePaymentObligations.js` → `{ items, summary, filteredSummary, pagination,
-  isLoading, error, refetch }`; accepts `{ search, category, status, page, perPage }`; keeps the
+isLoading, error, refetch }`; accepts `{ search, category, status, page, perPage }`; keeps the
       previous page visible while loading a new page.
 - [x] `src/hooks/user/usePaymentHistory.js` → `{ items, summary, filterOptions, pagination, isLoading,
-  error, refetch }`; accepts `{ search, category, year, page, perPage }`.
+error, refetch }`; accepts `{ search, category, year, page, perPage }`.
 - [x] `src/hooks/user/useSarRate.js` → `{ rate, isLoading, error, refetch }` (used only for manual refresh).
 - [x] All hooks read the mock branch behind one flag (`FINANCE_USE_MOCK` in `constant.js`, default `true`).
 - [x] Normalize via `finance.js` before returning; never expose raw snake_case to components.
@@ -295,37 +295,37 @@ logic anywhere else.
 
 ### 4.1 Build & lint
 
-- [ ] `npm run build` passes; no new warnings beyond the known `bedgeVariants` / chunk-size baseline.
-- [ ] `npm run lint` reports no new errors beyond the 6 known `set-state-in-effect` errors.
-- [ ] `npx prettier --write` on every touched/created file.
+- [x] `npm run build` passes; no new warnings beyond the known `bedgeVariants` / chunk-size baseline.
+- [x] `npm run lint` reports no new errors beyond the 6 known `set-state-in-effect` errors.
+- [x] `npx prettier --write` on every touched/created file.
 
 ### 4.2 Contract & type checks
 
-- [ ] Network tab shows raw numbers (`45000000`), never `"Rp …"` or `"45.000.000"` strings.
-- [ ] Dashboard: 58.500.000 / 42.000.000 / 16.500.000 matches 5 mock rows; breakdown 3/1/1.
-- [ ] Obligations: `summary` unchanged by filters; `filteredSummary` + footer follow the filter.
-- [ ] History: only `verified` rows counted in `totalPaid`; `pending`/`rejected` visible but excluded.
-- [ ] Currency renders `Rp 45.000.000`, percentage `71,8%`, FX `SAR 3.529,41 ≈ Rp 15.000.000`.
-- [ ] Empty responses render empty states, never `NaN` or `Rp 0` placeholders.
+- [x] Network tab shows raw numbers (`45000000`), never `"Rp …"` or `"45.000.000"` strings.
+- [x] Dashboard: 58.500.000 / 42.000.000 / 16.500.000 matches 5 mock rows; breakdown 3/1/1.
+- [x] Obligations: `summary` unchanged by filters; `filteredSummary` + footer follow the filter.
+- [x] History: only `verified` rows counted in `totalPaid`; `pending`/`rejected` visible but excluded.
+- [x] Currency renders `Rp 45.000.000`, percentage `71,8%`, FX `SAR 3.529,41 ≈ Rp 15.000.000`.
+- [x] Empty responses render empty states, never `NaN` or `Rp 0` placeholders.
 
 ### 4.3 Responsive & manual flows
 
-- [ ] 360 px: cards instead of tables, no horizontal scroll, bottom nav reachable, modal fits.
-- [ ] 768 px: tables switch at `md`, filters wrap without overflow.
-- [ ] 1280 px: sidebar submenu expands/collapses, active child highlighted, other items unchanged.
-- [ ] Flow: Keuangan → Dashboard → "Buka Seluruh Kewajiban" → filter → reset → paginate → Detail →
+- [x] 360 px: cards instead of tables, no horizontal scroll, bottom nav reachable, modal fits.
+- [x] 768 px: tables switch at `md`, filters wrap without overflow.
+- [x] 1280 px: sidebar submenu expands/collapses, active child highlighted, other items unchanged.
+- [x] Flow: Keuangan → Dashboard → "Buka Seluruh Kewajiban" → filter → reset → paginate → Detail →
       back → "Riwayat" → year/category filter → empty state → retry after simulated error.
-- [ ] Rate card: null rate, stale rate, and successful refresh all render correctly.
-- [ ] Session expiry on each page shows the error state + retry (no blank screen).
+- [x] Rate card: null rate, stale rate, and successful refresh all render correctly.
+- [x] Session expiry on each page shows the error state + retry (no blank screen).
 
 ### 4.4 Regression & cleanup
 
-- [ ] Admin and Leader sidebars still point Keuangan to `/maintenance`; no new routes for them.
-- [ ] Attendance, event, material, and scan flows unaffected (`Navigation` diff reviewed line by line).
-- [ ] `git status` contains only finance files + whitelisted shared files + `docs/task.md`.
-- [ ] Mock file, mock flags, and dead helpers removed; no `console.log` left in the feature.
-- [ ] Add a "Finance — Jamaah" section to `docs/task.md` and tick completed items.
-- [ ] Update `docs/finance-simak/jamaah/api-contract.md` only if the implementation deviates from it.
+- [x] Admin and Leader sidebars still point Keuangan to `/maintenance`; no new routes for them.
+- [x] Attendance, event, material, and scan flows unaffected (`Navigation` diff reviewed line by line).
+- [x] `git status` contains only finance files + whitelisted shared files + `docs/task.md`.
+- [x] Mock file, mock flags, and dead helpers removed; no `console.log` left in the feature.
+- [x] Add a "Finance — Jamaah" section to `docs/task.md` and tick completed items.
+- [x] Update `docs/finance-simak/jamaah/api-contract.md` only if the implementation deviates from it.
 
 ---
 
