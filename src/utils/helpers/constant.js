@@ -363,9 +363,6 @@ export const CARD_TONES = {
 // JAMAAH FINANCE (docs/finance-simak/jamaah/api-contract.md §4.1)
 export const FINANCE_ALL_VALUE = 'all';
 
-// MOCK BRANCH SWITCH — FLIPPED TO false IN PHASE 3 WHEN THE REAL API IS WIRED
-export const FINANCE_USE_MOCK = true;
-
 export const FINANCE_PER_PAGE = 10;
 
 export const FINANCE_SEARCH_MAX = 100;

@@ -271,21 +271,21 @@ logic anywhere else.
 
 ### 3.3 Mock → real API swap
 
-- [ ] Flip `FINANCE_USE_MOCK` to `false` and wire the hooks to the 4 `src/utils/user/api.js` functions.
-- [ ] Map failures to UI copy from `error.response.data.message`; confirm `400`/`401`/`500` all surface.
-- [ ] Confirm no request sends `user_id`; only `action` + documented params.
-- [ ] Remove the mock branch from every hook and delete `src/data/mock/finance.js`.
-- [ ] Remove `FINANCE_USE_MOCK` from `constant.js` once unused.
-- [ ] Verify the live payload against the contract (field names, numeric money, enums, `pagination.totalPages = 0`).
+- [x] Flip `FINANCE_USE_MOCK` to `false` and wire the hooks to the 4 `src/utils/user/api.js` functions.
+- [x] Map failures to UI copy from `error.response.data.message`; confirm `400`/`401`/`500` all surface.
+- [x] Confirm no request sends `user_id`; only `action` + documented params.
+- [x] Remove the mock branch from every hook and delete `src/data/mock/finance.js`.
+- [x] Remove `FINANCE_USE_MOCK` from `constant.js` once unused.
+- [x] Verify the live payload against the contract (field names, numeric money, enums, `pagination.totalPages = 0`).
 
 **Output:** one commit that swaps source and deletes the mock; no component change required.
 
 ### 3.4 Read-only & access enforcement
 
-- [ ] Grep the finance feature for `post|put|patch|delete` — only the 4 read actions may exist.
-- [ ] No edit/delete/status controls, no file upload, no payment-proof UI.
-- [ ] Direct URL `/user/finance*` as `admin`/`leader`/guest → existing guards redirect; no finance data leaks.
-- [ ] Another jamaah's session cannot be forced by query/body manipulation (frontend never sends ids).
+- [x] Grep the finance feature for `post|put|patch|delete` — only the 4 read actions may exist.
+- [x] No edit/delete/status controls, no file upload, no payment-proof UI.
+- [x] Direct URL `/user/finance*` as `admin`/`leader`/guest → existing guards redirect; no finance data leaks.
+- [x] Another jamaah's session cannot be forced by query/body manipulation (frontend never sends ids).
 
 **Output:** read-only invariant provable by grep + manual role matrix.
 

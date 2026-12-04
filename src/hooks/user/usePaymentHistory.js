@@ -1,9 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
-import { mockFinanceResponse } from '../../data/mock/finance';
 import {
   FINANCE_ALL_VALUE,
   FINANCE_PER_PAGE,
-  FINANCE_USE_MOCK,
 } from '../../utils/helpers/constant';
 import {
   clampPage,
@@ -18,9 +16,9 @@ const FALLBACK_ERROR_MESSAGE = 'Gagal memuat riwayat pembayaran.';
 /**
  * Data hook for the jamaah "Riwayat Pembayaran" page.
  *
- * Filters and pagination are server-owned (mock in Phase 1–2). `summary` keeps the
- * flat §5.3 shape (totalPaid, transactionCount, lastPayment) and is never recomputed
- * from the visible rows — pending/rejected rows must not change the verified total.
+ * Filters and pagination are server-owned. `summary` keeps the flat §5.3 shape
+ * (totalPaid, transactionCount, lastPayment) and is never recomputed from the
+ * visible rows — pending/rejected rows must not change the verified total.
  *
  * @param {{search?: string, category?: string, year?: string|number,
  *          page?: number, perPage?: number}} filters
@@ -59,9 +57,7 @@ export const usePaymentHistory = ({
       const params = { search, category, year, page: safePage, perPage };
 
       try {
-        const response = await (FINANCE_USE_MOCK
-          ? mockFinanceResponse('get_my_payment_history', params)
-          : getMyPaymentHistory(params));
+        const response = await getMyPaymentHistory(params);
 
         if (!isSubscribed) return;
 

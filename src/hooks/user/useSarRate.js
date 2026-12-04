@@ -1,6 +1,4 @@
 import { useCallback, useEffect, useState } from 'react';
-import { mockFinanceResponse } from '../../data/mock/finance';
-import { FINANCE_USE_MOCK } from '../../utils/helpers/constant';
 import { normalizeExchangeRate } from '../../utils/helpers/finance';
 import { getSarIdrRate } from '../../utils/user/api';
 
@@ -35,9 +33,7 @@ export const useSarRate = () => {
       setError(null);
 
       try {
-        const response = await (FINANCE_USE_MOCK
-          ? mockFinanceResponse('get_exchange_rate')
-          : getSarIdrRate());
+        const response = await getSarIdrRate();
 
         if (!isSubscribed) return;
 

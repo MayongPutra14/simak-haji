@@ -1,6 +1,4 @@
 import { useCallback, useEffect, useState } from 'react';
-import { mockFinanceResponse } from '../../data/mock/finance';
-import { FINANCE_USE_MOCK } from '../../utils/helpers/constant';
 import { normalizeSummary } from '../../utils/helpers/finance';
 import { getMyFinanceSummary } from '../../utils/user/api';
 
@@ -15,7 +13,6 @@ const DEFAULT_RECENT_LIMIT = 5;
  *
  * The PHP session identifies the congregant, so `userId` only gates the request
  * while the session is still loading — it is never sent to the API (PRD 7.4).
- * The mock branch keeps Phase 1–2 functional until FINANCE_USE_MOCK is flipped.
  *
  * @param {string|number|undefined} userId - logged-in congregant id
  */
@@ -46,9 +43,7 @@ export const useFinanceSummary = (userId) => {
       };
 
       try {
-        const response = await (FINANCE_USE_MOCK
-          ? mockFinanceResponse('get_my_finance_summary', params)
-          : getMyFinanceSummary(params));
+        const response = await getMyFinanceSummary(params);
 
         if (!isSubscribed) return;
 

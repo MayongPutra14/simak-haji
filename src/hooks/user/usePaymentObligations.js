@@ -1,9 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
-import { mockFinanceResponse } from '../../data/mock/finance';
 import {
   FINANCE_ALL_VALUE,
   FINANCE_PER_PAGE,
-  FINANCE_USE_MOCK,
 } from '../../utils/helpers/constant';
 import {
   clampPage,
@@ -18,9 +16,9 @@ const FALLBACK_ERROR_MESSAGE = 'Gagal memuat kewajiban pembayaran.';
 /**
  * Data hook for the jamaah "Kewajiban Pembayaran" page.
  *
- * Filters and pagination are owned by the server (mock in Phase 1–2), so the hook
- * sends them as-is and never narrows the list locally. The previous page stays
- * visible while a new page loads to avoid a flashing empty table.
+ * Filters and pagination are owned by the server, so the hook sends them as-is
+ * and never narrows the list locally. The previous page stays visible while a
+ * new page loads to avoid a flashing empty table.
  *
  * @param {{search?: string, category?: string, status?: string,
  *          page?: number, perPage?: number}} filters
@@ -59,9 +57,7 @@ export const usePaymentObligations = ({
       const params = { search, category, status, page: safePage, perPage };
 
       try {
-        const response = await (FINANCE_USE_MOCK
-          ? mockFinanceResponse('get_my_payment_obligations', params)
-          : getMyPaymentObligations(params));
+        const response = await getMyPaymentObligations(params);
 
         if (!isSubscribed) return;
 
