@@ -65,6 +65,15 @@ import {
   JamaahAttendanceHistoryPage,
 } from '../pages/attendance/index';
 
+// FINANCE (ADMIN & LEADER)
+import {
+  FinanceOverviewPage,
+  FinanceOrganizationPage,
+  FinanceJamaahPaymentPage,
+  FinanceZoneSummaryPage,
+  FinanceTransactionHistoryPage,
+} from '../pages/finance-admin-leader/index';
+
 // LEADER
 import {
   LeaderLayout,
@@ -151,6 +160,19 @@ export default function AppRoutes() {
             <Route path="detail/:eventId" element={<DetailEventPage />} />
             <Route path="edit/:eventId" element={<EditEventPage />} />
           </Route>
+
+          {/* FINANCE */}
+          <Route path="finance" element={<FinanceOverviewPage />} />
+          <Route path="finance/zones" element={<FinanceOrganizationPage />} />
+          <Route path="finance/jamaah" element={<FinanceJamaahPaymentPage />} />
+          <Route
+            path="finance/zone-summary"
+            element={<FinanceZoneSummaryPage />}
+          />
+          <Route
+            path="finance/history"
+            element={<FinanceTransactionHistoryPage />}
+          />
         </Route>
       </Route>
 
@@ -176,6 +198,19 @@ export default function AppRoutes() {
             <Route path="detail/:eventId" element={<LeaderDetailEventPage />} />
             <Route path="edit/:eventId" element={<LeaderEditEventPage />} />
           </Route>
+
+          {/* FINANCE */}
+          <Route path="finance" element={<FinanceOverviewPage />} />
+          <Route path="finance/zones" element={<FinanceOrganizationPage />} />
+          <Route path="finance/jamaah" element={<FinanceJamaahPaymentPage />} />
+          <Route
+            path="finance/zone-summary"
+            element={<FinanceZoneSummaryPage />}
+          />
+          <Route
+            path="finance/history"
+            element={<FinanceTransactionHistoryPage />}
+          />
         </Route>
       </Route>
 

@@ -82,27 +82,27 @@ Navbar submenu labels (Indonesian, desktop only): `Ringkasan Keuangan`, `Keuanga
 
 Goal: after this sub-phase, all **10** URLs (5 per role) render a real page shell inside the existing layouts and the sidebar shows the five finance entries. No data, no components yet.
 
-- [ ] Create `src/components/shared/finance/FinancePagePlaceholder.jsx` — the only shared component in this sub-phase: props `title` + `description`, Indonesian copy, responsive container. It is replaced view-by-view in Phase 2.
-- [ ] Create `src/components/shared/finance/index.js` — barrel exporting `FinancePagePlaceholder` (grows in Phase 2).
-- [ ] Create `src/pages/finance-admin-leader/FinanceOverviewPage.jsx` — placeholder titled `Ringkasan Keuangan`.
-- [ ] Create `src/pages/finance-admin-leader/FinanceOrganizationPage.jsx` — placeholder `Keuangan Zona Organisasi`.
-- [ ] Create `src/pages/finance-admin-leader/FinanceJamaahPaymentPage.jsx` — placeholder `Pembayaran Jamaah`.
-- [ ] Create `src/pages/finance-admin-leader/FinanceZoneSummaryPage.jsx` — placeholder `Ringkasan Keuangan Zona`.
-- [ ] Create `src/pages/finance-admin-leader/FinanceTransactionHistoryPage.jsx` — placeholder `Riwayat Transaksi`.
-- [ ] Create `src/pages/finance-admin-leader/index.js` — barrel exporting the 5 pages (mirror `src/pages/attendance/index.js`).
-- [ ] In `src/routes/AppRoutes.jsx`, import the 5 pages from `../pages/finance-admin-leader/index` (a new import block, separate from the admin/leader blocks).
-- [ ] In the `ProtectedRoute allowedRoles={['admin']}` → `path="admin"` / `AdminLayout` branch, add:
+- [x] Create `src/components/shared/finance/FinancePagePlaceholder.jsx` — the only shared component in this sub-phase: props `title` + `description`, Indonesian copy, responsive container. It is replaced view-by-view in Phase 2.
+- [x] Create `src/components/shared/finance/index.js` — barrel exporting `FinancePagePlaceholder` (grows in Phase 2).
+- [x] Create `src/pages/finance-admin-leader/FinanceOverviewPage.jsx` — placeholder titled `Ringkasan Keuangan`.
+- [x] Create `src/pages/finance-admin-leader/FinanceOrganizationPage.jsx` — placeholder `Keuangan Zona Organisasi`.
+- [x] Create `src/pages/finance-admin-leader/FinanceJamaahPaymentPage.jsx` — placeholder `Pembayaran Jamaah`.
+- [x] Create `src/pages/finance-admin-leader/FinanceZoneSummaryPage.jsx` — placeholder `Ringkasan Keuangan Zona`.
+- [x] Create `src/pages/finance-admin-leader/FinanceTransactionHistoryPage.jsx` — placeholder `Riwayat Transaksi`.
+- [x] Create `src/pages/finance-admin-leader/index.js` — barrel exporting the 5 pages (mirror `src/pages/attendance/index.js`).
+- [x] In `src/routes/AppRoutes.jsx`, import the 5 pages from `../pages/finance-admin-leader/index` (a new import block, separate from the admin/leader blocks).
+- [x] In the `ProtectedRoute allowedRoles={['admin']}` → `path="admin"` / `AdminLayout` branch, add:
       `finance`, `finance/zones`, `finance/jamaah`, `finance/zone-summary`, `finance/history`.
-- [ ] In the `ProtectedRoute allowedRoles={['leader']}` → `path="leader"` / `LeaderLayout` branch, add the same five child paths.
-- [ ] Do **not** add a new layout, guard, or index redirect; `/admin/finance` and `/leader/finance` are the entry views.
-- [ ] In `src/utils/helpers/navbar.js`, build role-aware finance sub-items: Admin → `/admin/finance…`, Leader → `/leader/finance…`, Jamaah keeps `/user/finance…`.
-- [ ] Replace the `role === 'user' ? '/user/finance' : '/maintenance'` expression with a role map so Admin and Leader point at their own `finance` root; remove `/maintenance` from both finance menus.
-- [ ] Attach `subItems` for Admin and Leader too (same five labels/order); keep mobile bottom nav as a single link to `finance.path` (existing `Navigation` behaviour, no edit expected).
-- [ ] Confirm the Admin/Leader bottom nav still has exactly five items (Beranda, Jamaah, Event, Keuangan, Profil) — this sub-phase changes an existing item's path, it does not add a sixth.
-- [ ] Confirm `/maintenance` route stays registered for any other legacy entry — do not delete `UnderDevelopmentPage`.
-- [ ] Append a "Finance — Admin & Leader" section to `docs/task.md` with this sub-phase's checkboxes.
-- [ ] Manual check: log in as Admin → `/admin/finance*` all five render, sidebar group auto-expands, active child highlighted. Repeat as Leader → `/leader/finance*`.
-- [ ] `npm run build` passes.
+- [x] In the `ProtectedRoute allowedRoles={['leader']}` → `path="leader"` / `LeaderLayout` branch, add the same five child paths.
+- [x] Do **not** add a new layout, guard, or index redirect; `/admin/finance` and `/leader/finance` are the entry views.
+- [x] In `src/utils/helpers/navbar.js`, build role-aware finance sub-items: Admin → `/admin/finance…`, Leader → `/leader/finance…`, Jamaah keeps `/user/finance…`.
+- [x] Replace the `role === 'user' ? '/user/finance' : '/maintenance'` expression with a role map so Admin and Leader point at their own `finance` root; remove `/maintenance` from both finance menus.
+- [x] Attach `subItems` for Admin and Leader too (same five labels/order); keep mobile bottom nav as a single link to `finance.path` (existing `Navigation` behaviour, no edit expected).
+- [x] Confirm the Admin/Leader bottom nav still has exactly five items (Beranda, Jamaah, Event, Keuangan, Profil) — this sub-phase changes an existing item's path, it does not add a sixth.
+- [x] Confirm `/maintenance` route stays registered for any other legacy entry — do not delete `UnderDevelopmentPage`.
+- [x] Append a "Finance — Admin & Leader" section to `docs/task.md` with this sub-phase's checkboxes.
+- [x] Manual check: log in as Admin → `/admin/finance*` all five render, sidebar group auto-expands, active child highlighted. Repeat as Leader → `/leader/finance*`.
+- [x] `npm run build` passes.
 
 **Out of scope for 1.1:** any mock data, any data-fetching hook, any API call, any table/chart/filter component. Only the placeholder above.
 

@@ -284,3 +284,23 @@ Branch: `client`.
 
 Manual network, role-matrix, and responsive checks remain in Phase 4.2–4.3 of
 `docs/finance-simak/jamaah/tasks.md`.
+
+## Finance — Admin & Leader
+
+Shared read-only finance surface for `admin` and `leader`, mock-first until the PHP
+backend exists. Refs: `docs/finance-simak/admin-leader/documents/tasks.md`,
+`docs/finance-simak/admin-leader/documents/api-contract.md`.
+Branch: `client`.
+
+### Phase 1.1 — Routing-first skeleton
+
+- [x] `src/components/shared/finance/FinancePagePlaceholder.jsx` + `index.js` barrel (props `title`, `description`, Indonesian copy, responsive container)
+- [x] 5 page shells under `src/pages/finance-admin-leader/` + `index.js` barrel
+- [x] `finance`, `finance/zones`, `finance/jamaah`, `finance/zone-summary`, `finance/history` nested under `AdminLayout`
+- [x] Same five child paths nested under `LeaderLayout`
+- [x] `navbar.js`: role map sends Admin to `/admin/finance` and Leader to `/leader/finance`, `/maintenance` dropped from both finance menus
+- [x] Five Indonesian desktop `subItems` for Admin and Leader (`Ringkasan Keuangan`, `Keuangan Zona Organisasi`, `Pembayaran Jamaah`, `Ringkasan Keuangan Zona`, `Riwayat Transaksi`)
+- [x] Mobile bottom nav unchanged at 5 items; Jamaah finance entries untouched
+- [x] `/maintenance` route still registered; no new layout or guard
+- [x] `npm run build` passes; `npm run lint` back to the 6 known `set-state-in-effect` errors; Prettier applied
+
