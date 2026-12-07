@@ -350,3 +350,15 @@ Branch: `client`.
 - [x] `role` is in every effect dependency list; a role switch clears the previous role's cached payload
 - [x] `npm run build` passes; `npm run lint` unchanged at the 6 known `set-state-in-effect` errors; Prettier + ESLint clean on the new folder
 
+### Phase 2.1 — Shared chrome & list shell
+
+- [x] `FinancePageHeader.jsx` — title, subtitle, optional back link, trailing action slot; Indonesian copy; stacks below `sm` for 360 px
+- [x] `FinanceScopeBar.jsx` — role chip, zone/batch chips, `Terkunci` marker from `zoneLocked`/`batchLocked`, neutral Phase 1 write-disabled note; admin `actions` hidden unless `canManage` + `writeActionsEnabled`
+- [x] `FinanceFilters.jsx` — config-driven fields (`search`, `zone`, `batch`, `status`, `type`, `period`, `startDate`, `endDate`), selects delegated to global `InlineFilterBar`, native search/date inputs, controlled `values`/`onChange`, `Atur Ulang`
+- [x] `FinanceListSection.jsx` — error → first-load → empty state order, desktop `Table`, mobile card renderer, inline busy banner on refetch, shared pagination footer
+- [x] `FinanceDetailModal.jsx` — `createPortal`, backdrop/Escape/close button, declarative `sections` rows with optional badge, body scroll lock, no form/submit
+- [x] `FinanceJamaahStatusBadge.jsx` and `FinanceAdminStatusBadge.jsx` — thin wrappers over `finance.js` meta; `FinanceBadges.jsx` untouched
+- [x] `src/components/shared/finance/index.js` barrel exports every new component
+- [x] `FinanceListSection` static states reviewed for 360/768/1280 px (loading, empty, error, busy branches)
+- [x] `npm run build` passes; `npx eslint src/components/shared/finance` clean; Prettier applied to all touched files
+

@@ -1,0 +1,139 @@
+import {
+  FinanceBusyState,
+  FinanceEmptyState,
+  FinanceErrorState,
+  FinanceLoadingState,
+} from '../../user/finance/FinanceState';
+import FinancePagination from '../../user/finance/FinancePagination';
+import Table from '../../ui/global/Table';
+
+/**
+ * Shared list shell for the finance views (02, 03, 05).
+ *
+ * Renders the state surfaces in order — error, first load, empty — then the
+ * desktop `Table` at `md+`, the caller's card renderer below `md`, and the
+ * shared pagination footer. A refetch keeps the previous rows visible and only
+ * adds the inline busy banner.
+ *
+ * Example:
+ * <FinanceListSection
+ *   columns={organizationColumns}
+ *   items={items}
+ *   renderCard={(row) => <FinanceOrganizationCard row={row} />}
+ *   pagination={pagination}
+ *   onPageChange={setPage}
+ *   isLoading={isLoading}
+ *   isBusy={isBusy}
+ *   error={error}
+ *   onRetry={refetch}
+ *   onReset={resetFilters}
+ *   isFilterActive={isFilterActive}
+ * />
+ */
+export default function FinanceListSection({
+  columns = [],
+  items = [],
+  rowKey = 'id',
+  renderCard,
+  pagination,
+  onPageChange,
+  onRowClick,
+  isLoading = false,
+  isBusy = false,
+  error = null,
+  onRetry,
+  onReset,
+  isFilterActive = false,
+  itemLabel = 'data',
+  emptyTitle,
+  emptyDescription,
+  emptyIcon,
+  loadingRows = 5,
+  getRowKey,
+  className = '',
+}) {
+  if (error) {
+    return (
+      <div className={className}>
+        <FinanceErrorState message={error} onRetry={onRetry} />
+      </div>
+    );
+  }
+
+  if (isLoading) {
+    return (
+      <div className={className}>
+        <FinanceLoadingState showCards={false} rows={loadingRows} />
+      </div>
+    );
+  }
+
+  const safeItems = Array.isArray(items) ? items : [];
+
+  if (safeItems.length === 0) {
+    return (
+      <div className={className}>
+        <FinanceEmptyState
+          icon={emptyIcon}
+          title={
+            emptyTitle ??
+            (isFilterActive
+              ? 'Data Tidak Ditemukan'
+              : 'Belum Ada Data Keuangan')
+          }
+          description={
+            emptyDescription ??
+            (isFilterActive
+              ? 'Tidak ada data yang sesuai dengan filter. Coba ubah atau atur ulang filter.'
+              : 'Data keuangan akan muncul di sini setelah tersedia.')
+          }
+          onReset={isFilterActive ? onReset : undefined}
+        />
+      </div>
+    );
+  }
+
+  const resolveKey = getRowKey ?? ((item, index) => item[rowKey] ?? index);
+  const currentPage = pagination?.page ?? 1;
+  const itemsPerPage = pagination?.perPage ?? safeItems.length;
+
+  return (
+    <section
+      aria-label="Daftar data keuangan"
+      aria-busy={isBusy}
+      className={className}
+    >
+      {isBusy && (
+        <FinanceBusyState label="Memperbarui data..." className="mb-2" />
+      )}
+
+      <div className="hidden md:block">
+        <Table
+          columns={columns}
+          data={safeItems}
+          rowKey={rowKey}
+          currentPage={currentPage}
+          itemsPerPage={itemsPerPage}
+          showNumbering={false}
+          onRowClick={onRowClick}
+        />
+      </div>
+
+      {renderCard && (
+        <div className="space-y-2 md:hidden">
+          {safeItems.map((item, index) => (
+            <div key={resolveKey(item, index)}>{renderCard(item, index)}</div>
+          ))}
+        </div>
+      )}
+
+      <FinancePagination
+        pagination={pagination}
+        onPageChange={onPageChange}
+        isLoading={isBusy}
+        itemLabel={itemLabel}
+        className="mt-4"
+      />
+    </section>
+  );
+}

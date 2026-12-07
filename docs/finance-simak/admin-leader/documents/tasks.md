@@ -169,14 +169,14 @@ All child components live in `src/components/shared/finance/` (subfolder `views/
 
 ### 2.1 Shared chrome & list shell
 
-- [ ] `FinancePageHeader.jsx` — `title`, `subtitle`, optional back link, optional trailing action slot; Indonesian copy; responsive from 360 px.
-- [ ] `FinanceScopeBar.jsx` — renders effective scope + capabilities: role chip, `Zona A` / `Kloter 14` chips, `Terkunci` marker when `zoneLocked`/`batchLocked`, and a neutral note that write actions are disabled in Phase 1. Hides every Admin-only action when `canManage === false` or `writeActionsEnabled === false`.
-- [ ] `FinanceFilters.jsx` — one config-driven filter bar on top of the existing `src/components/ui/global/InlineFilterBar.jsx`: `search`, `zone`, `batch`, `status`, `type`, `period`, `startDate`, `endDate`, plus `Atur Ulang`. Fields not passed in `fields` are not rendered. Controlled by props only.
-- [ ] `FinanceListSection.jsx` — shared list shell used by views 02, 03, 05: table at `md+`, cards below `md`, `FinanceLoadingState` on first load, `FinanceBusyState` on refetch, `FinanceEmptyState` (filter-aware + reset), `FinanceErrorState` (verbatim backend message + retry), `FinancePagination` footer.
-- [ ] `FinanceDetailModal.jsx` — generic read-only detail modal: `title`, `subtitle`, `sections: [{ label, rows: [{ label, value, badge }] }]`; backdrop / Escape / close button; `createPortal` (the global `Modal` is alert-only). Views 02 and 05 pass contract-mapped rows; no form, no submit.
-- [ ] `FinanceJamaahStatusBadge.jsx` / `FinanceAdminStatusBadge.jsx` — thin wrappers over `finance.js` meta inside the shared folder; do **not** edit `FinanceBadges.jsx`.
-- [ ] `index.js` barrel updated with every new export.
-- [ ] Verify `FinanceListSection` with three static rows at 360 / 768 / 1280 px, including the loading, empty, and error branches (no data hook needed yet).
+- [x] `FinancePageHeader.jsx` — `title`, `subtitle`, optional back link, optional trailing action slot; Indonesian copy; responsive from 360 px.
+- [x] `FinanceScopeBar.jsx` — renders effective scope + capabilities: role chip, `Zona A` / `Kloter 14` chips, `Terkunci` marker when `zoneLocked`/`batchLocked`, and a neutral note that write actions are disabled in Phase 1. Hides every Admin-only action when `canManage === false` or `writeActionsEnabled === false`.
+- [x] `FinanceFilters.jsx` — one config-driven filter bar on top of the existing `src/components/ui/global/InlineFilterBar.jsx`: `search`, `zone`, `batch`, `status`, `type`, `period`, `startDate`, `endDate`, plus `Atur Ulang`. Fields not passed in `fields` are not rendered. Controlled by props only.
+- [x] `FinanceListSection.jsx` — shared list shell used by views 02, 03, 05: table at `md+`, cards below `md`, `FinanceLoadingState` on first load, `FinanceBusyState` on refetch, `FinanceEmptyState` (filter-aware + reset), `FinanceErrorState` (verbatim backend message + retry), `FinancePagination` footer.
+- [x] `FinanceDetailModal.jsx` — generic read-only detail modal: `title`, `subtitle`, `sections: [{ label, rows: [{ label, value, badge }] }]`; backdrop / Escape / close button; `createPortal` (the global `Modal` is alert-only). Views 02 and 05 pass contract-mapped rows; no form, no submit.
+- [x] `FinanceJamaahStatusBadge.jsx` / `FinanceAdminStatusBadge.jsx` — thin wrappers over `finance.js` meta inside the shared folder; do **not** edit `FinanceBadges.jsx`.
+- [x] `index.js` barrel updated with every new export.
+- [x] Verify `FinanceListSection` with three static rows at 360 / 768 / 1280 px, including the loading, empty, and error branches (no data hook needed yet).
 
 ### 2.2 View 01 — Ringkasan Keuangan (design 01)
 

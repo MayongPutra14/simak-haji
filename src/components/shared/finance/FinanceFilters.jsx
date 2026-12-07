@@ -1,0 +1,141 @@
+import {
+  FINANCE_ALL_VALUE,
+  FINANCE_HISTORY_STATUS_OPTIONS,
+  FINANCE_HISTORY_TYPE_OPTIONS,
+  FINANCE_ZONE_OPTIONS,
+} from '../../../utils/helpers/constant';
+import { IconSearch } from '../../../utils/helpers/decorations';
+import InlineFilterBar from '../../ui/global/InlineFilterBar';
+
+// FALLBACK OPTIONS KEEP THE BAR USABLE WHILE A PAGE FORWARDS SERVER OPTIONS
+const SELECT_FIELD_CONFIG = {
+  zone: { options: FINANCE_ZONE_OPTIONS },
+  batch: {
+    options: [{ value: FINANCE_ALL_VALUE, label: 'Semua Kloter' }],
+  },
+  status: { options: FINANCE_HISTORY_STATUS_OPTIONS },
+  type: { options: FINANCE_HISTORY_TYPE_OPTIONS },
+  period: {
+    options: [{ value: FINANCE_ALL_VALUE, label: 'Semua Periode' }],
+  },
+};
+
+const DATE_FIELDS = [
+  { key: 'startDate', label: 'Dari Tanggal' },
+  { key: 'endDate', label: 'Sampai Tanggal' },
+];
+
+// DATE INPUTS USE AN EMPTY VALUE; THE CONTRACT USES 'all' FOR "NO BOUND"
+const toDateInputValue = (value) =>
+  value && value !== FINANCE_ALL_VALUE ? value : '';
+
+/**
+ * Config-driven finance filter bar.
+ *
+ * Only the fields listed in `fields` render, in the given order. The component
+ * is fully controlled: `values` comes from the page, every edit calls
+ * `onChange(field, value)`, and `Atur Ulang` calls `onReset`. Select fields are
+ * handed to the existing global `InlineFilterBar`; `search` and the date range
+ * use native controls because `InlineFilterBar` only renders selects.
+ *
+ * Example:
+ * <FinanceFilters
+ *   fields={['search', 'zone', 'batch', 'status']}
+ *   values={filters}
+ *   options={{ batch: filterOptions.batches.map(toOption) }}
+ *   onChange={setFilter}
+ *   onReset={resetFilters}
+ *   isFilterActive={isFilterActive}
+ * />
+ */
+export default function FinanceFilters({
+  fields = [],
+  values = {},
+  options = {},
+  onChange,
+  onReset,
+  isFilterActive = false,
+  searchPlaceholder = 'Cari data keuangan...',
+  className = '',
+}) {
+  const safeFields = Array.isArray(fields) ? fields : [];
+  const safeValues = values ?? {};
+  const safeOptions = options ?? {};
+  const hasSearch = safeFields.includes('search');
+  const hasReset = typeof onReset === 'function';
+
+  const selectFilters = safeFields
+    .filter((field) => SELECT_FIELD_CONFIG[field])
+    .map((field) => ({
+      key: field,
+      value: safeValues[field] ?? FINANCE_ALL_VALUE,
+      options: safeOptions[field] ?? SELECT_FIELD_CONFIG[field].options,
+      onChange: (value) => onChange?.(field, value),
+    }));
+
+  const visibleDateFields = DATE_FIELDS.filter((field) =>
+    safeFields.includes(field.key),
+  );
+
+  return (
+    <section
+      aria-label="Filter keuangan"
+      className={`mb-4 space-y-2 ${className}`}
+    >
+      {(hasSearch || hasReset) && (
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+          {hasSearch && (
+            <label className="relative min-w-0 flex-1">
+              <span className="sr-only">Cari data keuangan</span>
+              <IconSearch
+                className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400"
+                aria-hidden="true"
+              />
+              <input
+                type="search"
+                value={safeValues.search ?? ''}
+                onChange={(event) => onChange?.('search', event.target.value)}
+                placeholder={searchPlaceholder}
+                className="w-full rounded-xl border border-slate-200 bg-white py-2 pr-3 pl-9 text-xs font-medium text-slate-700 shadow-sm transition-colors placeholder:text-slate-400 focus:border-sea-green-500 focus:ring-2 focus:ring-sea-green-500/20 focus:outline-none"
+              />
+            </label>
+          )}
+
+          {hasReset && (
+            <button
+              type="button"
+              onClick={onReset}
+              disabled={!isFilterActive}
+              className="inline-flex shrink-0 items-center justify-center rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2 text-xs font-bold text-rose-600 shadow-sm transition-all hover:bg-rose-100 focus:outline-none focus:ring-2 focus:ring-rose-300 active:scale-95 disabled:cursor-not-allowed disabled:opacity-40 sm:ml-auto"
+            >
+              Atur Ulang
+            </button>
+          )}
+        </div>
+      )}
+
+      {selectFilters.length > 0 && <InlineFilterBar filters={selectFilters} />}
+
+      {visibleDateFields.length > 0 && (
+        <div className="flex flex-col gap-2 rounded-xl border border-slate-100 bg-slate-50/80 p-3 sm:flex-row sm:items-center">
+          {visibleDateFields.map(({ key, label }) => (
+            <label
+              key={key}
+              className="flex min-w-0 flex-1 flex-col gap-1 text-[11px] font-semibold text-slate-500"
+            >
+              {label}
+              <input
+                type="date"
+                value={toDateInputValue(safeValues[key])}
+                onChange={(event) =>
+                  onChange?.(key, event.target.value || FINANCE_ALL_VALUE)
+                }
+                className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-700 shadow-sm transition-colors focus:border-sea-green-500 focus:ring-2 focus:ring-sea-green-500/20 focus:outline-none"
+              />
+            </label>
+          ))}
+        </div>
+      )}
+    </section>
+  );
+}
