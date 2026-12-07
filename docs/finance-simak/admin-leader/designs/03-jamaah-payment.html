@@ -1,0 +1,561 @@
+<!DOCTYPE html><html class="light" lang="id"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Pembayaran Jamaah - Modul Keuangan SIMAK</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-error-container": "#93000a",
+            "secondary": "#815600",
+            "inverse-surface": "#25342b",
+            "on-tertiary": "#ffffff",
+            "surface": "#ecfef0",
+            "surface-variant": "#d5e7d9",
+            "tertiary-container": "#4479a7",
+            "error": "#ba1a1a",
+            "secondary-fixed": "#ffddb1",
+            "primary-fixed": "#83fba6",
+            "on-primary": "#ffffff",
+            "tertiary-fixed": "#cee5ff",
+            "surface-bright": "#ecfef0",
+            "secondary-fixed-dim": "#feba4d",
+            "on-secondary-container": "#714b00",
+            "on-secondary-fixed": "#291800",
+            "surface-container-lowest": "#ffffff",
+            "inverse-on-surface": "#e3f5e7",
+            "on-error": "#ffffff",
+            "surface-dim": "#cdded1",
+            "on-surface": "#101f16",
+            "tertiary-fixed-dim": "#98cbfe",
+            "surface-tint": "#006d36",
+            "on-primary-fixed-variant": "#005227",
+            "outline": "#6e7a6e",
+            "on-tertiary-fixed-variant": "#034a76",
+            "error-container": "#ffdad6",
+            "background": "#ecfef0",
+            "on-secondary-fixed-variant": "#624000",
+            "outline-variant": "#bdcabc",
+            "primary-fixed-dim": "#66dd8c",
+            "surface-container": "#e1f2e5",
+            "tertiary": "#27608d",
+            "on-primary-container": "#f6fff4",
+            "on-surface-variant": "#3e4a3f",
+            "on-tertiary-fixed": "#001d33",
+            "on-background": "#101f16",
+            "on-tertiary-container": "#fdfcff",
+            "secondary-container": "#feba4d",
+            "on-secondary": "#ffffff",
+            "surface-container-high": "#dbeddf",
+            "inverse-primary": "#66dd8c",
+            "surface-container-highest": "#d5e7d9",
+            "primary-container": "#008644",
+            "surface-container-low": "#e6f8ea",
+            "primary": "#006a35",
+            "on-primary-fixed": "#00210c"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "gutter-desktop": "1.5rem",
+            "space-sm": "0.5rem",
+            "gutter-tablet": "1.25rem",
+            "space-xl": "2.25rem",
+            "space-lg": "1.5rem",
+            "margin": "1rem",
+            "space-xs": "0.25rem",
+            "margin-desktop": "3rem",
+            "space-md": "1rem",
+            "gutter": "1rem",
+            "margin-tablet": "2rem"
+          },
+          "fontFamily": {
+            "display-mobile": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "currency-stat-mobile": ["Plus Jakarta Sans"],
+            "display": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "label-lg": ["Inter"],
+            "currency-stat": ["Plus Jakarta Sans"],
+            "body-md": ["Plus Jakarta Sans"],
+            "label-sm": ["Inter"],
+            "body-lg": ["Plus Jakarta Sans"],
+            "body-sm": ["Plus Jakarta Sans"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "label-md": ["Inter"],
+            "headline-sm": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "display-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "700" }],
+            "headline-lg": ["28px", { "lineHeight": "36px", "fontWeight": "600" }],
+            "currency-stat-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "display": ["36px", { "lineHeight": "44px", "fontWeight": "700" }],
+            "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "currency-stat": ["30px", { "lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-md": ["15px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.03em", "fontWeight": "500" }],
+            "body-lg": ["16px", { "lineHeight": "26px", "fontWeight": "400" }],
+            "body-sm": ["13px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-lg-mobile": ["22px", { "lineHeight": "30px", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "headline-sm": ["18px", { "lineHeight": "26px", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="bg-surface-container-low text-on-surface font-body-md text-body-md antialiased min-h-screen flex">
+<!-- Mobile Sidebar Backdrop -->
+<div class="fixed inset-0 bg-on-surface/40 z-30 hidden lg:hidden" id="sidebar-backdrop" onclick="toggleSidebar()"></div>
+<!-- Left Sidebar (SideNavBar) -->
+<aside class="fixed left-0 top-0 h-full w-64 bg-primary text-on-primary flex flex-col justify-between p-4 z-40 transform -translate-x-full lg:translate-x-0 transition-transform duration-200" id="sidebar">
+<div class="flex flex-col gap-6 overflow-y-auto">
+<!-- Brand Header -->
+<div class="flex items-center gap-3 px-2 py-2">
+<div class="w-10 h-10 rounded-xl bg-primary-container flex items-center justify-center text-on-primary shadow-sm">
+<span class="material-symbols-outlined text-2xl">mosque</span>
+</div>
+<div>
+<div class="font-headline-md text-headline-md font-bold text-on-primary leading-tight">SIMAK</div>
+<div class="font-label-md text-label-md text-primary-fixed">SIMAK Admin</div>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-primary-fixed hover:bg-primary-container hover:text-on-primary transition-all duration-200 active:scale-[0.98] font-label-lg text-label-lg" href="#">
+<span class="material-symbols-outlined text-xl">home</span>
+<span>Beranda</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-primary-fixed hover:bg-primary-container hover:text-on-primary transition-all duration-200 active:scale-[0.98] font-label-lg text-label-lg" href="#">
+<span class="material-symbols-outlined text-xl">groups</span>
+<span>Jamaah</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-primary-fixed hover:bg-primary-container hover:text-on-primary transition-all duration-200 active:scale-[0.98] font-label-lg text-label-lg" href="#">
+<span class="material-symbols-outlined text-xl">event</span>
+<span>Event</span>
+</a>
+<!-- Keuangan (Expanded) -->
+<div class="flex flex-col gap-1">
+<a class="flex items-center justify-between px-3 py-2.5 rounded-lg bg-primary-container/60 text-on-primary font-bold transition-all duration-200 font-label-lg text-label-lg" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-xl" style="font-variation-settings: &quot;FILL&quot; 1;">account_balance_wallet</span>
+<span>Keuangan</span>
+</div>
+<span class="material-symbols-outlined text-lg">expand_more</span>
+</a>
+<!-- Submenu items without container borders -->
+<div class="flex flex-col gap-0.5 pl-4 mt-0.5">
+<a class="px-3 py-2 rounded-r-lg text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-all duration-200 font-body-sm text-body-sm" href="#">
+              Ringkasan Keuangan
+            </a>
+<a class="px-3 py-2 rounded-r-lg border-l-4 border-primary-fixed bg-primary-container text-on-primary font-bold transition-all duration-200 font-body-sm text-body-sm" href="#">
+              Pembayaran Jamaah
+            </a>
+<a class="px-3 py-2 rounded-r-lg text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-all duration-200 font-body-sm text-body-sm" href="#">
+              Keuangan Zona Organisasi
+            </a>
+<a class="px-3 py-2 rounded-r-lg text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-all duration-200 font-body-sm text-body-sm" href="#">
+              Ringkasan Keuangan Zona
+            </a>
+<a class="px-3 py-2 rounded-r-lg text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-all duration-200 font-body-sm text-body-sm" href="#">
+              Riwayat Transaksi
+            </a>
+</div>
+</div>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-primary-fixed hover:bg-primary-container hover:text-on-primary transition-all duration-200 active:scale-[0.98] font-label-lg text-label-lg" href="#">
+<span class="material-symbols-outlined text-xl">person</span>
+<span>Profil</span>
+</a></nav>
+</div>
+<!-- Footer Navigation -->
+<div class="flex flex-col gap-1 pt-4">
+
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-primary-fixed hover:bg-primary-container hover:text-on-primary transition-all duration-200 active:scale-[0.98] font-label-lg text-label-lg" href="#">
+<span class="material-symbols-outlined text-xl">logout</span>
+<span>Keluar</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<div class="flex-1 lg:ml-64 flex flex-col min-h-screen w-full">
+<!-- Top Header -->
+<header class="bg-primary text-on-primary sticky top-0 z-20 px-4 sm:px-6 py-3.5 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<button aria-label="Buka menu" class="lg:hidden p-2 rounded-lg hover:bg-primary-container text-on-primary focus:outline-none" onclick="toggleSidebar()">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-label-lg text-label-lg font-bold">
+            AD
+          </div>
+<div>
+<p class="font-label-lg text-label-lg text-on-primary leading-tight">Assalamualaikum, Admin</p>
+<p class="font-label-sm text-label-sm text-primary-fixed">SIMAK Karawang</p>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-2">
+
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="flex-1 p-4 sm:p-6">
+<!-- Unified White Container -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant/40 p-5 sm:p-6 max-w-7xl mx-auto flex flex-col gap-6">
+<!-- 1. Page Header -->
+<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+<div>
+
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile sm:font-headline-lg sm:text-headline-lg text-on-surface">
+              Pembayaran Jamaah
+            </h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">
+              Kelola kewajiban pembayaran jamaah dan catat pembayaran yang diterima.
+            </p>
+</div>
+<button class="inline-flex items-center justify-center gap-2 bg-primary-container hover:bg-primary text-on-primary font-label-lg text-label-lg px-5 py-3 rounded-xl transition-all duration-200 active:scale-[0.98] min-h-[48px] shrink-0" type="button">
+<span class="material-symbols-outlined text-xl">add</span>
+<span>Catat Pembayaran</span>
+</button>
+</div>
+<!-- 2. Payment Summary Cards (5 cards in a responsive row) -->
+<section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+<!-- Card 1: Total Kewajiban -->
+<div class="text-on-primary rounded-xl p-4 flex flex-col justify-between gap-3 bg-emerald-600">
+<div class="flex items-start justify-between gap-2">
+<span class="font-label-md text-label-md text-on-primary/90">Total Kewajiban</span>
+<div class="w-9 h-9 rounded-lg bg-on-primary/20 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-xl text-on-primary">account_balance</span>
+</div>
+</div>
+<div>
+<div class="font-headline-md text-headline-md font-bold tabular-nums">Rp 2.450.000.000</div>
+<p class="font-label-sm text-label-sm text-on-primary/85 mt-1">Total kewajiban 178 jamaah</p>
+</div>
+</div>
+<!-- Card 2: Total Dibayar -->
+<div class="text-on-tertiary rounded-xl p-4 flex flex-col justify-between gap-3 bg-yellow-500">
+<div class="flex items-start justify-between gap-2">
+<span class="font-label-md text-label-md text-on-tertiary/90">Total Dibayar</span>
+<div class="w-9 h-9 rounded-lg bg-on-tertiary/20 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-xl text-on-tertiary">payments</span>
+</div>
+</div>
+<div>
+<div class="font-headline-md text-headline-md font-bold tabular-nums">Rp 1.820.000.000</div>
+<p class="font-label-sm text-label-sm text-on-tertiary/85 mt-1">74,3% telah diterima</p>
+</div>
+</div>
+<!-- Card 3: Sisa Tagihan (Prominent) -->
+<div class="text-on-secondary rounded-xl p-4 flex flex-col justify-between gap-3 bg-rose-600">
+<div class="flex items-start justify-between gap-2">
+<span class="font-label-md text-label-md text-on-secondary/90">Sisa Tagihan</span>
+<div class="w-9 h-9 rounded-lg bg-on-secondary/20 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-xl text-on-secondary">pending_actions</span>
+</div>
+</div>
+<div>
+<div class="font-headline-md text-headline-md font-bold tabular-nums">Rp 630.000.000</div>
+<p class="font-label-sm text-label-sm text-on-secondary/85 mt-1">Sisa kewajiban belum lunas</p>
+</div>
+</div>
+<!-- Card 4: Jamaah Lunas -->
+<div class="text-on-primary rounded-xl p-4 flex flex-col justify-between gap-3 bg-blue-600">
+<div class="flex items-start justify-between gap-2">
+<span class="font-label-md text-label-md text-on-primary/90">Jamaah Lunas</span>
+<div class="w-9 h-9 rounded-lg bg-on-primary/20 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-xl text-on-primary">verified</span>
+</div>
+</div>
+<div>
+<div class="font-headline-md text-headline-md font-bold tabular-nums">118 Jamaah</div>
+<p class="font-label-sm text-label-sm text-on-primary/85 mt-1">Kewajiban lunas 100%</p>
+</div>
+</div>
+<!-- Card 5: Belum Lunas / Sebagian -->
+<div class="text-on-error rounded-xl p-4 flex flex-col justify-between gap-3 bg-slate-600">
+<div class="flex items-start justify-between gap-2">
+<span class="font-label-md text-label-md text-on-error/90">Belum Lunas / Sebagian</span>
+<div class="w-9 h-9 rounded-lg bg-on-error/20 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-xl text-on-error">error_outline</span>
+</div>
+</div>
+<div>
+<div class="font-headline-md text-headline-md font-bold tabular-nums">60 Jamaah</div>
+<p class="font-label-sm text-label-sm text-on-error/85 mt-1">42 sebagian, 18 belum lunas</p>
+</div>
+</div>
+</section>
+<!-- 3. Table Filter & Search Bar -->
+<section class="flex flex-col md:flex-row items-stretch md:items-center gap-3 pt-2">
+<div class="relative flex-1">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-on-surface-variant text-xl">search</span>
+<input class="w-full h-12 pl-11 pr-4 rounded-xl bg-surface-container-lowest border border-outline-variant text-on-surface placeholder:text-on-surface-variant/70 font-body-md text-body-md focus:border-primary focus:ring-1 focus:ring-primary" id="search-input" placeholder="Cari nama jamaah..." type="text">
+</div>
+<div class="flex flex-col sm:flex-row gap-3">
+<select class="h-12 px-4 rounded-xl bg-surface-container-lowest border border-outline-variant text-on-surface font-body-md text-body-md focus:border-primary focus:ring-1 focus:ring-primary min-w-[160px]" id="zone-filter">
+<option value="all">Semua Zona</option>
+<option value="Zona A">Zona A</option>
+<option value="Zona B">Zona B</option>
+<option value="Zona C">Zona C</option>
+<option value="Zona D">Zona D</option>
+</select>
+<select class="h-12 px-4 rounded-xl bg-surface-container-lowest border border-outline-variant text-on-surface font-body-md text-body-md focus:border-primary focus:ring-1 focus:ring-primary min-w-[180px]" id="status-filter">
+<option value="all">Semua Status</option>
+<option value="Lunas">Lunas</option>
+<option value="Dibayar Sebagian">Dibayar Sebagian</option>
+<option value="Belum Lunas">Belum Lunas</option>
+</select>
+<button class="h-12 px-4 rounded-xl border border-outline-variant bg-surface-container-lowest hover:bg-surface-container-low text-on-surface-variant font-label-lg text-label-lg inline-flex items-center justify-center gap-2 transition-colors" id="reset-filter" type="button">
+<span class="material-symbols-outlined text-lg">restart_alt</span>
+<span>Reset Filter</span>
+</button>
+</div>
+</section>
+<!-- 4. Jamaah Payment Management Table -->
+<section class="overflow-x-auto rounded-xl border border-outline-variant/40">
+<table class="w-full text-left border-collapse min-w-[920px]">
+<thead>
+<tr class="text-on-primary font-label-lg text-label-lg bg-emerald-400 text-white">
+<th class="py-3.5 px-4">Nama Jamaah</th>
+<th class="py-3.5 px-4">Zona</th>
+<th class="py-3.5 px-4 text-right">Total Kewajiban</th>
+<th class="py-3.5 px-4 text-right">Total Dibayar</th>
+<th class="py-3.5 px-4 text-right">Sisa Tagihan</th>
+<th class="py-3.5 px-4">Status Pembayaran</th>
+<th class="py-3.5 px-4">Pembayaran Terakhir</th>
+<th class="py-3.5 px-4 text-center">Aksi</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/30 font-body-md text-body-md" id="jamaah-table-body">
+<!-- Row 1 (Odd) -->
+<tr class="hover:bg-surface-container/50 transition-colors bg-white" data-name="H. Ahmad Dahlan" data-status="Lunas" data-zone="Zona A">
+<td class="py-4 px-4 font-semibold text-on-surface">H. Ahmad Dahlan</td>
+<td class="py-4 px-4 text-on-surface-variant">Zona A</td>
+<td class="py-4 px-4 text-right tabular-nums text-on-surface">Rp 55.000.000</td>
+<td class="py-4 px-4 text-right tabular-nums font-semibold text-primary">Rp 55.000.000</td>
+<td class="py-4 px-4 text-right tabular-nums text-on-surface-variant">Rp 0</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-fixed/40 text-on-primary-fixed-variant font-label-md text-label-md">
+<span class="material-symbols-outlined text-base">check_circle</span>
+                    Lunas
+                  </span>
+</td>
+<td class="py-4 px-4 text-on-surface-variant">14 Mei 2025</td>
+<td class="py-4 px-4 text-center">
+<button class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-primary hover:bg-surface-container-low font-label-lg text-label-lg transition-colors" type="button">
+<span>Lihat Detail</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 (Even) -->
+<tr class="hover:bg-surface-container/70 transition-colors bg-slate-50" data-name="Hj. Siti Aminah" data-status="Dibayar Sebagian" data-zone="Zona B">
+<td class="py-4 px-4 font-semibold text-on-surface">Hj. Siti Aminah</td>
+<td class="py-4 px-4 text-on-surface-variant">Zona B</td>
+<td class="py-4 px-4 text-right tabular-nums text-on-surface">Rp 55.000.000</td>
+<td class="py-4 px-4 text-right tabular-nums font-semibold text-tertiary">Rp 35.000.000</td>
+<td class="py-4 px-4 text-right tabular-nums font-semibold text-secondary">Rp 20.000.000</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant font-label-md text-label-md">
+<span class="material-symbols-outlined text-base">schedule</span>
+                    Dibayar Sebagian
+                  </span>
+</td>
+<td class="py-4 px-4 text-on-surface-variant">10 Mei 2025</td>
+<td class="py-4 px-4 text-center">
+<button class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-primary hover:bg-surface-container-low font-label-lg text-label-lg transition-colors" type="button">
+<span>Lihat Detail</span>
+</button>
+</td>
+</tr>
+<!-- Row 3 (Odd) -->
+<tr class="hover:bg-surface-container/50 transition-colors bg-white" data-name="Budi Santoso" data-status="Belum Lunas" data-zone="Zona A">
+<td class="py-4 px-4 font-semibold text-on-surface">Budi Santoso</td>
+<td class="py-4 px-4 text-on-surface-variant">Zona A</td>
+<td class="py-4 px-4 text-right tabular-nums text-on-surface">Rp 55.000.000</td>
+<td class="py-4 px-4 text-right tabular-nums font-semibold text-on-surface-variant">Rp 0</td>
+<td class="py-4 px-4 text-right tabular-nums font-semibold text-error">Rp 55.000.000</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-error-container text-on-error-container font-label-md text-label-md">
+<span class="material-symbols-outlined text-base">warning</span>
+                    Belum Lunas
+                  </span>
+</td>
+<td class="py-4 px-4 text-on-surface-variant">-</td>
+<td class="py-4 px-4 text-center">
+<button class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-primary hover:bg-surface-container-low font-label-lg text-label-lg transition-colors" type="button">
+<span>Lihat Detail</span>
+</button>
+</td>
+</tr>
+<!-- Row 4 (Even) -->
+<tr class="hover:bg-surface-container/70 transition-colors bg-slate-50" data-name="H. Ridwan Kamil" data-status="Lunas" data-zone="Zona C">
+<td class="py-4 px-4 font-semibold text-on-surface">H. Ridwan Kamil</td>
+<td class="py-4 px-4 text-on-surface-variant">Zona C</td>
+<td class="py-4 px-4 text-right tabular-nums text-on-surface">Rp 55.000.000</td>
+<td class="py-4 px-4 text-right tabular-nums font-semibold text-primary">Rp 55.000.000</td>
+<td class="py-4 px-4 text-right tabular-nums text-on-surface-variant">Rp 0</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-fixed/40 text-on-primary-fixed-variant font-label-md text-label-md">
+<span class="material-symbols-outlined text-base">check_circle</span>
+                    Lunas
+                  </span>
+</td>
+<td class="py-4 px-4 text-on-surface-variant">08 Mei 2025</td>
+<td class="py-4 px-4 text-center">
+<button class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-primary hover:bg-surface-container-low font-label-lg text-label-lg transition-colors" type="button">
+<span>Lihat Detail</span>
+</button>
+</td>
+</tr>
+<!-- Row 5 (Odd) -->
+<tr class="hover:bg-surface-container/50 transition-colors bg-white" data-name="Hj. Nurhayati" data-status="Dibayar Sebagian" data-zone="Zona D">
+<td class="py-4 px-4 font-semibold text-on-surface">Hj. Nurhayati</td>
+<td class="py-4 px-4 text-on-surface-variant">Zona D</td>
+<td class="py-4 px-4 text-right tabular-nums text-on-surface">Rp 55.000.000</td>
+<td class="py-4 px-4 text-right tabular-nums font-semibold text-tertiary">Rp 25.000.000</td>
+<td class="py-4 px-4 text-right tabular-nums font-semibold text-secondary">Rp 30.000.000</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant font-label-md text-label-md">
+<span class="material-symbols-outlined text-base">schedule</span>
+                    Dibayar Sebagian
+                  </span>
+</td>
+<td class="py-4 px-4 text-on-surface-variant">02 Mei 2025</td>
+<td class="py-4 px-4 text-center">
+<button class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-primary hover:bg-surface-container-low font-label-lg text-label-lg transition-colors" type="button">
+<span>Lihat Detail</span>
+</button>
+</td>
+</tr>
+<!-- Row 6 (Even) -->
+<tr class="hover:bg-surface-container/70 transition-colors bg-slate-50" data-name="Agus Salim" data-status="Lunas" data-zone="Zona B">
+<td class="py-4 px-4 font-semibold text-on-surface">Agus Salim</td>
+<td class="py-4 px-4 text-on-surface-variant">Zona B</td>
+<td class="py-4 px-4 text-right tabular-nums text-on-surface">Rp 55.000.000</td>
+<td class="py-4 px-4 text-right tabular-nums font-semibold text-primary">Rp 55.000.000</td>
+<td class="py-4 px-4 text-right tabular-nums text-on-surface-variant">Rp 0</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-fixed/40 text-on-primary-fixed-variant font-label-md text-label-md">
+<span class="material-symbols-outlined text-base">check_circle</span>
+                    Lunas
+                  </span>
+</td>
+<td class="py-4 px-4 text-on-surface-variant">29 Apr 2025</td>
+<td class="py-4 px-4 text-center">
+<button class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-primary hover:bg-surface-container-low font-label-lg text-label-lg transition-colors" type="button">
+<span>Lihat Detail</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</section>
+<!-- Empty State (Hidden by default) -->
+<div class="hidden py-10 text-center" id="empty-state">
+<span class="material-symbols-outlined text-4xl text-outline mb-2">search_off</span>
+<p class="font-body-md text-body-md text-on-surface-variant">Tidak ada data jamaah yang sesuai dengan filter.</p>
+</div>
+<!-- Pagination Controls -->
+<div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
+<p class="font-body-sm text-body-sm text-on-surface-variant" id="pagination-info">
+            Menampilkan 1-6 dari 178 jamaah
+          </p>
+<div class="flex items-center gap-1.5">
+<button class="h-10 px-3 rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container-low font-label-md text-label-md disabled:opacity-50" disabled="" type="button">
+              Sebelumnya
+            </button>
+<button class="w-10 h-10 rounded-lg bg-primary text-on-primary font-label-md text-label-md" type="button">1</button>
+<button class="w-10 h-10 rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low font-label-md text-label-md" type="button">2</button>
+<button class="w-10 h-10 rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low font-label-md text-label-md" type="button">3</button>
+<span class="px-1 text-on-surface-variant">...</span>
+<button class="w-10 h-10 rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low font-label-md text-label-md" type="button">30</button>
+<button class="h-10 px-3 rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low font-label-md text-label-md" type="button">
+              Berikutnya
+            </button>
+</div>
+</div>
+</div>
+</main>
+</div>
+<script>
+    function toggleSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      sidebar.classList.toggle('-translate-x-full');
+      backdrop.classList.toggle('hidden');
+    }
+
+    const searchInput = document.getElementById('search-input');
+    const zoneFilter = document.getElementById('zone-filter');
+    const statusFilter = document.getElementById('status-filter');
+    const resetBtn = document.getElementById('reset-filter');
+    const tableBody = document.getElementById('jamaah-table-body');
+    const rows = Array.from(tableBody.querySelectorAll('tr'));
+    const emptyState = document.getElementById('empty-state');
+    const paginationInfo = document.getElementById('pagination-info');
+
+    function filterTable() {
+      const query = searchInput.value.trim().toLowerCase();
+      const zone = zoneFilter.value;
+      const status = statusFilter.value;
+      let visibleCount = 0;
+
+      rows.forEach((row) => {
+        const name = row.dataset.name.toLowerCase();
+        const rowZone = row.dataset.zone;
+        const rowStatus = row.dataset.status;
+
+        const matchesName = name.includes(query);
+        const matchesZone = zone === 'all' || rowZone === zone;
+        const matchesStatus = status === 'all' || rowStatus === status;
+
+        if (matchesName && matchesZone && matchesStatus) {
+          row.classList.remove('hidden');
+          visibleCount++;
+        } else {
+          row.classList.add('hidden');
+        }
+      });
+
+      if (visibleCount === 0) {
+        emptyState.classList.remove('hidden');
+      } else {
+        emptyState.classList.add('hidden');
+      }
+
+      paginationInfo.textContent = visibleCount === rows.length
+        ? 'Menampilkan 1-6 dari 178 jamaah'
+        : `Menampilkan ${visibleCount} dari 6 jamaah pada halaman ini`;
+    }
+
+    searchInput.addEventListener('input', filterTable);
+    zoneFilter.addEventListener('change', filterTable);
+    statusFilter.addEventListener('change', filterTable);
+    resetBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      zoneFilter.value = 'all';
+      statusFilter.value = 'all';
+      filterTable();
+    });
+  </script>
+
+
+</body></html>

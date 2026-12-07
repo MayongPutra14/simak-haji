@@ -1,0 +1,730 @@
+<!DOCTYPE html><html class="light" lang="id"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Riwayat Transaksi - SIMAK Karawang</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "error": "#ba1a1a",
+            "surface-container-low": "#e6f8ea",
+            "error-container": "#ffdad6",
+            "primary-fixed": "#83fba6",
+            "tertiary-fixed-dim": "#98cbfe",
+            "outline-variant": "#bdcabc",
+            "on-primary-fixed": "#00210c",
+            "outline": "#6e7a6e",
+            "on-primary": "#ffffff",
+            "on-surface": "#101f16",
+            "secondary-fixed-dim": "#feba4d",
+            "on-tertiary-fixed": "#001d33",
+            "surface-variant": "#d5e7d9",
+            "on-error": "#ffffff",
+            "on-secondary-fixed": "#291800",
+            "tertiary-fixed": "#cee5ff",
+            "tertiary": "#27608d",
+            "inverse-surface": "#25342b",
+            "surface-container": "#e1f2e5",
+            "surface-container-high": "#dbeddf",
+            "surface-container-lowest": "#ffffff",
+            "surface": "#ecfef0",
+            "on-primary-container": "#f6fff4",
+            "surface-bright": "#ecfef0",
+            "surface-container-highest": "#d5e7d9",
+            "secondary": "#815600",
+            "primary": "#006a35",
+            "surface-dim": "#cdded1",
+            "inverse-primary": "#66dd8c",
+            "on-secondary": "#ffffff",
+            "on-secondary-container": "#714b00",
+            "on-background": "#101f16",
+            "background": "#ecfef0",
+            "on-tertiary-fixed-variant": "#034a76",
+            "on-tertiary": "#ffffff",
+            "secondary-container": "#feba4d",
+            "inverse-on-surface": "#e3f5e7",
+            "on-error-container": "#93000a",
+            "secondary-fixed": "#ffddb1",
+            "on-surface-variant": "#3e4a3f",
+            "on-secondary-fixed-variant": "#624000",
+            "on-tertiary-container": "#fdfcff",
+            "surface-tint": "#006d36",
+            "tertiary-container": "#4479a7",
+            "primary-fixed-dim": "#66dd8c",
+            "on-primary-fixed-variant": "#005227",
+            "primary-container": "#008644"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-sm": "0.5rem",
+            "margin-tablet": "2rem",
+            "gutter-desktop": "1.5rem",
+            "space-xl": "2.25rem",
+            "gutter-tablet": "1.25rem",
+            "margin": "1rem",
+            "space-xs": "0.25rem",
+            "space-md": "1rem",
+            "space-lg": "1.5rem",
+            "gutter": "1rem",
+            "margin-desktop": "3rem"
+          },
+          "fontFamily": {
+            "currency-stat": ["Plus Jakarta Sans"],
+            "body-lg": ["Plus Jakarta Sans"],
+            "label-sm": ["Inter"],
+            "display-mobile": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "body-sm": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "label-lg": ["Inter"],
+            "display": ["Plus Jakarta Sans"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "label-md": ["Inter"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "body-md": ["Plus Jakarta Sans"],
+            "currency-stat-mobile": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "currency-stat": ["30px", { "lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-lg": ["16px", { "lineHeight": "26px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.03em", "fontWeight": "500" }],
+            "display-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "700" }],
+            "headline-lg": ["28px", { "lineHeight": "36px", "fontWeight": "600" }],
+            "body-sm": ["13px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "display": ["36px", { "lineHeight": "44px", "fontWeight": "700" }],
+            "headline-lg-mobile": ["22px", { "lineHeight": "30px", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "headline-sm": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
+            "body-md": ["15px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "currency-stat-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="text-on-surface font-body-md text-body-md antialiased selection:bg-primary-fixed selection:text-on-primary-fixed bg-[#ecfef0]">
+<!-- Mobile Sidebar Backdrop -->
+<div class="fixed inset-0 bg-on-surface/40 z-30 hidden lg:hidden" id="mobile-backdrop" onclick="toggleSidebar()"></div>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full w-64 flex flex-col justify-between p-4 z-40 bg-primary text-on-primary transition-transform duration-200 -translate-x-full lg:translate-x-0" id="sidebar">
+<div class="flex flex-col gap-6">
+<!-- Brand Header -->
+<div class="flex items-center justify-between px-2 pt-2">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-primary-container flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined" data-icon="mosque">mosque</span>
+</div>
+<div>
+<div class="font-headline-md text-headline-md font-bold text-on-primary leading-tight">SIMAK</div>
+<div class="font-label-sm text-label-sm text-primary-fixed">Finance Module</div>
+</div>
+</div>
+<button aria-label="Tutup menu" class="lg:hidden text-on-primary p-1 rounded-lg hover:bg-primary-container" onclick="toggleSidebar()">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<!-- Primary Navigation -->
+<nav aria-label="Navigasi Utama" class="flex flex-col gap-1.5">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-primary-fixed hover:bg-primary-container hover:text-on-primary transition-all duration-200 font-label-lg text-label-lg" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="home">home</span>
+<span>Beranda</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-primary-fixed hover:bg-primary-container hover:text-on-primary transition-all duration-200 font-label-lg text-label-lg" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="groups">groups</span>
+<span>Jamaah</span>
+</a>
+<!-- Keuangan (Expanded) -->
+<div class="flex flex-col gap-1">
+<div class="flex items-center justify-between px-3 py-2.5 rounded-lg bg-primary-container/60 text-on-primary font-label-lg text-label-lg">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[20px]" data-icon="account_balance_wallet">account_balance_wallet</span>
+<span>Keuangan</span>
+</div>
+<span class="material-symbols-outlined text-[18px]">expand_more</span>
+</div>
+<!-- 5 Submenu Items -->
+<div class="flex flex-col gap-1 pl-3 mt-1">
+<a class="px-3 py-2 rounded-lg text-primary-fixed hover:bg-primary-container hover:text-on-primary transition-all duration-200 font-body-sm text-body-sm" href="#">
+              Ringkasan Keuangan
+            </a>
+<a class="px-3 py-2 rounded-lg text-primary-fixed hover:bg-primary-container hover:text-on-primary transition-all duration-200 font-body-sm text-body-sm" href="#">
+              Pembayaran Jamaah
+            </a>
+<a class="px-3 py-2 rounded-lg text-primary-fixed hover:bg-primary-container hover:text-on-primary transition-all duration-200 font-body-sm text-body-sm" href="#">
+              Keuangan Zona Organisasi
+            </a>
+<a class="px-3 py-2 rounded-lg text-primary-fixed hover:bg-primary-container hover:text-on-primary transition-all duration-200 font-body-sm text-body-sm" href="#">
+              Ringkasan Keuangan Zona
+            </a>
+<a class="px-3 py-2 rounded-r-lg border-l-4 border-primary-fixed bg-primary-container text-on-primary font-bold font-body-sm text-body-sm transition-all duration-200" href="#">
+              Riwayat Transaksi
+            </a>
+</div>
+</div>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-primary-fixed hover:bg-primary-container hover:text-on-primary transition-all duration-200 font-label-lg text-label-lg" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="person">person</span>
+<span>Profil</span>
+</a>
+</nav>
+</div>
+<!-- Footer Action: Keluar -->
+<div class="pt-4">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-primary-fixed hover:bg-primary-container hover:text-on-primary transition-all duration-200 font-label-lg text-label-lg" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="logout">logout</span>
+<span>Keluar</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Wrapper -->
+<div class="lg:pl-64 min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-20 shadow-sm bg-[#165132]">
+<div class="flex justify-between items-center w-full px-4 max-w-7xl mx-auto md:px-8 py-4">
+<div class="flex items-center gap-3">
+<button aria-label="Buka menu" class="lg:hidden p-2 rounded-lg hover:bg-surface-container transition-colors text-white" onclick="toggleSidebar()">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<img class="w-9 h-9 rounded-full object-cover border border-outline-variant shrink-0" data-alt="A warm, professional portrait of an Indonesian Muslim male administrator wearing a neat batik shirt and kopiah, smiling gently in a bright modern office with soft natural lighting and subtle sage green accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCbmBFkgjXl5XK_KQdvjrNwMOzxI2wLrcxPwieiSvGPfLuue01Vvrh-hthCi7qpcpTtYQubjySf6sNhwOzhF7uVQuaa46uVD545Bv6sdtzZVduVrn7TE1lMtqKZ3GCGtdhbl_43-Gqij_wrhFnjo6fmZ2q7FBsTWx7lyIlxW6IM3H45j1fx6QyUcOzG3YOsyRVs8wnwvPhvmT0JwWcC4kub5j2ZuEiQ2J91AWuX2e4"><div class="flex flex-col leading-tight"><span class="font-body-sm text-body-sm text-primary-fixed">Assalamualaikum,</span><span class="font-headline-sm text-headline-sm font-bold tracking-tight text-white">Admin</span></div>
+</div>
+
+</div>
+</header>
+<!-- Page Canvas -->
+<main class="flex-1 p-4 max-w-7xl w-full mx-auto md:p-8">
+<!-- Unified White Main Container -->
+<div class="bg-surface-container-lowest rounded-2xl border border-outline-variant/50 p-5 sm:p-8 space-y-6">
+<!-- Page Header & Admin Scope Badge -->
+<div class="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
+<div class="space-y-1.5">
+<h1 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg font-bold text-on-surface">
+              Riwayat Transaksi
+            </h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl">
+              Lihat dan telusuri seluruh catatan transaksi keuangan yang telah tercatat sesuai dengan hak akses Anda.
+            </p>
+</div>
+<div class="inline-flex items-center gap-2 self-start px-3.5 py-2 rounded-xl bg-surface-container-low border border-outline-variant/60 text-on-primary-fixed-variant font-label-md text-label-md shrink-0">
+<span class="material-symbols-outlined text-[18px] text-primary">verified_user</span>
+<span>Cakupan: Seluruh Zona SIMAK (Zona A – F)</span>
+</div>
+</div>
+<!-- Four Financial Summary Cards -->
+<section aria-label="Ringkasan Keuangan" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+<!-- Card 1: Total Transaksi -->
+<div class="rounded-xl border border-outline-variant/50 p-4 flex flex-col justify-between gap-3 bg-emerald-500 text-white border-transparent">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md">Total Transaksi</span>
+<div class="w-9 h-9 rounded-lg flex items-center justify-center bg-white/20 text-white">
+<span class="material-symbols-outlined text-[20px]">receipt_long</span>
+</div>
+</div>
+<div>
+<div class="font-currency-stat-mobile md:font-currency-stat text-currency-stat-mobile md:text-currency-stat tabular-nums">
+                128 Transaksi
+              </div>
+<p class="font-body-sm text-body-sm mt-0.5">Tercatat pada periode aktif</p>
+</div>
+</div>
+<!-- Card 2: Total Pemasukan -->
+<div class="rounded-xl border border-outline-variant/50 p-4 flex flex-col justify-between gap-3 bg-amber-500 text-white border-transparent">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md">Total Pemasukan</span>
+<div class="w-9 h-9 rounded-lg flex items-center justify-center bg-white/20 text-white">
+<span class="material-symbols-outlined text-[20px]">trending_up</span>
+</div>
+</div>
+<div>
+<div class="font-currency-stat-mobile md:font-currency-stat text-currency-stat-mobile md:text-currency-stat tabular-nums">
+                Rp 385.000.000
+              </div>
+<p class="font-body-sm text-body-sm mt-0.5">Pemasukan kas organisasi</p>
+</div>
+</div>
+<!-- Card 3: Total Pengeluaran -->
+<div class="rounded-xl border border-outline-variant/50 p-4 flex flex-col justify-between gap-3 bg-rose-500 text-white border-transparent">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md">Total Pengeluaran</span>
+<div class="w-9 h-9 rounded-lg flex items-center justify-center bg-white/20 text-white">
+<span class="material-symbols-outlined text-[20px]">trending_down</span>
+</div>
+</div>
+<div>
+<div class="font-currency-stat-mobile md:font-currency-stat text-currency-stat-mobile md:text-currency-stat tabular-nums">
+                Rp 214.500.000
+              </div>
+<p class="font-body-sm text-body-sm mt-0.5">Pengeluaran operasional organisasi</p>
+</div>
+</div>
+<!-- Card 4: Total Pembayaran Jamaah -->
+<div class="rounded-xl border border-outline-variant/50 p-4 flex flex-col justify-between gap-3 bg-blue-600 text-white border-transparent">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md">Total Pembayaran Jamaah</span>
+<div class="w-9 h-9 rounded-lg flex items-center justify-center bg-white/20 text-white">
+<span class="material-symbols-outlined text-[20px]">payments</span>
+</div>
+</div>
+<div>
+<div class="font-currency-stat-mobile md:font-currency-stat text-currency-stat-mobile md:text-currency-stat tabular-nums">
+                Rp 842.500.000
+              </div>
+<p class="font-body-sm text-body-sm mt-0.5">Terpisah dari kas organisasi</p>
+</div>
+</div>
+</section>
+<!-- Search & Filter Section -->
+<section aria-label="Pencarian dan Filter" class="rounded-xl border p-4 space-y-4 bg-white border-slate-200">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+<!-- Search Input -->
+<div class="md:col-span-5 relative">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">search</span>
+<input class="w-full h-12 pl-10 pr-4 rounded-xl bg-surface-container-lowest border border-outline-variant text-body-md font-body-md text-on-surface placeholder:text-on-surface-variant/70 focus:border-primary focus:ring-1 focus:ring-primary" id="search-input" oninput="filterTable()" placeholder="Cari berdasarkan ID transaksi, nama jamaah, atau keterangan..." type="text">
+</div>
+<!-- Transaction Type Dropdown -->
+<div class="md:col-span-4">
+<select class="w-full h-12 px-3.5 rounded-xl bg-surface-container-lowest border border-outline-variant text-body-md font-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary" id="type-filter" onchange="filterTable()">
+<option value="">Semua Transaksi</option>
+<option value="Pembayaran Jamaah">Pembayaran Jamaah</option>
+<option value="Pemasukan Organisasi">Pemasukan Organisasi</option>
+<option value="Pengeluaran Organisasi">Pengeluaran Organisasi</option>
+</select>
+</div>
+<!-- Zone Dropdown -->
+<div class="md:col-span-3">
+<select class="w-full h-12 px-3.5 rounded-xl bg-surface-container-lowest border border-outline-variant text-body-md font-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary" id="zone-filter" onchange="filterTable()">
+<option value="">Semua Zona (A–F)</option>
+<option value="Zona A">Zona A</option>
+<option value="Zona B">Zona B</option>
+<option value="Zona C">Zona C</option>
+<option value="Zona D">Zona D</option>
+<option value="Zona E">Zona E</option>
+<option value="Zona F">Zona F</option>
+</select>
+</div>
+</div>
+<!-- Date Range & Reset -->
+<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 flex-1 max-w-xl">
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1" for="start-date">Tanggal Mulai</label>
+<input class="w-full h-12 px-3.5 rounded-xl bg-surface-container-lowest border border-outline-variant text-body-md font-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary" id="start-date" onchange="filterTable()" type="date">
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1" for="end-date">Tanggal Akhir</label>
+<input class="w-full h-12 px-3.5 rounded-xl bg-surface-container-lowest border border-outline-variant text-body-md font-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary" id="end-date" onchange="filterTable()" type="date">
+</div>
+</div>
+<button class="h-12 px-4 rounded-xl bg-surface-container-lowest border border-outline-variant text-on-surface hover:bg-surface-container transition-colors inline-flex items-center justify-center gap-2 font-label-lg text-label-lg shrink-0" onclick="resetFilters()" type="button">
+<span class="material-symbols-outlined text-[18px]">restart_alt</span>
+<span>Atur Ulang Filter</span>
+</button>
+</div>
+</section>
+<!-- Transaction History Table -->
+<section aria-label="Tabel Riwayat Transaksi" class="rounded-xl border border-outline-variant/60 overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-emerald-400 text-white">
+<th class="py-3.5 px-4 font-label-md text-label-md whitespace-nowrap">ID Transaksi</th>
+<th class="py-3.5 px-4 font-label-md text-label-md whitespace-nowrap">Tanggal</th>
+<th class="py-3.5 px-4 font-label-md text-label-md whitespace-nowrap">Jenis Transaksi</th>
+<th class="py-3.5 px-4 font-label-md text-label-md whitespace-nowrap">Nama Jamaah / Sumber / Penerima</th>
+<th class="py-3.5 px-4 font-label-md text-label-md whitespace-nowrap">Zona</th>
+<th class="py-3.5 px-4 font-label-md text-label-md whitespace-nowrap">Keterangan</th>
+<th class="py-3.5 px-4 font-label-md text-label-md whitespace-nowrap text-right">Jumlah</th>
+<th class="py-3.5 px-4 font-label-md text-label-md whitespace-nowrap">Status</th>
+<th class="py-3.5 px-4 font-label-md text-label-md whitespace-nowrap text-center">Aksi</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/40" id="transaction-tbody">
+          <tr class="hover:bg-surface-container/50 transition-colors bg-white">
+            <td class="py-3.5 px-4 font-label-md text-label-md text-on-surface whitespace-nowrap">TRX-2025-0128</td>
+            <td class="py-3.5 px-4 font-body-sm text-body-sm text-on-surface-variant whitespace-nowrap">14 Mei 2025</td>
+            <td class="py-3.5 px-4 font-body-sm text-body-sm text-on-surface whitespace-nowrap">Pembayaran Jamaah</td>
+            <td class="py-3.5 px-4 font-body-sm text-body-sm font-medium text-on-surface whitespace-nowrap">H. Ahmad Fauzi</td>
+            <td class="py-3.5 px-4 font-label-md text-label-md text-on-surface-variant whitespace-nowrap">Zona A</td>
+            <td class="py-3.5 px-4 font-body-sm text-body-sm text-on-surface-variant min-w-[200px]">Pelunasan Tahap 1 Bipih 1446H</td>
+            <td class="py-3.5 px-4 font-label-lg text-label-lg text-on-surface text-right whitespace-nowrap tabular-nums">Rp 25.000.000</td>
+            <td class="py-3.5 px-4 whitespace-nowrap"><span class="inline-flex items-center px-2.5 py-1 rounded-full font-label-sm text-label-sm bg-surface-container-low text-on-primary-fixed-variant">Berhasil</span></td>
+            <td class="py-3.5 px-4 text-center whitespace-nowrap">
+              <button onclick="openModal('TRX-2025-0128')" class="font-label-md text-label-md text-primary hover:text-primary-container underline underline-offset-2">
+                Lihat Detail
+              </button>
+            </td>
+          </tr>
+        
+          <tr class="hover:bg-surface-container/50 transition-colors bg-slate-50">
+            <td class="py-3.5 px-4 font-label-md text-label-md text-on-surface whitespace-nowrap">TRX-2025-0127</td>
+            <td class="py-3.5 px-4 font-body-sm text-body-sm text-on-surface-variant whitespace-nowrap">13 Mei 2025</td>
+            <td class="py-3.5 px-4 font-body-sm text-body-sm text-on-surface whitespace-nowrap">Pemasukan Organisasi</td>
+            <td class="py-3.5 px-4 font-body-sm text-body-sm font-medium text-on-surface whitespace-nowrap">Infaq Majelis Taklim Karawang</td>
+            <td class="py-3.5 px-4 font-label-md text-label-md text-on-surface-variant whitespace-nowrap">Zona B</td>
+            <td class="py-3.5 px-4 font-body-sm text-body-sm text-on-surface-variant min-w-[200px]">Dana Operasional Manasik Zona B</td>
+            <td class="py-3.5 px-4 font-label-lg text-label-lg text-on-surface text-right whitespace-nowrap tabular-nums">Rp 12.500.000</td>
+            <td class="py-3.5 px-4 whitespace-nowrap"><span class="inline-flex items-center px-2.5 py-1 rounded-full font-label-sm text-label-sm bg-surface-container-low text-on-primary-fixed-variant">Berhasil</span></td>
+            <td class="py-3.5 px-4 text-center whitespace-nowrap">
+              <button onclick="openModal('TRX-2025-0127')" class="font-label-md text-label-md text-primary hover:text-primary-container underline underline-offset-2">
+                Lihat Detail
+              </button>
+            </td>
+          </tr>
+        
+          <tr class="hover:bg-surface-container/50 transition-colors bg-white">
+            <td class="py-3.5 px-4 font-label-md text-label-md text-on-surface whitespace-nowrap">TRX-2025-0126</td>
+            <td class="py-3.5 px-4 font-body-sm text-body-sm text-on-surface-variant whitespace-nowrap">12 Mei 2025</td>
+            <td class="py-3.5 px-4 font-body-sm text-body-sm text-on-surface whitespace-nowrap">Pengeluaran Organisasi</td>
+            <td class="py-3.5 px-4 font-body-sm text-body-sm font-medium text-on-surface whitespace-nowrap">Percetakan Al-Amanah</td>
+            <td class="py-3.5 px-4 font-label-md text-label-md text-on-surface-variant whitespace-nowrap">Zona C</td>
+            <td class="py-3.5 px-4 font-body-sm text-body-sm text-on-surface-variant min-w-[200px]">Cetak Buku Panduan Manasik Haji</td>
+            <td class="py-3.5 px-4 font-label-lg text-label-lg text-on-surface text-right whitespace-nowrap tabular-nums">Rp 8.750.000</td>
+            <td class="py-3.5 px-4 whitespace-nowrap"><span class="inline-flex items-center px-2.5 py-1 rounded-full font-label-sm text-label-sm bg-surface-container-low text-on-primary-fixed-variant">Berhasil</span></td>
+            <td class="py-3.5 px-4 text-center whitespace-nowrap">
+              <button onclick="openModal('TRX-2025-0126')" class="font-label-md text-label-md text-primary hover:text-primary-container underline underline-offset-2">
+                Lihat Detail
+              </button>
+            </td>
+          </tr>
+        
+          <tr class="hover:bg-surface-container/50 transition-colors bg-slate-50">
+            <td class="py-3.5 px-4 font-label-md text-label-md text-on-surface whitespace-nowrap">TRX-2025-0125</td>
+            <td class="py-3.5 px-4 font-body-sm text-body-sm text-on-surface-variant whitespace-nowrap">11 Mei 2025</td>
+            <td class="py-3.5 px-4 font-body-sm text-body-sm text-on-surface whitespace-nowrap">Pembayaran Jamaah</td>
+            <td class="py-3.5 px-4 font-body-sm text-body-sm font-medium text-on-surface whitespace-nowrap">Hj. Siti Aminah</td>
+            <td class="py-3.5 px-4 font-label-md text-label-md text-on-surface-variant whitespace-nowrap">Zona D</td>
+            <td class="py-3.5 px-4 font-body-sm text-body-sm text-on-surface-variant min-w-[200px]">Cicilan Setoran Awal Porsi Haji</td>
+            <td class="py-3.5 px-4 font-label-lg text-label-lg text-on-surface text-right whitespace-nowrap tabular-nums">Rp 15.000.000</td>
+            <td class="py-3.5 px-4 whitespace-nowrap"><span class="inline-flex items-center px-2.5 py-1 rounded-full font-label-sm text-label-sm bg-secondary-fixed text-on-secondary-fixed-variant">Menunggu</span></td>
+            <td class="py-3.5 px-4 text-center whitespace-nowrap">
+              <button onclick="openModal('TRX-2025-0125')" class="font-label-md text-label-md text-primary hover:text-primary-container underline underline-offset-2">
+                Lihat Detail
+              </button>
+            </td>
+          </tr>
+        
+          <tr class="hover:bg-surface-container/50 transition-colors bg-white">
+            <td class="py-3.5 px-4 font-label-md text-label-md text-on-surface whitespace-nowrap">TRX-2025-0124</td>
+            <td class="py-3.5 px-4 font-body-sm text-body-sm text-on-surface-variant whitespace-nowrap">10 Mei 2025</td>
+            <td class="py-3.5 px-4 font-body-sm text-body-sm text-on-surface whitespace-nowrap">Pengeluaran Organisasi</td>
+            <td class="py-3.5 px-4 font-body-sm text-body-sm font-medium text-on-surface whitespace-nowrap">Katering Berkah Karawang</td>
+            <td class="py-3.5 px-4 font-label-md text-label-md text-on-surface-variant whitespace-nowrap">Zona A</td>
+            <td class="py-3.5 px-4 font-body-sm text-body-sm text-on-surface-variant min-w-[200px]">Konsumsi Pertemuan Pembimbing Zona A</td>
+            <td class="py-3.5 px-4 font-label-lg text-label-lg text-on-surface text-right whitespace-nowrap tabular-nums">Rp 4.200.000</td>
+            <td class="py-3.5 px-4 whitespace-nowrap"><span class="inline-flex items-center px-2.5 py-1 rounded-full font-label-sm text-label-sm bg-surface-container-low text-on-primary-fixed-variant">Berhasil</span></td>
+            <td class="py-3.5 px-4 text-center whitespace-nowrap">
+              <button onclick="openModal('TRX-2025-0124')" class="font-label-md text-label-md text-primary hover:text-primary-container underline underline-offset-2">
+                Lihat Detail
+              </button>
+            </td>
+          </tr>
+        
+          <tr class="hover:bg-surface-container/50 transition-colors bg-slate-50">
+            <td class="py-3.5 px-4 font-label-md text-label-md text-on-surface whitespace-nowrap">TRX-2025-0123</td>
+            <td class="py-3.5 px-4 font-body-sm text-body-sm text-on-surface-variant whitespace-nowrap">09 Mei 2025</td>
+            <td class="py-3.5 px-4 font-body-sm text-body-sm text-on-surface whitespace-nowrap">Pembayaran Jamaah</td>
+            <td class="py-3.5 px-4 font-body-sm text-body-sm font-medium text-on-surface whitespace-nowrap">Bpk. Ridwan Kamiluddin</td>
+            <td class="py-3.5 px-4 font-label-md text-label-md text-on-surface-variant whitespace-nowrap">Zona E</td>
+            <td class="py-3.5 px-4 font-body-sm text-body-sm text-on-surface-variant min-w-[200px]">Pelunasan Biaya Perlengkapan Jamaah</td>
+            <td class="py-3.5 px-4 font-label-lg text-label-lg text-on-surface text-right whitespace-nowrap tabular-nums">Rp 6.500.000</td>
+            <td class="py-3.5 px-4 whitespace-nowrap"><span class="inline-flex items-center px-2.5 py-1 rounded-full font-label-sm text-label-sm bg-tertiary-fixed text-on-tertiary-fixed-variant">Dikoreksi</span></td>
+            <td class="py-3.5 px-4 text-center whitespace-nowrap">
+              <button onclick="openModal('TRX-2025-0123')" class="font-label-md text-label-md text-primary hover:text-primary-container underline underline-offset-2">
+                Lihat Detail
+              </button>
+            </td>
+          </tr>
+        
+          <tr class="hover:bg-surface-container/50 transition-colors bg-white">
+            <td class="py-3.5 px-4 font-label-md text-label-md text-on-surface whitespace-nowrap">TRX-2025-0122</td>
+            <td class="py-3.5 px-4 font-body-sm text-body-sm text-on-surface-variant whitespace-nowrap">08 Mei 2025</td>
+            <td class="py-3.5 px-4 font-body-sm text-body-sm text-on-surface whitespace-nowrap">Pemasukan Organisasi</td>
+            <td class="py-3.5 px-4 font-body-sm text-body-sm font-medium text-on-surface whitespace-nowrap">Donasi Pengurus SIMAK</td>
+            <td class="py-3.5 px-4 font-label-md text-label-md text-on-surface-variant whitespace-nowrap">Zona F</td>
+            <td class="py-3.5 px-4 font-body-sm text-body-sm text-on-surface-variant min-w-[200px]">Bantuan Logistik Posko Kesehatan</td>
+            <td class="py-3.5 px-4 font-label-lg text-label-lg text-on-surface text-right whitespace-nowrap tabular-nums">Rp 18.000.000</td>
+            <td class="py-3.5 px-4 whitespace-nowrap"><span class="inline-flex items-center px-2.5 py-1 rounded-full font-label-sm text-label-sm bg-surface-container-low text-on-primary-fixed-variant">Berhasil</span></td>
+            <td class="py-3.5 px-4 text-center whitespace-nowrap">
+              <button onclick="openModal('TRX-2025-0122')" class="font-label-md text-label-md text-primary hover:text-primary-container underline underline-offset-2">
+                Lihat Detail
+              </button>
+            </td>
+          </tr>
+        
+          <tr class="hover:bg-surface-container/50 transition-colors bg-slate-50">
+            <td class="py-3.5 px-4 font-label-md text-label-md text-on-surface whitespace-nowrap">TRX-2025-0121</td>
+            <td class="py-3.5 px-4 font-body-sm text-body-sm text-on-surface-variant whitespace-nowrap">07 Mei 2025</td>
+            <td class="py-3.5 px-4 font-body-sm text-body-sm text-on-surface whitespace-nowrap">Pembayaran Jamaah</td>
+            <td class="py-3.5 px-4 font-body-sm text-body-sm font-medium text-on-surface whitespace-nowrap">Ibu Nurhayati</td>
+            <td class="py-3.5 px-4 font-label-md text-label-md text-on-surface-variant whitespace-nowrap">Zona B</td>
+            <td class="py-3.5 px-4 font-body-sm text-body-sm text-on-surface-variant min-w-[200px]">Pembayaran Manasik &amp; Seragam</td>
+            <td class="py-3.5 px-4 font-label-lg text-label-lg text-on-surface text-right whitespace-nowrap tabular-nums">Rp 3.500.000</td>
+            <td class="py-3.5 px-4 whitespace-nowrap"><span class="inline-flex items-center px-2.5 py-1 rounded-full font-label-sm text-label-sm bg-error-container text-on-error-container">Dibatalkan</span></td>
+            <td class="py-3.5 px-4 text-center whitespace-nowrap">
+              <button onclick="openModal('TRX-2025-0121')" class="font-label-md text-label-md text-primary hover:text-primary-container underline underline-offset-2">
+                Lihat Detail
+              </button>
+            </td>
+          </tr>
+        
+          <tr class="hover:bg-surface-container/50 transition-colors bg-white">
+            <td class="py-3.5 px-4 font-label-md text-label-md text-on-surface whitespace-nowrap">TRX-2025-0120</td>
+            <td class="py-3.5 px-4 font-body-sm text-body-sm text-on-surface-variant whitespace-nowrap">06 Mei 2025</td>
+            <td class="py-3.5 px-4 font-body-sm text-body-sm text-on-surface whitespace-nowrap">Pengeluaran Organisasi</td>
+            <td class="py-3.5 px-4 font-body-sm text-body-sm font-medium text-on-surface whitespace-nowrap">PO Bus Pariwisata Karawang</td>
+            <td class="py-3.5 px-4 font-label-md text-label-md text-on-surface-variant whitespace-nowrap">Zona D</td>
+            <td class="py-3.5 px-4 font-body-sm text-body-sm text-on-surface-variant min-w-[200px]">Sewa Bus Ziarah &amp; Praktik Manasik</td>
+            <td class="py-3.5 px-4 font-label-lg text-label-lg text-on-surface text-right whitespace-nowrap tabular-nums">Rp 14.000.000</td>
+            <td class="py-3.5 px-4 whitespace-nowrap"><span class="inline-flex items-center px-2.5 py-1 rounded-full font-label-sm text-label-sm bg-surface-container-low text-on-primary-fixed-variant">Berhasil</span></td>
+            <td class="py-3.5 px-4 text-center whitespace-nowrap">
+              <button onclick="openModal('TRX-2025-0120')" class="font-label-md text-label-md text-primary hover:text-primary-container underline underline-offset-2">
+                Lihat Detail
+              </button>
+            </td>
+          </tr>
+        
+          <tr class="hover:bg-surface-container/50 transition-colors bg-slate-50">
+            <td class="py-3.5 px-4 font-label-md text-label-md text-on-surface whitespace-nowrap">TRX-2025-0119</td>
+            <td class="py-3.5 px-4 font-body-sm text-body-sm text-on-surface-variant whitespace-nowrap">05 Mei 2025</td>
+            <td class="py-3.5 px-4 font-body-sm text-body-sm text-on-surface whitespace-nowrap">Pembayaran Jamaah</td>
+            <td class="py-3.5 px-4 font-body-sm text-body-sm font-medium text-on-surface whitespace-nowrap">H. Dedi Mulyana</td>
+            <td class="py-3.5 px-4 font-label-md text-label-md text-on-surface-variant whitespace-nowrap">Zona C</td>
+            <td class="py-3.5 px-4 font-body-sm text-body-sm text-on-surface-variant min-w-[200px]">Setoran Awal BPIH Mandiri</td>
+            <td class="py-3.5 px-4 font-label-lg text-label-lg text-on-surface text-right whitespace-nowrap tabular-nums">Rp 25.000.000</td>
+            <td class="py-3.5 px-4 whitespace-nowrap"><span class="inline-flex items-center px-2.5 py-1 rounded-full font-label-sm text-label-sm bg-surface-container-low text-on-primary-fixed-variant">Berhasil</span></td>
+            <td class="py-3.5 px-4 text-center whitespace-nowrap">
+              <button onclick="openModal('TRX-2025-0119')" class="font-label-md text-label-md text-primary hover:text-primary-container underline underline-offset-2">
+                Lihat Detail
+              </button>
+            </td>
+          </tr>
+        </tbody>
+</table>
+</div>
+</section>
+<!-- Pagination Bar -->
+<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pt-2">
+<div class="flex items-center gap-3 flex-wrap">
+<span class="font-body-sm text-body-sm text-on-surface-variant">
+              Menampilkan 1–10 dari 128 transaksi
+            </span>
+<div class="flex items-center gap-2">
+<label class="font-body-sm text-body-sm text-on-surface-variant" for="rows-per-page">Baris:</label>
+<select class="h-9 px-2.5 rounded-lg bg-surface-container-lowest border border-outline-variant font-body-sm text-body-sm text-on-surface" id="rows-per-page">
+<option selected="" value="10">10</option>
+<option value="25">25</option>
+<option value="50">50</option>
+</select>
+</div>
+</div>
+<nav aria-label="Navigasi Halaman" class="flex items-center gap-1.5">
+<button class="h-10 px-3 rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container font-label-md text-label-md transition-colors">
+              Sebelumnya
+            </button>
+<button class="h-10 w-10 rounded-lg bg-primary text-on-primary font-label-md text-label-md">1</button>
+<button class="h-10 w-10 rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container font-label-md text-label-md transition-colors">2</button>
+<button class="h-10 w-10 rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container font-label-md text-label-md transition-colors">3</button>
+<span class="px-1.5 text-on-surface-variant">...</span>
+<button class="h-10 w-10 rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container font-label-md text-label-md transition-colors">13</button>
+<button class="h-10 px-3 rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container font-label-md text-label-md transition-colors">
+              Berikutnya
+            </button>
+</nav>
+</div>
+</div>
+</main>
+</div>
+<!-- Transaction Detail Modal -->
+<div class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-on-surface/40" id="detail-modal">
+<div class="bg-surface-container-lowest rounded-2xl border border-outline-variant w-full max-w-lg p-6 space-y-5 shadow-xl">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-sm text-headline-sm font-bold text-on-surface">Detail Transaksi</h3>
+<button aria-label="Tutup" class="p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container" onclick="closeModal()">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="space-y-3 font-body-md text-body-md" id="modal-content"></div>
+<div class="flex justify-end pt-2">
+<button class="h-11 px-5 rounded-xl bg-primary text-on-primary font-label-lg text-label-lg hover:bg-primary-container transition-colors" onclick="closeModal()">
+          Tutup
+        </button>
+</div>
+</div>
+</div>
+<script>
+    const transactions = [
+      { id: "TRX-2025-0128", date: "2025-05-14", dateDisplay: "14 Mei 2025", type: "Pembayaran Jamaah", party: "H. Ahmad Fauzi", zone: "Zona A", desc: "Pelunasan Tahap 1 Bipih 1446H", amount: "Rp 25.000.000", status: "Berhasil" },
+      { id: "TRX-2025-0127", date: "2025-05-13", dateDisplay: "13 Mei 2025", type: "Pemasukan Organisasi", party: "Infaq Majelis Taklim Karawang", zone: "Zona B", desc: "Dana Operasional Manasik Zona B", amount: "Rp 12.500.000", status: "Berhasil" },
+      { id: "TRX-2025-0126", date: "2025-05-12", dateDisplay: "12 Mei 2025", type: "Pengeluaran Organisasi", party: "Percetakan Al-Amanah", zone: "Zona C", desc: "Cetak Buku Panduan Manasik Haji", amount: "Rp 8.750.000", status: "Berhasil" },
+      { id: "TRX-2025-0125", date: "2025-05-11", dateDisplay: "11 Mei 2025", type: "Pembayaran Jamaah", party: "Hj. Siti Aminah", zone: "Zona D", desc: "Cicilan Setoran Awal Porsi Haji", amount: "Rp 15.000.000", status: "Menunggu" },
+      { id: "TRX-2025-0124", date: "2025-05-10", dateDisplay: "10 Mei 2025", type: "Pengeluaran Organisasi", party: "Katering Berkah Karawang", zone: "Zona A", desc: "Konsumsi Pertemuan Pembimbing Zona A", amount: "Rp 4.200.000", status: "Berhasil" },
+      { id: "TRX-2025-0123", date: "2025-05-09", dateDisplay: "09 Mei 2025", type: "Pembayaran Jamaah", party: "Bpk. Ridwan Kamiluddin", zone: "Zona E", desc: "Pelunasan Biaya Perlengkapan Jamaah", amount: "Rp 6.500.000", status: "Dikoreksi" },
+      { id: "TRX-2025-0122", date: "2025-05-08", dateDisplay: "08 Mei 2025", type: "Pemasukan Organisasi", party: "Donasi Pengurus SIMAK", zone: "Zona F", desc: "Bantuan Logistik Posko Kesehatan", amount: "Rp 18.000.000", status: "Berhasil" },
+      { id: "TRX-2025-0121", date: "2025-05-07", dateDisplay: "07 Mei 2025", type: "Pembayaran Jamaah", party: "Ibu Nurhayati", zone: "Zona B", desc: "Pembayaran Manasik & Seragam", amount: "Rp 3.500.000", status: "Dibatalkan" },
+      { id: "TRX-2025-0120", date: "2025-05-06", dateDisplay: "06 Mei 2025", type: "Pengeluaran Organisasi", party: "PO Bus Pariwisata Karawang", zone: "Zona D", desc: "Sewa Bus Ziarah & Praktik Manasik", amount: "Rp 14.000.000", status: "Berhasil" },
+      { id: "TRX-2025-0119", date: "2025-05-05", dateDisplay: "05 Mei 2025", type: "Pembayaran Jamaah", party: "H. Dedi Mulyana", zone: "Zona C", desc: "Setoran Awal BPIH Mandiri", amount: "Rp 25.000.000", status: "Berhasil" }
+    ];
+
+    function getStatusBadge(status) {
+      switch (status) {
+        case "Berhasil":
+          return `<span class="inline-flex items-center px-2.5 py-1 rounded-full font-label-sm text-label-sm bg-surface-container-low text-on-primary-fixed-variant">Berhasil</span>`;
+        case "Menunggu":
+          return `<span class="inline-flex items-center px-2.5 py-1 rounded-full font-label-sm text-label-sm bg-secondary-fixed text-on-secondary-fixed-variant">Menunggu</span>`;
+        case "Dibatalkan":
+          return `<span class="inline-flex items-center px-2.5 py-1 rounded-full font-label-sm text-label-sm bg-error-container text-on-error-container">Dibatalkan</span>`;
+        case "Dikoreksi":
+          return `<span class="inline-flex items-center px-2.5 py-1 rounded-full font-label-sm text-label-sm bg-tertiary-fixed text-on-tertiary-fixed-variant">Dikoreksi</span>`;
+        default:
+          return status;
+      }
+    }
+
+    function renderTable(data) {
+      const tbody = document.getElementById("transaction-tbody");
+      if (data.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="9" class="py-10 text-center text-on-surface-variant font-body-md text-body-md">
+              Tidak ada transaksi yang sesuai dengan filter pencarian.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = data.map((trx, idx) => {
+        const rowBg = idx % 2 === 0 ? "bg-surface-container-lowest" : "bg-surface-container-low/40";
+        return `
+          <tr class="${rowBg} hover:bg-surface-container/50 transition-colors">
+            <td class="py-3.5 px-4 font-label-md text-label-md text-on-surface whitespace-nowrap">${trx.id}</td>
+            <td class="py-3.5 px-4 font-body-sm text-body-sm text-on-surface-variant whitespace-nowrap">${trx.dateDisplay}</td>
+            <td class="py-3.5 px-4 font-body-sm text-body-sm text-on-surface whitespace-nowrap">${trx.type}</td>
+            <td class="py-3.5 px-4 font-body-sm text-body-sm font-medium text-on-surface whitespace-nowrap">${trx.party}</td>
+            <td class="py-3.5 px-4 font-label-md text-label-md text-on-surface-variant whitespace-nowrap">${trx.zone}</td>
+            <td class="py-3.5 px-4 font-body-sm text-body-sm text-on-surface-variant min-w-[200px]">${trx.desc}</td>
+            <td class="py-3.5 px-4 font-label-lg text-label-lg text-on-surface text-right whitespace-nowrap tabular-nums">${trx.amount}</td>
+            <td class="py-3.5 px-4 whitespace-nowrap">${getStatusBadge(trx.status)}</td>
+            <td class="py-3.5 px-4 text-center whitespace-nowrap">
+              <button onclick="openModal('${trx.id}')" class="font-label-md text-label-md text-primary hover:text-primary-container underline underline-offset-2">
+                Lihat Detail
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function filterTable() {
+      const search = document.getElementById("search-input").value.toLowerCase();
+      const type = document.getElementById("type-filter").value;
+      const zone = document.getElementById("zone-filter").value;
+      const startDate = document.getElementById("start-date").value;
+      const endDate = document.getElementById("end-date").value;
+
+      const filtered = transactions.filter(trx => {
+        const matchSearch = !search ||
+          trx.id.toLowerCase().includes(search) ||
+          trx.party.toLowerCase().includes(search) ||
+          trx.desc.toLowerCase().includes(search);
+        const matchType = !type || trx.type === type;
+        const matchZone = !zone || trx.zone === zone;
+        const matchStart = !startDate || trx.date >= startDate;
+        const matchEnd = !endDate || trx.date <= endDate;
+        return matchSearch && matchType && matchZone && matchStart && matchEnd;
+      });
+
+      renderTable(filtered);
+    }
+
+    function resetFilters() {
+      document.getElementById("search-input").value = "";
+      document.getElementById("type-filter").value = "";
+      document.getElementById("zone-filter").value = "";
+      document.getElementById("start-date").value = "";
+      document.getElementById("end-date").value = "";
+      renderTable(transactions);
+    }
+
+    function openModal(id) {
+      const trx = transactions.find(t => t.id === id);
+      if (!trx) return;
+      document.getElementById("modal-content").innerHTML = `
+        <div class="grid grid-cols-3 gap-2 py-2 border-b border-outline-variant/40">
+          <span class="text-on-surface-variant">ID Transaksi</span>
+          <span class="col-span-2 font-semibold text-on-surface">${trx.id}</span>
+        </div>
+        <div class="grid grid-cols-3 gap-2 py-2 border-b border-outline-variant/40">
+          <span class="text-on-surface-variant">Tanggal</span>
+          <span class="col-span-2 text-on-surface">${trx.dateDisplay}</span>
+        </div>
+        <div class="grid grid-cols-3 gap-2 py-2 border-b border-outline-variant/40">
+          <span class="text-on-surface-variant">Jenis</span>
+          <span class="col-span-2 text-on-surface">${trx.type}</span>
+        </div>
+        <div class="grid grid-cols-3 gap-2 py-2 border-b border-outline-variant/40">
+          <span class="text-on-surface-variant">Pihak Terkait</span>
+          <span class="col-span-2 font-medium text-on-surface">${trx.party}</span>
+        </div>
+        <div class="grid grid-cols-3 gap-2 py-2 border-b border-outline-variant/40">
+          <span class="text-on-surface-variant">Zona</span>
+          <span class="col-span-2 text-on-surface">${trx.zone}</span>
+        </div>
+        <div class="grid grid-cols-3 gap-2 py-2 border-b border-outline-variant/40">
+          <span class="text-on-surface-variant">Keterangan</span>
+          <span class="col-span-2 text-on-surface">${trx.desc}</span>
+        </div>
+        <div class="grid grid-cols-3 gap-2 py-2 border-b border-outline-variant/40">
+          <span class="text-on-surface-variant">Jumlah</span>
+          <span class="col-span-2 font-bold text-primary tabular-nums">${trx.amount}</span>
+        </div>
+        <div class="grid grid-cols-3 gap-2 py-2">
+          <span class="text-on-surface-variant">Status</span>
+          <span class="col-span-2">${getStatusBadge(trx.status)}</span>
+        </div>
+      `;
+      const modal = document.getElementById("detail-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeModal() {
+      const modal = document.getElementById("detail-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function toggleSidebar() {
+      const sidebar = document.getElementById("sidebar");
+      const backdrop = document.getElementById("mobile-backdrop");
+      sidebar.classList.toggle("-translate-x-full");
+      backdrop.classList.toggle("hidden");
+    }
+
+    renderTable(transactions);
+  </script>
+
+
+</body></html>
