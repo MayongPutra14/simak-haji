@@ -634,3 +634,709 @@ export const pickNextDueDateLabel = (date) => {
 
   return formatShortDate(normalized);
 };
+
+/* ---------------------------------------------------------------------------
+ * ADMIN & LEADER FINANCE
+ * Contract: docs/finance-simak/admin-leader/documents/api-contract.md (enums §5,
+ * shared objects §6, actions §7). Appended for the shared Admin/Leader surface —
+ * every existing export above stays untouched.
+ * ------------------------------------------------------------------------- */
+
+// CONTRACT §5 — ADMIN/LEADER BADGE META. TONES REUSE THE EXISTING TONE_CLASS TOKENS.
+const ADMIN_TRANSACTION_STATUS_META = {
+  posted: {
+    label: 'Berhasil',
+    toneClass: TONE_CLASS.emerald,
+    iconKey: 'check',
+  },
+  pending: { label: 'Menunggu', toneClass: TONE_CLASS.amber, iconKey: 'clock' },
+  corrected: {
+    label: 'Dikoreksi',
+    toneClass: TONE_CLASS.slate,
+    iconKey: 'edit',
+  },
+  cancelled: {
+    label: 'Dibatalkan',
+    toneClass: TONE_CLASS.rose,
+    iconKey: 'close',
+  },
+};
+
+const ADMIN_TRANSACTION_STATUS_FALLBACK = {
+  label: 'Menunggu',
+  toneClass: TONE_CLASS.slate,
+  iconKey: 'clock',
+};
+
+const ORGANIZATION_TYPE_META = {
+  income: { label: 'Pemasukan', toneClass: TONE_CLASS.emerald, iconKey: 'in' },
+  expense: { label: 'Pengeluaran', toneClass: TONE_CLASS.rose, iconKey: 'out' },
+};
+
+const ORGANIZATION_TYPE_FALLBACK = {
+  label: 'Pemasukan',
+  toneClass: TONE_CLASS.slate,
+  iconKey: 'in',
+};
+
+const LEDGER_TYPE_META = {
+  jamaah_payment: {
+    label: 'Pembayaran Jamaah',
+    toneClass: TONE_CLASS.emerald,
+    iconKey: 'user',
+  },
+  organization_income: {
+    label: 'Pemasukan Organisasi',
+    toneClass: TONE_CLASS.emerald,
+    iconKey: 'in',
+  },
+  organization_expense: {
+    label: 'Pengeluaran Organisasi',
+    toneClass: TONE_CLASS.rose,
+    iconKey: 'out',
+  },
+};
+
+const LEDGER_TYPE_FALLBACK = {
+  label: 'Transaksi Lain',
+  toneClass: TONE_CLASS.slate,
+  iconKey: 'clock',
+};
+
+const LEDGER_DIRECTION_META = {
+  in: { label: 'Masuk', toneClass: TONE_CLASS.emerald, iconKey: 'in' },
+  out: { label: 'Keluar', toneClass: TONE_CLASS.rose, iconKey: 'out' },
+};
+
+const LEDGER_DIRECTION_FALLBACK = {
+  label: 'Masuk',
+  toneClass: TONE_CLASS.slate,
+  iconKey: 'in',
+};
+
+// ENUM LOOKUP THAT TOLERATES camelCase / snake_case / kebab-case PAYLOADS
+const buildEnumAliases = (values) =>
+  Object.fromEntries(
+    values.flatMap((value) => [
+      [value, value],
+      [value.replace(/_/g, ''), value],
+    ]),
+  );
+
+const FINANCE_AGGREGATE_STATUS_ALIASES = buildEnumAliases([
+  'paid',
+  'partial',
+  'unpaid',
+]);
+
+const FINANCE_TX_STATUS_ALIASES = buildEnumAliases([
+  'posted',
+  'pending',
+  'corrected',
+  'cancelled',
+]);
+
+const FINANCE_ORG_TYPE_ALIASES = buildEnumAliases(['income', 'expense']);
+
+const FINANCE_LEDGER_TYPE_ALIASES = buildEnumAliases([
+  'jamaah_payment',
+  'organization_income',
+  'organization_expense',
+]);
+
+const FINANCE_DIRECTION_ALIASES = buildEnumAliases(['in', 'out']);
+
+// DEFENSIVE RECORD / BOOLEAN CASTING (BACKEND SENDS REAL BOOLEANS, OLD ROWS SEND 0/1)
+const asRecord = (value) =>
+  value && typeof value === 'object' && !Array.isArray(value) ? value : {};
+
+const toBoolean = (value) => {
+  if (typeof value === 'boolean') return value;
+  if (typeof value === 'number') return value === 1;
+
+  return ['1', 'true', 'yes'].includes(
+    String(value ?? '')
+      .trim()
+      .toLowerCase(),
+  );
+};
+
+/**
+ * Keep a month key (YYYY-MM) arithmetic-safe when zero-filling the chart window.
+ * Example: shiftMonthKey('2026-01', -1) → '2025-12'
+ */
+const shiftMonthKey = (monthKey, offset) => {
+  const [year, month] = monthKey.split('-').map(Number);
+  const absolute = year * 12 + (month - 1) + offset;
+  const nextYear = Math.floor(absolute / 12);
+  const nextMonth = (((absolute % 12) + 12) % 12) + 1;
+
+  return `${nextYear}-${String(nextMonth).padStart(2, '0')}`;
+};
+
+/**
+ * Admin/Leader transaction status label + badge tone + icon key (§5, §5.1).
+ * Example: getAdminTransactionStatusMeta('cancelled') → { label: 'Dibatalkan', toneClass: '…', iconKey: 'close' }
+ */
+export const getAdminTransactionStatusMeta = (status) => {
+  const key = normalizeEnumValue(status, FINANCE_TX_STATUS_ALIASES);
+
+  return (
+    ADMIN_TRANSACTION_STATUS_META[key] ?? ADMIN_TRANSACTION_STATUS_FALLBACK
+  );
+};
+
+/**
+ * Organization transaction type label + badge tone + icon key (§5).
+ * Example: getOrganizationTypeMeta('expense') → { label: 'Pengeluaran', toneClass: '…', iconKey: 'out' }
+ */
+export const getOrganizationTypeMeta = (type) => {
+  const key = normalizeEnumValue(type, FINANCE_ORG_TYPE_ALIASES);
+
+  return ORGANIZATION_TYPE_META[key] ?? ORGANIZATION_TYPE_FALLBACK;
+};
+
+/**
+ * Unified ledger type label + badge tone + icon key (§5).
+ * Example: getLedgerTypeMeta('organization_income') → { label: 'Pemasukan Organisasi', toneClass: '…', iconKey: 'in' }
+ */
+export const getLedgerTypeMeta = (type) => {
+  const key = normalizeEnumValue(type, FINANCE_LEDGER_TYPE_ALIASES);
+
+  return LEDGER_TYPE_META[key] ?? LEDGER_TYPE_FALLBACK;
+};
+
+/**
+ * Ledger direction label + badge tone + icon key (§5).
+ * Example: getLedgerDirectionMeta('out') → { label: 'Keluar', toneClass: '…', iconKey: 'out' }
+ */
+export const getLedgerDirectionMeta = (direction) => {
+  const key = normalizeEnumValue(direction, FINANCE_DIRECTION_ALIASES);
+
+  return LEDGER_DIRECTION_META[key] ?? LEDGER_DIRECTION_FALLBACK;
+};
+
+/**
+ * Signed IDR string derived from the ledger direction — the only place a sign is produced.
+ * Example: formatSignedIDR('in', 24500000) → '+Rp 24.500.000'; formatSignedIDR('out', 8750000) → '-Rp 8.750.000'
+ */
+export const formatSignedIDR = (direction, amount) => {
+  const number = toNullableNumber(amount);
+  if (number === null) return '-';
+
+  const sign =
+    normalizeEnumValue(direction, FINANCE_DIRECTION_ALIASES) === 'out'
+      ? '-'
+      : '+';
+
+  return `${sign}${formatIDR(Math.abs(number))}`;
+};
+
+/**
+ * Normalize the shared `capabilities` object (§6.1); missing flags default to false.
+ * Example: normalizeCapabilities({ can_manage: 1, write_actions_enabled: '0' })
+ *   → { role: '', canManage: true, canViewAllZones: false, canViewAuditLog: false, writeActionsEnabled: false }
+ */
+export const normalizeCapabilities = (payload) => {
+  const source = asRecord(payload);
+
+  return {
+    role: toText(source.role).toLowerCase(),
+    canManage: toBoolean(pickFirstValue(source.canManage, source.can_manage)),
+    canViewAllZones: toBoolean(
+      pickFirstValue(source.canViewAllZones, source.can_view_all_zones),
+    ),
+    canViewAuditLog: toBoolean(
+      pickFirstValue(source.canViewAuditLog, source.can_view_audit_log),
+    ),
+    writeActionsEnabled: toBoolean(
+      pickFirstValue(source.writeActionsEnabled, source.write_actions_enabled),
+    ),
+  };
+};
+
+/**
+ * Normalize the effective `scope` object (§6.2); unknown filters fall back to 'all'.
+ * Example: normalizeScope({ zone: 'A', batch_locked: '1' })
+ *   → { zone: 'A', batch: 'all', zoneLocked: false, batchLocked: true }
+ */
+export const normalizeScope = (payload) => {
+  const source = asRecord(payload);
+
+  return {
+    zone: toText(source.zone, 'all'),
+    batch: toText(pickFirstValue(source.batch, source.kloter), 'all'),
+    zoneLocked: toBoolean(
+      pickFirstValue(source.zoneLocked, source.zone_locked),
+    ),
+    batchLocked: toBoolean(
+      pickFirstValue(source.batchLocked, source.batch_locked),
+    ),
+  };
+};
+
+// PILGRIM MONEY TOTALS SHARED BY THE OVERVIEW AND JAMAAH SUMMARY (§7.1, §7.2)
+const normalizePilgrimTotals = (payload) => {
+  const source = asRecord(payload);
+  const totalObligation = toMoney(
+    pickFirstValue(source.totalObligation, source.total_obligation),
+  );
+  const totalPaid = toMoney(
+    pickFirstValue(source.totalPaid, source.total_paid),
+  );
+  const rawOutstanding = pickFirstValue(
+    source.totalOutstanding,
+    source.total_outstanding,
+  );
+
+  return {
+    totalObligation,
+    totalPaid,
+    totalOutstanding:
+      rawOutstanding === undefined || rawOutstanding === null
+        ? Math.max(totalObligation - totalPaid, 0)
+        : toMoney(rawOutstanding),
+    paidPercentage: toNumber(
+      pickFirstValue(source.paidPercentage, source.paid_percentage),
+    ),
+    totalJamaah: toNumber(
+      pickFirstValue(source.totalJamaah, source.total_jamaah),
+    ),
+    paidJamaah: toNumber(pickFirstValue(source.paidJamaah, source.paid_jamaah)),
+    partialJamaah: toNumber(
+      pickFirstValue(source.partialJamaah, source.partial_jamaah),
+    ),
+    unpaidJamaah: toNumber(
+      pickFirstValue(source.unpaidJamaah, source.unpaid_jamaah),
+    ),
+  };
+};
+
+/**
+ * Normalize `pilgrimSummary` from the overview / jamaah summary (§7.1).
+ * Example: normalizePilgrimOverviewSummary({ total_obligation: 1000, total_paid: 400 })
+ *   → { totalObligation: 1000, totalPaid: 400, totalOutstanding: 600, paidPercentage: 0, totalJamaah: 0, … }
+ */
+export const normalizePilgrimOverviewSummary = (payload) =>
+  normalizePilgrimTotals(payload);
+
+/**
+ * Normalize one §6.4 JamaahPaymentRow into the UI shape.
+ * Example: normalizeJamaahPaymentRow({ user_id: 42, full_name: 'H. Ahmad', total_obligation: 55000000, total_paid: 55000000 })
+ *   → { userId: 42, fullName: 'H. Ahmad', totalOutstanding: 0, paidPercentage: 0, status: 'paid', … }
+ */
+export const normalizeJamaahPaymentRow = (row = {}) => {
+  const source = asRecord(row);
+  const totalObligation = toMoney(
+    pickFirstValue(source.totalObligation, source.total_obligation),
+  );
+  const totalPaid = toMoney(
+    pickFirstValue(source.totalPaid, source.total_paid),
+  );
+  const rawOutstanding = pickFirstValue(
+    source.totalOutstanding,
+    source.total_outstanding,
+  );
+
+  return {
+    userId: toNumber(pickFirstValue(source.userId, source.user_id)),
+    fullName: toText(pickFirstValue(source.fullName, source.full_name)),
+    nomorPorsi: toNullableText(
+      pickFirstValue(
+        source.nomorPorsi,
+        source.nomor_porsi,
+        source.portionNumber,
+        source.portion_number,
+      ),
+    ),
+    zone: toNullableText(source.zone),
+    batch: toNullableText(pickFirstValue(source.batch, source.kloter)),
+    totalObligation,
+    totalPaid,
+    totalOutstanding:
+      rawOutstanding === undefined || rawOutstanding === null
+        ? Math.max(totalObligation - totalPaid, 0)
+        : toMoney(rawOutstanding),
+    paidPercentage: toNumber(
+      pickFirstValue(source.paidPercentage, source.paid_percentage),
+    ),
+    status:
+      normalizeEnumValue(source.status, FINANCE_AGGREGATE_STATUS_ALIASES) ||
+      deriveObligationStatus(totalObligation, totalPaid),
+    lastPaymentAt: normalizeTimestamp(
+      pickFirstValue(source.lastPaymentAt, source.last_payment_at),
+    ),
+  };
+};
+
+/**
+ * Defensive JamaahPaymentRow list mapping — always returns an array.
+ * Example: normalizeJamaahPaymentList(null) → []
+ */
+export const normalizeJamaahPaymentList = (rows) =>
+  (Array.isArray(rows) ? rows : [])
+    .filter((row) => row && typeof row === 'object')
+    .map((row) => normalizeJamaahPaymentRow(row));
+
+/**
+ * Normalize the jamaah list envelope: unfiltered `summary` + filter-driven `filteredSummary` (§7.2).
+ * Example: normalizeJamaahPaymentSummary({ summary: { total_jamaah: 178 } }).summary.totalJamaah → 178
+ */
+export const normalizeJamaahPaymentSummary = (payload) => {
+  const source = asRecord(payload);
+
+  return {
+    summary: normalizePilgrimTotals(
+      pickFirstValue(
+        source.summary,
+        source.unfilteredSummary,
+        source.unfiltered_summary,
+      ),
+    ),
+    filteredSummary: normalizePilgrimTotals(
+      pickFirstValue(source.filteredSummary, source.filtered_summary),
+    ),
+  };
+};
+
+/**
+ * Normalize the jamaah drill-down payload (§7.3): identity, summary tiles, obligations and transactions.
+ * Example: normalizeJamaahPaymentDetail({ jamaah: { user_id: 42, nomor_porsi: '123' }, obligations: [] })
+ *   → { jamaah: { userId: 42, nomorPorsi: '123', … }, summary: { totalObligation: 0, … }, obligations: [], transactions: [], … }
+ */
+export const normalizeJamaahPaymentDetail = (payload) => {
+  const source = asRecord(payload);
+  const base = normalizeSummary(source);
+  const jamaahSource = asRecord(pickFirstValue(source.jamaah, source.pilgrim));
+  const transactions = normalizeTransactionList(
+    pickFirstValue(
+      source.transactions,
+      source.recentTransactions,
+      source.recent_transactions,
+    ),
+  );
+
+  return {
+    jamaah: {
+      ...base.jamaah,
+      nomorPorsi: toNullableText(
+        pickFirstValue(jamaahSource.nomorPorsi, jamaahSource.nomor_porsi),
+      ),
+    },
+    summary: base.totals,
+    obligations: normalizeObligationList(
+      pickFirstValue(source.obligations, source.obligationList),
+    ),
+    transactions,
+    transactionsTotal: toNumber(
+      pickFirstValue(source.transactionsTotal, source.transactions_total),
+      transactions.length,
+    ),
+  };
+};
+
+/**
+ * Normalize one §6.5 OrganizationTransaction row into the UI shape.
+ * Example: normalizeOrganizationRow({ reference_no: 'ORG-1', type: 'expense', amount_idr: 8750000 })
+ *   → { referenceNo: 'ORG-1', type: 'expense', direction: 'out', amount: 8750000, status: 'posted', … }
+ */
+export const normalizeOrganizationRow = (row = {}) => {
+  const source = asRecord(row);
+  const type = normalizeEnumValue(
+    pickFirstValue(source.type, source.transaction_type),
+    FINANCE_ORG_TYPE_ALIASES,
+  );
+  const occurredAt = normalizeTimestamp(
+    pickFirstValue(source.occurredAt, source.occurred_at, source.date),
+  );
+  const relatedSource = asRecord(
+    pickFirstValue(source.relatedJamaah, source.related_jamaah),
+  );
+  const relatedUserId = toNumber(
+    pickFirstValue(relatedSource.userId, relatedSource.user_id),
+  );
+  const relatedFullName = toText(
+    pickFirstValue(relatedSource.fullName, relatedSource.full_name),
+  );
+
+  return {
+    id: toNumber(pickFirstValue(source.id, source.transaction_id)),
+    referenceNo: toText(
+      pickFirstValue(source.referenceNo, source.reference_no, source.reference),
+    ),
+    occurredAt,
+    date: normalizeEventDate(pickFirstValue(source.date, occurredAt)) || null,
+    type,
+    description: toText(source.description),
+    party: toNullableText(pickFirstValue(source.party, source.party_name)),
+    amount: toMoney(pickFirstValue(source.amount, source.amount_idr)),
+    direction:
+      normalizeEnumValue(
+        pickFirstValue(source.direction, source.flow),
+        FINANCE_DIRECTION_ALIASES,
+      ) || (type === 'expense' ? 'out' : 'in'),
+    relatedJamaah:
+      relatedUserId > 0 || relatedFullName
+        ? { userId: relatedUserId, fullName: relatedFullName }
+        : null,
+    zone: toText(source.zone),
+    status:
+      normalizeEnumValue(source.status, FINANCE_TX_STATUS_ALIASES) || 'posted',
+    notes: toNullableText(source.notes),
+    recordedBy: toNullableText(
+      pickFirstValue(source.recordedBy, source.recorded_by, source.actor_name),
+    ),
+  };
+};
+
+/**
+ * Defensive OrganizationTransaction list mapping — always returns an array.
+ * Example: normalizeOrganizationList('oops') → []
+ */
+export const normalizeOrganizationList = (rows) =>
+  (Array.isArray(rows) ? rows : [])
+    .filter((row) => row && typeof row === 'object')
+    .map((row) => normalizeOrganizationRow(row));
+
+// ORGANIZATION TOTALS — `balance` MAY BE NEGATIVE, SO IT IS NEVER CLAMPED (§7.4)
+const normalizeOrganizationTotals = (payload) => {
+  const source = asRecord(payload);
+  const totalIncome = toMoney(
+    pickFirstValue(source.totalIncome, source.total_income),
+  );
+  const totalExpense = toMoney(
+    pickFirstValue(source.totalExpense, source.total_expense),
+  );
+  const rawBalance = pickFirstValue(source.balance, source.saldo);
+
+  return {
+    totalIncome,
+    totalExpense,
+    balance:
+      rawBalance === undefined || rawBalance === null
+        ? totalIncome - totalExpense
+        : toMoney(rawBalance),
+    transactionCount: toNumber(
+      pickFirstValue(source.transactionCount, source.transaction_count),
+    ),
+  };
+};
+
+/**
+ * Normalize the organization envelope: unfiltered `summary` + filter-driven `filteredSummary` (§7.4).
+ * Example: normalizeOrganizationSummary({ summary: { total_income: 1000, total_expense: 250 } }).summary.balance → 750
+ */
+export const normalizeOrganizationSummary = (payload) => {
+  const source = asRecord(payload);
+
+  return {
+    summary: normalizeOrganizationTotals(
+      pickFirstValue(
+        source.summary,
+        source.unfilteredSummary,
+        source.unfiltered_summary,
+      ),
+    ),
+    filteredSummary: normalizeOrganizationTotals(
+      pickFirstValue(source.filteredSummary, source.filtered_summary),
+    ),
+  };
+};
+
+/**
+ * Normalize one §7.5 zone row.
+ * Example: normalizeZoneFinanceRow({ zone: 'A', total_income: 85000000, total_expense: 42000000 })
+ *   → { zone: 'A', totalIncome: 85000000, totalExpense: 42000000, balance: 43000000, transactionCount: 0 }
+ */
+export const normalizeZoneFinanceRow = (row = {}) => {
+  const source = asRecord(row);
+
+  return { zone: toText(source.zone), ...normalizeOrganizationTotals(source) };
+};
+
+/**
+ * Defensive zone list mapping — always returns an array, zero-filled rows preserved.
+ * Example: normalizeZoneFinanceList(null) → []
+ */
+export const normalizeZoneFinanceList = (rows) =>
+  (Array.isArray(rows) ? rows : [])
+    .filter((row) => row && typeof row === 'object')
+    .map((row) => normalizeZoneFinanceRow(row));
+
+/**
+ * Normalize the zone summary envelope (§7.5): totals plus the chart series.
+ * Example: normalizeZoneFinanceSummary({ summary: { zone_count: 6 }, zones: [] })
+ *   → { summary: { totalIncome: 0, totalExpense: 0, balance: 0, zoneCount: 6 }, zones: [] }
+ */
+export const normalizeZoneFinanceSummary = (payload) => {
+  const source = asRecord(payload);
+  const summarySource = asRecord(source.summary);
+  const totals = normalizeOrganizationTotals(summarySource);
+  const zones = normalizeZoneFinanceList(
+    pickFirstValue(source.zones, source.zoneSummary, source.zone_summary),
+  );
+
+  return {
+    summary: {
+      ...totals,
+      zoneCount: toNumber(
+        pickFirstValue(summarySource.zoneCount, summarySource.zone_count),
+        zones.length,
+      ),
+    },
+    zones,
+  };
+};
+
+/**
+ * Normalize one §6.6 LedgerRow into the UI shape.
+ * Example: normalizeLedgerRow({ id: 'ORG-2025-0614-0003', type: 'organization_expense', amount: 8750000 })
+ *   → { id: 'ORG-2025-0614-0003', type: 'organization_expense', direction: 'out', status: 'posted', jamaah: null, … }
+ */
+export const normalizeLedgerRow = (row = {}) => {
+  const source = asRecord(row);
+  const type = normalizeEnumValue(
+    pickFirstValue(source.type, source.ledger_type),
+    FINANCE_LEDGER_TYPE_ALIASES,
+  );
+  const occurredAt = normalizeTimestamp(
+    pickFirstValue(source.occurredAt, source.occurred_at, source.date),
+  );
+  const jamaahSource = asRecord(
+    pickFirstValue(source.jamaah, source.relatedJamaah, source.related_jamaah),
+  );
+  const jamaahId = toNumber(
+    pickFirstValue(jamaahSource.userId, jamaahSource.user_id),
+  );
+  const jamaahName = toText(
+    pickFirstValue(jamaahSource.fullName, jamaahSource.full_name),
+  );
+
+  return {
+    id: toText(
+      pickFirstValue(
+        source.id,
+        source.referenceNo,
+        source.reference_no,
+        source.reference,
+      ),
+    ),
+    sourceId: toNumber(pickFirstValue(source.sourceId, source.source_id)),
+    type,
+    occurredAt,
+    date: normalizeEventDate(pickFirstValue(source.date, occurredAt)) || null,
+    party: toText(pickFirstValue(source.party, source.party_name)),
+    zone: toText(source.zone),
+    description: toText(source.description),
+    direction:
+      normalizeEnumValue(
+        pickFirstValue(source.direction, source.flow),
+        FINANCE_DIRECTION_ALIASES,
+      ) || (type === 'organization_expense' ? 'out' : 'in'),
+    amount: toMoney(pickFirstValue(source.amount, source.amount_idr)),
+    status:
+      normalizeEnumValue(source.status, FINANCE_TX_STATUS_ALIASES) || 'posted',
+    jamaah:
+      jamaahId > 0 || jamaahName
+        ? { userId: jamaahId, fullName: jamaahName }
+        : null,
+    paymentItemName: toNullableText(
+      pickFirstValue(source.paymentItemName, source.payment_item_name),
+    ),
+    notes: toNullableText(source.notes),
+    recordedBy: toNullableText(
+      pickFirstValue(source.recordedBy, source.recorded_by, source.actor_name),
+    ),
+  };
+};
+
+/**
+ * Defensive LedgerRow list mapping — always returns an array.
+ * Example: normalizeLedgerList(null) → []
+ */
+export const normalizeLedgerList = (rows) =>
+  (Array.isArray(rows) ? rows : [])
+    .filter((row) => row && typeof row === 'object')
+    .map((row) => normalizeLedgerRow(row));
+
+// HISTORY TOTALS — `totalJamaahPayment` IS NEVER MERGED WITH ORGANIZATION MONEY (§7.6)
+const normalizeHistoryTotals = (payload) => {
+  const source = asRecord(payload);
+
+  return {
+    totalTransactions: toNumber(
+      pickFirstValue(source.totalTransactions, source.total_transactions),
+    ),
+    totalIncome: toMoney(
+      pickFirstValue(source.totalIncome, source.total_income),
+    ),
+    totalExpense: toMoney(
+      pickFirstValue(source.totalExpense, source.total_expense),
+    ),
+    totalJamaahPayment: toMoney(
+      pickFirstValue(source.totalJamaahPayment, source.total_jamaah_payment),
+    ),
+  };
+};
+
+/**
+ * Normalize the history envelope: unfiltered `summary` + filter-driven `filteredSummary` (§7.6).
+ * Example: normalizeHistorySummary({ summary: { total_transactions: 128 } }).summary.totalTransactions → 128
+ */
+export const normalizeHistorySummary = (payload) => {
+  const source = asRecord(payload);
+
+  return {
+    summary: normalizeHistoryTotals(
+      pickFirstValue(
+        source.summary,
+        source.unfilteredSummary,
+        source.unfiltered_summary,
+      ),
+    ),
+    filteredSummary: normalizeHistoryTotals(
+      pickFirstValue(source.filteredSummary, source.filtered_summary),
+    ),
+  };
+};
+
+// MONTH WINDOW FOR THE OVERVIEW CHART (§7.1): EXACTLY 6 ASCENDING, ZERO-FILLED
+const MONTH_KEY_PATTERN = /^\d{4}-(0[1-9]|1[0-2])$/;
+
+/**
+ * Normalize `monthlyActivity` into a 6-month ascending window ending at the latest row.
+ * Gaps are zero-filled; an empty payload stays [] so the neutral chart state can render.
+ * Example: normalizeMonthlyActivity([{ month: '2026-12', income: 5 }])
+ *   → [{ month: '2026-07', income: 0, expense: 0 }, …, { month: '2026-12', income: 5, expense: 0 }]
+ */
+export const normalizeMonthlyActivity = (rows) => {
+  const byMonth = new Map();
+
+  (Array.isArray(rows) ? rows : []).forEach((row) => {
+    const source = asRecord(row);
+    const month = toText(source.month);
+
+    if (!MONTH_KEY_PATTERN.test(month)) return;
+
+    byMonth.set(month, {
+      income: toMoney(pickFirstValue(source.income, source.total_income)),
+      expense: toMoney(pickFirstValue(source.expense, source.total_expense)),
+    });
+  });
+
+  if (byMonth.size === 0) return [];
+
+  const monthKeys = [...byMonth.keys()].sort();
+  const anchor = monthKeys[monthKeys.length - 1];
+
+  return Array.from({ length: 6 }, (_, index) => {
+    const month = shiftMonthKey(anchor, index - 5);
+    const entry = byMonth.get(month);
+
+    return {
+      month,
+      income: entry?.income ?? 0,
+      expense: entry?.expense ?? 0,
+    };
+  });
+};

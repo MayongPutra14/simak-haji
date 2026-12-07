@@ -124,42 +124,42 @@ Goal: after this sub-phase, all **10** URLs (5 per role) render a real page shel
 
 ### 1.3 Helper & constant extensions (append-only)
 
-- [ ] In `src/utils/helpers/constant.js`, append: `FINANCE_AGGREGATE_STATUS` (`paid`/`partial`/`unpaid`), `FINANCE_TX_STATUS` (`posted`/`pending`/`corrected`/`cancelled`), `FINANCE_ORG_TYPE` (`income`/`expense`), `FINANCE_LEDGER_TYPE` (`jamaah_payment`/`organization_income`/`organization_expense`), `FINANCE_LEDGER_DIRECTION` (`in`/`out`).
-- [ ] Append option arrays with Indonesian labels: `FINANCE_ZONE_OPTIONS` (Semua Zona + A–F), `FINANCE_ORG_TYPE_OPTIONS` (Pemasukan / Pengeluaran), `FINANCE_HISTORY_TYPE_OPTIONS`, `FINANCE_HISTORY_STATUS_OPTIONS` (Berhasil / Menunggu / Dikoreksi / Dibatalkan), `FINANCE_JAMAAH_STATUS_OPTIONS`.
-- [ ] In `src/utils/helpers/finance.js`, append meta getters: `getAdminTransactionStatusMeta(status)`, `getOrganizationTypeMeta(type)`, `getLedgerTypeMeta(type)`, `getLedgerDirectionMeta(direction)` — each returns `{ label, toneClass, iconKey }` reusing the existing `TONE_CLASS` tokens.
-- [ ] Append `formatSignedIDR(direction, amount)` → `+Rp 24.500.000` / `-Rp 8.750.000`; the only place a sign is produced.
-- [ ] Append normalizers, each tolerant of `camelCase` and `snake_case`: `normalizeCapabilities`, `normalizeScope`, `normalizeJamaahPaymentRow` + list, `normalizeJamaahPaymentSummary` (`summary` + `filteredSummary`), `normalizeJamaahPaymentDetail`, `normalizeOrganizationRow` + list, `normalizeOrganizationSummary`, `normalizeZoneFinanceRow` + list, `normalizeZoneFinanceSummary`, `normalizeLedgerRow` + list, `normalizeHistorySummary`, `normalizePilgrimOverviewSummary`, `normalizeMonthlyActivity(rows)` (guarantees 6 entries, zero-filled).
-- [ ] Reuse existing exports untouched: `formatIDR`, `formatNumberID`, `formatPercentage`, `normalizePagination`, `clampPage`, `pickNextDueDateLabel`, `getObligationStatusMeta`.
-- [ ] Every new export carries a one-line `Example: input → output` comment, matching the file's existing style.
-- [ ] No new date parser: timestamps render through `formatDateTimeWib` / `formatShortDate` from `dateConversion.js`.
+- [x] In `src/utils/helpers/constant.js`, append: `FINANCE_AGGREGATE_STATUS` (`paid`/`partial`/`unpaid`), `FINANCE_TX_STATUS` (`posted`/`pending`/`corrected`/`cancelled`), `FINANCE_ORG_TYPE` (`income`/`expense`), `FINANCE_LEDGER_TYPE` (`jamaah_payment`/`organization_income`/`organization_expense`), `FINANCE_LEDGER_DIRECTION` (`in`/`out`).
+- [x] Append option arrays with Indonesian labels: `FINANCE_ZONE_OPTIONS` (Semua Zona + A–F), `FINANCE_ORG_TYPE_OPTIONS` (Pemasukan / Pengeluaran), `FINANCE_HISTORY_TYPE_OPTIONS`, `FINANCE_HISTORY_STATUS_OPTIONS` (Berhasil / Menunggu / Dikoreksi / Dibatalkan), `FINANCE_JAMAAH_STATUS_OPTIONS`.
+- [x] In `src/utils/helpers/finance.js`, append meta getters: `getAdminTransactionStatusMeta(status)`, `getOrganizationTypeMeta(type)`, `getLedgerTypeMeta(type)`, `getLedgerDirectionMeta(direction)` — each returns `{ label, toneClass, iconKey }` reusing the existing `TONE_CLASS` tokens.
+- [x] Append `formatSignedIDR(direction, amount)` → `+Rp 24.500.000` / `-Rp 8.750.000`; the only place a sign is produced.
+- [x] Append normalizers, each tolerant of `camelCase` and `snake_case`: `normalizeCapabilities`, `normalizeScope`, `normalizeJamaahPaymentRow` + list, `normalizeJamaahPaymentSummary` (`summary` + `filteredSummary`), `normalizeJamaahPaymentDetail`, `normalizeOrganizationRow` + list, `normalizeOrganizationSummary`, `normalizeZoneFinanceRow` + list, `normalizeZoneFinanceSummary`, `normalizeLedgerRow` + list, `normalizeHistorySummary`, `normalizePilgrimOverviewSummary`, `normalizeMonthlyActivity(rows)` (guarantees 6 entries, zero-filled).
+- [x] Reuse existing exports untouched: `formatIDR`, `formatNumberID`, `formatPercentage`, `normalizePagination`, `clampPage`, `pickNextDueDateLabel`, `getObligationStatusMeta`.
+- [x] Every new export carries a one-line `Example: input → output` comment, matching the file's existing style.
+- [x] No new date parser: timestamps render through `formatDateTimeWib` / `formatShortDate` from `dateConversion.js`.
 
 ### 1.4 Read-only API clients (Admin + Leader)
 
-- [ ] In `src/utils/admin/api.js`, append: `getAdminFinanceOverview({ zone, batch, recentLimit })` → `action: 'get_finance_overview'`.
-- [ ] Append `getAdminJamaahPaymentSummary({ search, zone, batch, status, page, perPage })` → `action: 'get_jamaah_payment_summary'`.
-- [ ] Append `getAdminJamaahPaymentDetail({ userId, transactionLimit })` → `action: 'get_jamaah_payment_detail'`.
-- [ ] Append `getAdminOrganizationFinance({ search, type, zone, period, page, perPage })` → `action: 'get_organization_finance'`.
-- [ ] Append `getAdminZoneFinanceSummary({ zone, period })` → `action: 'get_zone_finance_summary'`.
-- [ ] Append `getAdminFinanceTransactionHistory({ search, type, zone, status, startDate, endDate, page, perPage })` → `action: 'get_finance_transaction_history'`.
-- [ ] Mirror all six into `src/utils/leader/api.js` with the `Leader` prefix, posting to `leader.php`.
-- [ ] Every function posts a pure JSON body (`{ action, ...params }`), no query string, no `Authorization` header, no `user_id`, no `zone`/`batch` stripping on the client beyond contract defaults.
-- [ ] Error path matches the module's existing convention: surface `error.response?.data?.message` with a generic Indonesian fallback; keep the success envelope untouched for the hooks.
-- [ ] Reuse the existing `api` axios instances in both modules — no third client, no shared axios factory.
-- [ ] Grep check: no `put`, `patch`, `delete`, or write action string anywhere in the new functions.
+- [x] In `src/utils/admin/api.js`, append: `getAdminFinanceOverview({ zone, batch, recentLimit })` → `action: 'get_finance_overview'`.
+- [x] Append `getAdminJamaahPaymentSummary({ search, zone, batch, status, page, perPage })` → `action: 'get_jamaah_payment_summary'`.
+- [x] Append `getAdminJamaahPaymentDetail({ userId, transactionLimit })` → `action: 'get_jamaah_payment_detail'`.
+- [x] Append `getAdminOrganizationFinance({ search, type, zone, period, page, perPage })` → `action: 'get_organization_finance'`.
+- [x] Append `getAdminZoneFinanceSummary({ zone, period })` → `action: 'get_zone_finance_summary'`.
+- [x] Append `getAdminFinanceTransactionHistory({ search, type, zone, status, startDate, endDate, page, perPage })` → `action: 'get_finance_transaction_history'`.
+- [x] Mirror all six into `src/utils/leader/api.js` with the `Leader` prefix, posting to `leader.php`.
+- [x] Every function posts a pure JSON body (`{ action, ...params }`), no query string, no `Authorization` header, no `user_id`, no `zone`/`batch` stripping on the client beyond contract defaults.
+- [x] Error path matches the module's existing convention: surface `error.response?.data?.message` with a generic Indonesian fallback; keep the success envelope untouched for the hooks.
+- [x] Reuse the existing `api` axios instances in both modules — no third client, no shared axios factory.
+- [x] Grep check: no `put`, `patch`, `delete`, or write action string anywhere in the new functions.
 
 ### 1.5 Shared data hooks (mock-backed)
 
-- [ ] Create `src/hooks/shared/finance/useFinanceAdminLeaderApi.js` — reads role from `useAuth()`, returns the role-appropriate action set imported from `src/utils/admin/api.js` / `src/utils/leader/api.js`, and short-circuits to `mockFinanceAdminLeaderResponse` while `FINANCE_ADMIN_LEADER_USE_MOCK` is `true`. No axios instance created here.
-- [ ] Create `useFinanceOverview.js` → `{ data, isLoading, isBusy, error, refetch }`; accepts `{ zone, batch, recentLimit }`.
-- [ ] Create `useFinanceJamaahPayments.js` → `{ items, summary, filteredSummary, filterOptions, pagination, isLoading, isBusy, error, refetch }`; accepts `{ search, zone, batch, status, page, perPage }`.
-- [ ] Create `useFinanceJamaahPaymentDetail.js` → `{ detail, isLoading, error, refetch }`; accepts `{ userId, transactionLimit, enabled }`; fires only when the modal opens.
-- [ ] Create `useFinanceOrganization.js` → `{ items, summary, filteredSummary, filterOptions, pagination, isLoading, isBusy, error, refetch }`.
-- [ ] Create `useFinanceZoneSummary.js` → `{ zones, summary, isLoading, isBusy, error, refetch }`; accepts `{ zone, period }`.
-- [ ] Create `useFinanceTransactionHistory.js` → `{ items, summary, filteredSummary, filterOptions, pagination, isLoading, isBusy, error, refetch }`.
-- [ ] Create `src/hooks/shared/finance/index.js` barrel.
-- [ ] Every hook follows the shipped `usePaymentObligations` pattern: `isSubscribed` cleanup, `requestId` refetch, `clampPage` after each response, previous rows kept visible on refetch, errors normalized to an Indonesian string.
-- [ ] Hooks return camelCase objects only; raw snake_case never reaches a component.
-- [ ] `role` change (Admin → Leader session) never reuses the previous role's cached response — include `role` in the effect dependency list.
+- [x] Create `src/hooks/shared/finance/useFinanceAdminLeaderApi.js` — reads role from `useAuth()`, returns the role-appropriate action set imported from `src/utils/admin/api.js` / `src/utils/leader/api.js`, and short-circuits to `mockFinanceAdminLeaderResponse` while `FINANCE_ADMIN_LEADER_USE_MOCK` is `true`. No axios instance created here.
+- [x] Create `useFinanceOverview.js` → `{ data, isLoading, isBusy, error, refetch }`; accepts `{ zone, batch, recentLimit }`.
+- [x] Create `useFinanceJamaahPayments.js` → `{ items, summary, filteredSummary, filterOptions, pagination, isLoading, isBusy, error, refetch }`; accepts `{ search, zone, batch, status, page, perPage }`.
+- [x] Create `useFinanceJamaahPaymentDetail.js` → `{ detail, isLoading, error, refetch }`; accepts `{ userId, transactionLimit, enabled }`; fires only when the modal opens.
+- [x] Create `useFinanceOrganization.js` → `{ items, summary, filteredSummary, filterOptions, pagination, isLoading, isBusy, error, refetch }`.
+- [x] Create `useFinanceZoneSummary.js` → `{ zones, summary, isLoading, isBusy, error, refetch }`; accepts `{ zone, period }`.
+- [x] Create `useFinanceTransactionHistory.js` → `{ items, summary, filteredSummary, filterOptions, pagination, isLoading, isBusy, error, refetch }`.
+- [x] Create `src/hooks/shared/finance/index.js` barrel.
+- [x] Every hook follows the shipped `usePaymentObligations` pattern: `isSubscribed` cleanup, `requestId` refetch, `clampPage` after each response, previous rows kept visible on refetch, errors normalized to an Indonesian string.
+- [x] Hooks return camelCase objects only; raw snake_case never reaches a component.
+- [x] `role` change (Admin → Leader session) never reuses the previous role's cached response — include `role` in the effect dependency list.
 
 ---
 

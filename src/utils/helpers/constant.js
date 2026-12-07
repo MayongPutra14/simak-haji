@@ -406,3 +406,80 @@ export const FINANCE_CATEGORY_OPTIONS = [
 export const FINANCE_ADMIN_LEADER_USE_MOCK = true;
 
 export const FINANCE_ADMIN_LEADER_PER_PAGE = 10;
+
+// ADMIN & LEADER FINANCE — CONTRACT §5 ENUMS (docs/finance-simak/admin-leader/documents/api-contract.md)
+export const FINANCE_AGGREGATE_STATUS = {
+  PAID: 'paid',
+  PARTIAL: 'partial',
+  UNPAID: 'unpaid',
+};
+
+export const FINANCE_TX_STATUS = {
+  POSTED: 'posted',
+  PENDING: 'pending',
+  CORRECTED: 'corrected',
+  CANCELLED: 'cancelled',
+};
+
+export const FINANCE_ORG_TYPE = {
+  INCOME: 'income',
+  EXPENSE: 'expense',
+};
+
+export const FINANCE_LEDGER_TYPE = {
+  JAMAAH_PAYMENT: 'jamaah_payment',
+  ORGANIZATION_INCOME: 'organization_income',
+  ORGANIZATION_EXPENSE: 'organization_expense',
+};
+
+export const FINANCE_LEDGER_DIRECTION = {
+  IN: 'in',
+  OUT: 'out',
+};
+
+// ZONE FILTER OPTIONS — REUSES THE EXISTING DISTRICT_BY_ZONE KEYS (A–F)
+export const FINANCE_ZONE_OPTIONS = [
+  { value: FINANCE_ALL_VALUE, label: 'Semua Zona' },
+  ...Object.keys(DISTRICT_BY_ZONE).map((zone) => ({
+    value: zone,
+    label: `Zona ${zone}`,
+  })),
+];
+
+export const FINANCE_ORG_TYPE_OPTIONS = [
+  { value: FINANCE_ALL_VALUE, label: 'Semua Tipe' },
+  { value: FINANCE_ORG_TYPE.INCOME, label: 'Pemasukan' },
+  { value: FINANCE_ORG_TYPE.EXPENSE, label: 'Pengeluaran' },
+];
+
+export const FINANCE_HISTORY_TYPE_OPTIONS = [
+  { value: FINANCE_ALL_VALUE, label: 'Semua Tipe' },
+  {
+    value: FINANCE_LEDGER_TYPE.JAMAAH_PAYMENT,
+    label: 'Pembayaran Jamaah',
+  },
+  {
+    value: FINANCE_LEDGER_TYPE.ORGANIZATION_INCOME,
+    label: 'Pemasukan Organisasi',
+  },
+  {
+    value: FINANCE_LEDGER_TYPE.ORGANIZATION_EXPENSE,
+    label: 'Pengeluaran Organisasi',
+  },
+];
+
+export const FINANCE_HISTORY_STATUS_OPTIONS = [
+  { value: FINANCE_ALL_VALUE, label: 'Semua Status' },
+  { value: FINANCE_TX_STATUS.POSTED, label: 'Berhasil' },
+  { value: FINANCE_TX_STATUS.PENDING, label: 'Menunggu' },
+  { value: FINANCE_TX_STATUS.CORRECTED, label: 'Dikoreksi' },
+  { value: FINANCE_TX_STATUS.CANCELLED, label: 'Dibatalkan' },
+];
+
+// ORDER = UNPAID → PARTIAL → PAID, MATCHING THE CONTRACT LIST ORDERING
+export const FINANCE_JAMAAH_STATUS_OPTIONS = [
+  { value: FINANCE_ALL_VALUE, label: 'Semua Status' },
+  { value: FINANCE_AGGREGATE_STATUS.UNPAID, label: 'Belum Lunas' },
+  { value: FINANCE_AGGREGATE_STATUS.PARTIAL, label: 'Dibayar Sebagian' },
+  { value: FINANCE_AGGREGATE_STATUS.PAID, label: 'Lunas' },
+];

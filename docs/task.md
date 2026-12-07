@@ -315,3 +315,38 @@ Branch: `client`.
 - [x] Empty-result case exposed per action (`empty: true`, plus no-match searches) for state-component testing
 - [x] `npm run build` passes; `npm run lint` unchanged at the 6 known `set-state-in-effect` errors; Prettier applied; dispatcher verified with 52 deterministic assertions
 
+### Phase 1.3 — Helper & constant extensions (append-only)
+
+- [x] `constant.js`: `FINANCE_AGGREGATE_STATUS`, `FINANCE_TX_STATUS`, `FINANCE_ORG_TYPE`, `FINANCE_LEDGER_TYPE`, `FINANCE_LEDGER_DIRECTION` appended; existing exports untouched
+- [x] `constant.js`: `FINANCE_ZONE_OPTIONS` (Semua Zona + A–F), `FINANCE_ORG_TYPE_OPTIONS`, `FINANCE_HISTORY_TYPE_OPTIONS`, `FINANCE_HISTORY_STATUS_OPTIONS`, `FINANCE_JAMAAH_STATUS_OPTIONS`
+- [x] `finance.js`: `getAdminTransactionStatusMeta`, `getOrganizationTypeMeta`, `getLedgerTypeMeta`, `getLedgerDirectionMeta` reuse `TONE_CLASS` and return `{ label, toneClass, iconKey }`
+- [x] `finance.js`: `formatSignedIDR(direction, amount)` is the only sign producer (`+Rp …` / `-Rp …`)
+- [x] `finance.js`: camelCase/snake_case-tolerant `normalizeCapabilities`, `normalizeScope`, `normalizeJamaahPaymentRow`/`List`, `normalizeJamaahPaymentSummary`, `normalizeJamaahPaymentDetail`, `normalizeOrganizationRow`/`List`, `normalizeOrganizationSummary`, `normalizeZoneFinanceRow`/`List`, `normalizeZoneFinanceSummary`, `normalizeLedgerRow`/`List`, `normalizeHistorySummary`, `normalizePilgrimOverviewSummary`
+- [x] `finance.js`: `normalizeMonthlyActivity` returns an ascending 6-month zero-filled window ending at the latest row; empty input stays `[]` for the neutral chart state
+- [x] Existing `formatIDR` / `formatPercentage` / `normalizePagination` / `clampPage` / `getObligationStatusMeta` reused; no new date parser (`normalizeEventDate`, `formatShortDate` only)
+- [x] Every new export carries a one-line `Example: input → output` comment
+- [x] `npm run build` passes; `npm run lint` unchanged at the 6 known `set-state-in-effect` errors; Prettier + ESLint clean on the touched files
+
+### Phase 1.4 — Read-only API clients (Admin + Leader)
+
+- [x] Six Admin functions on `POST admin.php`: `getAdminFinanceOverview`, `getAdminJamaahPaymentSummary`, `getAdminJamaahPaymentDetail`, `getAdminOrganizationFinance`, `getAdminZoneFinanceSummary`, `getAdminFinanceTransactionHistory`
+- [x] Six mirrored `Leader` functions on `POST leader.php`
+- [x] Pure JSON bodies (`{ action, ...params }`), no query string, no `Authorization` header, no `user_id`, no write action strings
+- [x] Existing per-role `api` axios instances reused; success envelope returned untouched for the Phase 1.5 hooks
+- [x] Failures surface `error.response?.data?.message` with an Indonesian fallback; missing `userId` returns the module's `status: 'failed'` object
+- [x] `npm run build` passes; `npm run lint` unchanged at the 6 known errors; Prettier applied
+
+### Phase 1.5 — Shared data hooks (mock-backed)
+
+- [x] `useFinanceAdminLeaderApi.js` selects the Admin/Leader action set from `useAuth()` role and short-circuits to `mockFinanceAdminLeaderResponse` while `FINANCE_ADMIN_LEADER_USE_MOCK` is `true`; no axios instance created
+- [x] `useFinanceOverview` (`zone`, `batch`, `recentLimit`) normalizes `capabilities`, `scope`, pilgrim/organization summaries, 6-month activity, and ledger rows
+- [x] `useFinanceJamaahPayments` (`search`, `zone`, `batch`, `status`, `page`, `perPage`) returns items, both summaries, filter options, capabilities/scope, and pagination
+- [x] `useFinanceJamaahPaymentDetail` (`userId`, `transactionLimit`, `enabled`) fires only on modal open; closing clears the payload so another jamaah never reuses it
+- [x] `useFinanceOrganization` (`search`, `type`, `zone`, `period`, pagination) — no `batch` parameter
+- [x] `useFinanceZoneSummary` (`zone`, `period`) returns the `zones` chart/table series plus totals
+- [x] `useFinanceTransactionHistory` (`search`, `type`, `zone`, `status`, `startDate`, `endDate`, pagination) keeps `totalJamaahPayment` separate
+- [x] `src/hooks/shared/finance/index.js` exports all seven hooks
+- [x] Shipped pattern kept: `isSubscribed` cleanup, `requestId` refetch, `clampPage` after responses, previous payload visible via `isBusy`, Indonesian error strings, camelCase only
+- [x] `role` is in every effect dependency list; a role switch clears the previous role's cached payload
+- [x] `npm run build` passes; `npm run lint` unchanged at the 6 known `set-state-in-effect` errors; Prettier + ESLint clean on the new folder
+
