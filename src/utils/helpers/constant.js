@@ -401,3 +401,8 @@ export const FINANCE_CATEGORY_OPTIONS = [
     label: 'Pembayaran Tanah Suci',
   },
 ];
+
+// ADMIN & LEADER FINANCE — MOCK SWITCH AND PAGE SIZE (PHASE 1)
+export const FINANCE_ADMIN_LEADER_USE_MOCK = true;
+
+export const FINANCE_ADMIN_LEADER_PER_PAGE = 10;

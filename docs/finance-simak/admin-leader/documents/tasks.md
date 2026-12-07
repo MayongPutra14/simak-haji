@@ -108,19 +108,19 @@ Goal: after this sub-phase, all **10** URLs (5 per role) render a real page shel
 
 ### 1.2 Mock flag, deterministic dataset & mock dispatcher
 
-- [ ] Append `FINANCE_ADMIN_LEADER_USE_MOCK = true` and `FINANCE_ADMIN_LEADER_PER_PAGE = 10` to `src/utils/helpers/constant.js`.
-- [ ] Create `src/data/mock/financeAdminLeader.js` exporting one frozen dataset per view (numbers below are the contract samples, so later API checks compare like-for-like).
-- [ ] `MOCK_FINANCE_OVERVIEW`: `pilgrimSummary` `2450000000 / 1820000000 / 630000000 / 74.3 / 178 / 118 / 42 / 18`; `organizationSummary` `385000000 / 214500000 / 170500000`; six `monthlyActivity` rows `2026-07`…`2026-12` zero-filled shape; `recentTransactions` 5 ledger rows.
-- [ ] `MOCK_FINANCE_JAMAAH_PAYMENTS`: 12 jamaah rows across zones A–F, mixing `paid` / `partial` / `unpaid`, numeric IDR only, `nomorPorsi` strings, some `null` `lastPaymentAt`.
-- [ ] `MOCK_FINANCE_JAMAAH_DETAILS`: keyed by `userId`, each with `jamaah`, `summary`, `obligations` (reuse the Jamaah contract `Obligation` shape), `transactions`, `transactionsTotal`.
-- [ ] `MOCK_FINANCE_ORGANIZATION`: 14 organisation rows (`income`/`expense`, zones A–F, `posted`/`pending`/`cancelled` mix), plus `filterOptions.periods` and `filterOptions.zones`.
-- [ ] `MOCK_FINANCE_ZONES`: six zone rows A–F with `totalIncome`, `totalExpense`, `balance`, `transactionCount`.
-- [ ] `MOCK_FINANCE_HISTORY`: 16 ledger rows covering all three `type` values and all four `status` values, plus `summary` / `filteredSummary`.
-- [ ] Add `MOCK_FINANCE_CAPABILITIES` (admin + leader) and `MOCK_FINANCE_SCOPE` (admin default/locked variants, leader locked zone A / batch 14).
-- [ ] Create `mockFinanceAdminLeaderResponse(action, params)` — applies `search` / `zone` / `batch` / `status` / `type` / `period` / `startDate` / `endDate`, slices `page` / `perPage`, recomputes `filteredSummary`, and returns the exact contract envelope (`status: 'success'`, `data` never `null`, `pagination.totalPages = 0` when empty).
-- [ ] Leader mock branch ignores body `zone` / `batch` and forces the session scope — the mock must reproduce server behaviour, not widen it.
-- [ ] No `Math.random`, no `Date.now()`, no locale-dependent formatting inside the mock; ordering follows the contract (`occurredAt` DESC, `id` DESC / jamaah `unpaid` → `partial` → `paid`).
-- [ ] Expose an empty-result case per action (a params combination returning `items: []`) so state components can be exercised without code changes.
+- [x] Append `FINANCE_ADMIN_LEADER_USE_MOCK = true` and `FINANCE_ADMIN_LEADER_PER_PAGE = 10` to `src/utils/helpers/constant.js`.
+- [x] Create `src/data/mock/financeAdminLeader.js` exporting one frozen dataset per view (numbers below are the contract samples, so later API checks compare like-for-like).
+- [x] `MOCK_FINANCE_OVERVIEW`: `pilgrimSummary` `2450000000 / 1820000000 / 630000000 / 74.3 / 178 / 118 / 42 / 18`; `organizationSummary` `385000000 / 214500000 / 170500000`; six `monthlyActivity` rows `2026-07`…`2026-12` zero-filled shape; `recentTransactions` 5 ledger rows.
+- [x] `MOCK_FINANCE_JAMAAH_PAYMENTS`: 12 jamaah rows across zones A–F, mixing `paid` / `partial` / `unpaid`, numeric IDR only, `nomorPorsi` strings, some `null` `lastPaymentAt`.
+- [x] `MOCK_FINANCE_JAMAAH_DETAILS`: keyed by `userId`, each with `jamaah`, `summary`, `obligations` (reuse the Jamaah contract `Obligation` shape), `transactions`, `transactionsTotal`.
+- [x] `MOCK_FINANCE_ORGANIZATION`: 14 organisation rows (`income`/`expense`, zones A–F, `posted`/`pending`/`cancelled` mix), plus `filterOptions.periods` and `filterOptions.zones`.
+- [x] `MOCK_FINANCE_ZONES`: six zone rows A–F with `totalIncome`, `totalExpense`, `balance`, `transactionCount`.
+- [x] `MOCK_FINANCE_HISTORY`: 16 ledger rows covering all three `type` values and all four `status` values, plus `summary` / `filteredSummary`.
+- [x] Add `MOCK_FINANCE_CAPABILITIES` (admin + leader) and `MOCK_FINANCE_SCOPE` (admin default/locked variants, leader locked zone A / batch 14).
+- [x] Create `mockFinanceAdminLeaderResponse(action, params)` — applies `search` / `zone` / `batch` / `status` / `type` / `period` / `startDate` / `endDate`, slices `page` / `perPage`, recomputes `filteredSummary`, and returns the exact contract envelope (`status: 'success'`, `data` never `null`, `pagination.totalPages = 0` when empty).
+- [x] Leader mock branch ignores body `zone` / `batch` and forces the session scope — the mock must reproduce server behaviour, not widen it.
+- [x] No `Math.random`, no `Date.now()`, no locale-dependent formatting inside the mock; ordering follows the contract (`occurredAt` DESC, `id` DESC / jamaah `unpaid` → `partial` → `paid`).
+- [x] Expose an empty-result case per action (a params combination returning `items: []`) so state components can be exercised without code changes.
 
 ### 1.3 Helper & constant extensions (append-only)
 

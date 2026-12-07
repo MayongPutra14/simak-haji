@@ -304,3 +304,14 @@ Branch: `client`.
 - [x] `/maintenance` route still registered; no new layout or guard
 - [x] `npm run build` passes; `npm run lint` back to the 6 known `set-state-in-effect` errors; Prettier applied
 
+### Phase 1.2 — Mock flag, deterministic dataset & dispatcher
+
+- [x] `FINANCE_ADMIN_LEADER_USE_MOCK = true` and `FINANCE_ADMIN_LEADER_PER_PAGE = 10` appended to `constant.js` (existing exports untouched)
+- [x] `src/data/mock/financeAdminLeader.js` with frozen `MOCK_FINANCE_OVERVIEW`, `MOCK_FINANCE_JAMAAH_PAYMENTS` (12 rows), `MOCK_FINANCE_JAMAAH_DETAILS` (keyed by `userId`), `MOCK_FINANCE_ORGANIZATION` (14 rows), `MOCK_FINANCE_ZONES` (A–F), `MOCK_FINANCE_HISTORY` (16 rows, 3 types / 4 statuses)
+- [x] `MOCK_FINANCE_CAPABILITIES` (admin + leader) and `MOCK_FINANCE_SCOPE` (admin default/filtered, leader locked zone A / batch 14)
+- [x] `mockFinanceAdminLeaderResponse(action, params)` returns the contract envelope for all six actions, recomputes `filteredSummary`, sorts per contract, and yields `totalPages = 0` when empty
+- [x] Leader branch ignores body `zone`/`batch` and forces the session scope; cross-zone detail returns the contract `401` message
+- [x] No `Math.random`, no `Date.now`, no locale-dependent formatting, no mutation of frozen datasets
+- [x] Empty-result case exposed per action (`empty: true`, plus no-match searches) for state-component testing
+- [x] `npm run build` passes; `npm run lint` unchanged at the 6 known `set-state-in-effect` errors; Prettier applied; dispatcher verified with 52 deterministic assertions
+
