@@ -4,7 +4,11 @@ import {
   FINANCE_HISTORY_TYPE_OPTIONS,
   FINANCE_ZONE_OPTIONS,
 } from '../../../utils/helpers/constant';
-import { IconLock, IconSearch } from '../../../utils/helpers/decorations';
+import {
+  IconLock,
+  IconRefresh,
+  IconSearch,
+} from '../../../utils/helpers/decorations';
 import InlineFilterBar from '../../ui/global/InlineFilterBar';
 
 // FALLBACK OPTIONS KEEP THE BAR USABLE WHILE A PAGE FORWARDS SERVER OPTIONS
@@ -139,9 +143,10 @@ export default function FinanceFilters({
               type="button"
               onClick={onReset}
               disabled={!isFilterActive}
-              className="inline-flex shrink-0 items-center justify-center rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2 text-xs font-bold text-rose-600 shadow-sm transition-all hover:bg-rose-100 focus:outline-none focus:ring-2 focus:ring-rose-300 active:scale-95 disabled:cursor-not-allowed disabled:opacity-40 sm:ml-auto"
+              className="inline-flex gap-2 shrink-0 items-center justify-center rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2 text-xs font-bold text-rose-600 shadow-sm transition-all hover:bg-rose-100 focus:outline-none focus:ring-2 focus:ring-rose-300 active:scale-95 disabled:cursor-not-allowed disabled:opacity-40 sm:ml-auto"
             >
-              Atur Ulang
+              <IconRefresh className="w-4 h-4 " />
+              Reset Filter
             </button>
           )}
         </div>

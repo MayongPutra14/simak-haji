@@ -36,6 +36,7 @@ export default function FinanceOrganizationTable({
         currentPage={pagination?.page ?? 1}
         itemsPerPage={pagination?.perPage ?? rows.length}
         showNumbering={false}
+        stickyBgClass="bg-sea-green-500"
         headerBgClass="bg-sea-green-500 text-white"
         onRowClick={onRowClick}
       />
