@@ -4,7 +4,7 @@ import {
   FINANCE_HISTORY_TYPE_OPTIONS,
   FINANCE_ZONE_OPTIONS,
 } from '../../../utils/helpers/constant';
-import { IconSearch } from '../../../utils/helpers/decorations';
+import { IconLock, IconSearch } from '../../../utils/helpers/decorations';
 import InlineFilterBar from '../../ui/global/InlineFilterBar';
 
 // FALLBACK OPTIONS KEEP THE BAR USABLE WHILE A PAGE FORWARDS SERVER OPTIONS
@@ -18,6 +18,12 @@ const SELECT_FIELD_CONFIG = {
   period: {
     options: [{ value: FINANCE_ALL_VALUE, label: 'Semua Periode' }],
   },
+};
+
+// LOCKED FIELDS RENDER AS READ-ONLY SCOPE CHIPS (LEADER), NEVER AS SELECTS
+const LOCKED_FIELD_CONFIG = {
+  zone: { prefix: 'Zona', emptyLabel: 'Semua Zona' },
+  batch: { prefix: 'Kloter', emptyLabel: 'Semua Kloter' },
 };
 
 const DATE_FIELDS = [
@@ -36,7 +42,11 @@ const toDateInputValue = (value) =>
  * is fully controlled: `values` comes from the page, every edit calls
  * `onChange(field, value)`, and `Atur Ulang` calls `onReset`. Select fields are
  * handed to the existing global `InlineFilterBar`; `search` and the date range
- * use native controls because `InlineFilterBar` only renders selects.
+ * use native controls because `InlineFilterBar` only renders selects. Fields in
+ * `lockedFields` render as read-only scope chips instead of selects, so a
+ * Leader never edits or sends `zone` / `batch`. When no `batch` options are
+ * forwarded (the overview action has no option list), the batch field becomes a
+ * free-text input because the contract accepts any trimmed text up to 20 chars.
  *
  * Example:
  * <FinanceFilters
@@ -52,6 +62,7 @@ export default function FinanceFilters({
   fields = [],
   values = {},
   options = {},
+  lockedFields = [],
   onChange,
   onReset,
   isFilterActive = false,
@@ -61,11 +72,33 @@ export default function FinanceFilters({
   const safeFields = Array.isArray(fields) ? fields : [];
   const safeValues = values ?? {};
   const safeOptions = options ?? {};
+  const lockedFieldSet = new Set(
+    Array.isArray(lockedFields) ? lockedFields : [],
+  );
   const hasSearch = safeFields.includes('search');
   const hasReset = typeof onReset === 'function';
 
+  const visibleLockedFields = safeFields.filter(
+    (field) => lockedFieldSet.has(field) && LOCKED_FIELD_CONFIG[field],
+  );
+
+  const batchOptions = safeOptions.batch;
+  const showBatchText =
+    safeFields.includes('batch') &&
+    !lockedFieldSet.has('batch') &&
+    !(Array.isArray(batchOptions) && batchOptions.length > 0);
+  const batchValue =
+    safeValues.batch && safeValues.batch !== FINANCE_ALL_VALUE
+      ? safeValues.batch
+      : '';
+
   const selectFilters = safeFields
-    .filter((field) => SELECT_FIELD_CONFIG[field])
+    .filter(
+      (field) =>
+        SELECT_FIELD_CONFIG[field] &&
+        !lockedFieldSet.has(field) &&
+        !(field === 'batch' && showBatchText),
+    )
     .map((field) => ({
       key: field,
       value: safeValues[field] ?? FINANCE_ALL_VALUE,
@@ -111,6 +144,58 @@ export default function FinanceFilters({
               Atur Ulang
             </button>
           )}
+        </div>
+      )}
+
+      {visibleLockedFields.length > 0 && (
+        <div className="flex flex-wrap items-center gap-2 rounded-xl border border-slate-100 bg-slate-50/80 p-3">
+          {visibleLockedFields.map((field) => {
+            const config = LOCKED_FIELD_CONFIG[field];
+            const value = safeValues[field];
+            const label =
+              value && value !== FINANCE_ALL_VALUE
+                ? `${config.prefix} ${value}`
+                : config.emptyLabel;
+
+            return (
+              <span
+                key={field}
+                className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-semibold leading-4 text-slate-700"
+              >
+                {label}
+                <span className="inline-flex items-center gap-1 border-l border-slate-300 pl-1.5 text-[10px] font-bold text-slate-500">
+                  <IconLock className="h-3 w-3 shrink-0" aria-hidden="true" />
+                  Terkunci
+                </span>
+              </span>
+            );
+          })}
+
+          <span className="text-[11px] leading-4 text-slate-500">
+            Mengikuti cakupan akun Anda.
+          </span>
+        </div>
+      )}
+
+      {showBatchText && (
+        <div className="rounded-xl border border-slate-100 bg-slate-50/80 p-3">
+          <label className="flex min-w-0 flex-col gap-1 text-[11px] font-semibold text-slate-500">
+            Kloter
+            <input
+              type="text"
+              value={batchValue}
+              onChange={(event) => {
+                const nextValue = event.target.value;
+                onChange?.(
+                  'batch',
+                  nextValue.trim() ? nextValue : FINANCE_ALL_VALUE,
+                );
+              }}
+              placeholder="Semua Kloter"
+              maxLength={20}
+              className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-700 shadow-sm transition-colors placeholder:text-slate-400 focus:border-sea-green-500 focus:ring-2 focus:ring-sea-green-500/20 focus:outline-none"
+            />
+          </label>
         </div>
       )}
 

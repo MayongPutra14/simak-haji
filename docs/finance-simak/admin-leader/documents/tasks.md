@@ -180,14 +180,14 @@ All child components live in `src/components/shared/finance/` (subfolder `views/
 
 ### 2.2 View 01 — Ringkasan Keuangan (design 01)
 
-- [ ] `FinancePilgrimSummaryCards.jsx` — `FinanceStatCards` with Total Kewajiban, Total Dibayar, Sisa Kewajiban, Persentase Lunas; helper text carries `totalJamaah` / `paidJamaah` / `partialJamaah` / `unpaidJamaah`.
-- [ ] `FinanceOrganizationSummaryCards.jsx` — Pemasukan, Pengeluaran, Saldo; `balance` may be negative and must render with the correct sign colour, never clamped to 0.
-- [ ] `FinanceMonthlyActivityChart.jsx` — `recharts` grouped bar for the six `monthlyActivity` months (income vs expense), Indonesian axis/tooltip labels, currency via `formatIDR`, accessible summary text for screen readers, no chart library forks.
-- [ ] `FinanceLedgerList.jsx` — shared transaction row list (date chip, `party`, `description`, `paymentItemName`/`notes`, `zone`, `recordedBy`, signed amount via `formatSignedIDR`, status badge); reused by view 01 (`recentTransactions`) and view 05 (mobile cards).
-- [ ] `FinanceFilters.jsx` reused with `fields={['zone', 'batch']}` for Admin; on Leader the two fields render as locked chips and are not sent. `batch` narrows `pilgrimSummary` only — do not filter organisation cards or the chart client-side.
-- [ ] Compose `src/pages/finance-admin-leader/FinanceOverviewPage.jsx`: wire `useFinanceOverview`, then render `FinancePageHeader` → `FinanceScopeBar` → filters (`zone`, `batch`) → pilgrim cards → organisation cards → monthly chart → recent transactions (link `Lihat Semua Riwayat` → `finance/history`).
-- [ ] Empty `monthlyActivity` / empty `recentTransactions` render neutral states, never a blank card or `Rp 0`.
-- [ ] Manual check: `/admin/finance` and `/leader/finance` render the mock without console errors.
+- [x] `FinancePilgrimSummaryCards.jsx` — `FinanceStatCards` with Total Kewajiban, Total Dibayar, Sisa Kewajiban, Persentase Lunas; helper text carries `totalJamaah` / `paidJamaah` / `partialJamaah` / `unpaidJamaah`.
+- [x] `FinanceOrganizationSummaryCards.jsx` — Pemasukan, Pengeluaran, Saldo; `balance` may be negative and must render with the correct sign colour, never clamped to 0.
+- [x] `FinanceMonthlyActivityChart.jsx` — `recharts` grouped bar for the six `monthlyActivity` months (income vs expense), Indonesian axis/tooltip labels, currency via `formatIDR`, accessible summary text for screen readers, no chart library forks.
+- [x] `FinanceLedgerList.jsx` — shared transaction row list (date chip, `party`, `description`, `paymentItemName`/`notes`, `zone`, `recordedBy`, signed amount via `formatSignedIDR`, status badge); reused by view 01 (`recentTransactions`) and view 05 (mobile cards).
+- [x] `FinanceFilters.jsx` reused with `fields={['zone', 'batch']}` for Admin; on Leader the two fields render as locked chips and are not sent. `batch` narrows `pilgrimSummary` only — do not filter organisation cards or the chart client-side.
+- [x] Compose `src/pages/finance-admin-leader/FinanceOverviewPage.jsx`: wire `useFinanceOverview`, then render `FinancePageHeader` → `FinanceScopeBar` → filters (`zone`, `batch`) → pilgrim cards → organisation cards → monthly chart → recent transactions (link `Lihat Semua Riwayat` → `finance/history`).
+- [x] Empty `monthlyActivity` / empty `recentTransactions` render neutral states, never a blank card or `Rp 0`.
+- [x] Manual check: `/admin/finance` and `/leader/finance` render the mock without console errors.
 
 ### 2.3 View 02 — Keuangan Zona Organisasi (design 02)
 

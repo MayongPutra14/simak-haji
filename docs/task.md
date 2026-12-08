@@ -362,3 +362,16 @@ Branch: `client`.
 - [x] `FinanceListSection` static states reviewed for 360/768/1280 px (loading, empty, error, busy branches)
 - [x] `npm run build` passes; `npx eslint src/components/shared/finance` clean; Prettier applied to all touched files
 
+### Phase 2.2 — View 01 Ringkasan Keuangan
+
+- [x] `FinancePilgrimSummaryCards.jsx` — 4 `FinanceStatCards` (Total Kewajiban, Total Dibayar, Sisa Kewajiban, Persentase Lunas) with `totalJamaah` / `paidJamaah` / `partialJamaah` / `unpaidJamaah` helper text
+- [x] `FinanceOrganizationSummaryCards.jsx` — Pemasukan, Pengeluaran, Saldo; negative balance keeps its sign with a rose deficit tone (never clamped to 0); optional `Sesuai filter` segment when `filteredSummary` is passed; optional `Jumlah Transaksi` card for view 02
+- [x] `FinanceMonthlyActivityChart.jsx` — `recharts` grouped income/expense bars for the six `monthlyActivity` months, Indonesian axis/tooltip labels, `formatIDR`, screen-reader summary; empty or all-zero series renders the neutral state
+- [x] `FinanceLedgerList.jsx` — shared date chip, party, description, payment item/notes, zone, recorded actor, signed amount via `formatSignedIDR`, admin status badge; reusable as view 05 mobile cards
+- [x] `FinanceFilters.jsx` extended with optional `lockedFields` — Admin gets a `zone` select plus a `batch` text field (the overview action has no batch option list), Leader gets read-only locked chips and sends neither parameter
+- [x] `FinanceOverviewPage.jsx` composed: header → scope bar → filters → pilgrim cards → organization cards → monthly chart → recent transactions with `Lihat Semua Riwayat` → role-aware `finance/history`
+- [x] Empty `monthlyActivity` / `recentTransactions` show neutral states (no blank card, no `Rp 0` placeholder); `batch` stays server-side and never filters organization cards or the chart
+- [x] `src/components/shared/finance/index.js` exports the four new View 01 components
+- [x] `npm run build` passes (known chunk-size warning only); `npx eslint src/components/shared/finance src/pages/finance-admin-leader` clean; Prettier applied to every touched file
+
+
