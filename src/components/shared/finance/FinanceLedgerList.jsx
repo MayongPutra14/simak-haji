@@ -4,7 +4,7 @@ import {
   formatMonthShort,
 } from '../../../utils/helpers/dateConversion';
 import { formatSignedIDR } from '../../../utils/helpers/finance';
-import { IconHistory } from '../../../utils/helpers/decorations';
+import { IconHistoryArrow } from '../../../utils/helpers/decorations';
 import FinanceAdminStatusBadge from './FinanceAdminStatusBadge';
 
 /**
@@ -24,7 +24,7 @@ export default function FinanceLedgerList({ rows = [], className = '' }) {
   if (safeRows.length === 0) {
     return (
       <FinanceEmptyState
-        icon={IconHistory}
+        icon={IconHistoryArrow}
         title="Belum Ada Transaksi"
         description="Transaksi terbaru akan muncul di sini setelah tercatat."
       />
@@ -50,10 +50,10 @@ export default function FinanceLedgerList({ rows = [], className = '' }) {
             <div className="flex min-w-0 items-start gap-3.5">
               {/* DATE CHIP — MONTH ABOVE, DAY BELOW */}
               <div className="flex h-12 w-12 shrink-0 flex-col items-center justify-center rounded-xl bg-sea-green-900 text-white shadow-xs">
-                <span className="text-[9px] font-semibold tracking-widest text-sea-green-200 uppercase">
+                <span className="text-[9px] font-semibold text-sea-green-200 uppercase">
                   {formatMonthShort(dateSource)}
                 </span>
-                <span className="mt-0.5 text-base font-bold leading-none tabular-nums">
+                <span className="mt-0.5 text-base font-bold leading-none">
                   {formatDayNumber(dateSource)}
                 </span>
               </div>
@@ -92,7 +92,7 @@ export default function FinanceLedgerList({ rows = [], className = '' }) {
 
             <div className="shrink-0 border-t border-slate-200/70 pt-2.5 md:border-0 md:pt-0 md:text-right">
               <p
-                className={`text-sm font-bold tabular-nums md:text-base ${
+                className={`text-sm font-bold  md:text-base ${
                   isOutgoing ? 'text-rose-600' : 'text-sea-green-700'
                 }`}
               >

@@ -12,11 +12,11 @@ import {
   IconPeopleOutline,
   IconPeopleFill,
   IconPeople,
-  IconTrendingUp,
   IconReceiptOutline,
   IconHistoryArrow,
-  IconBalance,
-  IconInsights,
+  IconSpreadsheet,
+  IconLandmark,
+  IconDashboard,
 } from './decorations';
 
 // JAMAAH FINANCE SUBMENU (USER / JAMAAH ONLY)
@@ -25,7 +25,7 @@ const FINANCE_SUB_ITEMS = [
     id: 'finance-dashboard',
     label: 'Ringkasan',
     path: '/user/finance',
-    IconOutline: IconTrendingUp,
+    IconOutline: IconDashboard,
   },
   {
     id: 'finance-obligations',
@@ -45,27 +45,27 @@ const FINANCE_SUB_ITEMS = [
 const FINANCE_ADMIN_LEADER_SUB_ITEM_CONFIG = [
   {
     id: 'finance-overview',
-    label: 'Ringkasan Keuangan',
+    label: 'Ringkasan',
     segment: '',
-    IconOutline: IconTrendingUp,
+    IconOutline: IconDashboard,
   },
   {
     id: 'finance-organization',
-    label: 'Keuangan Zona Organisasi',
+    label: 'Keuangan Zona',
     segment: 'zones',
-    IconOutline: IconBalance,
+    IconOutline: IconLandmark,
   },
   {
     id: 'finance-jamaah',
-    label: 'Pembayaran Jamaah',
+    label: 'Iuran Jamaah',
     segment: 'jamaah',
     IconOutline: IconPeople,
   },
   {
     id: 'finance-zone-summary',
-    label: 'Ringkasan Keuangan Zona',
+    label: 'Laporan Zona',
     segment: 'zone-summary',
-    IconOutline: IconInsights,
+    IconOutline: IconSpreadsheet,
   },
   {
     id: 'finance-transaction-history',

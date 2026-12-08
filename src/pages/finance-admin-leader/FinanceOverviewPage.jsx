@@ -1,5 +1,6 @@
 import { useCallback, useState } from 'react';
-import { Link } from 'react-router';
+// import { Link } from 'react-router';
+import Button from '../../components/ui/global/Button';
 import { useAuth } from '../../features/auth/useAuth';
 import { useFinanceOverview } from '../../hooks/shared/finance/index';
 import {
@@ -30,11 +31,11 @@ const RECENT_LIMIT = 5;
 function OverviewSectionHeading({ id, title, description }) {
   return (
     <div className="mb-3">
-      <h2 id={id} className="text-base font-bold text-slate-800 md:text-lg">
+      <h2 id={id} className="text-base font-bold text-slate-700 md:text-lg">
         {title}
       </h2>
       {description && (
-        <p className="mt-0.5 text-xs leading-5 text-slate-500">{description}</p>
+        <p className="mt-0.5 text-xs leading-5 text-slate-400">{description}</p>
       )}
     </div>
   );
@@ -89,10 +90,10 @@ export default function FinanceOverviewPage() {
   const filterValues = isLeader ? leaderFilterValues : filters;
 
   return (
-    <div className="space-y-5">
+    <div className="w-[95%] md:w-[98%] mx-auto p-4 my-4 space-y-12 bg-white rounded-xl shadow-md border border-slate-200 ">
       <FinancePageHeader
         title="Ringkasan Keuangan"
-        subtitle="Ringkasan kewajiban pembayaran jamaah dan arus kas organisasi dalam satu tampilan."
+        subtitle="Ringkasan kewajiban pembayaran jamaah dan arus kas organisasi."
       />
 
       <FinanceScopeBar capabilities={data?.capabilities} scope={data?.scope} />
@@ -145,25 +146,20 @@ export default function FinanceOverviewPage() {
             className="rounded-2xl border border-slate-200/80 bg-white shadow-sm"
           >
             <header className="flex flex-col gap-2 p-4 sm:flex-row sm:items-center sm:justify-between md:p-5">
-              <div className="min-w-0">
-                <h2
-                  id="finance-recent-transactions-title"
-                  className="text-base font-bold text-slate-800 md:text-lg"
-                >
-                  Transaksi Terbaru
-                </h2>
-                <p className="mt-0.5 text-xs leading-5 text-slate-500">
-                  Catatan transaksi terbaru lintas domain keuangan.
-                </p>
-              </div>
+              <OverviewSectionHeading
+                id="finance-recent-transactions-title"
+                title="Transaksi Terbaru"
+                description="Catatan transaksi terbaru lintas domain keuangan."
+              />
 
-              <Link
+              <Button
                 to={historyPath}
-                className="inline-flex w-fit shrink-0 items-center gap-1 text-xs font-semibold text-sea-green-700 transition-colors hover:text-sea-green-800 hover:underline"
+                variant="outline"
+                className="inline-flex w-fit shrink-0 items-center gap-1 text-xs font-semibold text-sea-green-700 transition-colors hover:text-white hover:bg-sea-green-500"
               >
                 Lihat Semua Riwayat
                 <IconArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </Link>
+              </Button>
             </header>
 
             <div className="px-4 pb-4 md:px-5 md:pb-5">

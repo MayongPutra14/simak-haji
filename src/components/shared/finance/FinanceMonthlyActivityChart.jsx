@@ -14,8 +14,8 @@ import { formatMonthShort } from '../../../utils/helpers/dateConversion';
 import { IconInsights } from '../../../utils/helpers/decorations';
 
 // DESIGN 01 PALETTE — INCOME BLUE, EXPENSE AMBER
-const INCOME_COLOR = '#2563eb';
-const EXPENSE_COLOR = '#f59e0b';
+const INCOME_COLOR = '#0d9488';
+const EXPENSE_COLOR = '#e11d48';
 
 const LEGEND_ITEMS = [
   { key: 'income', label: 'Pemasukan', color: INCOME_COLOR },
@@ -113,11 +113,11 @@ export default function FinanceMonthlyActivityChart({
         <div className="min-w-0">
           <h2
             id="finance-monthly-activity-title"
-            className="text-base font-bold text-slate-800 md:text-lg"
+            className="text-base font-bold text-slate-700 md:text-lg"
           >
             Ringkasan Aktivitas Keuangan
           </h2>
-          <p className="mt-0.5 text-xs leading-5 text-slate-500">
+          <p className="mt-0.5 text-xs leading-5 text-slate-400">
             {rangeLabel
               ? `Perbandingan pemasukan vs. pengeluaran organisasi (${rangeLabel})`
               : 'Perbandingan pemasukan vs. pengeluaran organisasi'}

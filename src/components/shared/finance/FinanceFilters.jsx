@@ -171,8 +171,8 @@ export default function FinanceFilters({
             );
           })}
 
-          <span className="text-[11px] leading-4 text-slate-500">
-            Mengikuti cakupan akun Anda.
+          <span className="text-[11px] leading-4 text-red-500">
+            *Berdasarakan Zona Kempemimpinan Anda
           </span>
         </div>
       )}

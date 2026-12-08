@@ -1,6 +1,10 @@
 import { SlPlane as IconPlane } from 'react-icons/sl';
 import { GrGallery as IconGallery } from 'react-icons/gr';
-import { IoLogoWhatsapp as IconWhatsappFill } from 'react-icons/io';
+import {
+  IoLogoWhatsapp as IconWhatsappFill,
+  IoIosTrendingUp as IconTrendingUp,
+  IoIosTrendingDown as IconTrendingDown,
+} from 'react-icons/io';
 import {
   LuIdCard as IconIdCard,
   LuLock as IconLock,
@@ -11,6 +15,7 @@ import {
   LuPhone as IconPhone,
   LuListFilter as IcontFilterList,
   LuHistory as IconHistoryArrow,
+  LuFileSpreadsheet as IconSpreadsheet,
 } from 'react-icons/lu';
 import {
   BsTextParagraph as IconParagraph,
@@ -28,6 +33,7 @@ import {
   AiOutlineExclamationCircle as IconExclamatinCircle,
 } from 'react-icons/ai';
 import {
+  MdOutlineSpaceDashboard as IconDashboard,
   MdCancel as IconCancelCircle,
   MdCheckCircle as IconCheckCircleFill,
   MdOutlineArrowDropDown as IconFilter,
@@ -55,7 +61,6 @@ import {
   MdArchive as IconArchive,
   MdOutlineSearch as IconSearch,
   MdEventBusy as IconEventBusy,
-  MdTrendingUp as IconTrendingUp,
   MdInsights as IconInsights,
 } from 'react-icons/md';
 import {
@@ -110,6 +115,7 @@ import {
   IoLogoYoutube as IconYoutube,
 } from 'react-icons/io5';
 import {
+  FaLandmark as IconLandmark,
   FaRegCalendarAlt as IconCalendarMonth,
   FaInstagramSquare as IconInstagram,
   FaFilePdf as IconPdf,
@@ -138,6 +144,10 @@ export const bgImage = {
 };
 
 export {
+  IconDashboard,
+  IconLandmark,
+  IconSpreadsheet,
+  IconTrendingDown,
   IconAlertCircleFill,
   IconHistoryArrow,
   IconReceiptOutline,

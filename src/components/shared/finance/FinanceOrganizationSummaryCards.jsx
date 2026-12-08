@@ -1,10 +1,10 @@
 import FinanceStatCards from '../../user/finance/FinanceStatCards';
 import { formatIDR, formatNumberID } from '../../../utils/helpers/finance';
 import {
-  IconAlertCircle,
-  IconBalance,
+  IconmoneyBag,
   IconReceiptOutline,
   IconTrendingUp,
+  IconTrendingDown,
 } from '../../../utils/helpers/decorations';
 
 // SECONDARY LINE ONLY APPEARS WHEN A FILTERED SUMMARY IS FORWARDED
@@ -43,6 +43,22 @@ export default function FinanceOrganizationSummaryCards({
 
   const cards = [
     {
+      key: 'balance',
+      label: 'Saldo',
+      value: source.balance,
+      format: 'idr',
+      tone: isDeficit ? 'yellow' : 'teal',
+      icon: IconmoneyBag,
+      helper: withFilteredLine(
+        isDeficit
+          ? 'Defisit kas organisasi'
+          : 'Saldo kas bersih (pemasukan - pengeluaran)',
+        filtered,
+        'balance',
+        'idr',
+      ),
+    },
+    {
       key: 'totalIncome',
       label: 'Pemasukan',
       value: source.totalIncome,
@@ -62,27 +78,11 @@ export default function FinanceOrganizationSummaryCards({
       value: source.totalExpense,
       format: 'idr',
       tone: 'rose',
-      icon: IconAlertCircle,
+      icon: IconTrendingDown,
       helper: withFilteredLine(
         'Pengeluaran kegiatan & kantor',
         filtered,
         'totalExpense',
-        'idr',
-      ),
-    },
-    {
-      key: 'balance',
-      label: 'Saldo',
-      value: source.balance,
-      format: 'idr',
-      tone: isDeficit ? 'rose' : 'emerald',
-      icon: IconBalance,
-      helper: withFilteredLine(
-        isDeficit
-          ? 'Defisit kas organisasi'
-          : 'Saldo kas bersih (pemasukan - pengeluaran)',
-        filtered,
-        'balance',
         'idr',
       ),
     },
@@ -95,7 +95,7 @@ export default function FinanceOrganizationSummaryCards({
       label: 'Jumlah Transaksi',
       value: source.transactionCount,
       format: 'number',
-      tone: 'emerald',
+      tone: 'blue',
       icon: IconReceiptOutline,
       helper: withFilteredLine(
         'Transaksi pada cakupan ini',

@@ -61,7 +61,7 @@ export default function HistoryCard({ transaction }) {
             <span className="text-[9px] font-semibold tracking-widest uppercase opacity-80">
               {formatMonthShort(transaction.paidAt)}
             </span>
-            <span className="mt-0.5 text-base font-bold leading-none tabular-nums">
+            <span className="mt-0.5 text-base font-bold leading-none ">
               {formatDayNumber(transaction.paidAt)}
             </span>
           </div>
@@ -107,7 +107,7 @@ export default function HistoryCard({ transaction }) {
 
         <div className="text-left sm:text-right">
           <p
-            className={`text-sm font-bold tabular-nums ${
+            className={`text-sm font-bold  ${
               AMOUNT_CLASS[transaction.status] ?? 'text-slate-700'
             }`}
           >

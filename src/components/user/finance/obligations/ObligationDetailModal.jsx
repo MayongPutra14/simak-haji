@@ -79,14 +79,14 @@ export default function ObligationDetailModal({ isOpen, obligation, onClose }) {
         <div className="flex flex-col gap-2.5 rounded-xl border border-slate-100 bg-slate-50/70 p-4">
           <div className="flex items-center justify-between gap-3">
             <span className="text-xs text-slate-500">Total Kewajiban</span>
-            <span className="text-sm font-semibold tabular-nums text-slate-800">
+            <span className="text-sm font-semibold  text-slate-800">
               {formatIDR(obligation.amount)}
             </span>
           </div>
 
           <div className="flex items-center justify-between gap-3">
             <span className="text-xs text-slate-500">Telah Dibayar</span>
-            <span className="text-sm font-semibold tabular-nums text-sea-green-700">
+            <span className="text-sm font-semibold  text-sea-green-700">
               {formatIDR(obligation.paidAmount)}
             </span>
           </div>
@@ -94,7 +94,7 @@ export default function ObligationDetailModal({ isOpen, obligation, onClose }) {
           <div className="flex items-center justify-between gap-3">
             <span className="text-xs text-slate-500">Sisa Tagihan</span>
             <span
-              className={`text-sm font-bold tabular-nums ${
+              className={`text-sm font-bold  ${
                 obligation.remainingAmount > 0
                   ? 'text-rose-600'
                   : 'text-slate-400'

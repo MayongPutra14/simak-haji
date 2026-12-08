@@ -70,7 +70,7 @@ export default function RecentTransactionList({ transactions = [] }) {
                   <span className="text-[9px] font-semibold tracking-widest text-sea-green-200 uppercase">
                     {formatMonthShort(transaction.paidAt)}
                   </span>
-                  <span className="mt-0.5 text-base font-bold leading-none tabular-nums">
+                  <span className="mt-0.5 text-base font-bold leading-none ">
                     {formatDayNumber(transaction.paidAt)}
                   </span>
                 </div>

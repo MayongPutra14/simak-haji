@@ -71,7 +71,7 @@ export default function ObligationTotalsBar({
               {total.label}
             </dt>
             <dd
-              className={`mt-1 text-sm font-extrabold tracking-tight tabular-nums sm:text-base ${total.valueClass}`}
+              className={`mt-1 text-sm font-extrabold tracking-tight  sm:text-base ${total.valueClass}`}
             >
               {formatIDR(total.value)}
             </dd>
