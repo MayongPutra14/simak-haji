@@ -13,12 +13,15 @@ import Table from '../../ui/global/Table';
  * Renders the state surfaces in order — error, first load, empty — then the
  * desktop `Table` at `md+`, the caller's card renderer below `md`, and the
  * shared pagination footer. A refetch keeps the previous rows visible and only
- * adds the inline busy banner.
+ * adds the inline busy banner. `renderTable` lets a view swap the generic table
+ * for its own configured table (for example `FinanceOrganizationTable`) without
+ * forking the shell.
  *
  * Example:
  * <FinanceListSection
  *   columns={organizationColumns}
  *   items={items}
+ *   renderTable={(rows) => <FinanceOrganizationTable items={rows} />}
  *   renderCard={(row) => <FinanceOrganizationCard row={row} />}
  *   pagination={pagination}
  *   onPageChange={setPage}
@@ -34,6 +37,7 @@ export default function FinanceListSection({
   columns = [],
   items = [],
   rowKey = 'id',
+  renderTable,
   renderCard,
   pagination,
   onPageChange,
@@ -108,15 +112,19 @@ export default function FinanceListSection({
       )}
 
       <div className="hidden md:block">
-        <Table
-          columns={columns}
-          data={safeItems}
-          rowKey={rowKey}
-          currentPage={currentPage}
-          itemsPerPage={itemsPerPage}
-          showNumbering={false}
-          onRowClick={onRowClick}
-        />
+        {typeof renderTable === 'function' ? (
+          renderTable(safeItems)
+        ) : (
+          <Table
+            columns={columns}
+            data={safeItems}
+            rowKey={rowKey}
+            currentPage={currentPage}
+            itemsPerPage={itemsPerPage}
+            showNumbering={false}
+            onRowClick={onRowClick}
+          />
+        )}
       </div>
 
       {renderCard && (

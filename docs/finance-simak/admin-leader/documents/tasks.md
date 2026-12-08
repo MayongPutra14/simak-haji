@@ -191,14 +191,14 @@ All child components live in `src/components/shared/finance/` (subfolder `views/
 
 ### 2.3 View 02 — Keuangan Zona Organisasi (design 02)
 
-- [ ] `src/features/finance/FinanceOrganizationColumns.jsx` — column config for the global `Table` (Tanggal, Referensi, Deskripsi, Pihak, Tipe, Zona, Nominal, Status); right-aligned money cells using `formatSignedIDR`.
-- [ ] `FinanceOrganizationTable.jsx` — desktop table via `Table`, row click opens the detail surface.
-- [ ] `FinanceOrganizationCard.jsx` — mobile equivalent with the same fields and badges (`income`/`expense`, `posted`/`pending`/`cancelled`).
-- [ ] Reuse `FinanceOrganizationSummaryCards.jsx` from 2.2 (Total Pemasukan, Total Pengeluaran, Saldo, Jumlah Transaksi from `summary`; secondary line shows `filteredSummary` only when a filter is active, labelled `Sesuai filter`). Do not fork it.
-- [ ] Append `getOrganizationDetailRows(row)` to `finance.js` (label/value pairs for `FinanceDetailModal`) and reuse `FinanceDetailModal` — no form, no submit, no status change.
-- [ ] Compose `src/pages/finance-admin-leader/FinanceOrganizationPage.jsx`: wire `useFinanceOrganization` + page filter state (debounced search), then render header → scope bar → summary cards → filters (`search`, `type`, `zone`, `period`) → `FinanceListSection` → pagination → detail modal.
-- [ ] `period` options come from `filterOptions.periods` — never hardcoded.
-- [ ] Leader renders `zone` as a locked chip and never sends it; Admin keeps the zone filter enabled. This view has no `batch` parameter — do not add one.
+- [x] `src/features/finance/FinanceOrganizationColumns.jsx` — column config for the global `Table` (Tanggal, Referensi, Deskripsi, Pihak, Tipe, Zona, Nominal, Status); right-aligned money cells using `formatSignedIDR`.
+- [x] `FinanceOrganizationTable.jsx` — desktop table via `Table`, row click opens the detail surface.
+- [x] `FinanceOrganizationCard.jsx` — mobile equivalent with the same fields and badges (`income`/`expense`, `posted`/`pending`/`cancelled`).
+- [x] Reuse `FinanceOrganizationSummaryCards.jsx` from 2.2 (Total Pemasukan, Total Pengeluaran, Saldo, Jumlah Transaksi from `summary`; secondary line shows `filteredSummary` only when a filter is active, labelled `Sesuai filter`). Do not fork it.
+- [x] Append `getOrganizationDetailRows(row)` to `finance.js` (label/value pairs for `FinanceDetailModal`) and reuse `FinanceDetailModal` — no form, no submit, no status change.
+- [x] Compose `src/pages/finance-admin-leader/FinanceOrganizationPage.jsx`: wire `useFinanceOrganization` + page filter state (debounced search), then render header → scope bar → summary cards → filters (`search`, `type`, `zone`, `period`) → `FinanceListSection` → pagination → detail modal.
+- [x] `period` options come from `filterOptions.periods` — never hardcoded.
+- [x] Leader renders `zone` as a locked chip and never sends it; Admin keeps the zone filter enabled. This view has no `batch` parameter — do not add one.
 
 ### 2.4 View 03 — Pembayaran Jamaah (design 03)
 

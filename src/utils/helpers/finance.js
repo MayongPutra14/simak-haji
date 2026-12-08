@@ -1340,3 +1340,110 @@ export const normalizeMonthlyActivity = (rows) => {
     };
   });
 };
+
+// INDONESIAN MONTH LABELS FOR THE `period` FILTER OPTIONS (NEVER HARDCODED PER PAGE)
+const PERIOD_MONTH_LABELS = [
+  'Januari',
+  'Februari',
+  'Maret',
+  'April',
+  'Mei',
+  'Juni',
+  'Juli',
+  'Agustus',
+  'September',
+  'Oktober',
+  'November',
+  'Desember',
+];
+
+/**
+ * Human label for a contract `period` value (`YYYY-MM` or `YYYY-Q1`–`YYYY-Q4`).
+ * Example: formatFinancePeriodLabel('2026-05') → 'Mei 2026'; formatFinancePeriodLabel('2026-Q3') → 'Triwulan 3 2026'
+ */
+export const formatFinancePeriodLabel = (period) => {
+  const value = toText(period);
+  const monthMatch = value.match(/^(\d{4})-(0[1-9]|1[0-2])$/);
+
+  if (monthMatch) {
+    const [, year, month] = monthMatch;
+    return `${PERIOD_MONTH_LABELS[Number(month) - 1]} ${year}`;
+  }
+
+  const quarterMatch = value.match(/^(\d{4})-Q([1-4])$/);
+
+  if (quarterMatch) {
+    const [, year, quarter] = quarterMatch;
+    return `Triwulan ${quarter} ${year}`;
+  }
+
+  return value || '-';
+};
+
+/**
+ * Read-only detail rows for the design 02 organization detail modal.
+ * Every field already exists on the row, so no extra request is made. Labels are
+ * Indonesian; empty optional fields stay '-' so the modal never renders undefined.
+ * Example: getOrganizationDetailRows(row) → [{ label: 'Tanggal', value: '14 Mei 2025', badge: null }, …]
+ */
+export const getOrganizationDetailRows = (row = {}) => {
+  const source = asRecord(row);
+  const typeMeta = getOrganizationTypeMeta(source.type);
+  const statusMeta = getAdminTransactionStatusMeta(source.status);
+  const relatedJamaah = asRecord(source.relatedJamaah);
+  const relatedName = toText(
+    pickFirstValue(relatedJamaah.fullName, relatedJamaah.full_name),
+  );
+  const relatedId = toNumber(
+    pickFirstValue(relatedJamaah.userId, relatedJamaah.user_id),
+  );
+
+  const rows = [
+    {
+      label: 'Tanggal',
+      value: formatShortDate(
+        pickFirstValue(source.date, source.occurredAt, source.occurred_at),
+      ),
+    },
+    {
+      label: 'Referensi',
+      value: toText(
+        pickFirstValue(source.referenceNo, source.reference_no),
+        '-',
+      ),
+    },
+    { label: 'Deskripsi', value: toText(source.description, '-') },
+    {
+      label: 'Pihak',
+      value: toText(pickFirstValue(source.party, source.party_name), '-'),
+    },
+    { label: 'Tipe Transaksi', value: typeMeta.label },
+    {
+      label: 'Zona',
+      value: source.zone ? `Zona ${toText(source.zone)}` : '-',
+    },
+    {
+      label: 'Nominal',
+      value: formatSignedIDR(source.direction, source.amount),
+    },
+    { label: 'Status', value: statusMeta.label },
+  ];
+
+  // THE LINKED JAMAAH ROW ONLY APPEARS WHEN THE TRANSACTION ACTUALLY HAS ONE
+  if (relatedName || relatedId > 0) {
+    rows.push({
+      label: 'Jamaah Terkait',
+      value: relatedName || `ID ${relatedId}`,
+    });
+  }
+
+  rows.push(
+    { label: 'Catatan', value: toText(source.notes, '-') },
+    {
+      label: 'Dicatat Oleh',
+      value: toText(pickFirstValue(source.recordedBy, source.recorded_by), '-'),
+    },
+  );
+
+  return rows.map((entry) => ({ ...entry, badge: null }));
+};

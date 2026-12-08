@@ -374,4 +374,19 @@ Branch: `client`.
 - [x] `src/components/shared/finance/index.js` exports the four new View 01 components
 - [x] `npm run build` passes (known chunk-size warning only); `npx eslint src/components/shared/finance src/pages/finance-admin-leader` clean; Prettier applied to every touched file
 
+### Phase 2.3 — View 02 Keuangan Zona Organisasi
+
+- [x] `src/features/finance/FinanceOrganizationColumns.jsx` — Tanggal, Referensi, Deskripsi, Pihak, Tipe, Zona, Nominal, Status; right-aligned money cells via `formatSignedIDR`; no action column (row click opens detail)
+- [x] `FinanceOrganizationTable.jsx` — desktop `Table` wrapper over the column config, row click opens the read-only modal; mounted through `FinanceListSection`'s new optional `renderTable` slot
+- [x] `FinanceOrganizationCard.jsx` — mobile card with the same fields, type badge (Pemasukan/Pengeluaran) and admin status badge; tap opens the same modal
+- [x] `FinanceOrganizationTypeBadge.jsx` — thin wrapper over `getOrganizationTypeMeta`, shared by table and card (no duplicate chip markup)
+- [x] `FinanceOrganizationSummaryCards.jsx` reused with `showTransactionCount`; `filteredSummary` forwarded only while a filter is active (component labels it `Sesuai filter`), never forked
+- [x] `finance.js`: `getOrganizationDetailRows(row)` appended (Tanggal, Referensi, Deskripsi, Pihak, Tipe, Zona, Nominal, Status, conditional Jamaah Terkait, Catatan, Dicatat Oleh); `formatFinancePeriodLabel(period)` renders `Mei 2026` / `Triwulan 3 2026`
+- [x] `FinanceDetailModal.jsx` reused read-only (no form, no submit, no status change); backdrop / Escape / `Tutup` close it
+- [x] `FinanceOrganizationPage.jsx` composed: header → scope bar → summary cards → filters (`search`, `type`, `zone`, `period`) → `FinanceListSection` → pagination → detail modal
+- [x] `search` debounced 300 ms via global `useDebouncedValue`; every filter change resets `page` to 1
+- [x] `period` options built from `filterOptions.periods` (never hardcoded); `type` uses `FINANCE_ORG_TYPE_OPTIONS`
+- [x] Leader sees `zone` as a locked chip, sends `zone: 'all'` (server scope wins); Admin keeps the zone select; no `batch` field anywhere on this view
+- [x] `npm run build` passes; `npx eslint src/components/shared/finance src/pages/finance-admin-leader src/features/finance src/utils/helpers/finance.js` clean; Prettier applied to every touched/created file
+
 
