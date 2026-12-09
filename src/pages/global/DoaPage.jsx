@@ -300,18 +300,18 @@ export default function DoaPage() {
             searchResults &&
             (searchResults.length > 0
               ? searchResults.map((item) => (
-                  <DoaCard
-                    key={item.id}
-                    doa={item}
-                    isSelected={selectedDoaId === item.id}
-                    onSelect={() => handleToggleSelectCard(item.id)}
-                  />
-                ))
+                <DoaCard
+                  key={item.id}
+                  doa={item}
+                  isSelected={selectedDoaId === item.id}
+                  onSelect={() => handleToggleSelectCard(item.id)}
+                />
+              ))
               : !searchError && (
-                  <div className="text-center py-12 bg-emerald-900/30 rounded-2xl border border-emerald-800/50 text-emerald-300/70">
+                <div className="text-center py-12 bg-emerald-900/30 rounded-2xl border border-emerald-800/50 text-emerald-300/70">
                     Tidak ada doa yang cocok dengan kata kunci "{searchQuery}".
-                  </div>
-                ))}
+                </div>
+              ))}
 
           {/* DISPLAY CATEGORY DOA LIST */}
           {!isSearchActive &&

@@ -13,13 +13,22 @@ import FinanceAdminStatusBadge from './FinanceAdminStatusBadge';
  * Each row carries the date chip, party, description, payment item / notes,
  * zone, recorded actor, the signed amount from `formatSignedIDR`, and the
  * normalized status badge. Used by view 01 (`recentTransactions`) and reused as
- * the mobile card list by view 05 — never fork this markup.
+ * the mobile card list by view 05 — never fork this markup. View 05 passes
+ * `onRowClick` so a row opens the read-only detail modal; without it the rows
+ * stay static, which is what view 01 needs.
  *
  * Example:
  * <FinanceLedgerList rows={data.recentTransactions} />
+ * <FinanceLedgerList rows={[row]} label="Daftar riwayat transaksi" onRowClick={setSelectedRow} />
  */
-export default function FinanceLedgerList({ rows = [], className = '' }) {
+export default function FinanceLedgerList({
+  rows = [],
+  onRowClick,
+  label = 'Daftar transaksi terbaru',
+  className = '',
+}) {
   const safeRows = Array.isArray(rows) ? rows : [];
+  const isInteractive = typeof onRowClick === 'function';
 
   if (safeRows.length === 0) {
     return (
@@ -32,20 +41,35 @@ export default function FinanceLedgerList({ rows = [], className = '' }) {
   }
 
   return (
-    <ul
-      aria-label="Daftar transaksi terbaru"
-      className={`space-y-2.5 ${className}`}
-    >
+    <ul aria-label={label} className={`space-y-2.5 ${className}`}>
       {safeRows.map((row) => {
         const isOutgoing = row.direction === 'out';
         const dateSource = row.date || row.occurredAt;
         const title =
           row.description || row.paymentItemName || 'Transaksi keuangan';
 
+        // KEYBOARD PARITY WITH THE DESKTOP TABLE ROW
+        const handleKeyDown = (event) => {
+          if (!isInteractive) return;
+
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            onRowClick(row);
+          }
+        };
+
         return (
           <li
             key={row.id}
-            className="flex flex-col gap-3 rounded-xl border border-slate-100 bg-slate-50/70 p-3.5 transition-colors hover:bg-slate-100/70 md:flex-row md:items-start md:justify-between"
+            role={isInteractive ? 'button' : undefined}
+            tabIndex={isInteractive ? 0 : undefined}
+            onClick={isInteractive ? () => onRowClick(row) : undefined}
+            onKeyDown={handleKeyDown}
+            className={`flex flex-col gap-3 rounded-xl border border-slate-100 bg-slate-50/70 p-3.5 transition-colors hover:bg-slate-100/70 md:flex-row md:items-start md:justify-between ${
+              isInteractive
+                ? 'cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-sea-green-300'
+                : ''
+            }`}
           >
             <div className="flex min-w-0 items-start gap-3.5">
               {/* DATE CHIP — MONTH ABOVE, DAY BELOW */}

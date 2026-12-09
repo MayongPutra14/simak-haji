@@ -224,14 +224,14 @@ All child components live in `src/components/shared/finance/` (subfolder `views/
 
 ### 2.6 View 05 — Riwayat Transaksi (design 05)
 
-- [ ] `src/features/finance/FinanceLedgerColumns.jsx` — column config (Tanggal, Referensi, Pihak, Deskripsi, Tipe, Zona, Nominal, Status).
-- [ ] `FinanceLedgerTable.jsx` — desktop table via `Table`, row click opens detail.
-- [ ] `FinanceLedgerList.jsx` reused for mobile rows (already built in 2.2 — extend, do not duplicate).
-- [ ] Append `getLedgerDetailRows(row)` to `finance.js` and reuse `FinanceDetailModal` — every field already exists on the row, so there is no extra API call. Show type, direction, amount, jamaah info, `paymentItemName`, `notes`, `recordedBy`.
-- [ ] `FinanceHistorySummaryCards.jsx` — Total Transaksi, Pemasukan, Pengeluaran, Total Pembayaran Jamaah from `summary`; `filteredSummary` display only when a filter is active.
-- [ ] Compose `src/pages/finance-admin-leader/FinanceTransactionHistoryPage.jsx`: wire `useFinanceTransactionHistory` + page filter state (debounced search), then render header → scope bar → summary cards → filters (`search`, `type`, `zone`, `status`, `startDate`, `endDate`) → `FinanceListSection` → detail modal.
-- [ ] `totalJamaahPayment` is always shown separately from organisation income/expense — never summed together.
-- [ ] Date range inputs map to `startDate` / `endDate` as `YYYY-MM-DD` or `all`; an invalid range is blocked before the request.
+- [x] `src/features/finance/FinanceLedgerColumns.jsx` — column config (Tanggal, Referensi, Pihak, Deskripsi, Tipe, Zona, Nominal, Status).
+- [x] `FinanceLedgerTable.jsx` — desktop table via `Table`, row click opens detail.
+- [x] `FinanceLedgerList.jsx` reused for mobile rows (already built in 2.2 — extend, do not duplicate).
+- [x] Append `getLedgerDetailRows(row)` to `finance.js` and reuse `FinanceDetailModal` — every field already exists on the row, so there is no extra API call. Show type, direction, amount, jamaah info, `paymentItemName`, `notes`, `recordedBy`.
+- [x] `FinanceHistorySummaryCards.jsx` — Total Transaksi, Pemasukan, Pengeluaran, Total Pembayaran Jamaah from `summary`; `filteredSummary` display only when a filter is active.
+- [x] Compose `src/pages/finance-admin-leader/FinanceTransactionHistoryPage.jsx`: wire `useFinanceTransactionHistory` + page filter state (debounced search), then render header → scope bar → summary cards → filters (`search`, `type`, `zone`, `status`, `startDate`, `endDate`) → `FinanceListSection` → detail modal.
+- [x] `totalJamaahPayment` is always shown separately from organisation income/expense — never summed together.
+- [x] Date range inputs map to `startDate` / `endDate` as `YYYY-MM-DD` or `all`; an invalid range is blocked before the request.
 
 ---
 

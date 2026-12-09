@@ -176,18 +176,18 @@ export const GetRoleBadge = (rawRole) => {
   let badgeClass = 'bg-slate-100 text-slate-700 border-slate-200';
 
   switch (role) {
-    case 'admin':
-      displayText = 'Admin';
-      badgeClass = 'bg-red-100 text-red-700 border-red-200';
-      break;
-    case 'leader':
-      displayText = 'Leader';
-      badgeClass = 'bg-amber-100 text-amber-700 border-amber-200';
-      break;
-    case 'user':
-      displayText = 'Jamaah';
-      badgeClass = 'bg-green-100 text-green-700 border-green-200';
-      break;
+  case 'admin':
+    displayText = 'Admin';
+    badgeClass = 'bg-red-100 text-red-700 border-red-200';
+    break;
+  case 'leader':
+    displayText = 'Leader';
+    badgeClass = 'bg-amber-100 text-amber-700 border-amber-200';
+    break;
+  case 'user':
+    displayText = 'Jamaah';
+    badgeClass = 'bg-green-100 text-green-700 border-green-200';
+    break;
   }
 
   return (

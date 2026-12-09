@@ -1486,6 +1486,85 @@ export const getOrganizationDetailRows = (row = {}) => {
 };
 
 /**
+ * Read-only detail rows for the design 05 ledger detail modal.
+ *
+ * §7.6 has no separate detail action and the row already carries every field, so
+ * this maps the normalized row only — no extra request. Labels are Indonesian;
+ * optional values fall back to '-' so the modal never renders `undefined`.
+ * `totalJamaahPayment` is not involved here: the modal describes a single row,
+ * never a sum of organisation and pilgrim money.
+ *
+ * Example: getLedgerDetailRows(row) → [{ label: 'Tanggal', value: '14 Mei 2025', badge: null }, …]
+ */
+export const getLedgerDetailRows = (row = {}) => {
+  const source = asRecord(row);
+  const typeMeta = getLedgerTypeMeta(source.type);
+  const directionMeta = getLedgerDirectionMeta(source.direction);
+  const statusMeta = getAdminTransactionStatusMeta(source.status);
+  const jamaahSource = asRecord(source.jamaah);
+  const jamaahName = toText(
+    pickFirstValue(jamaahSource.fullName, jamaahSource.full_name),
+  );
+  const jamaahId = toNumber(
+    pickFirstValue(jamaahSource.userId, jamaahSource.user_id),
+  );
+
+  const rows = [
+    {
+      label: 'Tanggal',
+      value: formatShortDate(
+        pickFirstValue(source.date, source.occurredAt, source.occurred_at),
+      ),
+    },
+    {
+      label: 'Referensi',
+      value: toText(
+        pickFirstValue(source.id, source.referenceNo, source.reference_no),
+        '-',
+      ),
+    },
+    { label: 'Tipe Transaksi', value: typeMeta.label },
+    { label: 'Arah', value: directionMeta.label },
+    {
+      label: 'Nominal',
+      value: formatSignedIDR(source.direction, source.amount),
+    },
+    { label: 'Status', value: statusMeta.label },
+    {
+      label: 'Pihak',
+      value: toText(pickFirstValue(source.party, source.party_name), '-'),
+    },
+    {
+      label: 'Zona',
+      value: source.zone ? `Zona ${toText(source.zone)}` : '-',
+    },
+  ];
+
+  // THE LINKED JAMAHA ROW ONLY APPEARS WHEN THE TRANSACTION ACTUALLY HAS ONE
+  if (jamaahName || jamaahId > 0) {
+    rows.push({ label: 'Jamaah', value: jamaahName || `ID ${jamaahId}` });
+  }
+
+  rows.push(
+    {
+      label: 'Item Pembayaran',
+      value: toText(
+        pickFirstValue(source.paymentItemName, source.payment_item_name),
+        '-',
+      ),
+    },
+    { label: 'Keterangan', value: toText(source.description, '-') },
+    { label: 'Catatan', value: toText(source.notes, '-') },
+    {
+      label: 'Dicatat Oleh',
+      value: toText(pickFirstValue(source.recordedBy, source.recorded_by), '-'),
+    },
+  );
+
+  return rows.map((entry) => ({ ...entry, badge: null }));
+};
+
+/**
  * Keep the Admin/Leader transaction enum on a normalized detail row; the shared
  * Jamaah normalizer only knows `verified`/`pending`/`rejected` and would collapse
  * `posted` into `pending`.

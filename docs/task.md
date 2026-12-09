@@ -415,3 +415,15 @@ Branch: `client`.
 - [x] Admin owns `zone`; Leader sees the session zone as a locked chip and never sends it (`period` stays editable for both roles)
 - [x] `buildFinancePeriodOptions` appended to `finance.js` — §7.5 returns no `filterOptions`, so the rolling month/quarter window is generated instead of hardcoded; labels go through `formatFinancePeriodLabel`
 - [x] `src/components/shared/finance/index.js` exports the three new components
+
+### Phase 2.6 — View 05 Riwayat Transaksi
+
+- [x] `src/features/finance/FinanceLedgerColumns.jsx` — Tanggal, Referensi, Pihak, Deskripsi, Tipe, Zona, Nominal, Status; type chip from `getLedgerTypeMeta` (all three §7.6 types), amount through `formatSignedIDR`, status through `FinanceAdminStatusBadge`
+- [x] `FinanceLedgerTable.jsx` — desktop `Table` wrapper over the column config; whole row opens the read-only detail modal, no action column and no per-row request
+- [x] `FinanceLedgerList.jsx` extended, not forked — optional `onRowClick` (click + Enter/Space, focus ring) and `label`; view 01 keeps its static rows unchanged
+- [x] `getLedgerDetailRows(row)` appended to `finance.js` — type, direction, amount, jamaah, `paymentItemName`, description, `notes`, `recordedBy`; empty optionals stay `-`; reused by `FinanceDetailModal`
+- [x] `FinanceHistorySummaryCards.jsx` — Total Transaksi, Total Pemasukan, Total Pengeluaran, Total Pembayaran Jamaah; the jamaah card stays separate and is never summed with organisation money; `Sesuai filter` line only while a filter is active
+- [x] `FinanceTransactionHistoryPage.jsx` composed: header → scope bar → summary cards → filters (`search`, `type`, `zone`, `status`, `startDate`, `endDate`) → `FinanceListSection` → detail modal
+- [x] `search` debounced 300 ms; Leader `zone` renders as a locked chip and is never sent; zone options come from `filterOptions.zones` with the constant only as boot fallback
+- [x] Inverted date ranges are blocked before the request: the inputs hold the draft, `appliedFilters` keeps the last valid range, and non-date filter edits still apply; pagination state unchanged
+- [x] `src/components/shared/finance/index.js` exports the two new components

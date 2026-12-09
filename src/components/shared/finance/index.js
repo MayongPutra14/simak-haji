@@ -21,3 +21,5 @@ export { default as FinanceJamaahProgress } from './FinanceJamaahProgress';
 export { default as FinanceZoneSummaryCards } from './FinanceZoneSummaryCards';
 export { default as FinanceZoneSummaryTable } from './FinanceZoneSummaryTable';
 export { default as FinanceZoneComparisonChart } from './FinanceZoneComparisonChart';
+export { default as FinanceLedgerTable } from './FinanceLedgerTable';
+export { default as FinanceHistorySummaryCards } from './FinanceHistorySummaryCards';
