@@ -1,5 +1,5 @@
 const ZONE_BADGE_BASE =
-  'inline-flex items-center rounded-full border px-2.5 py-1 text-[11px] font-semibold leading-4';
+  'inline-flex items-center rounded-full border px-2.5 py-1 text-[12px] font-semibold leading-4';
 
 /**
  * Event zone badge for the jamaah history table and mobile card.

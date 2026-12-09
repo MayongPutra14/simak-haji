@@ -64,7 +64,7 @@ export const getFinanceOrganizationColumns = () => [
     header: 'Zona',
     className: 'whitespace-nowrap',
     render: (row) => (
-      <span className="inline-flex rounded-md px-2.5 py-1 text-[11px] text-slate-700">
+      <span className="inline-flex rounded-md px-2.5 py-1 text-[12px] text-slate-700">
         {row.zone ? `${row.zone}` : '-'}
       </span>
     ),
@@ -76,7 +76,7 @@ export const getFinanceOrganizationColumns = () => [
     className: 'whitespace-nowrap',
     render: (row) => (
       <span
-        className={`text-sm font-semibold tabular-nums ${getAmountClass(row.direction)}`}
+        className={`text-sm font-semibold  ${getAmountClass(row.direction)}`}
       >
         {formatSignedIDR(row.direction, row.amount)}
       </span>

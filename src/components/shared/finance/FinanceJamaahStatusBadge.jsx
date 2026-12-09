@@ -15,7 +15,7 @@ const STATUS_ICONS = {
 };
 
 const BASE_BADGE_CLASS =
-  'inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold leading-4';
+  'inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[12px] font-semibold leading-4';
 
 /**
  * Aggregate jamaah payment status badge (Lunas / Dibayar Sebagian / Belum Lunas).

@@ -2,6 +2,7 @@ import FinanceJamaahStatusBadge from '../../components/shared/finance/FinanceJam
 import FinanceJamaahProgress from '../../components/shared/finance/FinanceJamaahProgress';
 import { formatShortDate } from '../../utils/helpers/dateConversion';
 import { formatIDR } from '../../utils/helpers/finance';
+import { IconEye } from '../../utils/helpers/decorations';
 
 // OUTSTANDING MONEY IS ROSE ONLY WHEN SOMETHING IS ACTUALLY LEFT TO PAY
 const getOutstandingClass = (row) =>
@@ -21,10 +22,10 @@ export const getFinanceJamaahPaymentColumns = ({ onDetail } = {}) => [
     className: 'min-w-48 whitespace-nowrap',
     render: (row) => (
       <div className="flex flex-col">
-        <span className="text-sm font-semibold text-slate-800">
+        <span className="text-sm font-semibold text-slate-700">
           {row.fullName || '-'}
         </span>
-        <span className="mt-0.5 text-[11px] text-slate-400">
+        <span className="mt-0.5 text-[12px] text-slate-400">
           Terakhir: {formatShortDate(row.lastPaymentAt)}
         </span>
       </div>
@@ -35,7 +36,7 @@ export const getFinanceJamaahPaymentColumns = ({ onDetail } = {}) => [
     header: 'No. Porsi',
     className: 'whitespace-nowrap',
     render: (row) => (
-      <span className="font-mono text-xs font-semibold tabular-nums text-slate-600">
+      <span className="font-mono font-semibold text-slate-700">
         {row.nomorPorsi || '-'}
       </span>
     ),
@@ -45,7 +46,7 @@ export const getFinanceJamaahPaymentColumns = ({ onDetail } = {}) => [
     header: 'Zona',
     className: 'whitespace-nowrap',
     render: (row) => (
-      <span className="inline-flex rounded-md bg-slate-100 px-2.5 py-1 text-[11px] font-semibold text-slate-700">
+      <span className="inline-flex rounded-md bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-700">
         {row.zone ? `Zona ${row.zone}` : '-'}
       </span>
     ),
@@ -55,18 +56,16 @@ export const getFinanceJamaahPaymentColumns = ({ onDetail } = {}) => [
     header: 'Kloter',
     className: 'whitespace-nowrap',
     render: (row) => (
-      <span className="text-xs font-medium text-slate-600">
-        {row.batch || '-'}
-      </span>
+      <span className="font-medium text-slate-600">{row.batch || '-'}</span>
     ),
   },
   {
     key: 'totalObligation',
     header: 'Total Kewajiban',
-    align: 'right',
+    align: 'left',
     className: 'whitespace-nowrap',
     render: (row) => (
-      <span className="text-xs font-medium tabular-nums text-slate-700">
+      <span className=" font-semibold  text-slate-700">
         {formatIDR(row.totalObligation)}
       </span>
     ),
@@ -74,10 +73,10 @@ export const getFinanceJamaahPaymentColumns = ({ onDetail } = {}) => [
   {
     key: 'totalPaid',
     header: 'Dibayar',
-    align: 'right',
+    align: 'left',
     className: 'whitespace-nowrap',
     render: (row) => (
-      <span className="text-xs font-semibold tabular-nums text-sea-green-700">
+      <span className="font-semibold  text-sea-green-700">
         {formatIDR(row.totalPaid)}
       </span>
     ),
@@ -85,12 +84,10 @@ export const getFinanceJamaahPaymentColumns = ({ onDetail } = {}) => [
   {
     key: 'totalOutstanding',
     header: 'Sisa',
-    align: 'right',
+    align: 'left',
     className: 'whitespace-nowrap',
     render: (row) => (
-      <span
-        className={`text-xs font-semibold tabular-nums ${getOutstandingClass(row)}`}
-      >
+      <span className={` font-semibold  ${getOutstandingClass(row)}`}>
         {formatIDR(row.totalOutstanding)}
       </span>
     ),
@@ -121,8 +118,9 @@ export const getFinanceJamaahPaymentColumns = ({ onDetail } = {}) => [
           onDetail?.(row);
         }}
         aria-label={`Lihat detail ${row.fullName || 'jamaah'}`}
-        className="inline-flex cursor-pointer items-center rounded-lg px-2.5 py-1.5 text-xs font-semibold text-sea-green-700 transition-colors hover:bg-sea-green-50 focus:outline-none focus:ring-2 focus:ring-sea-green-300"
+        className="inline-flex gap-2 cursor-pointer items-center rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-200 focus:outline-none focus:ring-2 focus:ring-slate-300"
       >
+        <IconEye className="w-4 h-4" />
         Detail
       </button>
     ),

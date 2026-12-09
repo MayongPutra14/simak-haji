@@ -142,7 +142,7 @@ export default function FinanceStatCards({ cards = [], className = '' }) {
 
             {helper && (
               <p
-                className={`mt-1.5 text-[11px] leading-4 md:text-xs ${style.helper}`}
+                className={`mt-1.5 text-[12px] leading-4 md:text-xs ${style.helper}`}
               >
                 {helper}
               </p>

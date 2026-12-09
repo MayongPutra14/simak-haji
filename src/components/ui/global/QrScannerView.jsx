@@ -105,7 +105,7 @@ export default function QrScannerView({ locationData, onQrScanned }) {
             <span className="font-semibold text-sea-green-300">
               GPS Status:
             </span>
-            <span className="font-mono text-[11px] text-sea-green-100">
+            <span className="font-mono text-[12px] text-sea-green-100">
               {location.latitude?.toFixed(5)}, {location.longitude?.toFixed(5)}
             </span>
           </div>

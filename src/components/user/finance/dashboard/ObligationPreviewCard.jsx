@@ -36,7 +36,7 @@ export default function ObligationPreviewCard({ obligations = [] }) {
         </div>
 
         {rows.length > 0 && (
-          <span className="inline-flex shrink-0 items-center rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-semibold text-slate-700">
+          <span className="inline-flex shrink-0 items-center rounded-full bg-slate-100 px-2.5 py-1 text-[12px] font-semibold text-slate-700">
             {formatNumberID(rows.length)} Komponen
           </span>
         )}

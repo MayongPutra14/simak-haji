@@ -108,7 +108,7 @@ export default function FinanceDetailModal({
                 className="space-y-1"
               >
                 {section.label && (
-                  <h3 className="text-[11px] font-bold tracking-wide text-slate-400 uppercase">
+                  <h3 className="text-[12px] font-bold tracking-wide text-slate-400 uppercase">
                     {section.label}
                   </h3>
                 )}

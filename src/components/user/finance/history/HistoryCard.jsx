@@ -70,7 +70,7 @@ export default function HistoryCard({ transaction }) {
             <h3 className="text-sm font-semibold leading-5 wrap-break-words text-slate-700">
               {transaction.paymentItemName || '-'}
             </h3>
-            <p className="mt-0.5 text-[11px] text-slate-400">
+            <p className="mt-0.5 text-[12px] text-slate-400">
               {formatDateTimeWib(transaction.paidAt)}
             </p>
           </div>
@@ -89,7 +89,7 @@ export default function HistoryCard({ transaction }) {
       )}
 
       <div className="mt-3 flex flex-col gap-2 border-t border-slate-100 pt-2.5 sm:flex-row sm:items-end sm:justify-between">
-        <dl className="flex flex-col gap-1 text-[11px] text-slate-500">
+        <dl className="flex flex-col gap-1 text-[12px] text-slate-500">
           <div className="flex flex-wrap items-center gap-x-1.5">
             <dt className="font-medium text-slate-400">Ref:</dt>
             <dd className="font-semibold text-slate-600">

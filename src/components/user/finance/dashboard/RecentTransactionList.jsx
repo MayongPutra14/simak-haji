@@ -90,7 +90,7 @@ export default function RecentTransactionList({ transactions = [] }) {
                     </p>
                   )}
 
-                  <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-slate-400">
+                  <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] text-slate-400">
                     {transaction.method && <span>{transaction.method}</span>}
 
                     <span>Ref: {transaction.referenceNo || '-'}</span>

@@ -62,13 +62,13 @@ export default function EventCard({ event }) {
         {/* Status */}
         <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
           <span
-            className={`inline-flex max-w-full items-center rounded-full px-3 py-1.5 text-[11px] font-semibold leading-4 ${eventSchedule.badgeClass}`}
+            className={`inline-flex max-w-full items-center rounded-full px-3 py-1.5 text-[12px] font-semibold leading-4 ${eventSchedule.badgeClass}`}
           >
             {titleCase(eventSchedule.label)}
           </span>
 
           <span
-            className={`inline-flex max-w-full items-center rounded-full px-3 py-1.5 text-[11px] font-semibold leading-4 ${attendance.badgeClass}`}
+            className={`inline-flex max-w-full items-center rounded-full px-3 py-1.5 text-[12px] font-semibold leading-4 ${attendance.badgeClass}`}
           >
             {titleCase(attendance.label)}
           </span>
@@ -76,7 +76,7 @@ export default function EventCard({ event }) {
 
         {/* Event title */}
         <div className="mb-5 min-w-0">
-          <p className="mb-2 text-[11px] font-bold text-sea-green-700">
+          <p className="mb-2 text-[12px] font-bold text-sea-green-700">
             Informasi Kegiatan
           </p>
 
@@ -102,7 +102,7 @@ export default function EventCard({ event }) {
                 </div>
 
                 <div className="min-w-0 flex-1 py-0.5">
-                  <p className="mb-1 text-[11px] font-medium text-slate-400">
+                  <p className="mb-1 text-[12px] font-medium text-slate-400">
                     {label}
                   </p>
 

@@ -142,10 +142,10 @@ export default function FinanceJamaahPaymentPage() {
   }
 
   return (
-    <div className="w-[95%] md:w-[98%] mx-auto p-4 my-4 space-y-4 bg-white rounded-xl shadow-md border border-slate-200">
+    <div className="w-[95%] md:w-[98%] mx-auto p-4 my-4 space-y-6 bg-white rounded-xl shadow-md border border-slate-200">
       <FinancePageHeader
         title="Pembayaran Jamaah"
-        subtitle="Pantau kewajiban, pembayaran, dan sisa tagihan setiap jamaah di seluruh zona."
+        subtitle="Pantau kewajiban, pembayaran, dan sisa tagihan setiap jamaah."
       />
 
       <FinanceScopeBar capabilities={capabilities} scope={scope} />
@@ -155,7 +155,7 @@ export default function FinanceJamaahPaymentPage() {
         <FinancePilgrimSummaryCards summary={summary} />
 
         {isFilterActive && (
-          <p className="text-[11px] leading-4 text-slate-500">
+          <p className="text-[12px] leading-4 text-slate-500">
             Sesuai filter:{' '}
             <strong className="font-semibold text-slate-700">
               {formatNumberID(filteredSummary?.totalJamaah)}

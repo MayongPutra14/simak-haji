@@ -6,7 +6,7 @@ import {
 } from '../../../utils/helpers/decorations';
 
 const CHIP_CLASS =
-  'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-semibold leading-4';
+  'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[12px] font-semibold leading-4';
 
 const buildScopeLabel = (value, prefix, emptyLabel) =>
   value && value !== FINANCE_ALL_VALUE ? `${prefix} ${value}` : emptyLabel;
@@ -78,7 +78,7 @@ export default function FinanceScopeBar({
         )}
       </span>
 
-      <p className="flex items-center gap-1.5 text-[11px] leading-4 text-slate-500 sm:ml-auto">
+      <p className="flex items-center gap-1.5 text-[12px] leading-4 text-slate-500 sm:ml-auto">
         <IconQuestion className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
         Aksi tulis dinonaktifkan pada Phase 1.
       </p>

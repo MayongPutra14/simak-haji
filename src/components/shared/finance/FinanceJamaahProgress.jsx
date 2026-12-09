@@ -28,7 +28,7 @@ export default function FinanceJamaahProgress({ percentage, className = '' }) {
           style={{ width: `${barWidth}%` }}
         />
       </div>
-      <span className="shrink-0 text-[11px] font-semibold tabular-nums text-slate-600">
+      <span className="shrink-0 text-[12px] font-semibold  text-slate-600">
         {formatPercentage(percentage)}
       </span>
     </div>

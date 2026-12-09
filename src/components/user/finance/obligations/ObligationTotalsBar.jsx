@@ -67,7 +67,7 @@ export default function ObligationTotalsBar({
             key={total.key}
             className={`rounded-xl border px-3.5 py-2.5 shadow-2xs transition-colors ${total.cardClass}`}
           >
-            <dt className={`text-[11px] font-medium ${total.labelClass}`}>
+            <dt className={`text-[12px] font-medium ${total.labelClass}`}>
               {total.label}
             </dt>
             <dd

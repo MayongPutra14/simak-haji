@@ -10,7 +10,7 @@ import {
 } from '../../../utils/helpers/decorations';
 
 const COUNT_PILL_BASE =
-  'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-bold';
+  'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[12px] font-bold';
 
 /**
  * Mobile recap card. Carries the same fields as the desktop table row:

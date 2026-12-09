@@ -71,18 +71,18 @@ export default function FinanceLedgerList({ rows = [], className = '' }) {
                 </p>
 
                 {row.paymentItemName && row.paymentItemName !== title && (
-                  <p className="mt-1 text-[11px] leading-4 text-slate-500">
+                  <p className="mt-1 text-[12px] leading-4 text-slate-500">
                     Item: {row.paymentItemName}
                   </p>
                 )}
 
                 {row.notes && (
-                  <p className="mt-0.5 text-[11px] leading-4 text-slate-400">
+                  <p className="mt-0.5 text-[12px] leading-4 text-slate-400">
                     {row.notes}
                   </p>
                 )}
 
-                <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-slate-400">
+                <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] text-slate-400">
                   <span>Zona {row.zone || '-'}</span>
                   {row.recordedBy && <span>Oleh: {row.recordedBy}</span>}
                   {row.id && <span>Ref: {row.id}</span>}

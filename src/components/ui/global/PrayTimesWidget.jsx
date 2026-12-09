@@ -45,7 +45,7 @@ export default function PrayTimesWidget() {
               <IoLocationOutline /> Kab. Karawang
             </span>
           </div>
-          <span className="text-[11px] px-2 py-0.5 rounded-full bg-white/10 backdrop-blur-md border border-white/10 text-white/90 md:text-lg">
+          <span className="text-[12px] px-2 py-0.5 rounded-full bg-white/10 backdrop-blur-md border border-white/10 text-white/90 md:text-lg">
             Jadwal Shalat
           </span>
         </div>

@@ -165,7 +165,7 @@ export default function FinanceFilters({
             return (
               <span
                 key={field}
-                className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-semibold leading-4 text-slate-700"
+                className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-2.5 py-1 text-[12px] font-semibold leading-4 text-slate-700"
               >
                 {label}
                 <span className="inline-flex items-center gap-1 border-l border-slate-300 pl-1.5 text-[10px] font-bold text-slate-500">
@@ -176,7 +176,7 @@ export default function FinanceFilters({
             );
           })}
 
-          <span className="text-[11px] leading-4 text-red-500">
+          <span className="text-[12px] leading-4 text-red-500">
             *Berdasarakan Zona Kempemimpinan Anda
           </span>
         </div>
@@ -184,7 +184,7 @@ export default function FinanceFilters({
 
       {showBatchText && (
         <div className="rounded-xl border border-slate-100 bg-slate-50/80 p-3">
-          <label className="flex min-w-0 flex-col gap-1 text-[11px] font-semibold text-slate-500">
+          <label className="flex min-w-0 flex-col gap-1 text-[12px] font-semibold text-slate-500">
             Kloter
             <input
               type="text"
@@ -211,7 +211,7 @@ export default function FinanceFilters({
           {visibleDateFields.map(({ key, label }) => (
             <label
               key={key}
-              className="flex min-w-0 flex-1 flex-col gap-1 text-[11px] font-semibold text-slate-500"
+              className="flex min-w-0 flex-1 flex-col gap-1 text-[12px] font-semibold text-slate-500"
             >
               {label}
               <input

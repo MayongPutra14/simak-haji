@@ -31,7 +31,7 @@ export default function FinanceJamaahPaymentCard({
           <p className="text-sm font-semibold wrap-break-words text-slate-800">
             {row.fullName || '-'}
           </p>
-          <p className="mt-0.5 font-mono text-[11px] font-semibold text-slate-500">
+          <p className="mt-0.5 font-mono text-[12px] font-semibold text-slate-500">
             No. Porsi {row.nomorPorsi || '-'}
           </p>
         </div>
@@ -39,7 +39,7 @@ export default function FinanceJamaahPaymentCard({
         <FinanceJamaahStatusBadge status={row.status} className="shrink-0" />
       </div>
 
-      <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-slate-400">
+      <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] text-slate-400">
         <span className="rounded-md bg-slate-100 px-2 py-0.5 font-semibold text-slate-600">
           {row.zone ? `Zona ${row.zone}` : '-'}
         </span>
@@ -57,7 +57,7 @@ export default function FinanceJamaahPaymentCard({
           <dt className="text-[10px] font-semibold uppercase text-slate-400">
             Kewajiban
           </dt>
-          <dd className="mt-0.5 text-xs font-medium tabular-nums text-slate-700">
+          <dd className="mt-0.5 text-xs font-medium  text-slate-700">
             {formatIDR(row.totalObligation)}
           </dd>
         </div>
@@ -66,7 +66,7 @@ export default function FinanceJamaahPaymentCard({
           <dt className="text-[10px] font-semibold uppercase text-slate-400">
             Dibayar
           </dt>
-          <dd className="mt-0.5 text-xs font-semibold tabular-nums text-sea-green-700">
+          <dd className="mt-0.5 text-xs font-semibold  text-sea-green-700">
             {formatIDR(row.totalPaid)}
           </dd>
         </div>
@@ -76,7 +76,7 @@ export default function FinanceJamaahPaymentCard({
             Sisa
           </dt>
           <dd
-            className={`mt-0.5 text-xs font-semibold tabular-nums ${getOutstandingClass(row)}`}
+            className={`mt-0.5 text-xs font-semibold  ${getOutstandingClass(row)}`}
           >
             {formatIDR(row.totalOutstanding)}
           </dd>
@@ -84,7 +84,7 @@ export default function FinanceJamaahPaymentCard({
       </dl>
 
       <div className="mt-3 flex items-center justify-between gap-3">
-        <p className="text-[11px] text-slate-400">
+        <p className="text-[12px] text-slate-400">
           Terakhir: {formatShortDate(row.lastPaymentAt)}
         </p>
 

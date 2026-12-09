@@ -176,18 +176,18 @@ export const GetRoleBadge = (rawRole) => {
   let badgeClass = 'bg-slate-100 text-slate-700 border-slate-200';
 
   switch (role) {
-  case 'admin':
-    displayText = 'Admin';
-    badgeClass = 'bg-red-100 text-red-700 border-red-200';
-    break;
-  case 'leader':
-    displayText = 'Leader';
-    badgeClass = 'bg-amber-100 text-amber-700 border-amber-200';
-    break;
-  case 'user':
-    displayText = 'Jamaah';
-    badgeClass = 'bg-green-100 text-green-700 border-green-200';
-    break;
+    case 'admin':
+      displayText = 'Admin';
+      badgeClass = 'bg-red-100 text-red-700 border-red-200';
+      break;
+    case 'leader':
+      displayText = 'Leader';
+      badgeClass = 'bg-amber-100 text-amber-700 border-amber-200';
+      break;
+    case 'user':
+      displayText = 'Jamaah';
+      badgeClass = 'bg-green-100 text-green-700 border-green-200';
+      break;
   }
 
   return (
@@ -212,7 +212,7 @@ export function AttendanceStatusBadge({ status, className = '' }) {
 
   return (
     <span
-      className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold leading-4 ${config.badgeClass} ${className}`}
+      className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[12px] font-semibold leading-4 ${config.badgeClass} ${className}`}
     >
       <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
       {config.label}

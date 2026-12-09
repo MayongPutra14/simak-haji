@@ -128,7 +128,7 @@ export default function FinanceMonthlyActivityChart({
           {LEGEND_ITEMS.map((item) => (
             <span
               key={item.key}
-              className="flex items-center gap-1.5 text-[11px] font-semibold text-slate-600"
+              className="flex items-center gap-1.5 text-[12px] font-semibold text-slate-600"
             >
               <span
                 className="h-2.5 w-2.5 rounded-sm"

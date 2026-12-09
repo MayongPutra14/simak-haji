@@ -46,19 +46,19 @@ export default function FinanceOrganizationCard({
 
         <div className="shrink-0 text-right">
           <p
-            className={`text-sm font-bold tabular-nums ${
+            className={`text-sm font-bold  ${
               isOutgoing ? 'text-rose-600' : 'text-sea-green-700'
             }`}
           >
             {formatSignedIDR(row.direction, row.amount)}
           </p>
-          <p className="mt-1 text-[11px] text-slate-400">
+          <p className="mt-1 text-[12px] text-slate-400">
             {formatShortDate(row.date || row.occurredAt)}
           </p>
         </div>
       </div>
 
-      <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-slate-400">
+      <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] text-slate-400">
         <span className="rounded-md bg-slate-100 px-2 py-0.5 font-semibold text-slate-600">
           {row.zone ? `Zona ${row.zone}` : '-'}
         </span>
@@ -66,7 +66,7 @@ export default function FinanceOrganizationCard({
       </div>
 
       {row.notes && (
-        <p className="mt-1 text-[11px] leading-4 text-slate-400">{row.notes}</p>
+        <p className="mt-1 text-[12px] leading-4 text-slate-400">{row.notes}</p>
       )}
     </button>
   );

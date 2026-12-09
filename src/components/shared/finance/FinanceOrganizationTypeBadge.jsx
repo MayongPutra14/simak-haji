@@ -1,7 +1,7 @@
 import { getOrganizationTypeMeta } from '../../../utils/helpers/finance';
 
 const BASE_BADGE_CLASS =
-  'inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold leading-4';
+  'inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[12px] font-semibold leading-4';
 
 /**
  * Organization transaction type badge (Pemasukan / Pengeluaran).
