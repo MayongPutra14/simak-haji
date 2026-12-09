@@ -214,13 +214,13 @@ All child components live in `src/components/shared/finance/` (subfolder `views/
 
 ### 2.5 View 04 — Ringkasan Keuangan Zona (design 04)
 
-- [ ] `src/features/finance/FinanceZoneSummaryColumns.jsx` — column config (Zona, Pemasukan, Pengeluaran, Saldo, Jumlah Transaksi).
-- [ ] `FinanceZoneSummaryTable.jsx` — desktop table, total row from `summary`; no pagination (contract returns ≤ 6 rows).
-- [ ] `FinanceZoneComparisonChart.jsx` — `recharts` grouped bar comparing income vs expense per zone from the `zones` array (that array _is_ the chart series; no client-side re-aggregation).
-- [ ] `FinanceZoneSummaryCards.jsx` — Total Pemasukan, Total Pengeluaran, Saldo, Jumlah Zona from `summary`.
-- [ ] Compose `src/pages/finance-admin-leader/FinanceZoneSummaryPage.jsx`: wire `useFinanceZoneSummary` + filter state, then render header → scope bar → cards → filters (`zone`, `period`) → chart → table.
-- [ ] Leader receives exactly one zone row — the chart and table must render sensibly with a single bar group (no divide-by-zero, no empty canvas).
-- [ ] Negative `balance` renders normally; zero-filled zones (`0/0/0`) render `Rp 0`, not a blank cell.
+- [x] `src/features/finance/FinanceZoneSummaryColumns.jsx` — column config (Zona, Pemasukan, Pengeluaran, Saldo, Jumlah Transaksi).
+- [x] `FinanceZoneSummaryTable.jsx` — desktop table, total row from `summary`; no pagination (contract returns ≤ 6 rows).
+- [x] `FinanceZoneComparisonChart.jsx` — `recharts` grouped bar comparing income vs expense per zone from the `zones` array (that array _is_ the chart series; no client-side re-aggregation).
+- [x] `FinanceZoneSummaryCards.jsx` — Total Pemasukan, Total Pengeluaran, Saldo, Jumlah Zona from `summary`.
+- [x] Compose `src/pages/finance-admin-leader/FinanceZoneSummaryPage.jsx`: wire `useFinanceZoneSummary` + filter state, then render header → scope bar → cards → filters (`zone`, `period`) → chart → table.
+- [x] Leader receives exactly one zone row — the chart and table must render sensibly with a single bar group (no divide-by-zero, no empty canvas).
+- [x] Negative `balance` renders normally; zero-filled zones (`0/0/0`) render `Rp 0`, not a blank cell.
 
 ### 2.6 View 05 — Riwayat Transaksi (design 05)
 

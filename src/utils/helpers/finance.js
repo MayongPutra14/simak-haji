@@ -1381,6 +1381,43 @@ export const formatFinancePeriodLabel = (period) => {
 };
 
 /**
+ * Selectable `period` values (`YYYY-MM` / `YYYY-Q1`–`YYYY-Q4`) for views whose
+ * action returns no `filterOptions` (§7.5). A rolling window is generated from
+ * `now` so the list never goes stale the way hardcoded months would; a server
+ * period list still wins wherever one exists.
+ * Example: buildFinancePeriodOptions({ now: new Date('2026-05-15') })
+ *   → ['2026-05', '2026-04', …, '2025-06', '2026-Q2', '2026-Q1', …]
+ */
+export const buildFinancePeriodOptions = ({
+  now = new Date(),
+  months = 12,
+  quarters = 4,
+} = {}) => {
+  const reference = now instanceof Date ? now : new Date(now);
+  if (Number.isNaN(reference.getTime())) return [];
+
+  const baseYear = reference.getFullYear();
+  const baseMonthIndex = reference.getMonth();
+
+  const monthOptions = Array.from({ length: months }, (_, offset) => {
+    const cursor = new Date(baseYear, baseMonthIndex - offset, 1);
+    const month = String(cursor.getMonth() + 1).padStart(2, '0');
+    return `${cursor.getFullYear()}-${month}`;
+  });
+
+  const quarterOptions = [];
+
+  for (let offset = 0; offset < quarters; offset += 1) {
+    const cursor = new Date(baseYear, baseMonthIndex - offset * 3, 1);
+    const key = `${cursor.getFullYear()}-Q${Math.floor(cursor.getMonth() / 3) + 1}`;
+
+    if (!quarterOptions.includes(key)) quarterOptions.push(key);
+  }
+
+  return [...monthOptions, ...quarterOptions];
+};
+
+/**
  * Read-only detail rows for the design 02 organization detail modal.
  * Every field already exists on the row, so no extra request is made. Labels are
  * Indonesian; empty optional fields stay '-' so the modal never renders undefined.

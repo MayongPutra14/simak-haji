@@ -404,3 +404,14 @@ Branch: `client`.
 - [x] `FinanceAdminStatusBadge` used for admin detail transactions (deviation from the Jamaah `TransactionStatusBadge`, recorded in the admin/leader tasks doc); `normalizeAdminTransactionStatus` appended so `posted` is never collapsed into `pending`
 - [x] `src/components/shared/finance/index.js` exports every new component
 - [x] `npm run build` passes (known chunk-size warning only); `npx eslint src/components/shared/finance src/pages/finance-admin-leader src/features/finance` clean; Prettier applied to every touched/created file
+
+### Phase 2.5 — View 04 Ringkasan Keuangan Zona
+
+- [x] `src/features/finance/FinanceZoneSummaryColumns.jsx` — Zona, Pemasukan, Pengeluaran, Saldo, Jumlah Transaksi; money right-aligned through `formatIDR`, counts through `formatNumberID`; negative `balance` stays negative in rose, zero-filled zones render `Rp 0`
+- [x] `FinanceZoneSummaryTable.jsx` — desktop `Table` wrapper over the column config; no pagination; footer total strip (zone count + income / expense / balance) read from `summary` so it cannot drift from the cards
+- [x] `FinanceZoneSummaryCards.jsx` — Total Pemasukan, Total Pengeluaran, Saldo, Jumlah Zona from `summary`; deficit keeps a warning tone; helper copy states the totals are organisation cash, not jamaah payments
+- [x] `FinanceZoneComparisonChart.jsx` — `recharts` grouped bar over the `zones` array (that array is the series, no client-side re-aggregation); bar width capped for a single Leader zone; shared empty state when every zone is still zero instead of a flat axis
+- [x] `FinanceZoneSummaryPage.jsx` composed: header → scope bar → cards → filters (`zone`, `period`) → chart → table, with `FinanceLoadingState` / `FinanceBusyState` / `FinanceErrorState` / `FinanceEmptyState`
+- [x] Admin owns `zone`; Leader sees the session zone as a locked chip and never sends it (`period` stays editable for both roles)
+- [x] `buildFinancePeriodOptions` appended to `finance.js` — §7.5 returns no `filterOptions`, so the rolling month/quarter window is generated instead of hardcoded; labels go through `formatFinancePeriodLabel`
+- [x] `src/components/shared/finance/index.js` exports the three new components
