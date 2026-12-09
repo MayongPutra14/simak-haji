@@ -20,7 +20,7 @@ import {
   buildFinancePeriodOptions,
   formatFinancePeriodLabel,
 } from '../../utils/helpers/finance';
-import { IconInsights } from '../../utils/helpers/decorations';
+import { IconReceiptOutline } from '../../utils/helpers/decorations';
 
 const DEFAULT_FILTERS = {
   zone: FINANCE_ALL_VALUE,
@@ -143,7 +143,7 @@ export default function FinanceZoneSummaryPage() {
               <FinanceZoneSummaryTable items={zones} summary={summary} />
             ) : (
               <FinanceEmptyState
-                icon={IconInsights}
+                icon={IconReceiptOutline}
                 title="Belum Ada Data Keuangan Zona"
                 description={
                   isFilterActive

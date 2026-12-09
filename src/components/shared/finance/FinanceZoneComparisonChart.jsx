@@ -38,7 +38,7 @@ function ZoneTooltip({ active, payload }) {
           />
           Pemasukan
         </span>
-        <span className="font-semibold text-slate-800 tabular-nums">
+        <span className="font-semibold text-slate-800 ">
           {formatIDR(row.totalIncome)}
         </span>
       </p>
@@ -51,14 +51,14 @@ function ZoneTooltip({ active, payload }) {
           />
           Pengeluaran
         </span>
-        <span className="font-semibold text-slate-800 tabular-nums">
+        <span className="font-semibold text-slate-800 ">
           {formatIDR(row.totalExpense)}
         </span>
       </p>
 
       <p className="mt-1 flex items-center justify-between gap-4 border-t border-slate-100 pt-1 text-slate-500">
         <span>Saldo</span>
-        <span className="font-semibold text-slate-700 tabular-nums">
+        <span className="font-semibold text-slate-700 ">
           {formatIDR(row.balance)}
         </span>
       </p>

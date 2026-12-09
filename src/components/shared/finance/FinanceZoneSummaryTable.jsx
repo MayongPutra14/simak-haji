@@ -41,20 +41,20 @@ export default function FinanceZoneSummaryTable({
       {rows.length > 0 && (
         <div className="mt-2 flex flex-col gap-2 rounded-xl border border-slate-200/80 bg-slate-50 px-4 py-3 text-xs sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
           <span className="font-bold text-slate-600">
-            Total {formatNumberID(zoneCount)} Zona
+            Total Zona : {formatNumberID(zoneCount)} Zona
           </span>
 
           <div className="flex flex-wrap items-center gap-x-5 gap-y-1 text-slate-600">
             <span>
               Pemasukan{' '}
-              <strong className="font-semibold text-slate-800 tabular-nums">
+              <strong className="font-semibold text-sea-green-700 ">
                 {formatIDR(total.totalIncome)}
               </strong>
             </span>
 
             <span>
               Pengeluaran{' '}
-              <strong className="font-semibold text-slate-800 tabular-nums">
+              <strong className="font-semibold text-red-500 ">
                 {formatIDR(total.totalExpense)}
               </strong>
             </span>
@@ -62,7 +62,7 @@ export default function FinanceZoneSummaryTable({
             <span>
               Saldo{' '}
               <strong
-                className={`font-bold tabular-nums ${
+                className={`font-bold  ${
                   Number(total.balance) < 0
                     ? 'text-rose-600'
                     : 'text-sea-green-700'

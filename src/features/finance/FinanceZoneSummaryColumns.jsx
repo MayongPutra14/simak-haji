@@ -29,24 +29,22 @@ export const getFinanceZoneSummaryColumns = () => [
   {
     key: 'totalIncome',
     header: 'Pemasukan',
-    align: 'right',
-    className:
-      'whitespace-nowrap text-sm font-semibold text-slate-700 tabular-nums',
+    align: 'left',
+    className: 'whitespace-nowrap text-sm font-semibold text-sea-green-700 ',
     render: (row) => formatIDR(row.totalIncome),
   },
   {
     key: 'totalExpense',
     header: 'Pengeluaran',
-    align: 'right',
-    className:
-      'whitespace-nowrap text-sm font-semibold text-slate-700 tabular-nums',
+    align: 'left',
+    className: 'whitespace-nowrap text-sm font-semibold text-red-500 ',
     render: (row) => formatIDR(row.totalExpense),
   },
   {
     key: 'balance',
     header: 'Saldo',
-    align: 'right',
-    className: 'whitespace-nowrap text-sm font-bold tabular-nums',
+    align: 'left',
+    className: 'whitespace-nowrap text-sm font-bold ',
     render: (row) => (
       <span className={getBalanceClass(row.balance)}>
         {formatIDR(row.balance)}
@@ -56,8 +54,8 @@ export const getFinanceZoneSummaryColumns = () => [
   {
     key: 'transactionCount',
     header: 'Jumlah Transaksi',
-    align: 'right',
-    className: 'whitespace-nowrap text-sm text-slate-600 tabular-nums',
+    align: 'left',
+    className: 'whitespace-nowrap text-sm text-slate-600 ',
     render: (row) => formatNumberID(row.transactionCount),
   },
 ];

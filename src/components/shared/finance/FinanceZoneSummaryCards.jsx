@@ -23,6 +23,17 @@ export default function FinanceZoneSummaryCards({ summary, className = '' }) {
 
   const cards = [
     {
+      key: 'balance',
+      label: 'Saldo',
+      value: source.balance,
+      format: 'idr',
+      tone: isDeficit ? 'yellow' : 'teal',
+      icon: IconmoneyBag,
+      helper: isDeficit
+        ? 'Defisit kas organisasi'
+        : 'Selisih pemasukan dan pengeluaran',
+    },
+    {
       key: 'totalIncome',
       label: 'Total Pemasukan',
       value: source.totalIncome,
@@ -42,17 +53,7 @@ export default function FinanceZoneSummaryCards({ summary, className = '' }) {
       helper:
         'Akumulasi pengeluaran kas organisasi (tidak termasuk pembayaran jamaah)',
     },
-    {
-      key: 'balance',
-      label: 'Saldo',
-      value: source.balance,
-      format: 'idr',
-      tone: isDeficit ? 'yellow' : 'teal',
-      icon: IconmoneyBag,
-      helper: isDeficit
-        ? 'Defisit kas organisasi'
-        : 'Selisih pemasukan dan pengeluaran',
-    },
+
     {
       key: 'zoneCount',
       label: 'Jumlah Zona',

@@ -64,8 +64,8 @@ export const getFinanceOrganizationColumns = () => [
     header: 'Zona',
     className: 'whitespace-nowrap',
     render: (row) => (
-      <span className="inline-flex rounded-md px-2.5 py-1 text-[12px] text-slate-700">
-        {row.zone ? `${row.zone}` : '-'}
+      <span className="inline-flex rounded-md bg-slate-100 px-2.5 py-1 text-[12px] font-semibold text-slate-700">
+        {row.zone ? `Zona ${row.zone}` : '-'}
       </span>
     ),
   },
