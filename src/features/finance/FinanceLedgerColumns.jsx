@@ -63,7 +63,7 @@ export const getFinanceLedgerColumns = () => [
   },
   {
     key: 'type',
-    header: 'Tipe',
+    header: 'Jenis',
     className: 'whitespace-nowrap',
     render: (row) => {
       const meta = getLedgerTypeMeta(row.type);
@@ -85,14 +85,18 @@ export const getFinanceLedgerColumns = () => [
   {
     key: 'zone',
     header: 'Zona',
-    className: 'whitespace-nowrap text-xs text-slate-600',
-    render: (row) => (row.zone ? `Zona ${row.zone}` : '-'),
+    className: 'whitespace-nowrap',
+    render: (row) => (
+      <span className="inline-flex rounded-md bg-slate-100 px-2.5 py-1 text-[12px] font-semibold text-slate-700">
+        {row.zone ? `Zona ${row.zone}` : '-'}
+      </span>
+    ),
   },
   {
     key: 'amount',
     header: 'Nominal',
-    align: 'right',
-    className: 'whitespace-nowrap text-sm font-semibold tabular-nums',
+    align: 'left',
+    className: 'whitespace-nowrap text-sm font-semibold ',
     render: (row) => (
       <span className={getAmountClass(row.direction)}>
         {formatSignedIDR(row.direction, row.amount)}

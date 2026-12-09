@@ -1,10 +1,10 @@
 import FinanceStatCards from '../../user/finance/FinanceStatCards';
 import { formatIDR, formatNumberID } from '../../../utils/helpers/finance';
 import {
+  IconmoneyBag,
   IconReceiptOutline,
   IconTrendingDown,
   IconTrendingUp,
-  IconWallet,
 } from '../../../utils/helpers/decorations';
 
 // SECONDARY LINE ONLY APPEARS WHEN A FILTERED SUMMARY IS FORWARDED
@@ -43,17 +43,17 @@ export default function FinanceHistorySummaryCards({
 
   const cards = [
     {
-      key: 'totalTransactions',
-      label: 'Total Transaksi',
-      value: source.totalTransactions,
-      format: 'number',
-      tone: 'emerald',
-      icon: IconReceiptOutline,
+      key: 'totalJamaahPayment',
+      label: 'Total Pembayaran Jamaah',
+      value: source.totalJamaahPayment,
+      format: 'idr',
+      tone: 'teal',
+      icon: IconmoneyBag,
       helper: withFilteredLine(
-        'Transaksi tercatat pada cakupan ini',
+        'Pembayaran jamaah (terpisah dari kas organisasi)',
         filtered,
-        'totalTransactions',
-        'number',
+        'totalJamaahPayment',
+        'idr',
       ),
     },
     {
@@ -61,7 +61,7 @@ export default function FinanceHistorySummaryCards({
       label: 'Total Pemasukan',
       value: source.totalIncome,
       format: 'idr',
-      tone: 'orange',
+      tone: 'emerald',
       icon: IconTrendingUp,
       helper: withFilteredLine(
         'Pemasukan kas organisasi',
@@ -85,17 +85,17 @@ export default function FinanceHistorySummaryCards({
       ),
     },
     {
-      key: 'totalJamaahPayment',
-      label: 'Total Pembayaran Jamaah',
-      value: source.totalJamaahPayment,
-      format: 'idr',
+      key: 'totalTransactions',
+      label: 'Total Transaksi',
+      value: source.totalTransactions,
+      format: 'number',
       tone: 'blue',
-      icon: IconWallet,
+      icon: IconReceiptOutline,
       helper: withFilteredLine(
-        'Pembayaran jamaah (terpisah dari kas organisasi)',
+        'Transaksi tercatat pada cakupan ini',
         filtered,
-        'totalJamaahPayment',
-        'idr',
+        'totalTransactions',
+        'number',
       ),
     },
   ];
