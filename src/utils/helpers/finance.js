@@ -1447,3 +1447,17 @@ export const getOrganizationDetailRows = (row = {}) => {
 
   return rows.map((entry) => ({ ...entry, badge: null }));
 };
+
+/**
+ * Keep the Admin/Leader transaction enum on a normalized detail row; the shared
+ * Jamaah normalizer only knows `verified`/`pending`/`rejected` and would collapse
+ * `posted` into `pending`.
+ * Example: normalizeAdminTransactionStatus('posted') → 'posted'; 'unknown' → 'pending'
+ */
+export const normalizeAdminTransactionStatus = (status) => {
+  const key = String(status ?? '')
+    .trim()
+    .toLowerCase();
+
+  return ADMIN_TRANSACTION_STATUS_META[key] ? key : 'pending';
+};

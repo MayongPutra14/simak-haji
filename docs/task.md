@@ -389,4 +389,18 @@ Branch: `client`.
 - [x] Leader sees `zone` as a locked chip, sends `zone: 'all'` (server scope wins); Admin keeps the zone select; no `batch` field anywhere on this view
 - [x] `npm run build` passes; `npx eslint src/components/shared/finance src/pages/finance-admin-leader src/features/finance src/utils/helpers/finance.js` clean; Prettier applied to every touched/created file
 
+### Phase 2.4 — View 03 Pembayaran Jamaah
 
+- [x] `src/features/finance/FinanceJamaahPaymentColumns.jsx` — Nama (+ Pembayaran Terakhir subline), No. Porsi, Zona, Kloter, Total Kewajiban, Dibayar, Sisa, Progres, Status, Aksi `Detail`; money right-aligned via `formatIDR`; `Detail` stops propagation so the row never opens twice
+- [x] `FinanceJamaahPaymentTable.jsx` — desktop `Table` wrapper over the column config; row click and `Detail` both open the drill-down
+- [x] `FinanceJamaahPaymentCard.jsx` — mobile card with the same fields, aggregate status badge, progress bar, last payment and a `Detail` button
+- [x] `FinanceJamaahProgress.jsx` — shared progress bar + `formatPercentage`, clamped for the bar only; used by table and card
+- [x] `FinanceJamaahPaymentDetailModal.jsx` — `createPortal`, backdrop / Escape / close button; identity, 4 summary tiles, obligation list with `ObligationStatusBadge`, transaction list (item, method, `paidAt`, `formatSarIdrPair`, admin status badge), `transactionsTotal` truncation note; loading/error stay inside the modal body
+- [x] `FinancePilgrimSummaryCards.jsx` reused unchanged; `summary` stays constant across filters, `filteredSummary` rendered as a secondary `Sesuai filter` note only while a filter is active
+- [x] `FinanceJamaahPaymentPage.jsx` composed: header → scope bar → summary cards → filters (`search`, `zone`, `batch`, `status`) → `FinanceListSection` → detail modal
+- [x] `search` debounced 300 ms; every filter change resets `page` to 1; Leader `zone`/`batch` render as locked chips and are not sent (the hook drops them; server session scope wins)
+- [x] Detail fetch is lazy (`enabled` only while a row is open); closing clears the payload; same-row reopen cannot duplicate the in-flight call
+- [x] Ordering `unpaid` → `partial` → `paid` comes from the action; `lastPaymentAt: null` renders `-` (table subline and card)
+- [x] `FinanceAdminStatusBadge` used for admin detail transactions (deviation from the Jamaah `TransactionStatusBadge`, recorded in the admin/leader tasks doc); `normalizeAdminTransactionStatus` appended so `posted` is never collapsed into `pending`
+- [x] `src/components/shared/finance/index.js` exports every new component
+- [x] `npm run build` passes (known chunk-size warning only); `npx eslint src/components/shared/finance src/pages/finance-admin-leader src/features/finance` clean; Prettier applied to every touched/created file

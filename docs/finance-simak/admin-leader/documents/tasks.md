@@ -202,15 +202,15 @@ All child components live in `src/components/shared/finance/` (subfolder `views/
 
 ### 2.4 View 03 — Pembayaran Jamaah (design 03)
 
-- [ ] `src/features/finance/FinanceJamaahPaymentColumns.jsx` — column config (Nama, No. Porsi, Zona, Kloter, Total Kewajiban, Dibayar, Sisa, Progres, Status, Aksi `Detail`).
-- [ ] `FinanceJamaahPaymentTable.jsx` — desktop table; progress cell renders `paidPercentage` as a bar plus `formatPercentage`.
-- [ ] `FinanceJamaahPaymentCard.jsx` — mobile card with the same data and a `Detail` trigger.
-- [ ] `FinancePilgrimSummaryCards.jsx` reused on top (same component as view 01 — do not fork it for this view).
-- [ ] `FinanceJamaahPaymentDetailModal.jsx` — read-only drill-down fed by `get_jamaah_payment_detail`: jamaah identity, `summary` tiles, obligation list (reuse `ObligationStatusBadge` from `src/components/user/finance/`), transaction list (item, method, `paidAt`, FX pair via `formatSarIdrPair`, status badge), `transactionsTotal` note when the list is truncated. Closes on backdrop / Escape / button; `createPortal` (global `Modal` is alert-only).
-- [ ] Modal fetches lazily on open only; opening the same row twice does not double-call while the first request is in flight.
-- [ ] Compose `src/pages/finance-admin-leader/FinanceJamaahPaymentPage.jsx`: wire `useFinanceJamaahPayments` + page filter state (debounced search) and open the modal through `useFinanceJamaahPaymentDetail`, then render header → scope bar → summary cards → filters (`search`, `zone`, `batch`, `status`) → `FinanceListSection` → detail modal.
-- [ ] `summary` stays constant across filters; only `filteredSummary` moves.
-- [ ] Verify `unpaid` → `partial` → `paid` ordering and that `lastPaymentAt: null` renders `-`.
+- [x] `src/features/finance/FinanceJamaahPaymentColumns.jsx` — column config (Nama, No. Porsi, Zona, Kloter, Total Kewajiban, Dibayar, Sisa, Progres, Status, Aksi `Detail`).
+- [x] `FinanceJamaahPaymentTable.jsx` — desktop table; progress cell renders `paidPercentage` as a bar plus `formatPercentage`.
+- [x] `FinanceJamaahPaymentCard.jsx` — mobile card with the same data and a `Detail` trigger.
+- [x] `FinancePilgrimSummaryCards.jsx` reused on top (same component as view 01 — do not fork it for this view).
+- [x] `FinanceJamaahPaymentDetailModal.jsx` — read-only drill-down fed by `get_jamaah_payment_detail`: jamaah identity, `summary` tiles, obligation list (reuse `ObligationStatusBadge` from `src/components/user/finance/`), transaction list (item, method, `paidAt`, FX pair via `formatSarIdrPair`, status badge), `transactionsTotal` note when the list is truncated. Closes on backdrop / Escape / button; `createPortal` (global `Modal` is alert-only).
+- [x] Modal fetches lazily on open only; opening the same row twice does not double-call while the first request is in flight.
+- [x] Compose `src/pages/finance-admin-leader/FinanceJamaahPaymentPage.jsx`: wire `useFinanceJamaahPayments` + page filter state (debounced search) and open the modal through `useFinanceJamaahPaymentDetail`, then render header → scope bar → summary cards → filters (`search`, `zone`, `batch`, `status`) → `FinanceListSection` → detail modal.
+- [x] `summary` stays constant across filters; only `filteredSummary` moves.
+- [x] Verify `unpaid` → `partial` → `paid` ordering and that `lastPaymentAt: null` renders `-`.
 
 ### 2.5 View 04 — Ringkasan Keuangan Zona (design 04)
 
@@ -339,3 +339,5 @@ All child components live in `src/components/shared/finance/` (subfolder `views/
 ## Implementation notes / deviations
 
 _Record any deviation from `api-contract.md`, any allow-list exception, or any blocked dependency here before changing code._
+
+- **2.4 transaction badge:** the detail transaction list renders `FinanceAdminStatusBadge` (built in 2.1) instead of the Jamaah `TransactionStatusBadge`. Detail transactions use the Admin enum `posted`/`pending`/`corrected`/`cancelled` (§6.8); `TransactionStatusBadge` only knows `verified`/`pending`/`rejected` and would mislabel every `posted` row. `normalizeAdminTransactionStatus` was appended to `finance.js` so the shared detail normalizer does not collapse `posted` into `pending`.

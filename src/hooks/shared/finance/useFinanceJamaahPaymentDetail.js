@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
+  normalizeAdminTransactionStatus,
   normalizeCapabilities,
   normalizeJamaahPaymentDetail,
   normalizeScope,
@@ -69,9 +70,24 @@ export const useFinanceJamaahPaymentDetail = ({
 
         if (response?.status === 'success') {
           const data = response.data ?? {};
+          const normalizedDetail = normalizeJamaahPaymentDetail(data);
+          const rawTransactions = Array.isArray(data.transactions)
+            ? data.transactions
+            : [];
+
+          // THE ADMIN DETAIL CARRIES posted/pending/corrected/cancelled — KEEP IT
+          const transactions = normalizedDetail.transactions.map(
+            (transaction, index) => ({
+              ...transaction,
+              status: normalizeAdminTransactionStatus(
+                rawTransactions[index]?.status ?? transaction.status,
+              ),
+            }),
+          );
 
           setDetail({
-            ...normalizeJamaahPaymentDetail(data),
+            ...normalizedDetail,
+            transactions,
             capabilities: normalizeCapabilities(data.capabilities),
             scope: normalizeScope(data.scope),
           });

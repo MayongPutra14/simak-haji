@@ -93,14 +93,13 @@ export const useFinanceJamaahPayments = ({
       setError(null);
 
       try {
-        const response = await actions.getJamaahPaymentSummary({
-          search,
-          zone,
-          batch,
-          status,
-          page: safePage,
-          perPage,
-        });
+        // LEADER SCOPE COMES FROM THE SESSION — ZONE/BATCH ARE NEVER SENT
+        const requestFilters =
+          role === 'leader'
+            ? { search, status, page: safePage, perPage }
+            : { search, zone, batch, status, page: safePage, perPage };
+
+        const response = await actions.getJamaahPaymentSummary(requestFilters);
 
         if (!isSubscribed) return;
 
