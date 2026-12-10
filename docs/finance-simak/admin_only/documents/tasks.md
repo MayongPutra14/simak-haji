@@ -186,36 +186,36 @@ Goal: after this sub-phase, `/admin/finance/payment-items`, `/admin/finance/holy
 
 ### 1.2 Single mock flag, deterministic dataset, dispatcher
 
-- [ ] Append `FINANCE_ADMIN_ONLY_USE_MOCK = true` to `src/utils/helpers/constant.js`.
-- [ ] Append page sizes: `FINANCE_ADMIN_ONLY_PAYMENT_ITEM_PER_PAGE = 8`, `FINANCE_ADMIN_ONLY_HOLY_LAND_TX_PER_PAGE = 8`, `FINANCE_ADMIN_ONLY_HOLY_LAND_OBLIGATION_PER_PAGE = 10`, `FINANCE_ADMIN_ONLY_AUDIT_PER_PAGE = 10`.
-- [ ] Create `src/data/mock/financeAdminOnly.js` exporting the frozen dataset and `mockFinanceAdminOnlyResponse(action, params, { role })`.
-- [ ] `MOCK_FINANCE_NOW = '2026-12-10T09:15:00+07:00'`; use it for every "now" value; never call `Date.now()`.
-- [ ] `MOCK_FINANCE_PAYMENT_ITEMS` — exactly 8 rows, IDs 1–8, 4 `pilgrim_payment` + 4 `holy_land_payment`, 6 active + 2 inactive, Indonesian names/descriptions, numeric IDR only:
+- [x] Append `FINANCE_ADMIN_ONLY_USE_MOCK = true` to `src/utils/helpers/constant.js`.
+- [x] Append page sizes: `FINANCE_ADMIN_ONLY_PAYMENT_ITEM_PER_PAGE = 8`, `FINANCE_ADMIN_ONLY_HOLY_LAND_TX_PER_PAGE = 8`, `FINANCE_ADMIN_ONLY_HOLY_LAND_OBLIGATION_PER_PAGE = 10`, `FINANCE_ADMIN_ONLY_AUDIT_PER_PAGE = 10`.
+- [x] Create `src/data/mock/financeAdminOnly.js` exporting the frozen dataset and `mockFinanceAdminOnlyResponse(action, params, { role })`.
+- [x] `MOCK_FINANCE_NOW = '2026-12-10T09:15:00+07:00'`; use it for every "now" value; never call `Date.now()`.
+- [x] `MOCK_FINANCE_PAYMENT_ITEMS` — exactly 8 rows, IDs 1–8, 4 `pilgrim_payment` + 4 `holy_land_payment`, 6 active + 2 inactive, Indonesian names/descriptions, numeric IDR only:
       1 `Setoran Awal Porsi Haji` 25.000.000 active; 2 `Pelunasan BPIH` 30.000.000 active; 3 `Pembinaan Manasik` 1.500.000 active; 4 `Syal SIMAK` 150.000 inactive;
       5 `Akomodasi Tenda Maktab Mina-Arafah` 8.500.000 active; 6 `Transportasi Bus Makkah–Madinah` 1.200.000 active; 7 `Konsumsi Maktab Madinah` 3.750.000 active; 8 `Perlengkapan Ihram Tambahan` 450.000 inactive.
-- [ ] `MOCK_FINANCE_PAYMENT_ITEM_SUMMARY` — `totalItems: 8`, `activeItems: 6`, `inactiveItems: 2`, `categoryCounts: { pilgrimPayment: 4, holyLandPayment: 4 }`.
-- [ ] `MOCK_FINANCE_HOLY_LAND_REPORT` — exact contract §9.1 numbers: `summary` `685200000 / 492450000 / 192750000 / 71.9 / 148 / 214`; `statusBreakdown` `340` with `paid 198 (58.2)`, `partial 86 (25.3)`, `unpaid 56 (16.5)`.
-- [ ] Holy Land `transactions`: 24 paginatable rows IDs `9001`–`9024` (`3` pages of `8`), `paidAt DESC, id DESC`, at least one IDR-only row (`originalCurrency: null`, `exchangeRate: null`), one `pending`, one `cancelled`, one `corrected`, one inactive-item row; all reference `payment_transactions` rows, never a second report table.
-- [ ] Holy Land `obligations`: 20 paginatable rows `obligationId` `501`–`520` (`2` pages of `10`), zones A–F, one inactive-item obligation included, statuses mixing `paid` / `partial` / `unpaid`, some `lastPaymentAt: null`, some `dueDate: null`.
-- [ ] Keep the contract sample aggregate numbers in `summary` / `statusBreakdown` (they are unfiltered aggregates), while the list arrays are a deterministic paginatable subset: `pagination.total = 24` / `totalPages = 3` and `obligationPagination.total = 20` / `totalPages = 2`. Document this one-line caveat so nobody "fixes" the mock by inflating the list to 214/340 rows.
-- [ ] `MOCK_FINANCE_AUDIT_LOGS` — 12 rows IDs `101`–`112`, covering all 9 `actionType` values and all 4 `entityType` values, zones `null` + A–F, `actor.role` admin/leader; include a `create` row (`beforeValues: null`, `changedKeys: []`), the §11.1 `update` sample row (`ITM-0004`, amount 150000→175000), and a `correct` row with `changedKeys: []`.
-- [ ] Audit mock summary matches the sample: `totalActivities: 12`, `todayActivities: 3` (WIB date `2026-12-10`), `changeActivities: 6`, `entityTypeCount: 4`.
-- [ ] `MOCK_FINANCE_CAPABILITIES` — admin and leader objects exactly as contract §3; `MOCK_FINANCE_SCOPE` — admin default/locked-zone variants and leader zone A locked, per §3.1.
-- [ ] Seed mutation targets: obligations `501`/`502`/`503` with `paidAmount`, `remainingAmount`, `status`, and transactions including `9001`; use them for Phase 3 mock flows.
-- [ ] `mockFinanceAdminOnlyResponse` handles every action in the page map plus all mutations:
+- [x] `MOCK_FINANCE_PAYMENT_ITEM_SUMMARY` — `totalItems: 8`, `activeItems: 6`, `inactiveItems: 2`, `categoryCounts: { pilgrimPayment: 4, holyLandPayment: 4 }`.
+- [x] `MOCK_FINANCE_HOLY_LAND_REPORT` — exact contract §9.1 numbers: `summary` `685200000 / 492450000 / 192750000 / 71.9 / 148 / 214`; `statusBreakdown` `340` with `paid 198 (58.2)`, `partial 86 (25.3)`, `unpaid 56 (16.5)`.
+- [x] Holy Land `transactions`: 24 paginatable rows IDs `9001`–`9024` (`3` pages of `8`), `paidAt DESC, id DESC`, at least one IDR-only row (`originalCurrency: null`, `exchangeRate: null`), one `pending`, one `cancelled`, one `corrected`, one inactive-item row; all reference `payment_transactions` rows, never a second report table.
+- [x] Holy Land `obligations`: 20 paginatable rows `obligationId` `501`–`520` (`2` pages of `10`), zones A–F, one inactive-item obligation included, statuses mixing `paid` / `partial` / `unpaid`, some `lastPaymentAt: null`, some `dueDate: null`.
+- [x] Keep the contract sample aggregate numbers in `summary` / `statusBreakdown` (they are unfiltered aggregates), while the list arrays are a deterministic paginatable subset: `pagination.total = 24` / `totalPages = 3` and `obligationPagination.total = 20` / `totalPages = 2`. Document this one-line caveat so nobody "fixes" the mock by inflating the list to 214/340 rows.
+- [x] `MOCK_FINANCE_AUDIT_LOGS` — 12 rows IDs `101`–`112`, covering all 9 `actionType` values and all 4 `entityType` values, zones `null` + A–F, `actor.role` admin/leader; include a `create` row (`beforeValues: null`, `changedKeys: []`), the §11.1 `update` sample row (`ITM-0004`, amount 150000→175000), and a `correct` row with `changedKeys: []`.
+- [x] Audit mock summary matches the sample: `totalActivities: 12`, `todayActivities: 3` (WIB date `2026-12-10`), `changeActivities: 6`, `entityTypeCount: 4`.
+- [x] `MOCK_FINANCE_CAPABILITIES` — admin and leader objects exactly as contract §3; `MOCK_FINANCE_SCOPE` — admin default/locked-zone variants and leader zone A locked, per §3.1.
+- [x] Seed mutation targets: obligations `501`/`502`/`503` with `paidAmount`, `remainingAmount`, `status`, and transactions including `9001`; use them for Phase 3 mock flows.
+- [x] `mockFinanceAdminOnlyResponse` handles every action in the page map plus all mutations:
       `get_payment_items`, `create_payment_item`, `update_payment_item`, `set_payment_item_active`,
       `get_holy_land_payment_report`, `get_finance_audit_logs`,
       `record_jamaah_payment`, `update_jamaah_payment`, `verify_jamaah_payment`, `reject_jamaah_payment`, `override_obligation_status`,
       `record_organization_transaction`, `update_organization_transaction`, `void_organization_transaction`.
-- [ ] Apply every filter from the contract (`search`, `category`, `status`, `searchJamaah`, `searchItem`, `zone`, `entityType`, `actionType`, `startDate`, `endDate`), slice both paginations, and sort exactly per contract (`isActive DESC, createdAt DESC, id DESC`; `paidAt DESC, id DESC`; `jamaah.fullName ASC, obligationId ASC`; `occurredAt DESC, id DESC`).
-- [ ] Recompute `summary` / `statusBreakdown` / audit `summary` from the filtered set where the contract says they follow filters (audit always; Holy Land summary and breakdown stay unfiltered within scope); `totalPages = 0` when the filtered list is empty.
-- [ ] Role behavior: Leader audit forces the session zone, never returns `zone: null` rows, rejects `zone: 'global'`; Leader mutation scope is zone A; Admin-only actions called with `role: 'leader'` return the contract `401` envelope.
-- [ ] Mutation behavior mirrors the contract: `record_jamaah_payment` returns `pending` and leaves the obligation summary unchanged; `verify` sets `posted` and recalculates the summary; `reject` sets `cancelled` and never counts; `update_jamaah_payment` returns `corrected`; `override` changes only `status` + `statusNote`; organization `record` returns `posted`, `update` returns `corrected`, `void` returns `cancelled`.
-- [ ] Every mock mutation appends one deterministic audit row to `MOCK_FINANCE_AUDIT_LOGS` (start ID `113`, timestamps derived from `MOCK_FINANCE_NOW` + a counter) so the Audit Log page shows new activity in-browser. Idempotent actions append no duplicate row.
-- [ ] Return the exact envelope: `{ status: 'success', message, data }` with `capabilities` on every 200; `{ status: 'failed', message: 'Parameter permintaan tidak valid.', errors: { <oneKey>: <exact Indonesian> } }` for validation; the exact `401` messages for role/zone violations.
-- [ ] Expose at least one empty-result parameter combination per list action (for example `search: 'zzz'`) so empty states are testable without code changes.
-- [ ] No locale-dependent formatting, no randomness, no timezone drift inside the mock.
-- [ ] Document at the top of the file: in-memory, reset on reload, deleted in Phase 4.
+- [x] Apply every filter from the contract (`search`, `category`, `status`, `searchJamaah`, `searchItem`, `zone`, `entityType`, `actionType`, `startDate`, `endDate`), slice both paginations, and sort exactly per contract (`isActive DESC, createdAt DESC, id DESC`; `paidAt DESC, id DESC`; `jamaah.fullName ASC, obligationId ASC`; `occurredAt DESC, id DESC`).
+- [x] Recompute `summary` / `statusBreakdown` / audit `summary` from the filtered set where the contract says they follow filters (audit always; Holy Land summary and breakdown stay unfiltered within scope); `totalPages = 0` when the filtered list is empty.
+- [x] Role behavior: Leader audit forces the session zone, never returns `zone: null` rows, rejects `zone: 'global'`; Leader mutation scope is zone A; Admin-only actions called with `role: 'leader'` return the contract `401` envelope.
+- [x] Mutation behavior mirrors the contract: `record_jamaah_payment` returns `pending` and leaves the obligation summary unchanged; `verify` sets `posted` and recalculates the summary; `reject` sets `cancelled` and never counts; `update_jamaah_payment` returns `corrected`; `override` changes only `status` + `statusNote`; organization `record` returns `posted`, `update` returns `corrected`, `void` returns `cancelled`.
+- [x] Every mock mutation appends one deterministic audit row to `MOCK_FINANCE_AUDIT_LOGS` (start ID `113`, timestamps derived from `MOCK_FINANCE_NOW` + a counter) so the Audit Log page shows new activity in-browser. Idempotent actions append no duplicate row.
+- [x] Return the exact envelope: `{ status: 'success', message, data }` with `capabilities` on every 200; `{ status: 'failed', message: 'Parameter permintaan tidak valid.', errors: { <oneKey>: <exact Indonesian> } }` for validation; the exact `401` messages for role/zone violations.
+- [x] Expose at least one empty-result parameter combination per list action (for example `search: 'zzz'`) so empty states are testable without code changes.
+- [x] No locale-dependent formatting, no randomness, no timezone drift inside the mock.
+- [x] Document at the top of the file: in-memory, reset on reload, deleted in Phase 4.
 
 ### 1.3 Constants, helper extensions, schemas (append-only)
 

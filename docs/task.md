@@ -515,3 +515,18 @@ Rules: routing first, one shared Audit Log implementation for both roles, no new
 - [x] Mobile bottom nav still five items with `Keuangan` pointing at the role root; `Navigation.jsx` untouched
 - [x] No placeholder component, mock data, constants, helpers, API clients, or data hooks added in this sub-phase
 
+### 1.2 Single mock flag, deterministic dataset, dispatcher
+
+- [x] `FINANCE_ADMIN_ONLY_USE_MOCK = true` plus the four page-size constants appended to `src/utils/helpers/constant.js`; existing exports untouched
+- [x] `src/data/mock/financeAdminOnly.js` exports the deterministic dataset and `mockFinanceAdminOnlyResponse(action, params, { role })`; no `Math.random()`, `Date.now()`, or clock-based "now"
+- [x] `MOCK_FINANCE_PAYMENT_ITEMS` (8 rows, 4 + 4 categories, 6 active / 2 inactive) and `MOCK_FINANCE_PAYMENT_ITEM_SUMMARY` match the task list; all IDR values stay raw integers
+- [x] `MOCK_FINANCE_HOLY_LAND_REPORT` keeps the contract §9.1 aggregates (`685200000 / 492450000 / 192750000 / 71.9 / 148 / 214`, breakdown `340`), documented as unfiltered aggregates
+- [x] 24 Holy Land transactions (`9001`–`9024`, 3 pages of 8) with one IDR-only, pending, cancelled, corrected, and inactive-item row; 20 obligations (`501`–`520`, 2 pages of 10) across zones A–F
+- [x] 12 audit rows (`101`–`112`) cover all 9 action types and all 4 entity types, zones `null` + A–F; default summary returns `12 / 3 / 6 / 4`
+- [x] `MOCK_FINANCE_CAPABILITIES` and `MOCK_FINANCE_SCOPE` mirror contract §3; seed mutation targets include obligations `501`–`503` and transaction `9001`
+- [x] Dispatcher covers the three reads and all 11 mutations with contract filters, sorting, pagination, and `totalPages: 0` on empty results
+- [x] Role matrix enforced: Leader gets `401` on admin-only actions, audit is forced to zone A without Global rows, mutations stay zone-locked
+- [x] Every non-idempotent mutation appends exactly one audit row from ID `113` with timestamps derived from `MOCK_FINANCE_NOW`; validation/401 envelopes use the exact Indonesian messages
+- [x] Mock file header documents in-memory state, reload reset, Phase 4 deletion, and the aggregate-vs-list caveat
+
+
