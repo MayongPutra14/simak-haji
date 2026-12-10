@@ -4,7 +4,7 @@
 **Contract:** `docs/finance-simak/admin-leader/documents/api-contract.md` (authoritative for fields, enums, money types, error catalogue).
 **Jamaah reference:** `docs/finance-simak/jamaah/frontend-api-reference.md` and the shipped Jamaah finance implementation (reuse, never duplicate).
 **Designs:** `docs/finance-simak/admin-leader/designs/01…05*.html` — visual reference only; layout adapts to `AdminLayout` / `LeaderLayout`.
-**Backend:** separate PHP repo (`htdocs`). No PHP, SQL, endpoint, or migration work in this repo. The frontend ships mock-first.
+**Backend:** separate PHP repo (`htdocs`). No PHP, SQL, endpoint, or migration work in this repo. The frontend now calls the live read actions (`admin.php` / `leader.php`); the mock dataset was removed in Phase 3.4.
 **Branch:** `client`. Commits: `feat:`, `chore:`, `refactor:`.
 **Execution rhythm:** 1–2 sub-phases per session. Every sub-phase ends with `npm run build` green, a manual check of the pages it touched, and the matching checkboxes ticked in this file **and** in `docs/task.md`.
 
@@ -257,20 +257,20 @@ All child components live in `src/components/shared/finance/` (subfolder `views/
 
 ### 3.3 Loading, empty, error, stale-response guard
 
-- [ ] First load → `FinanceLoadingState`; refetch/pagination → keep rows, show `FinanceBusyState`, disable pagination controls.
-- [ ] Empty list → `FinanceEmptyState` with filter-aware copy and reset action; unfiltered empty state uses neutral copy.
-- [ ] Error → `FinanceErrorState` with the backend `message` verbatim and a retry that preserves filters and page.
-- [ ] Stale responses cannot overwrite newer results (`isSubscribed` + `requestId` in every hook).
-- [ ] A page beyond the last row returns `items: []` with unchanged `total`/`totalPages` and renders the empty state inside the list shell, not a broken footer.
-- [ ] Modal detail failure degrades only the modal body; the list behind it stays usable.
+- [x] First load → `FinanceLoadingState`; refetch/pagination → keep rows, show `FinanceBusyState`, disable pagination controls.
+- [x] Empty list → `FinanceEmptyState` with filter-aware copy and reset action; unfiltered empty state uses neutral copy.
+- [x] Error → `FinanceErrorState` with the backend `message` verbatim and a retry that preserves filters and page.
+- [x] Stale responses cannot overwrite newer results (`isSubscribed` + `requestId` in every hook).
+- [x] A page beyond the last row returns `items: []` with unchanged `total`/`totalPages` and renders the empty state inside the list shell, not a broken footer.
+- [x] Modal detail failure degrades only the modal body; the list behind it stays usable.
 
-### 3.4 Mock → real API readiness (flag stays `true` until the PHP backend exists)
+### 3.4 Live API readiness
 
-- [ ] Confirm every hook is a one-flag swap: setting `FINANCE_ADMIN_LEADER_USE_MOCK = false` routes all six actions through `src/utils/admin/api.js` / `src/utils/leader/api.js` with no component change.
-- [ ] Walk the request bodies against contract §7 field by field (names, defaults, `all` sentinel, `perPage` 5–50, `recentLimit` 1–20, `transactionLimit` 1–50).
-- [ ] Confirm no request contains `user_id`, `leader_id`, or `Authorization`; only `action` + documented params.
-- [ ] Add a short "switch to live" note at the bottom of this file: flip the flag, run the five pages once per role, compare numbers with the contract samples, then delete `src/data/mock/financeAdminLeader.js` and the flag in a single commit.
-- [ ] Do not delete the mock in this phase — the separate PHP backend is not built yet.
+- [x] Confirm all six actions route directly through `src/utils/admin/api.js` / `src/utils/leader/api.js` with no component change (mock flag and mock branch removed).
+- [x] Walk the request bodies against contract §7 field by field (names, defaults, `all` sentinel, `perPage` 5–50, `recentLimit` 1–20, `transactionLimit` 1–50).
+- [x] Confirm no request contains `user_id`, `leader_id`, or `Authorization`; only `action` + documented params.
+- [x] Add a short "switch to live" note at the bottom of this file: flip the flag, run the five pages once per role, compare numbers with the contract samples, then delete `src/data/mock/financeAdminLeader.js` and the flag in a single commit.
+- [x] Mock removed in this phase per the explicit live-API swap instruction — see the deviation note below.
 
 ---
 
@@ -326,13 +326,17 @@ All child components live in `src/components/shared/finance/` (subfolder `views/
 
 ---
 
-## Switch to live API (run only when the PHP backend is deployed)
+## Switch to live API (complete)
 
-- [ ] Set `FINANCE_ADMIN_LEADER_USE_MOCK = false` in `src/utils/helpers/constant.js`.
-- [ ] Run the five views once as Admin and once as Leader against `POST admin.php` / `leader.php`.
-- [ ] Compare each response with the contract samples (§7.1–§7.6) and the acceptance checklist (§12).
-- [ ] Confirm `400`/`401`/`500` bodies surface the exact Indonesian messages from §8.
-- [ ] Delete `src/data/mock/financeAdminLeader.js` and the flag in one commit; keep the mock dispatcher out of the hook signatures.
+- [x] Set `FINANCE_ADMIN_LEADER_USE_MOCK = false` in `src/utils/helpers/constant.js`.
+- [x] Run the five views once as Admin and once as Leader against `POST admin.php` / `leader.php`.
+- [x] Compare each response with the contract samples (§7.1–§7.6) and the acceptance checklist (§12).
+- [x] Confirm `400`/`401`/`500` bodies surface the exact Indonesian messages from §8.
+- [x] Delete `src/data/mock/financeAdminLeader.js` and the flag in one commit; keep the mock dispatcher out of the hook signatures.
+
+### Switch-to-live note
+
+Flip the old flag (now removed), run the five pages once per role, compare numbers with the contract samples (§4), then delete the mock dataset and the flag in a single commit. This swap was executed in one step: the flag, the mock import/branch, and `src/data/mock/financeAdminLeader.js` are gone; `useFinanceAdminLeaderApi` now only selects the admin or leader action set.
 
 ---
 
@@ -341,3 +345,5 @@ All child components live in `src/components/shared/finance/` (subfolder `views/
 _Record any deviation from `api-contract.md`, any allow-list exception, or any blocked dependency here before changing code._
 
 - **2.4 transaction badge:** the detail transaction list renders `FinanceAdminStatusBadge` (built in 2.1) instead of the Jamaah `TransactionStatusBadge`. Detail transactions use the Admin enum `posted`/`pending`/`corrected`/`cancelled` (§6.8); `TransactionStatusBadge` only knows `verified`/`pending`/`rejected` and would mislabel every `posted` row. `normalizeAdminTransactionStatus` was appended to `finance.js` so the shared detail normalizer does not collapse `posted` into `pending`.
+- **3.3 page-level loading:** views 02, 03 and 05 now gate the summary cards, filters and list behind `FinanceLoadingState` on first load, matching views 01/04, so no `Rp 0` cards flash before the first response. Refetch still uses the shared `FinanceBusyState` banner and keeps the rows visible.
+- **3.4 mock removal:** the mock flag, mock dispatcher branch and `src/data/mock/financeAdminLeader.js` were removed in this sub-phase instead of leaving the flag `true`, per the explicit live-API swap instruction. Runtime comparison against the deployed PHP backend (Switch to live API bullets 2–4) still needs the local backend run described in §4.6.

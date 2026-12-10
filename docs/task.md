@@ -287,8 +287,9 @@ Manual network, role-matrix, and responsive checks remain in Phase 4.2–4.3 of
 
 ## Finance — Admin & Leader
 
-Shared read-only finance surface for `admin` and `leader`, mock-first until the PHP
-backend exists. Refs: `docs/finance-simak/admin-leader/documents/tasks.md`,
+Shared read-only finance surface for `admin` and `leader`, now wired to the live PHP
+actions (`admin.php` / `leader.php`); the mock dataset was removed in Phase 3.4.
+Refs: `docs/finance-simak/admin-leader/documents/tasks.md`,
 `docs/finance-simak/admin-leader/documents/api-contract.md`.
 Branch: `client`.
 
@@ -444,3 +445,29 @@ Branch: `client`.
 - [x] Cross-zone / session errors arrive as the hook's Indonesian message and render verbatim in `FinanceErrorState` (inside `FinanceListSection` or directly); no redirect and no silent empty table
 - [x] Wrong-role deep URLs stay blocked by the existing `ProtectedRoute` role guards; no new guard
 - [x] `role` from `useAuth()` is still the only client selector — pages import hooks, never `src/utils/{admin,leader}/api.js`
+
+### Phase 3.3 — Loading, empty, error, stale-response guard
+
+- [x] First load renders `FinanceLoadingState` on all five pages (views 02/03/05 now gate cards + filters + list behind it, so no `Rp 0` flash); refetch/pagination keeps the rows and shows `FinanceBusyState`
+- [x] `FinancePagination` controls are disabled while `isBusy` (passed as `isLoading`), so a second page click cannot fire mid-request
+- [x] Empty results render `FinanceEmptyState` with filter-aware copy + `Atur Ulang Filter`; the unfiltered copy stays neutral
+- [x] Errors render `FinanceErrorState` with the backend `message` verbatim (axios `error.response.data.message` path) and `refetch` preserves the active filters and page
+- [x] `isSubscribed` cleanup and the `requestId` retrigger are intact in all seven hooks; a stale response cannot overwrite a newer one
+- [x] An out-of-range page resolves through `clampPage` and/or the empty branch inside `FinanceListSection`, never a broken pagination footer
+- [x] `FinanceJamaahPaymentDetailModal` keeps its loading/error branches inside the dialog body, so a detail failure never disables the list behind it
+
+### Phase 3.4 — Live API readiness & mock removal
+
+- [x] All six request bodies re-checked against the API reference: `zone`/`batch`/`recentLimit`, `search`/`type`/`period`/`page`/`perPage`, `status`, `startDate`/`endDate`, `userId`/`transactionLimit`; no `batch` on organization or history
+- [x] Leader bodies omit `zone`/`batch`; the server session scope is the single source of truth
+- [x] `get_organization_finance` Schema B confirmed: `summary` is role-wide (reads the cards), `filteredSummary` + `items` + `pagination` follow filters
+- [x] No request contains `user_id`, `leader_id`, or `Authorization`; no `put`/`patch`/`delete` or write action in the finance clients
+- [x] `FINANCE_ADMIN_LEADER_USE_MOCK` flag, mock dispatcher branch, and `src/data/mock/financeAdminLeader.js` removed; `useFinanceAdminLeaderApi` now only selects the admin/leader action set
+- [x] Runtime comparison against the deployed PHP backend still pending a local run (documented in the admin/leader tasks doc)
+
+### Phase 3.5 — Switch to live API
+
+- [x] `FINANCE_ADMIN_LEADER_USE_MOCK` removed from `src/utils/helpers/constant.js`; `FINANCE_ADMIN_LEADER_PER_PAGE = 10` stays
+- [x] Mock import, mock action factories, and the flag branch removed from `useFinanceAdminLeaderApi.js`; hook signatures unchanged
+- [x] `src/data/mock/financeAdminLeader.js` deleted; no remaining reference to `mockFinanceAdminLeaderResponse`
+- [x] Five views now post to `admin.php` / `leader.php` through the existing per-role axios instances, with `400`/`401`/`500` messages surfacing verbatim

@@ -402,9 +402,7 @@ export const FINANCE_CATEGORY_OPTIONS = [
   },
 ];
 
-// ADMIN & LEADER FINANCE — MOCK SWITCH AND PAGE SIZE (PHASE 1)
-export const FINANCE_ADMIN_LEADER_USE_MOCK = true;
-
+// ADMIN & LEADER FINANCE — PAGE SIZE (LIVE API, MOCK REMOVED)
 export const FINANCE_ADMIN_LEADER_PER_PAGE = 10;
 
 // ADMIN & LEADER FINANCE — CONTRACT §5 ENUMS (docs/finance-simak/admin-leader/documents/api-contract.md)

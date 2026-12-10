@@ -16,6 +16,10 @@ import {
   FinanceScopeBar,
 } from '../../components/shared/finance/index';
 import {
+  FinanceErrorState,
+  FinanceLoadingState,
+} from '../../components/user/finance/FinanceState';
+import {
   FINANCE_ALL_VALUE,
   FINANCE_DEFAULT_JAMAAH_FILTERS,
   FINANCE_JAMAAH_STATUS_OPTIONS,
@@ -159,66 +163,75 @@ export default function FinanceJamaahPaymentPage() {
 
       <FinanceScopeBar capabilities={capabilities} scope={scope} />
 
-      <div className="space-y-2">
-        {/* `summary` IGNORES FILTERS; ONLY `filteredSummary` MOVES */}
-        <FinancePilgrimSummaryCards summary={summary} />
+      {/* FIRST LOAD SHOWS THE PAGE SKELETON, NEVER Rp 0 CARDS */}
+      {error ? (
+        <FinanceErrorState message={error} onRetry={refetch} />
+      ) : isLoading ? (
+        <FinanceLoadingState cardCount={4} rows={5} />
+      ) : (
+        <>
+          <div className="space-y-2">
+            {/* `summary` IGNORES FILTERS; ONLY `filteredSummary` MOVES */}
+            <FinancePilgrimSummaryCards summary={summary} />
 
-        {isFilterActive && (
-          <p className="text-[12px] leading-4 text-slate-500">
-            Sesuai filter:{' '}
-            <strong className="font-semibold text-slate-700">
-              {formatNumberID(filteredSummary?.totalJamaah)}
-            </strong>{' '}
-            jamaah · Kewajiban{' '}
-            <strong className="font-semibold text-slate-700">
-              {formatIDR(filteredSummary?.totalObligation)}
-            </strong>{' '}
-            · Dibayar{' '}
-            <strong className="font-semibold text-slate-700">
-              {formatIDR(filteredSummary?.totalPaid)}
-            </strong>
-          </p>
-        )}
-      </div>
+            {isFilterActive && (
+              <p className="text-[12px] leading-4 text-slate-500">
+                Sesuai filter:{' '}
+                <strong className="font-semibold text-slate-700">
+                  {formatNumberID(filteredSummary?.totalJamaah)}
+                </strong>{' '}
+                jamaah · Kewajiban{' '}
+                <strong className="font-semibold text-slate-700">
+                  {formatIDR(filteredSummary?.totalObligation)}
+                </strong>{' '}
+                · Dibayar{' '}
+                <strong className="font-semibold text-slate-700">
+                  {formatIDR(filteredSummary?.totalPaid)}
+                </strong>
+              </p>
+            )}
+          </div>
 
-      <FinanceFilters
-        fields={['search', 'zone', 'batch', 'status']}
-        values={filterValues}
-        options={{
-          batch: batchOptions,
-          status: FINANCE_JAMAAH_STATUS_OPTIONS,
-        }}
-        lockedFields={isLeader ? LEADER_LOCKED_FIELDS : []}
-        onChange={handleFilterChange}
-        onReset={handleResetFilters}
-        isFilterActive={isFilterActive}
-        searchPlaceholder="Cari nama atau nomor porsi jamaah..."
-      />
-
-      <FinanceListSection
-        items={items}
-        rowKey="userId"
-        renderTable={(rows) => (
-          <FinanceJamaahPaymentTable
-            items={rows}
-            pagination={pagination}
-            onDetail={handleOpenDetail}
-            onRowClick={handleOpenDetail}
+          <FinanceFilters
+            fields={['search', 'zone', 'batch', 'status']}
+            values={filterValues}
+            options={{
+              batch: batchOptions,
+              status: FINANCE_JAMAAH_STATUS_OPTIONS,
+            }}
+            lockedFields={isLeader ? LEADER_LOCKED_FIELDS : []}
+            onChange={handleFilterChange}
+            onReset={handleResetFilters}
+            isFilterActive={isFilterActive}
+            searchPlaceholder="Cari nama atau nomor porsi jamaah..."
           />
-        )}
-        renderCard={(row) => (
-          <FinanceJamaahPaymentCard row={row} onDetail={handleOpenDetail} />
-        )}
-        pagination={pagination}
-        onPageChange={handlePageChange}
-        isLoading={isLoading}
-        isBusy={isBusy}
-        error={error}
-        onRetry={refetch}
-        onReset={handleResetFilters}
-        isFilterActive={isFilterActive}
-        itemLabel="jamaah"
-      />
+
+          <FinanceListSection
+            items={items}
+            rowKey="userId"
+            renderTable={(rows) => (
+              <FinanceJamaahPaymentTable
+                items={rows}
+                pagination={pagination}
+                onDetail={handleOpenDetail}
+                onRowClick={handleOpenDetail}
+              />
+            )}
+            renderCard={(row) => (
+              <FinanceJamaahPaymentCard row={row} onDetail={handleOpenDetail} />
+            )}
+            pagination={pagination}
+            onPageChange={handlePageChange}
+            isLoading={false}
+            isBusy={isBusy}
+            error={null}
+            onRetry={refetch}
+            onReset={handleResetFilters}
+            isFilterActive={isFilterActive}
+            itemLabel="jamaah"
+          />
+        </>
+      )}
 
       <FinanceJamaahPaymentDetailModal
         open={Boolean(selectedJamaah)}

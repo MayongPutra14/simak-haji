@@ -13,6 +13,10 @@ import {
   FinanceScopeBar,
 } from '../../components/shared/finance/index';
 import {
+  FinanceErrorState,
+  FinanceLoadingState,
+} from '../../components/user/finance/FinanceState';
+import {
   FINANCE_ALL_VALUE,
   FINANCE_DEFAULT_HISTORY_FILTERS,
   FINANCE_HISTORY_STATUS_OPTIONS,
@@ -176,60 +180,76 @@ export default function FinanceTransactionHistoryPage() {
 
       <FinanceScopeBar capabilities={capabilities} scope={scope} />
 
-      <FinanceHistorySummaryCards
-        summary={summary}
-        filteredSummary={isFilterActive ? filteredSummary : undefined}
-      />
+      {/* FIRST LOAD SHOWS THE PAGE SKELETON, NEVER Rp 0 CARDS */}
+      {error ? (
+        <FinanceErrorState message={error} onRetry={refetch} />
+      ) : isLoading ? (
+        <FinanceLoadingState cardCount={4} rows={5} />
+      ) : (
+        <>
+          <FinanceHistorySummaryCards
+            summary={summary}
+            filteredSummary={isFilterActive ? filteredSummary : undefined}
+          />
 
-      <FinanceFilters
-        fields={['search', 'type', 'zone', 'status', 'startDate', 'endDate']}
-        values={filterValues}
-        options={{
-          type: FINANCE_HISTORY_TYPE_OPTIONS,
-          status: FINANCE_HISTORY_STATUS_OPTIONS,
-          zone: zoneOptions,
-        }}
-        lockedFields={isLeader ? LEADER_LOCKED_FIELDS : []}
-        onChange={handleFilterChange}
-        onReset={handleResetFilters}
-        isFilterActive={isFilterActive}
-        searchPlaceholder="Cari referensi, keterangan, atau pihak..."
-      />
+          <FinanceFilters
+            fields={[
+              'search',
+              'type',
+              'zone',
+              'status',
+              'startDate',
+              'endDate',
+            ]}
+            values={filterValues}
+            options={{
+              type: FINANCE_HISTORY_TYPE_OPTIONS,
+              status: FINANCE_HISTORY_STATUS_OPTIONS,
+              zone: zoneOptions,
+            }}
+            lockedFields={isLeader ? LEADER_LOCKED_FIELDS : []}
+            onChange={handleFilterChange}
+            onReset={handleResetFilters}
+            isFilterActive={isFilterActive}
+            searchPlaceholder="Cari referensi, keterangan, atau pihak..."
+          />
 
-      {isDateRangeError && (
-        <p role="alert" className="text-xs font-semibold text-rose-600">
-          Tanggal mulai tidak boleh melebihi tanggal akhir. Rentang tanggal
-          belum diterapkan.
-        </p>
-      )}
+          {isDateRangeError && (
+            <p role="alert" className="text-xs font-semibold text-rose-600">
+              Tanggal mulai tidak boleh melebihi tanggal akhir. Rentang tanggal
+              belum diterapkan.
+            </p>
+          )}
 
-      <FinanceListSection
-        items={items}
-        rowKey="id"
-        renderTable={(rows) => (
-          <FinanceLedgerTable
-            items={rows}
+          <FinanceListSection
+            items={items}
+            rowKey="id"
+            renderTable={(rows) => (
+              <FinanceLedgerTable
+                items={rows}
+                pagination={pagination}
+                onRowClick={setSelectedRow}
+              />
+            )}
+            renderCard={(row) => (
+              <FinanceLedgerList
+                rows={[row]}
+                label="Daftar riwayat transaksi"
+                onRowClick={setSelectedRow}
+              />
+            )}
             pagination={pagination}
-            onRowClick={setSelectedRow}
+            onPageChange={handlePageChange}
+            isLoading={false}
+            isBusy={isBusy}
+            error={null}
+            onRetry={refetch}
+            onReset={handleResetFilters}
+            isFilterActive={isFilterActive}
+            itemLabel="transaksi"
           />
-        )}
-        renderCard={(row) => (
-          <FinanceLedgerList
-            rows={[row]}
-            label="Daftar riwayat transaksi"
-            onRowClick={setSelectedRow}
-          />
-        )}
-        pagination={pagination}
-        onPageChange={handlePageChange}
-        isLoading={isLoading}
-        isBusy={isBusy}
-        error={error}
-        onRetry={refetch}
-        onReset={handleResetFilters}
-        isFilterActive={isFilterActive}
-        itemLabel="transaksi"
-      />
+        </>
+      )}
 
       <FinanceDetailModal
         open={Boolean(selectedRow)}

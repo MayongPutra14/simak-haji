@@ -1,5 +1,4 @@
 import { useMemo } from 'react';
-import { mockFinanceAdminLeaderResponse } from '../../../data/mock/financeAdminLeader';
 import { useAuth } from '../../../features/auth/useAuth';
 import {
   getAdminFinanceOverview,
@@ -9,7 +8,6 @@ import {
   getAdminOrganizationFinance,
   getAdminZoneFinanceSummary,
 } from '../../../utils/admin/api';
-import { FINANCE_ADMIN_LEADER_USE_MOCK } from '../../../utils/helpers/constant';
 import {
   getLeaderFinanceOverview,
   getLeaderFinanceTransactionHistory,
@@ -38,44 +36,6 @@ const LEADER_ACTIONS = Object.freeze({
   getTransactionHistory: getLeaderFinanceTransactionHistory,
 });
 
-// MOCK SHORTCUT — SAME ACTION NAMES, SAME PARAMS, NO AXIOS INSTANCE
-const createMockActions = (role) =>
-  Object.freeze({
-    getOverview: (params) =>
-      mockFinanceAdminLeaderResponse('get_finance_overview', {
-        ...params,
-        role,
-      }),
-    getJamaahPaymentSummary: (params) =>
-      mockFinanceAdminLeaderResponse('get_jamaah_payment_summary', {
-        ...params,
-        role,
-      }),
-    getJamaahPaymentDetail: (params) =>
-      mockFinanceAdminLeaderResponse('get_jamaah_payment_detail', {
-        ...params,
-        role,
-      }),
-    getOrganizationFinance: (params) =>
-      mockFinanceAdminLeaderResponse('get_organization_finance', {
-        ...params,
-        role,
-      }),
-    getZoneFinanceSummary: (params) =>
-      mockFinanceAdminLeaderResponse('get_zone_finance_summary', {
-        ...params,
-        role,
-      }),
-    getTransactionHistory: (params) =>
-      mockFinanceAdminLeaderResponse('get_finance_transaction_history', {
-        ...params,
-        role,
-      }),
-  });
-
-const MOCK_ADMIN_ACTIONS = createMockActions('admin');
-const MOCK_LEADER_ACTIONS = createMockActions('leader');
-
 const resolveRole = (rawRole) =>
   String(rawRole ?? '')
     .trim()
@@ -86,10 +46,9 @@ const resolveRole = (rawRole) =>
 /**
  * Role router for the shared Admin & Leader finance read actions.
  *
- * Returns the client matching the authenticated role. While
- * `FINANCE_ADMIN_LEADER_USE_MOCK` is true every action short-circuits to
- * `mockFinanceAdminLeaderResponse`, so flipping one flag swaps all six
- * actions without touching a component. No axios instance is created here.
+ * Returns the client matching the authenticated role, so every hook sends the
+ * same params through `src/utils/admin/api.js` or `src/utils/leader/api.js`.
+ * No axios instance is created here.
  *
  * @returns {{role: 'admin' | 'leader', actions: object}}
  */
@@ -97,13 +56,10 @@ export const useFinanceAdminLeaderApi = () => {
   const { user } = useAuth();
   const role = resolveRole(user?.role);
 
-  const actions = useMemo(() => {
-    if (FINANCE_ADMIN_LEADER_USE_MOCK) {
-      return role === 'leader' ? MOCK_LEADER_ACTIONS : MOCK_ADMIN_ACTIONS;
-    }
-
-    return role === 'leader' ? LEADER_ACTIONS : ADMIN_ACTIONS;
-  }, [role]);
+  const actions = useMemo(
+    () => (role === 'leader' ? LEADER_ACTIONS : ADMIN_ACTIONS),
+    [role],
+  );
 
   return { role, actions };
 };

@@ -13,6 +13,10 @@ import {
   FinanceScopeBar,
 } from '../../components/shared/finance/index';
 import {
+  FinanceErrorState,
+  FinanceLoadingState,
+} from '../../components/user/finance/FinanceState';
+import {
   FINANCE_ALL_VALUE,
   FINANCE_DEFAULT_ORGANIZATION_FILTERS,
   FINANCE_ORG_TYPE_OPTIONS,
@@ -127,49 +131,58 @@ export default function FinanceOrganizationPage() {
 
       <FinanceScopeBar capabilities={capabilities} scope={scope} />
 
-      <FinanceOrganizationSummaryCards
-        summary={summary}
-        filteredSummary={isFilterActive ? filteredSummary : undefined}
-        showTransactionCount
-      />
-
-      <FinanceFilters
-        fields={['search', 'type', 'zone', 'period']}
-        values={filterValues}
-        options={{
-          type: FINANCE_ORG_TYPE_OPTIONS,
-          period: periodOptions,
-        }}
-        lockedFields={isLeader ? LEADER_LOCKED_FIELDS : []}
-        onChange={handleFilterChange}
-        onReset={handleResetFilters}
-        isFilterActive={isFilterActive}
-        searchPlaceholder="Cari keterangan, pihak, atau referensi..."
-      />
-
-      <FinanceListSection
-        items={items}
-        rowKey="id"
-        renderTable={(rows) => (
-          <FinanceOrganizationTable
-            items={rows}
-            pagination={pagination}
-            onRowClick={setSelectedRow}
+      {/* FIRST LOAD SHOWS THE PAGE SKELETON, NEVER Rp 0 CARDS */}
+      {error ? (
+        <FinanceErrorState message={error} onRetry={refetch} />
+      ) : isLoading ? (
+        <FinanceLoadingState cardCount={4} rows={5} />
+      ) : (
+        <>
+          <FinanceOrganizationSummaryCards
+            summary={summary}
+            filteredSummary={isFilterActive ? filteredSummary : undefined}
+            showTransactionCount
           />
-        )}
-        renderCard={(row) => (
-          <FinanceOrganizationCard row={row} onSelect={setSelectedRow} />
-        )}
-        pagination={pagination}
-        onPageChange={handlePageChange}
-        isLoading={isLoading}
-        isBusy={isBusy}
-        error={error}
-        onRetry={refetch}
-        onReset={handleResetFilters}
-        isFilterActive={isFilterActive}
-        itemLabel="transaksi"
-      />
+
+          <FinanceFilters
+            fields={['search', 'type', 'zone', 'period']}
+            values={filterValues}
+            options={{
+              type: FINANCE_ORG_TYPE_OPTIONS,
+              period: periodOptions,
+            }}
+            lockedFields={isLeader ? LEADER_LOCKED_FIELDS : []}
+            onChange={handleFilterChange}
+            onReset={handleResetFilters}
+            isFilterActive={isFilterActive}
+            searchPlaceholder="Cari keterangan, pihak, atau referensi..."
+          />
+
+          <FinanceListSection
+            items={items}
+            rowKey="id"
+            renderTable={(rows) => (
+              <FinanceOrganizationTable
+                items={rows}
+                pagination={pagination}
+                onRowClick={setSelectedRow}
+              />
+            )}
+            renderCard={(row) => (
+              <FinanceOrganizationCard row={row} onSelect={setSelectedRow} />
+            )}
+            pagination={pagination}
+            onPageChange={handlePageChange}
+            isLoading={false}
+            isBusy={isBusy}
+            error={null}
+            onRetry={refetch}
+            onReset={handleResetFilters}
+            isFilterActive={isFilterActive}
+            itemLabel="transaksi"
+          />
+        </>
+      )}
 
       <FinanceDetailModal
         open={Boolean(selectedRow)}
