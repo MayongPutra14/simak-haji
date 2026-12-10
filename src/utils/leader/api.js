@@ -445,3 +445,169 @@ export const getJamaahAttendanceHistoryAPI = async ({
 
   return response.data;
 };
+
+// FINANCE (LEADER) — READ-ONLY ACTIONS, SEE docs/finance-simak/admin-leader/documents/api-contract.md §7
+// PURE JSON BODY ONLY: NO QUERY STRING, NO AUTHORIZATION HEADER, NO user_id
+// THE BACKEND RESOLVES THE LEADER ZONE FROM THE SESSION; BODY zone/batch NEVER WIDEN IT
+export const getLeaderFinanceOverview = async ({
+  zone = 'all',
+  batch = 'all',
+  recentLimit = 5,
+} = {}) => {
+  try {
+    const response = await api.post('leader.php', {
+      action: 'get_finance_overview',
+      zone,
+      batch,
+      recentLimit,
+    });
+
+    return response.data;
+  } catch (error) {
+    const serverMessage =
+      error.response?.data?.message ||
+      'Gagal mengambil ringkasan keuangan. Silakan coba lagi.';
+
+    throw new Error(serverMessage, { cause: error });
+  }
+};
+
+export const getLeaderJamaahPaymentSummary = async ({
+  search = '',
+  zone = 'all',
+  batch = 'all',
+  status = 'all',
+  page = 1,
+  perPage = 10,
+} = {}) => {
+  try {
+    const response = await api.post('leader.php', {
+      action: 'get_jamaah_payment_summary',
+      search,
+      zone,
+      batch,
+      status,
+      page,
+      perPage,
+    });
+
+    return response.data;
+  } catch (error) {
+    const serverMessage =
+      error.response?.data?.message ||
+      'Gagal mengambil ringkasan pembayaran jamaah. Silakan coba lagi.';
+
+    throw new Error(serverMessage, { cause: error });
+  }
+};
+
+export const getLeaderJamaahPaymentDetail = async ({
+  userId,
+  transactionLimit = 20,
+} = {}) => {
+  if (!userId) {
+    return {
+      status: 'failed',
+      message: 'Data jamaah tidak ditemukan.',
+    };
+  }
+
+  try {
+    const response = await api.post('leader.php', {
+      action: 'get_jamaah_payment_detail',
+      userId: Number(userId),
+      transactionLimit,
+    });
+
+    return response.data;
+  } catch (error) {
+    const serverMessage =
+      error.response?.data?.message ||
+      'Gagal mengambil detail pembayaran jamaah. Silakan coba lagi.';
+
+    throw new Error(serverMessage, { cause: error });
+  }
+};
+
+export const getLeaderOrganizationFinance = async ({
+  search = '',
+  type = 'all',
+  zone = 'all',
+  period = 'all',
+  page = 1,
+  perPage = 10,
+} = {}) => {
+  try {
+    const response = await api.post('leader.php', {
+      action: 'get_organization_finance',
+      search,
+      type,
+      zone,
+      period,
+      page,
+      perPage,
+    });
+
+    return response.data;
+  } catch (error) {
+    const serverMessage =
+      error.response?.data?.message ||
+      'Gagal mengambil daftar keuangan organisasi. Silakan coba lagi.';
+
+    throw new Error(serverMessage, { cause: error });
+  }
+};
+
+export const getLeaderZoneFinanceSummary = async ({
+  zone = 'all',
+  period = 'all',
+} = {}) => {
+  try {
+    const response = await api.post('leader.php', {
+      action: 'get_zone_finance_summary',
+      zone,
+      period,
+    });
+
+    return response.data;
+  } catch (error) {
+    const serverMessage =
+      error.response?.data?.message ||
+      'Gagal mengambil ringkasan keuangan zona. Silakan coba lagi.';
+
+    throw new Error(serverMessage, { cause: error });
+  }
+};
+
+export const getLeaderFinanceTransactionHistory = async ({
+  search = '',
+  type = 'all',
+  zone = 'all',
+  status = 'all',
+  startDate = 'all',
+  endDate = 'all',
+  page = 1,
+  perPage = 10,
+} = {}) => {
+  try {
+    const response = await api.post('leader.php', {
+      action: 'get_finance_transaction_history',
+      search,
+      type,
+      zone,
+      status,
+      startDate,
+      endDate,
+      page,
+      perPage,
+    });
+
+    return response.data;
+  } catch (error) {
+    const serverMessage =
+      error.response?.data?.message ||
+      'Gagal mengambil riwayat transaksi. Silakan coba lagi.';
+
+    throw new Error(serverMessage, { cause: error });
+  }
+};

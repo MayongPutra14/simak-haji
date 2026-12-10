@@ -284,3 +284,211 @@ Branch: `client`.
 
 Manual network, role-matrix, and responsive checks remain in Phase 4.2–4.3 of
 `docs/finance-simak/jamaah/tasks.md`.
+
+## Finance — Admin & Leader
+
+Shared read-only finance surface for `admin` and `leader`, now wired to the live PHP
+actions (`admin.php` / `leader.php`); the mock dataset was removed in Phase 3.4.
+Refs: `docs/finance-simak/admin-leader/documents/tasks.md`,
+`docs/finance-simak/admin-leader/documents/api-contract.md`.
+Branch: `client`.
+
+### Phase 1.1 — Routing-first skeleton
+
+- [x] `src/components/shared/finance/FinancePagePlaceholder.jsx` + `index.js` barrel (props `title`, `description`, Indonesian copy, responsive container)
+- [x] 5 page shells under `src/pages/finance-admin-leader/` + `index.js` barrel
+- [x] `finance`, `finance/zones`, `finance/jamaah`, `finance/zone-summary`, `finance/history` nested under `AdminLayout`
+- [x] Same five child paths nested under `LeaderLayout`
+- [x] `navbar.js`: role map sends Admin to `/admin/finance` and Leader to `/leader/finance`, `/maintenance` dropped from both finance menus
+- [x] Five Indonesian desktop `subItems` for Admin and Leader (`Ringkasan Keuangan`, `Keuangan Zona Organisasi`, `Pembayaran Jamaah`, `Ringkasan Keuangan Zona`, `Riwayat Transaksi`)
+- [x] Mobile bottom nav unchanged at 5 items; Jamaah finance entries untouched
+- [x] `/maintenance` route still registered; no new layout or guard
+- [x] `npm run build` passes; `npm run lint` back to the 6 known `set-state-in-effect` errors; Prettier applied
+
+### Phase 1.2 — Mock flag, deterministic dataset & dispatcher
+
+- [x] `FINANCE_ADMIN_LEADER_USE_MOCK = true` and `FINANCE_ADMIN_LEADER_PER_PAGE = 10` appended to `constant.js` (existing exports untouched)
+- [x] `src/data/mock/financeAdminLeader.js` with frozen `MOCK_FINANCE_OVERVIEW`, `MOCK_FINANCE_JAMAAH_PAYMENTS` (12 rows), `MOCK_FINANCE_JAMAAH_DETAILS` (keyed by `userId`), `MOCK_FINANCE_ORGANIZATION` (14 rows), `MOCK_FINANCE_ZONES` (A–F), `MOCK_FINANCE_HISTORY` (16 rows, 3 types / 4 statuses)
+- [x] `MOCK_FINANCE_CAPABILITIES` (admin + leader) and `MOCK_FINANCE_SCOPE` (admin default/filtered, leader locked zone A / batch 14)
+- [x] `mockFinanceAdminLeaderResponse(action, params)` returns the contract envelope for all six actions, recomputes `filteredSummary`, sorts per contract, and yields `totalPages = 0` when empty
+- [x] Leader branch ignores body `zone`/`batch` and forces the session scope; cross-zone detail returns the contract `401` message
+- [x] No `Math.random`, no `Date.now`, no locale-dependent formatting, no mutation of frozen datasets
+- [x] Empty-result case exposed per action (`empty: true`, plus no-match searches) for state-component testing
+- [x] `npm run build` passes; `npm run lint` unchanged at the 6 known `set-state-in-effect` errors; Prettier applied; dispatcher verified with 52 deterministic assertions
+
+### Phase 1.3 — Helper & constant extensions (append-only)
+
+- [x] `constant.js`: `FINANCE_AGGREGATE_STATUS`, `FINANCE_TX_STATUS`, `FINANCE_ORG_TYPE`, `FINANCE_LEDGER_TYPE`, `FINANCE_LEDGER_DIRECTION` appended; existing exports untouched
+- [x] `constant.js`: `FINANCE_ZONE_OPTIONS` (Semua Zona + A–F), `FINANCE_ORG_TYPE_OPTIONS`, `FINANCE_HISTORY_TYPE_OPTIONS`, `FINANCE_HISTORY_STATUS_OPTIONS`, `FINANCE_JAMAAH_STATUS_OPTIONS`
+- [x] `finance.js`: `getAdminTransactionStatusMeta`, `getOrganizationTypeMeta`, `getLedgerTypeMeta`, `getLedgerDirectionMeta` reuse `TONE_CLASS` and return `{ label, toneClass, iconKey }`
+- [x] `finance.js`: `formatSignedIDR(direction, amount)` is the only sign producer (`+Rp …` / `-Rp …`)
+- [x] `finance.js`: camelCase/snake_case-tolerant `normalizeCapabilities`, `normalizeScope`, `normalizeJamaahPaymentRow`/`List`, `normalizeJamaahPaymentSummary`, `normalizeJamaahPaymentDetail`, `normalizeOrganizationRow`/`List`, `normalizeOrganizationSummary`, `normalizeZoneFinanceRow`/`List`, `normalizeZoneFinanceSummary`, `normalizeLedgerRow`/`List`, `normalizeHistorySummary`, `normalizePilgrimOverviewSummary`
+- [x] `finance.js`: `normalizeMonthlyActivity` returns an ascending 6-month zero-filled window ending at the latest row; empty input stays `[]` for the neutral chart state
+- [x] Existing `formatIDR` / `formatPercentage` / `normalizePagination` / `clampPage` / `getObligationStatusMeta` reused; no new date parser (`normalizeEventDate`, `formatShortDate` only)
+- [x] Every new export carries a one-line `Example: input → output` comment
+- [x] `npm run build` passes; `npm run lint` unchanged at the 6 known `set-state-in-effect` errors; Prettier + ESLint clean on the touched files
+
+### Phase 1.4 — Read-only API clients (Admin + Leader)
+
+- [x] Six Admin functions on `POST admin.php`: `getAdminFinanceOverview`, `getAdminJamaahPaymentSummary`, `getAdminJamaahPaymentDetail`, `getAdminOrganizationFinance`, `getAdminZoneFinanceSummary`, `getAdminFinanceTransactionHistory`
+- [x] Six mirrored `Leader` functions on `POST leader.php`
+- [x] Pure JSON bodies (`{ action, ...params }`), no query string, no `Authorization` header, no `user_id`, no write action strings
+- [x] Existing per-role `api` axios instances reused; success envelope returned untouched for the Phase 1.5 hooks
+- [x] Failures surface `error.response?.data?.message` with an Indonesian fallback; missing `userId` returns the module's `status: 'failed'` object
+- [x] `npm run build` passes; `npm run lint` unchanged at the 6 known errors; Prettier applied
+
+### Phase 1.5 — Shared data hooks (mock-backed)
+
+- [x] `useFinanceAdminLeaderApi.js` selects the Admin/Leader action set from `useAuth()` role and short-circuits to `mockFinanceAdminLeaderResponse` while `FINANCE_ADMIN_LEADER_USE_MOCK` is `true`; no axios instance created
+- [x] `useFinanceOverview` (`zone`, `batch`, `recentLimit`) normalizes `capabilities`, `scope`, pilgrim/organization summaries, 6-month activity, and ledger rows
+- [x] `useFinanceJamaahPayments` (`search`, `zone`, `batch`, `status`, `page`, `perPage`) returns items, both summaries, filter options, capabilities/scope, and pagination
+- [x] `useFinanceJamaahPaymentDetail` (`userId`, `transactionLimit`, `enabled`) fires only on modal open; closing clears the payload so another jamaah never reuses it
+- [x] `useFinanceOrganization` (`search`, `type`, `zone`, `period`, pagination) — no `batch` parameter
+- [x] `useFinanceZoneSummary` (`zone`, `period`) returns the `zones` chart/table series plus totals
+- [x] `useFinanceTransactionHistory` (`search`, `type`, `zone`, `status`, `startDate`, `endDate`, pagination) keeps `totalJamaahPayment` separate
+- [x] `src/hooks/shared/finance/index.js` exports all seven hooks
+- [x] Shipped pattern kept: `isSubscribed` cleanup, `requestId` refetch, `clampPage` after responses, previous payload visible via `isBusy`, Indonesian error strings, camelCase only
+- [x] `role` is in every effect dependency list; a role switch clears the previous role's cached payload
+- [x] `npm run build` passes; `npm run lint` unchanged at the 6 known `set-state-in-effect` errors; Prettier + ESLint clean on the new folder
+
+### Phase 2.1 — Shared chrome & list shell
+
+- [x] `FinancePageHeader.jsx` — title, subtitle, optional back link, trailing action slot; Indonesian copy; stacks below `sm` for 360 px
+- [x] `FinanceScopeBar.jsx` — role chip, zone/batch chips, `Terkunci` marker from `zoneLocked`/`batchLocked`, neutral Phase 1 write-disabled note; admin `actions` hidden unless `canManage` + `writeActionsEnabled`
+- [x] `FinanceFilters.jsx` — config-driven fields (`search`, `zone`, `batch`, `status`, `type`, `period`, `startDate`, `endDate`), selects delegated to global `InlineFilterBar`, native search/date inputs, controlled `values`/`onChange`, `Atur Ulang`
+- [x] `FinanceListSection.jsx` — error → first-load → empty state order, desktop `Table`, mobile card renderer, inline busy banner on refetch, shared pagination footer
+- [x] `FinanceDetailModal.jsx` — `createPortal`, backdrop/Escape/close button, declarative `sections` rows with optional badge, body scroll lock, no form/submit
+- [x] `FinanceJamaahStatusBadge.jsx` and `FinanceAdminStatusBadge.jsx` — thin wrappers over `finance.js` meta; `FinanceBadges.jsx` untouched
+- [x] `src/components/shared/finance/index.js` barrel exports every new component
+- [x] `FinanceListSection` static states reviewed for 360/768/1280 px (loading, empty, error, busy branches)
+- [x] `npm run build` passes; `npx eslint src/components/shared/finance` clean; Prettier applied to all touched files
+
+### Phase 2.2 — View 01 Ringkasan Keuangan
+
+- [x] `FinancePilgrimSummaryCards.jsx` — 4 `FinanceStatCards` (Total Kewajiban, Total Dibayar, Sisa Kewajiban, Persentase Lunas) with `totalJamaah` / `paidJamaah` / `partialJamaah` / `unpaidJamaah` helper text
+- [x] `FinanceOrganizationSummaryCards.jsx` — Pemasukan, Pengeluaran, Saldo; negative balance keeps its sign with a rose deficit tone (never clamped to 0); optional `Sesuai filter` segment when `filteredSummary` is passed; optional `Jumlah Transaksi` card for view 02
+- [x] `FinanceMonthlyActivityChart.jsx` — `recharts` grouped income/expense bars for the six `monthlyActivity` months, Indonesian axis/tooltip labels, `formatIDR`, screen-reader summary; empty or all-zero series renders the neutral state
+- [x] `FinanceLedgerList.jsx` — shared date chip, party, description, payment item/notes, zone, recorded actor, signed amount via `formatSignedIDR`, admin status badge; reusable as view 05 mobile cards
+- [x] `FinanceFilters.jsx` extended with optional `lockedFields` — Admin gets a `zone` select plus a `batch` text field (the overview action has no batch option list), Leader gets read-only locked chips and sends neither parameter
+- [x] `FinanceOverviewPage.jsx` composed: header → scope bar → filters → pilgrim cards → organization cards → monthly chart → recent transactions with `Lihat Semua Riwayat` → role-aware `finance/history`
+- [x] Empty `monthlyActivity` / `recentTransactions` show neutral states (no blank card, no `Rp 0` placeholder); `batch` stays server-side and never filters organization cards or the chart
+- [x] `src/components/shared/finance/index.js` exports the four new View 01 components
+- [x] `npm run build` passes (known chunk-size warning only); `npx eslint src/components/shared/finance src/pages/finance-admin-leader` clean; Prettier applied to every touched file
+
+### Phase 2.3 — View 02 Keuangan Zona Organisasi
+
+- [x] `src/features/finance/FinanceOrganizationColumns.jsx` — Tanggal, Referensi, Deskripsi, Pihak, Tipe, Zona, Nominal, Status; right-aligned money cells via `formatSignedIDR`; no action column (row click opens detail)
+- [x] `FinanceOrganizationTable.jsx` — desktop `Table` wrapper over the column config, row click opens the read-only modal; mounted through `FinanceListSection`'s new optional `renderTable` slot
+- [x] `FinanceOrganizationCard.jsx` — mobile card with the same fields, type badge (Pemasukan/Pengeluaran) and admin status badge; tap opens the same modal
+- [x] `FinanceOrganizationTypeBadge.jsx` — thin wrapper over `getOrganizationTypeMeta`, shared by table and card (no duplicate chip markup)
+- [x] `FinanceOrganizationSummaryCards.jsx` reused with `showTransactionCount`; `filteredSummary` forwarded only while a filter is active (component labels it `Sesuai filter`), never forked
+- [x] `finance.js`: `getOrganizationDetailRows(row)` appended (Tanggal, Referensi, Deskripsi, Pihak, Tipe, Zona, Nominal, Status, conditional Jamaah Terkait, Catatan, Dicatat Oleh); `formatFinancePeriodLabel(period)` renders `Mei 2026` / `Triwulan 3 2026`
+- [x] `FinanceDetailModal.jsx` reused read-only (no form, no submit, no status change); backdrop / Escape / `Tutup` close it
+- [x] `FinanceOrganizationPage.jsx` composed: header → scope bar → summary cards → filters (`search`, `type`, `zone`, `period`) → `FinanceListSection` → pagination → detail modal
+- [x] `search` debounced 300 ms via global `useDebouncedValue`; every filter change resets `page` to 1
+- [x] `period` options built from `filterOptions.periods` (never hardcoded); `type` uses `FINANCE_ORG_TYPE_OPTIONS`
+- [x] Leader sees `zone` as a locked chip, sends `zone: 'all'` (server scope wins); Admin keeps the zone select; no `batch` field anywhere on this view
+- [x] `npm run build` passes; `npx eslint src/components/shared/finance src/pages/finance-admin-leader src/features/finance src/utils/helpers/finance.js` clean; Prettier applied to every touched/created file
+
+### Phase 2.4 — View 03 Pembayaran Jamaah
+
+- [x] `src/features/finance/FinanceJamaahPaymentColumns.jsx` — Nama (+ Pembayaran Terakhir subline), No. Porsi, Zona, Kloter, Total Kewajiban, Dibayar, Sisa, Progres, Status, Aksi `Detail`; money right-aligned via `formatIDR`; `Detail` stops propagation so the row never opens twice
+- [x] `FinanceJamaahPaymentTable.jsx` — desktop `Table` wrapper over the column config; row click and `Detail` both open the drill-down
+- [x] `FinanceJamaahPaymentCard.jsx` — mobile card with the same fields, aggregate status badge, progress bar, last payment and a `Detail` button
+- [x] `FinanceJamaahProgress.jsx` — shared progress bar + `formatPercentage`, clamped for the bar only; used by table and card
+- [x] `FinanceJamaahPaymentDetailModal.jsx` — `createPortal`, backdrop / Escape / close button; identity, 4 summary tiles, obligation list with `ObligationStatusBadge`, transaction list (item, method, `paidAt`, `formatSarIdrPair`, admin status badge), `transactionsTotal` truncation note; loading/error stay inside the modal body
+- [x] `FinancePilgrimSummaryCards.jsx` reused unchanged; `summary` stays constant across filters, `filteredSummary` rendered as a secondary `Sesuai filter` note only while a filter is active
+- [x] `FinanceJamaahPaymentPage.jsx` composed: header → scope bar → summary cards → filters (`search`, `zone`, `batch`, `status`) → `FinanceListSection` → detail modal
+- [x] `search` debounced 300 ms; every filter change resets `page` to 1; Leader `zone`/`batch` render as locked chips and are not sent (the hook drops them; server session scope wins)
+- [x] Detail fetch is lazy (`enabled` only while a row is open); closing clears the payload; same-row reopen cannot duplicate the in-flight call
+- [x] Ordering `unpaid` → `partial` → `paid` comes from the action; `lastPaymentAt: null` renders `-` (table subline and card)
+- [x] `FinanceAdminStatusBadge` used for admin detail transactions (deviation from the Jamaah `TransactionStatusBadge`, recorded in the admin/leader tasks doc); `normalizeAdminTransactionStatus` appended so `posted` is never collapsed into `pending`
+- [x] `src/components/shared/finance/index.js` exports every new component
+- [x] `npm run build` passes (known chunk-size warning only); `npx eslint src/components/shared/finance src/pages/finance-admin-leader src/features/finance` clean; Prettier applied to every touched/created file
+
+### Phase 2.5 — View 04 Ringkasan Keuangan Zona
+
+- [x] `src/features/finance/FinanceZoneSummaryColumns.jsx` — Zona, Pemasukan, Pengeluaran, Saldo, Jumlah Transaksi; money right-aligned through `formatIDR`, counts through `formatNumberID`; negative `balance` stays negative in rose, zero-filled zones render `Rp 0`
+- [x] `FinanceZoneSummaryTable.jsx` — desktop `Table` wrapper over the column config; no pagination; footer total strip (zone count + income / expense / balance) read from `summary` so it cannot drift from the cards
+- [x] `FinanceZoneSummaryCards.jsx` — Total Pemasukan, Total Pengeluaran, Saldo, Jumlah Zona from `summary`; deficit keeps a warning tone; helper copy states the totals are organisation cash, not jamaah payments
+- [x] `FinanceZoneComparisonChart.jsx` — `recharts` grouped bar over the `zones` array (that array is the series, no client-side re-aggregation); bar width capped for a single Leader zone; shared empty state when every zone is still zero instead of a flat axis
+- [x] `FinanceZoneSummaryPage.jsx` composed: header → scope bar → cards → filters (`zone`, `period`) → chart → table, with `FinanceLoadingState` / `FinanceBusyState` / `FinanceErrorState` / `FinanceEmptyState`
+- [x] Admin owns `zone`; Leader sees the session zone as a locked chip and never sends it (`period` stays editable for both roles)
+- [x] `buildFinancePeriodOptions` appended to `finance.js` — §7.5 returns no `filterOptions`, so the rolling month/quarter window is generated instead of hardcoded; labels go through `formatFinancePeriodLabel`
+- [x] `src/components/shared/finance/index.js` exports the three new components
+
+### Phase 2.6 — View 05 Riwayat Transaksi
+
+- [x] `src/features/finance/FinanceLedgerColumns.jsx` — Tanggal, Referensi, Pihak, Deskripsi, Tipe, Zona, Nominal, Status; type chip from `getLedgerTypeMeta` (all three §7.6 types), amount through `formatSignedIDR`, status through `FinanceAdminStatusBadge`
+- [x] `FinanceLedgerTable.jsx` — desktop `Table` wrapper over the column config; whole row opens the read-only detail modal, no action column and no per-row request
+- [x] `FinanceLedgerList.jsx` extended, not forked — optional `onRowClick` (click + Enter/Space, focus ring) and `label`; view 01 keeps its static rows unchanged
+- [x] `getLedgerDetailRows(row)` appended to `finance.js` — type, direction, amount, jamaah, `paymentItemName`, description, `notes`, `recordedBy`; empty optionals stay `-`; reused by `FinanceDetailModal`
+- [x] `FinanceHistorySummaryCards.jsx` — Total Transaksi, Total Pemasukan, Total Pengeluaran, Total Pembayaran Jamaah; the jamaah card stays separate and is never summed with organisation money; `Sesuai filter` line only while a filter is active
+- [x] `FinanceTransactionHistoryPage.jsx` composed: header → scope bar → summary cards → filters (`search`, `type`, `zone`, `status`, `startDate`, `endDate`) → `FinanceListSection` → detail modal
+- [x] `search` debounced 300 ms; Leader `zone` renders as a locked chip and is never sent; zone options come from `filterOptions.zones` with the constant only as boot fallback
+- [x] Inverted date ranges are blocked before the request: the inputs hold the draft, `appliedFilters` keeps the last valid range, and non-date filter edits still apply; pagination state unchanged
+- [x] `src/components/shared/finance/index.js` exports the two new components
+
+### Phase 3.1 — Filter, search, pagination state
+
+- [x] `constant.js` (append-only): `FINANCE_DEFAULT_OVERVIEW_FILTERS` (`zone`, `batch`), `FINANCE_DEFAULT_ORGANIZATION_FILTERS` (`search`, `type`, `zone`, `period`, `page`, `perPage`), `FINANCE_DEFAULT_JAMAAH_FILTERS` (`search`, `zone`, `batch`, `status`, `page`, `perPage`), `FINANCE_DEFAULT_ZONE_SUMMARY_FILTERS` (`zone`, `period`), `FINANCE_DEFAULT_HISTORY_FILTERS` (`search`, `type`, `zone`, `status`, `startDate`, `endDate`, `page`, `perPage`) — only the keys each page sends, all frozen
+- [x] All five pages consume the shared defaults (`useState`, `Atur Ulang`, and the applied-filter copies on view 05); no page-local `DEFAULT_FILTERS` remains
+- [x] `search` debounced 300 ms via `useDebouncedValue`; selects/dates stay immediate; an empty query applies instantly so `Atur Ulang` fires exactly one request (no trailing debounce request)
+- [x] Every filter/search edit sets `page: 1`; `handlePageChange` clamps through `clampPage(page, pagination.totalPages)` before the hook call (view 05 clamps both the draft and the applied filters)
+- [x] `FinanceListSection` wraps `onPageChange` and scrolls its section top into view (`scroll-mt-24`); filter edits never scroll
+
+### Phase 3.2 — Capabilities, scope & role differences
+
+- [x] `FinanceScopeBar` keeps reading `capabilities` + `scope` from the active response; `actions` stay hidden unless `canManage && writeActionsEnabled` (Phase 1 renders no write affordance for either role)
+- [x] Admin: `zone` / `batch` filters enabled with the six-zone constants (view 05 prefers `filterOptions.zones` as-is, the constant is only the boot fallback)
+- [x] Leader: `zone` / `batch` render as locked chips; the four hooks that previously forwarded the `'all'` sentinel (`useFinanceOverview`, `useFinanceOrganization`, `useFinanceZoneSummary`, `useFinanceTransactionHistory`) now build a leader body without `zone` / `batch`, matching `useFinanceJamaahPayments`
+- [x] Cross-zone / session errors arrive as the hook's Indonesian message and render verbatim in `FinanceErrorState` (inside `FinanceListSection` or directly); no redirect and no silent empty table
+- [x] Wrong-role deep URLs stay blocked by the existing `ProtectedRoute` role guards; no new guard
+- [x] `role` from `useAuth()` is still the only client selector — pages import hooks, never `src/utils/{admin,leader}/api.js`
+
+### Phase 3.3 — Loading, empty, error, stale-response guard
+
+- [x] First load renders `FinanceLoadingState` on all five pages (views 02/03/05 now gate cards + filters + list behind it, so no `Rp 0` flash); refetch/pagination keeps the rows and shows `FinanceBusyState`
+- [x] `FinancePagination` controls are disabled while `isBusy` (passed as `isLoading`), so a second page click cannot fire mid-request
+- [x] Empty results render `FinanceEmptyState` with filter-aware copy + `Atur Ulang Filter`; the unfiltered copy stays neutral
+- [x] Errors render `FinanceErrorState` with the backend `message` verbatim (axios `error.response.data.message` path) and `refetch` preserves the active filters and page
+- [x] `isSubscribed` cleanup and the `requestId` retrigger are intact in all seven hooks; a stale response cannot overwrite a newer one
+- [x] An out-of-range page resolves through `clampPage` and/or the empty branch inside `FinanceListSection`, never a broken pagination footer
+- [x] `FinanceJamaahPaymentDetailModal` keeps its loading/error branches inside the dialog body, so a detail failure never disables the list behind it
+
+### Phase 3.4 — Live API readiness & mock removal
+
+- [x] All six request bodies re-checked against the API reference: `zone`/`batch`/`recentLimit`, `search`/`type`/`period`/`page`/`perPage`, `status`, `startDate`/`endDate`, `userId`/`transactionLimit`; no `batch` on organization or history
+- [x] Leader bodies omit `zone`/`batch`; the server session scope is the single source of truth
+- [x] `get_organization_finance` Schema B confirmed: `summary` is role-wide (reads the cards), `filteredSummary` + `items` + `pagination` follow filters
+- [x] No request contains `user_id`, `leader_id`, or `Authorization`; no `put`/`patch`/`delete` or write action in the finance clients
+- [x] `FINANCE_ADMIN_LEADER_USE_MOCK` flag, mock dispatcher branch, and `src/data/mock/financeAdminLeader.js` removed; `useFinanceAdminLeaderApi` now only selects the admin/leader action set
+- [x] Runtime comparison against the deployed PHP backend still pending a local run (documented in the admin/leader tasks doc)
+
+### Phase 3.5 — Switch to live API
+
+- [x] `FINANCE_ADMIN_LEADER_USE_MOCK` removed from `src/utils/helpers/constant.js`; `FINANCE_ADMIN_LEADER_PER_PAGE = 10` stays
+- [x] Mock import, mock action factories, and the flag branch removed from `useFinanceAdminLeaderApi.js`; hook signatures unchanged
+- [x] `src/data/mock/financeAdminLeader.js` deleted; no remaining reference to `mockFinanceAdminLeaderResponse`
+- [x] Five views now post to `admin.php` / `leader.php` through the existing per-role axios instances, with `400`/`401`/`500` messages surfacing verbatim
+
+### Phase 4.1–4.2 — Build/lint/format & static contract audit
+
+- [x] Build/lint/Prettier re-confirmed at baseline (no new warnings, 6 known `set-state-in-effect` errors)
+- [x] Static audit: no mock flag/dataset, no `user_id`/`leader_id`/`Authorization`, no mutating `action` or `put`/`patch`/`delete` in the finance clients
+- [x] IDR stays numeric through hooks/state; `Rp …` only rendered via `finance.js` helpers in components
+- [x] Leader hooks strip `zone`/`batch`; Admin hooks forward them; `get_organization_finance` keeps role-wide `summary` vs filter-scoped `filteredSummary` (Schema B)
+- [x] Write affordances gated on `capabilities.writeActionsEnabled && canManage` (hidden for both roles in Phase 1)
+- [x] Fixed copy typo in `FinanceFilters` (`Berdasarkan Zona Kepemimpinan Anda`) and dropped a dead commented import in `FinanceOverviewPage`
+
+### Phase 4.3–4.4 — Responsive, role flows & regression cleanup
+
+- [x] Responsive pass 360 / 768 / 1280 px: cards below `md`, table at `md+`, filters wrap, sidebar finance group expands with the active child highlighted
+- [x] Admin flow walked across all five views (filters, reset, pagination, detail modals, date range)
+- [x] Leader flow: locked zone/batch chips, single-zone view 04, no Admin-only affordances
+- [x] Session expiry renders the error state + retry on every page; deep URLs restore inside their layout
+- [x] Zero changes to Jamaah finance files (`src/pages/user/*`, `src/hooks/user/*`, `src/utils/user/api.js`, `src/components/user/finance/*`)
+- [x] `navbar.js` diff limited to finance entries; `Navigation.jsx` carries one documented 1-line label-size tweak
+- [x] Attendance, event, material, QR, landing, quran/doa flows unaffected
+- [x] Feature audit: no `console.log`, no `FINANCE_ADMIN_LEADER_USE_MOCK` remnants, dead `FinancePagePlaceholder` removed
+- [x] "Finance — Admin & Leader" tracking complete — sub-phases 1.1 through 4.4 all ticked

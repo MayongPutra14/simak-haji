@@ -1,0 +1,473 @@
+<!DOCTYPE html><html class="light" lang="id"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Ringkasan Keuangan Zona - SIMAK Karawang</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "tertiary": "#27608d",
+            "background": "#ecfef0",
+            "on-surface-variant": "#3e4a3f",
+            "on-secondary-fixed": "#291800",
+            "inverse-on-surface": "#e3f5e7",
+            "secondary-fixed": "#ffddb1",
+            "on-tertiary-fixed-variant": "#034a76",
+            "outline": "#6e7a6e",
+            "on-primary-fixed-variant": "#005227",
+            "inverse-surface": "#25342b",
+            "secondary": "#815600",
+            "on-primary": "#ffffff",
+            "surface-bright": "#ecfef0",
+            "surface-variant": "#d5e7d9",
+            "on-primary-fixed": "#00210c",
+            "on-secondary-fixed-variant": "#624000",
+            "surface-container-lowest": "#ffffff",
+            "tertiary-fixed-dim": "#98cbfe",
+            "on-error": "#ffffff",
+            "on-error-container": "#93000a",
+            "surface-container-low": "#e6f8ea",
+            "on-background": "#101f16",
+            "surface": "#ecfef0",
+            "primary-fixed": "#83fba6",
+            "surface-container": "#e1f2e5",
+            "inverse-primary": "#66dd8c",
+            "error-container": "#ffdad6",
+            "on-secondary-container": "#714b00",
+            "error": "#ba1a1a",
+            "secondary-container": "#feba4d",
+            "on-secondary": "#ffffff",
+            "secondary-fixed-dim": "#feba4d",
+            "on-tertiary-container": "#fdfcff",
+            "tertiary-fixed": "#cee5ff",
+            "surface-dim": "#cdded1",
+            "surface-container-high": "#dbeddf",
+            "on-tertiary-fixed": "#001d33",
+            "primary-container": "#008644",
+            "on-tertiary": "#ffffff",
+            "tertiary-container": "#4479a7",
+            "primary": "#006a35",
+            "outline-variant": "#bdcabc",
+            "on-primary-container": "#f6fff4",
+            "surface-container-highest": "#d5e7d9",
+            "surface-tint": "#006d36",
+            "primary-fixed-dim": "#66dd8c",
+            "on-surface": "#101f16"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "gutter-desktop": "1.5rem",
+            "gutter": "1rem",
+            "space-sm": "0.5rem",
+            "margin": "1rem",
+            "space-xs": "0.25rem",
+            "space-lg": "1.5rem",
+            "margin-tablet": "2rem",
+            "margin-desktop": "3rem",
+            "space-xl": "2.25rem",
+            "space-md": "1rem",
+            "gutter-tablet": "1.25rem"
+          },
+          "fontFamily": {
+            "body-lg": ["Plus Jakarta Sans"],
+            "label-lg": ["Inter"],
+            "currency-stat": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "display-mobile": ["Plus Jakarta Sans"],
+            "display": ["Plus Jakarta Sans"],
+            "currency-stat-mobile": ["Plus Jakarta Sans"],
+            "body-md": ["Plus Jakarta Sans"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "body-sm": ["Plus Jakarta Sans"],
+            "label-md": ["Inter"],
+            "label-sm": ["Inter"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "body-lg": ["16px", { "lineHeight": "26px", "fontWeight": "400" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "currency-stat": ["30px", { "lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "display-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "700" }],
+            "display": ["36px", { "lineHeight": "44px", "fontWeight": "700" }],
+            "currency-stat-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "body-md": ["15px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-lg-mobile": ["22px", { "lineHeight": "30px", "fontWeight": "600" }],
+            "body-sm": ["13px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.03em", "fontWeight": "500" }],
+            "headline-sm": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
+            "headline-lg": ["28px", { "lineHeight": "36px", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="bg-surface-container-low text-on-surface font-body-md antialiased min-h-screen flex">
+<!-- SideNavBar (Desktop) -->
+<aside class="fixed left-0 top-0 h-full w-64 flex-col justify-between p-4 z-40 text-on-primary hidden md:flex bg-[#165132]" id="sidebar">
+<div class="space-y-6">
+<!-- Brand Header -->
+<div class="flex items-center gap-3 px-2 py-2">
+<div class="w-10 h-10 rounded-lg bg-primary-container flex items-center justify-center text-on-primary shrink-0">
+<span class="material-symbols-outlined" data-icon="mosque">mosque</span>
+</div>
+<div>
+<div class="font-headline-md text-headline-md font-bold text-on-primary leading-tight">SIMAK</div>
+<div class="font-label-sm text-label-sm text-primary-fixed">Finance Module</div>
+</div>
+</div>
+<!-- Primary Navigation -->
+<nav aria-label="Navigasi Utama" class="space-y-1.5">
+<a class="flex items-center gap-3 px-3 py-3 rounded-lg font-label-lg text-label-lg text-primary-fixed hover:bg-primary-container hover:text-on-primary transition-all duration-200 active:scale-98" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span>Beranda</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-3 rounded-lg font-label-lg text-label-lg text-primary-fixed hover:bg-primary-container hover:text-on-primary transition-all duration-200 active:scale-98" href="#">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+<span>Jamaah</span>
+</a>
+<!-- Active Parent: Keuangan -->
+<div class="space-y-1">
+<a class="flex items-center justify-between px-3 py-3 rounded-lg font-label-lg text-label-lg text-on-primary font-bold bg-primary-container transition-all duration-200" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined" data-icon="account_balance_wallet" style="font-variation-settings: &quot;FILL&quot; 1;">account_balance_wallet</span>
+<span>Keuangan</span>
+</div>
+<span class="material-symbols-outlined text-label-lg" data-icon="expand_more">expand_more</span>
+</a>
+<!-- Sub-menu item active -->
+<div class="pl-4 space-y-1"><a class="flex items-center px-3 py-2.5 font-label-lg text-label-lg text-primary-fixed hover:bg-primary-container hover:text-on-primary rounded-lg transition-all duration-200" href="#"><span>Ringkasan Keuangan</span></a><a class="flex items-center px-3 py-2.5 font-label-lg text-label-lg text-primary-fixed hover:bg-primary-container hover:text-on-primary rounded-lg transition-all duration-200" href="#"><span>Pembayaran Jamaah</span></a><a class="flex items-center px-3 py-2.5 font-label-lg text-label-lg text-primary-fixed hover:bg-primary-container hover:text-on-primary rounded-lg transition-all duration-200" href="#"><span>Keuangan Zona Organisasi</span></a><a class="flex items-center px-3 py-2.5 font-label-lg text-label-lg text-on-primary font-bold border-l-4 border-on-primary bg-primary-container/60 rounded-r-lg" href="#"><span>Ringkasan Keuangan Zona</span></a><a class="flex items-center px-3 py-2.5 font-label-lg text-label-lg text-primary-fixed hover:bg-primary-container hover:text-on-primary rounded-lg transition-all duration-200" href="#"><span>Riwayat Transaksi</span></a></div>
+</div>
+<a class="flex items-center gap-3 px-3 py-3 rounded-lg font-label-lg text-label-lg text-primary-fixed hover:bg-primary-container hover:text-on-primary transition-all duration-200 active:scale-98" href="#"><span class="material-symbols-outlined" data-icon="person">person</span><span>Profil</span></a></nav>
+</div>
+<!-- Footer Navigation -->
+<div class="space-y-1.5 pt-4">
+
+<a class="flex items-center gap-3 px-3 py-3 rounded-lg font-label-lg text-label-lg text-primary-fixed hover:bg-primary-container hover:text-on-primary transition-all duration-200 active:scale-98" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span>Keluar</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Wrapper -->
+<div class="flex-1 flex flex-col md:pl-64 min-w-0">
+<!-- TopNavBar -->
+<header class="text-on-primary sticky top-0 z-30 bg-[#165132]">
+<div class="flex justify-between items-center w-full px-4 md:px-8 py-4 max-w-7xl mx-auto">
+<div class="flex items-center gap-3">
+<button aria-label="Buka Menu" class="md:hidden p-2 rounded-lg hover:bg-primary-container text-on-primary" id="mobile-menu-btn">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<div>
+<p class="font-label-md text-label-md text-primary-fixed">Assalamualaikum, Admin</p>
+<h2 class="font-headline-sm text-headline-sm font-bold text-on-primary">SIMAK Karawang</h2>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<button aria-label="Notifikasi" class="p-2.5 rounded-full hover:bg-primary-container text-on-primary transition-all duration-200 relative">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-secondary-container"></span>
+</button>
+<img alt="Admin profile avatar" class="w-10 h-10 rounded-full object-cover bg-primary-container" data-alt="Foto profil administrator SIMAK Karawang, seorang pria Indonesia mengenakan kemeja batik hijau rapi dan peci hitam dengan latar belakang kantor yang terang, pencahayaan lembut alami, gaya potret profesional yang ramah dan hangat." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBkzhmSuDzHeCSV0lii8pzRjqAOo4M7evOZUVAX_QmDoh_XASKeMqjuN6BG4yjYPUSFWdJij0eDwwUIk9PfiG5rTXtn38WYxDFDAOfTF9en0-AAcc71dqwIVLRXgqo0a7GTsLqsZ7SWzeBGHXKRdEKlVa4ytfzPQFmRVtKdrj3R-VdQeebZoEib6MUIfGA0qnpuzPOMW85hY0arM6P704_q0-Qf2f41ZHu5ytC-wEg">
+</div>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="flex-1 p-4 md:p-8 max-w-7xl w-full mx-auto">
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant/40 p-6 md:p-8 space-y-8">
+<!-- Header Halaman & Konteks Zona -->
+<div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+<div class="space-y-1">
+<h1 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg font-bold text-on-surface">Ringkasan Keuangan Zona</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Pantau pemasukan, pengeluaran, dan saldo keuangan organisasi berdasarkan zona.</p>
+</div>
+<div class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-lg text-label-lg self-start lg:self-auto">
+<span class="material-symbols-outlined text-tertiary" data-icon="info">info</span>
+<span>Cakupan: Seluruh Zona SIMAK (Zona A – F)</span>
+</div>
+</div>
+<!-- Filter & Pemilihan Zona -->
+<div class="flex flex-col sm:flex-row gap-4 p-4 rounded-xl border bg-white border-slate-50">
+<div class="flex-1 space-y-1.5">
+<label class="block font-label-md text-label-md text-on-surface-variant" for="filter-zona">Pilih Zona</label>
+<select class="w-full h-12 px-4 rounded-lg bg-surface-container-lowest border border-outline-variant text-on-surface font-body-md text-body-md focus:border-primary focus:ring-primary" id="filter-zona">
+<option value="all">Semua Zona (A–F)</option>
+<option value="Zona A">Zona A</option>
+<option value="Zona B">Zona B</option>
+<option value="Zona C">Zona C</option>
+<option value="Zona D">Zona D</option>
+<option value="Zona E">Zona E</option>
+<option value="Zona F">Zona F</option>
+</select>
+</div>
+<div class="flex-1 space-y-1.5">
+<label class="block font-label-md text-label-md text-on-surface-variant" for="filter-periode">Periode Transaksi</label>
+<select class="w-full h-12 px-4 rounded-lg bg-surface-container-lowest border border-outline-variant text-on-surface font-body-md text-body-md focus:border-primary focus:ring-primary" id="filter-periode">
+<option value="all">Semua Periode</option>
+<option value="mei-2025">Mei 2025</option>
+<option value="q2-2025">Triwulan II 2025</option>
+</select>
+</div>
+</div>
+<!-- Kartu Ringkasan Keuangan (3 Kartu Sejajar) -->
+<section aria-label="Ringkasan Total Keuangan" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Total Pemasukan -->
+<div class="text-on-primary rounded-xl p-6 flex flex-col justify-between space-y-4 bg-emerald-400">
+<div class="flex items-start justify-between">
+<span class="font-label-lg text-label-lg text-primary-fixed">Total Pemasukan</span>
+<span class="material-symbols-outlined p-2 rounded-lg bg-primary-container text-on-primary" data-icon="trending_up">trending_up</span>
+</div>
+<div>
+<div class="font-currency-stat-mobile md:font-currency-stat text-currency-stat-mobile md:text-currency-stat tabular-nums" id="card-pemasukan">Rp 385.000.000</div>
+<p class="font-body-sm text-body-sm text-primary-fixed mt-1">Akumulasi pemasukan seluruh zona</p>
+</div>
+</div>
+<!-- Total Pengeluaran -->
+<div class="text-on-secondary rounded-xl p-6 flex flex-col justify-between space-y-4 bg-rose-500">
+<div class="flex items-start justify-between">
+<span class="font-label-lg text-label-lg text-secondary-fixed">Total Pengeluaran</span>
+<span class="material-symbols-outlined p-2 rounded-lg bg-on-secondary/15 text-on-secondary" data-icon="trending_down">trending_down</span>
+</div>
+<div>
+<div class="font-currency-stat-mobile md:font-currency-stat text-currency-stat-mobile md:text-currency-stat tabular-nums" id="card-pengeluaran">Rp 214.500.000</div>
+<p class="font-body-sm text-body-sm text-secondary-fixed mt-1">Akumulasi pengeluaran seluruh zona</p>
+</div>
+</div>
+<!-- Saldo Akhir -->
+<div class="bg-tertiary text-on-tertiary rounded-xl p-6 flex flex-col justify-between space-y-4">
+<div class="flex items-start justify-between">
+<span class="font-label-lg text-label-lg text-tertiary-fixed">Saldo Akhir</span>
+<span class="material-symbols-outlined p-2 rounded-lg bg-tertiary-container text-on-tertiary" data-icon="account_balance_wallet">account_balance_wallet</span>
+</div>
+<div>
+<div class="font-currency-stat-mobile md:font-currency-stat text-currency-stat-mobile md:text-currency-stat tabular-nums" id="card-saldo">Rp 170.500.000</div>
+<p class="font-body-sm text-body-sm text-tertiary-fixed mt-1">Selisih pemasukan dan pengeluaran</p>
+</div>
+</div>
+</section>
+<!-- Visualisasi Data Keuangan (Ringkas) -->
+<section aria-label="Grafik Perbandingan Keuangan per Zona" class="rounded-xl border border-outline-variant/40 bg-surface-container-lowest p-6 space-y-6">
+<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+<h2 class="font-headline-sm text-headline-sm font-bold text-on-surface">Perbandingan Pemasukan &amp; Pengeluaran per Zona</h2>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-2">
+<span class="w-3.5 h-3.5 rounded-sm inline-block bg-emerald-400"></span>
+<span class="font-label-md text-label-md text-on-surface-variant">Pemasukan</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-3.5 h-3.5 rounded-sm inline-block bg-rose-500"></span>
+<span class="font-label-md text-label-md text-on-surface-variant">Pengeluaran</span>
+</div>
+</div>
+</div>
+<!-- Bar Chart Container -->
+<div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-4 pt-4 items-end h-56 border-b border-outline-variant/40 pb-2" id="bar-chart">
+          <div class="flex flex-col items-center h-full justify-end gap-2">
+            <div class="flex items-end gap-1.5 w-full justify-center h-40">
+              <div class="w-6 sm:w-7 rounded-t-md transition-all duration-300 bg-emerald-400" style="height: 94%;" title="Pemasukan Zona A: Rp 85.000.000"></div>
+              <div class="w-6 sm:w-7 rounded-t-md transition-all duration-300 bg-rose-500" style="height: 47%;" title="Pengeluaran Zona A: Rp 42.000.000"></div>
+            </div>
+            <span class="font-label-md text-label-md text-on-surface-variant">Zona A</span>
+          </div>
+        
+          <div class="flex flex-col items-center h-full justify-end gap-2">
+            <div class="flex items-end gap-1.5 w-full justify-center h-40">
+              <div class="w-6 sm:w-7 rounded-t-md transition-all duration-300 bg-emerald-400" style="height: 81%;" title="Pemasukan Zona B: Rp 72.500.000"></div>
+              <div class="w-6 sm:w-7 rounded-t-md transition-all duration-300 bg-rose-500" style="height: 43%;" title="Pengeluaran Zona B: Rp 38.500.000"></div>
+            </div>
+            <span class="font-label-md text-label-md text-on-surface-variant">Zona B</span>
+          </div>
+        
+          <div class="flex flex-col items-center h-full justify-end gap-2">
+            <div class="flex items-end gap-1.5 w-full justify-center h-40">
+              <div class="w-6 sm:w-7 rounded-t-md transition-all duration-300 bg-emerald-400" style="height: 71%;" title="Pemasukan Zona C: Rp 64.000.000"></div>
+              <div class="w-6 sm:w-7 rounded-t-md transition-all duration-300 bg-rose-500" style="height: 39%;" title="Pengeluaran Zona C: Rp 35.000.000"></div>
+            </div>
+            <span class="font-label-md text-label-md text-on-surface-variant">Zona C</span>
+          </div>
+        
+          <div class="flex flex-col items-center h-full justify-end gap-2">
+            <div class="flex items-end gap-1.5 w-full justify-center h-40">
+              <div class="w-6 sm:w-7 rounded-t-md transition-all duration-300 bg-emerald-400" style="height: 65%;" title="Pemasukan Zona D: Rp 58.500.000"></div>
+              <div class="w-6 sm:w-7 rounded-t-md transition-all duration-300 bg-rose-500" style="height: 38%;" title="Pengeluaran Zona D: Rp 34.000.000"></div>
+            </div>
+            <span class="font-label-md text-label-md text-on-surface-variant">Zona D</span>
+          </div>
+        
+          <div class="flex flex-col items-center h-full justify-end gap-2">
+            <div class="flex items-end gap-1.5 w-full justify-center h-40">
+              <div class="w-6 sm:w-7 rounded-t-md transition-all duration-300 bg-emerald-400" style="height: 61%;" title="Pemasukan Zona E: Rp 55.000.000"></div>
+              <div class="w-6 sm:w-7 rounded-t-md transition-all duration-300 bg-rose-500" style="height: 37%;" title="Pengeluaran Zona E: Rp 33.000.000"></div>
+            </div>
+            <span class="font-label-md text-label-md text-on-surface-variant">Zona E</span>
+          </div>
+        
+          <div class="flex flex-col items-center h-full justify-end gap-2">
+            <div class="flex items-end gap-1.5 w-full justify-center h-40">
+              <div class="w-6 sm:w-7 rounded-t-md transition-all duration-300 bg-emerald-400" style="height: 56%;" title="Pemasukan Zona F: Rp 50.000.000"></div>
+              <div class="w-6 sm:w-7 rounded-t-md transition-all duration-300 bg-rose-500" style="height: 36%;" title="Pengeluaran Zona F: Rp 32.000.000"></div>
+            </div>
+            <span class="font-label-md text-label-md text-on-surface-variant">Zona F</span>
+          </div>
+        </div>
+</section>
+<!-- Tabel Ringkasan Keuangan Zona -->
+<section aria-label="Rincian Keuangan per Zona" class="space-y-4">
+<h2 class="font-headline-sm text-headline-sm font-bold text-on-surface">Rincian Keuangan per Zona</h2>
+<div class="overflow-x-auto rounded-xl border border-outline-variant/40">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="text-on-primary bg-emerald-400">
+<th class="py-4 px-5 font-label-lg text-label-lg">Nama Zona</th>
+<th class="py-4 px-5 font-label-lg text-label-lg text-right">Total Pemasukan</th>
+<th class="py-4 px-5 font-label-lg text-label-lg text-right">Total Pengeluaran</th>
+<th class="py-4 px-5 font-label-lg text-label-lg text-right">Saldo Akhir</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/30" id="zone-table-body">
+          <tr class="bg-surface-container-lowest hover:bg-surface-container transition-colors">
+            <td class="py-4 px-5 font-label-lg text-label-lg text-on-surface">Zona A</td>
+            <td class="py-4 px-5 font-body-md text-body-md text-on-surface text-right tabular-nums">Rp 85.000.000</td>
+            <td class="py-4 px-5 font-body-md text-body-md text-on-surface text-right tabular-nums">Rp 42.000.000</td>
+            <td class="py-4 px-5 font-label-lg text-label-lg text-primary text-right tabular-nums font-bold">Rp 43.000.000</td>
+          </tr>
+        
+          <tr class="bg-surface-container-low hover:bg-surface-container transition-colors bg-slate-100">
+            <td class="py-4 px-5 font-label-lg text-label-lg text-on-surface">Zona B</td>
+            <td class="py-4 px-5 font-body-md text-body-md text-on-surface text-right tabular-nums">Rp 72.500.000</td>
+            <td class="py-4 px-5 font-body-md text-body-md text-on-surface text-right tabular-nums">Rp 38.500.000</td>
+            <td class="py-4 px-5 font-label-lg text-label-lg text-primary text-right tabular-nums font-bold">Rp 34.000.000</td>
+          </tr>
+        
+          <tr class="bg-surface-container-lowest hover:bg-surface-container transition-colors">
+            <td class="py-4 px-5 font-label-lg text-label-lg text-on-surface">Zona C</td>
+            <td class="py-4 px-5 font-body-md text-body-md text-on-surface text-right tabular-nums">Rp 64.000.000</td>
+            <td class="py-4 px-5 font-body-md text-body-md text-on-surface text-right tabular-nums">Rp 35.000.000</td>
+            <td class="py-4 px-5 font-label-lg text-label-lg text-primary text-right tabular-nums font-bold">Rp 29.000.000</td>
+          </tr>
+        
+          <tr class="bg-surface-container-low hover:bg-surface-container transition-colors bg-slate-100">
+            <td class="py-4 px-5 font-label-lg text-label-lg text-on-surface">Zona D</td>
+            <td class="py-4 px-5 font-body-md text-body-md text-on-surface text-right tabular-nums">Rp 58.500.000</td>
+            <td class="py-4 px-5 font-body-md text-body-md text-on-surface text-right tabular-nums">Rp 34.000.000</td>
+            <td class="py-4 px-5 font-label-lg text-label-lg text-primary text-right tabular-nums font-bold">Rp 24.500.000</td>
+          </tr>
+        
+          <tr class="bg-surface-container-lowest hover:bg-surface-container transition-colors">
+            <td class="py-4 px-5 font-label-lg text-label-lg text-on-surface">Zona E</td>
+            <td class="py-4 px-5 font-body-md text-body-md text-on-surface text-right tabular-nums">Rp 55.000.000</td>
+            <td class="py-4 px-5 font-body-md text-body-md text-on-surface text-right tabular-nums">Rp 33.000.000</td>
+            <td class="py-4 px-5 font-label-lg text-label-lg text-primary text-right tabular-nums font-bold">Rp 22.000.000</td>
+          </tr>
+        
+          <tr class="bg-surface-container-low hover:bg-surface-container transition-colors bg-slate-100">
+            <td class="py-4 px-5 font-label-lg text-label-lg text-on-surface">Zona F</td>
+            <td class="py-4 px-5 font-body-md text-body-md text-on-surface text-right tabular-nums">Rp 50.000.000</td>
+            <td class="py-4 px-5 font-body-md text-body-md text-on-surface text-right tabular-nums">Rp 32.000.000</td>
+            <td class="py-4 px-5 font-label-lg text-label-lg text-primary text-right tabular-nums font-bold">Rp 18.000.000</td>
+          </tr>
+        </tbody>
+</table>
+</div>
+</section>
+</div>
+</main>
+</div>
+<script>
+    const zoneData = [
+      { zona: "Zona A", pemasukan: 85000000, pengeluaran: 42000000, saldo: 43000000 },
+      { zona: "Zona B", pemasukan: 72500000, pengeluaran: 38500000, saldo: 34000000 },
+      { zona: "Zona C", pemasukan: 64000000, pengeluaran: 35000000, saldo: 29000000 },
+      { zona: "Zona D", pemasukan: 58500000, pengeluaran: 34000000, saldo: 24500000 },
+      { zona: "Zona E", pemasukan: 55000000, pengeluaran: 33000000, saldo: 22000000 },
+      { zona: "Zona F", pemasukan: 50000000, pengeluaran: 32000000, saldo: 18000000 }
+    ];
+
+    const formatRupiah = (angka) => {
+      return "Rp " + angka.toLocaleString("id-ID");
+    };
+
+    const renderDashboard = () => {
+      const selectedZona = document.getElementById("filter-zona").value;
+      const filtered = selectedZona === "all" ? zoneData : zoneData.filter(d => d.zona === selectedZona);
+
+      // Update Cards
+      const totalPemasukan = filtered.reduce((acc, cur) => acc + cur.pemasukan, 0);
+      const totalPengeluaran = filtered.reduce((acc, cur) => acc + cur.pengeluaran, 0);
+      const totalSaldo = filtered.reduce((acc, cur) => acc + cur.saldo, 0);
+
+      document.getElementById("card-pemasukan").textContent = formatRupiah(totalPemasukan);
+      document.getElementById("card-pengeluaran").textContent = formatRupiah(totalPengeluaran);
+      document.getElementById("card-saldo").textContent = formatRupiah(totalSaldo);
+
+      // Update Bar Chart
+      const maxVal = 90000000;
+      const chartContainer = document.getElementById("bar-chart");
+      chartContainer.innerHTML = filtered.map(item => {
+        const hIn = Math.round((item.pemasukan / maxVal) * 100);
+        const hOut = Math.round((item.pengeluaran / maxVal) * 100);
+        return `
+          <div class="flex flex-col items-center h-full justify-end gap-2">
+            <div class="flex items-end gap-1.5 w-full justify-center h-40">
+              <div class="w-6 sm:w-7 bg-primary-container rounded-t-md transition-all duration-300" style="height: ${hIn}%" title="Pemasukan ${item.zona}: ${formatRupiah(item.pemasukan)}"></div>
+              <div class="w-6 sm:w-7 bg-secondary-container rounded-t-md transition-all duration-300" style="height: ${hOut}%" title="Pengeluaran ${item.zona}: ${formatRupiah(item.pengeluaran)}"></div>
+            </div>
+            <span class="font-label-md text-label-md text-on-surface-variant">${item.zona}</span>
+          </div>
+        `;
+      }).join("");
+
+      // Update Table
+      const tbody = document.getElementById("zone-table-body");
+      tbody.innerHTML = filtered.map((item, idx) => {
+        const rowBg = idx % 2 === 0 ? "bg-surface-container-lowest" : "bg-surface-container-low";
+        return `
+          <tr class="${rowBg} hover:bg-surface-container transition-colors">
+            <td class="py-4 px-5 font-label-lg text-label-lg text-on-surface">${item.zona}</td>
+            <td class="py-4 px-5 font-body-md text-body-md text-on-surface text-right tabular-nums">${formatRupiah(item.pemasukan)}</td>
+            <td class="py-4 px-5 font-body-md text-body-md text-on-surface text-right tabular-nums">${formatRupiah(item.pengeluaran)}</td>
+            <td class="py-4 px-5 font-label-lg text-label-lg text-primary text-right tabular-nums font-bold">${formatRupiah(item.saldo)}</td>
+          </tr>
+        `;
+      }).join("");
+    };
+
+    document.getElementById("filter-zona").addEventListener("change", renderDashboard);
+    document.getElementById("filter-periode").addEventListener("change", renderDashboard);
+
+    // Mobile sidebar toggle
+    document.getElementById("mobile-menu-btn").addEventListener("click", () => {
+      const sidebar = document.getElementById("sidebar");
+      sidebar.classList.toggle("hidden");
+      sidebar.classList.toggle("flex");
+    });
+
+    renderDashboard();
+  </script>
+
+
+
+
+</body></html>

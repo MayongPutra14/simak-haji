@@ -212,7 +212,7 @@ export function AttendanceStatusBadge({ status, className = '' }) {
 
   return (
     <span
-      className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold leading-4 ${config.badgeClass} ${className}`}
+      className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[12px] font-semibold leading-4 ${config.badgeClass} ${className}`}
     >
       <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
       {config.label}

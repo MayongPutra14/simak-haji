@@ -267,7 +267,7 @@ function StandardNavItem({ item }) {
               <Icon className="w-5 h-5" />
             </div>
             <span
-              className={`text-[11px] tracking-tight mt-0.5 leading-tight ${
+              className={`text-[12px] tracking-tight mt-0.5 leading-tight ${
                 isActive ? 'font-medium text-white' : ' text-sea-green-300'
               }`}
             >

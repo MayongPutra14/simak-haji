@@ -288,9 +288,7 @@ export default function DoaPage() {
           )}
 
           {/* SEARCH ERROR STATE (ONLY DISPLAY IF NO RESULTS) */}
-          {isSearchActive &&
-            searchError &&
-            (!searchResults) && (
+          {isSearchActive && searchError && !searchResults && (
             <div className="p-4 rounded-xl bg-rose-950/60 border border-rose-800 text-rose-200 text-sm">
               {searchError}
             </div>
@@ -438,7 +436,7 @@ function DoaCard({ doa, isSelected, onSelect }) {
             Sumber: <strong className="text-emerald-200">{doa.sumber}</strong>
           </span>
           {isSelected && (
-            <span className="text-teal-300 font-medium text-[11px] bg-teal-950/80 px-2 py-0.5 rounded-md border border-teal-500/30">
+            <span className="text-teal-300 font-medium text-[12px] bg-teal-950/80 px-2 py-0.5 rounded-md border border-teal-500/30">
               Dipilih
             </span>
           )}

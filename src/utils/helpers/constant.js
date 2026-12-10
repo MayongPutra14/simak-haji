@@ -373,7 +373,7 @@ export const FINANCE_CATEGORY = {
   HOLY_LAND_PAYMENT: 'holy_land_payment',
 };
 
-export const OBLIGATION_STATUS = {
+const OBLIGATION_STATUS = {
   PAID: 'paid',
   PARTIAL: 'partial',
   UNPAID: 'unpaid',
@@ -401,3 +401,123 @@ export const FINANCE_CATEGORY_OPTIONS = [
     label: 'Pembayaran Tanah Suci',
   },
 ];
+
+// ADMIN & LEADER FINANCE — PAGE SIZE (LIVE API, MOCK REMOVED)
+export const FINANCE_ADMIN_LEADER_PER_PAGE = 10;
+
+// ADMIN & LEADER FINANCE — CONTRACT §5 ENUMS (docs/finance-simak/admin-leader/documents/api-contract.md)
+const FINANCE_AGGREGATE_STATUS = {
+  PAID: 'paid',
+  PARTIAL: 'partial',
+  UNPAID: 'unpaid',
+};
+
+const FINANCE_TX_STATUS = {
+  POSTED: 'posted',
+  PENDING: 'pending',
+  CORRECTED: 'corrected',
+  CANCELLED: 'cancelled',
+};
+
+const FINANCE_ORG_TYPE = {
+  INCOME: 'income',
+  EXPENSE: 'expense',
+};
+
+const FINANCE_LEDGER_TYPE = {
+  JAMAAH_PAYMENT: 'jamaah_payment',
+  ORGANIZATION_INCOME: 'organization_income',
+  ORGANIZATION_EXPENSE: 'organization_expense',
+};
+
+// ZONE FILTER OPTIONS — REUSES THE EXISTING DISTRICT_BY_ZONE KEYS (A–F)
+export const FINANCE_ZONE_OPTIONS = [
+  { value: FINANCE_ALL_VALUE, label: 'Semua Zona' },
+  ...Object.keys(DISTRICT_BY_ZONE).map((zone) => ({
+    value: zone,
+    label: `Zona ${zone}`,
+  })),
+];
+
+export const FINANCE_ORG_TYPE_OPTIONS = [
+  { value: FINANCE_ALL_VALUE, label: 'Semua Tipe' },
+  { value: FINANCE_ORG_TYPE.INCOME, label: 'Pemasukan' },
+  { value: FINANCE_ORG_TYPE.EXPENSE, label: 'Pengeluaran' },
+];
+
+export const FINANCE_HISTORY_TYPE_OPTIONS = [
+  { value: FINANCE_ALL_VALUE, label: 'Semua Tipe' },
+  {
+    value: FINANCE_LEDGER_TYPE.JAMAAH_PAYMENT,
+    label: 'Pembayaran Jamaah',
+  },
+  {
+    value: FINANCE_LEDGER_TYPE.ORGANIZATION_INCOME,
+    label: 'Pemasukan Organisasi',
+  },
+  {
+    value: FINANCE_LEDGER_TYPE.ORGANIZATION_EXPENSE,
+    label: 'Pengeluaran Organisasi',
+  },
+];
+
+export const FINANCE_HISTORY_STATUS_OPTIONS = [
+  { value: FINANCE_ALL_VALUE, label: 'Semua Status' },
+  { value: FINANCE_TX_STATUS.POSTED, label: 'Berhasil' },
+  { value: FINANCE_TX_STATUS.PENDING, label: 'Menunggu' },
+  { value: FINANCE_TX_STATUS.CORRECTED, label: 'Dikoreksi' },
+  { value: FINANCE_TX_STATUS.CANCELLED, label: 'Dibatalkan' },
+];
+
+// ORDER = UNPAID → PARTIAL → PAID, MATCHING THE CONTRACT LIST ORDERING
+export const FINANCE_JAMAAH_STATUS_OPTIONS = [
+  { value: FINANCE_ALL_VALUE, label: 'Semua Status' },
+  { value: FINANCE_AGGREGATE_STATUS.UNPAID, label: 'Belum Lunas' },
+  { value: FINANCE_AGGREGATE_STATUS.PARTIAL, label: 'Dibayar Sebagian' },
+  { value: FINANCE_AGGREGATE_STATUS.PAID, label: 'Lunas' },
+];
+
+// ADMIN & LEADER FINANCE — PER-PAGE FILTER DEFAULTS (CONTRACT §11 RESET LIST)
+// ONLY THE KEYS EACH PAGE ACTUALLY SENDS; `zone` / `batch` STAY IN STATE FOR THE LEADER LOCKED CHIPS
+export const FINANCE_DEFAULT_OVERVIEW_FILTERS = Object.freeze({
+  zone: FINANCE_ALL_VALUE,
+  batch: FINANCE_ALL_VALUE,
+});
+
+// VIEW 02 — `period` OPTIONS COME FROM `filterOptions.periods`, NEVER HARDCODED
+export const FINANCE_DEFAULT_ORGANIZATION_FILTERS = Object.freeze({
+  search: '',
+  type: FINANCE_ALL_VALUE,
+  zone: FINANCE_ALL_VALUE,
+  period: FINANCE_ALL_VALUE,
+  page: 1,
+  perPage: FINANCE_ADMIN_LEADER_PER_PAGE,
+});
+
+// VIEW 03 — `summary` IGNORES THESE FILTERS, ONLY `filteredSummary` FOLLOWS THEM
+export const FINANCE_DEFAULT_JAMAAH_FILTERS = Object.freeze({
+  search: '',
+  zone: FINANCE_ALL_VALUE,
+  batch: FINANCE_ALL_VALUE,
+  status: FINANCE_ALL_VALUE,
+  page: 1,
+  perPage: FINANCE_ADMIN_LEADER_PER_PAGE,
+});
+
+// VIEW 04 — NO PAGINATION (THE ACTION RETURNS AT MOST SIX ZONE ROWS)
+export const FINANCE_DEFAULT_ZONE_SUMMARY_FILTERS = Object.freeze({
+  zone: FINANCE_ALL_VALUE,
+  period: FINANCE_ALL_VALUE,
+});
+
+// VIEW 05 — DATE BOUNDS USE THE `all` SENTINEL, NEVER AN EMPTY STRING
+export const FINANCE_DEFAULT_HISTORY_FILTERS = Object.freeze({
+  search: '',
+  type: FINANCE_ALL_VALUE,
+  zone: FINANCE_ALL_VALUE,
+  status: FINANCE_ALL_VALUE,
+  startDate: FINANCE_ALL_VALUE,
+  endDate: FINANCE_ALL_VALUE,
+  page: 1,
+  perPage: FINANCE_ADMIN_LEADER_PER_PAGE,
+});

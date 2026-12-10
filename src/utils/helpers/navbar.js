@@ -11,9 +11,12 @@ import {
   IconWalletFill,
   IconPeopleOutline,
   IconPeopleFill,
-  IconTrendingUp,
+  IconPeople,
   IconReceiptOutline,
   IconHistoryArrow,
+  IconSpreadsheet,
+  IconLandmark,
+  IconDashboard,
 } from './decorations';
 
 // JAMAAH FINANCE SUBMENU (USER / JAMAAH ONLY)
@@ -22,7 +25,7 @@ const FINANCE_SUB_ITEMS = [
     id: 'finance-dashboard',
     label: 'Ringkasan',
     path: '/user/finance',
-    IconOutline: IconTrendingUp,
+    IconOutline: IconDashboard,
   },
   {
     id: 'finance-obligations',
@@ -37,6 +40,59 @@ const FINANCE_SUB_ITEMS = [
     IconOutline: IconHistoryArrow,
   },
 ];
+
+// ADMIN & LEADER FINANCE SUBMENU (DESKTOP ONLY) — PATHS RESOLVED PER ROLE BELOW
+const FINANCE_ADMIN_LEADER_SUB_ITEM_CONFIG = [
+  {
+    id: 'finance-overview',
+    label: 'Ringkasan',
+    segment: '',
+    IconOutline: IconDashboard,
+  },
+  {
+    id: 'finance-organization',
+    label: 'Keuangan Zona',
+    segment: 'zones',
+    IconOutline: IconLandmark,
+  },
+  {
+    id: 'finance-jamaah',
+    label: 'Iuran Jamaah',
+    segment: 'jamaah',
+    IconOutline: IconPeople,
+  },
+  {
+    id: 'finance-zone-summary',
+    label: 'Laporan Zona',
+    segment: 'zone-summary',
+    IconOutline: IconSpreadsheet,
+  },
+  {
+    id: 'finance-transaction-history',
+    label: 'Riwayat Transaksi',
+    segment: 'history',
+    IconOutline: IconHistoryArrow,
+  },
+];
+
+// FINANCE ROOT PER ROLE — KEEPS THE MOBILE BOTTOM NAV ON A SINGLE LINK
+const FINANCE_ROOT_BY_ROLE = {
+  admin: '/admin/finance',
+  leader: '/leader/finance',
+  user: '/user/finance',
+};
+
+// BUILD ROLE-AWARE FINANCE SUB-ITEMS FOR ADMIN & LEADER
+const getFinanceAdminLeaderSubItems = (role) => {
+  const rootPath = FINANCE_ROOT_BY_ROLE[role] ?? FINANCE_ROOT_BY_ROLE.leader;
+
+  return FINANCE_ADMIN_LEADER_SUB_ITEM_CONFIG.map(
+    ({ segment, ...subItem }) => ({
+      ...subItem,
+      path: segment ? `${rootPath}/${segment}` : rootPath,
+    }),
+  );
+};
 
 export default function getNavItems(role) {
   const commonItems = {
@@ -67,10 +123,13 @@ export default function getNavItems(role) {
     finance: {
       id: 'finance',
       label: 'Keuangan',
-      path: role === 'user' ? '/user/finance' : '/maintenance',
+      path: FINANCE_ROOT_BY_ROLE[role] ?? FINANCE_ROOT_BY_ROLE.leader,
       IconOutline: IconWalletOutline,
       IconFill: IconWalletFill,
-      ...(role === 'user' ? { subItems: FINANCE_SUB_ITEMS } : {}),
+      subItems:
+        role === 'user'
+          ? FINANCE_SUB_ITEMS
+          : getFinanceAdminLeaderSubItems(role),
     },
     profile: {
       id: 'profile',

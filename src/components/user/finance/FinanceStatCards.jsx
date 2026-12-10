@@ -27,8 +27,29 @@ const TONE_CLASS = {
     helper: 'text-white/80',
     iconWrap: 'border-white/20 bg-white/15 backdrop-blur-xs text-white',
   },
+  yellow: {
+    card: 'border-transparent bg-gradient-to-br from-yellow-400 to-amber-500 border-transparent hover:shadow-yellow-600/40',
+    label: 'text-white/90',
+    value: 'text-white',
+    helper: 'text-white/80',
+    iconWrap: 'border-white/20 bg-white/15 backdrop-blur-xs text-white',
+  },
   rose: {
     card: 'border-transparent bg-gradient-to-br from-pink-500 to-rose-600 border-transparent hover:shadow-pink-600/40',
+    label: 'text-white/90',
+    value: 'text-white',
+    helper: 'text-white/80',
+    iconWrap: 'border-white/20 bg-white/15 backdrop-blur-xs text-white',
+  },
+  blue: {
+    card: 'border-transparent bg-gradient-to-br from-blue-500 to-sky-600 border-transparent hover:shadow-blue-600/40',
+    label: 'text-white/90',
+    value: 'text-white',
+    helper: 'text-white/80',
+    iconWrap: 'border-white/20 bg-white/15 backdrop-blur-xs text-white',
+  },
+  teal: {
+    card: 'border-transparent bg-gradient-to-br from-teal-500 to-emerald-600 border-transparent hover:shadow-teal-600/40',
     label: 'text-white/90',
     value: 'text-white',
     helper: 'text-white/80',
@@ -121,7 +142,7 @@ export default function FinanceStatCards({ cards = [], className = '' }) {
 
             {helper && (
               <p
-                className={`mt-1.5 text-[11px] leading-4 md:text-xs ${style.helper}`}
+                className={`mt-1.5 text-[12px] leading-4 md:text-xs ${style.helper}`}
               >
                 {helper}
               </p>

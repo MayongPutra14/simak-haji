@@ -38,7 +38,7 @@ export default function FeatureHubContainer({ role = 'user', onOpenMore }) {
                 />
               </div>
 
-              <span className="text-[11px] font-medium text-slate-700 text-center leading-tight line-clamp-1 transition-colors group-hover:text-emerald-600">
+              <span className="text-[12px] font-medium text-slate-700 text-center leading-tight line-clamp-1 transition-colors group-hover:text-emerald-600">
                 {item.label}
               </span>
             </button>

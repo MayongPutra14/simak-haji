@@ -123,7 +123,7 @@ export default function EventDashboard({
 
             {/* Event title and description */}
             <div className="mb-5 min-w-0 border-l-[3px] border-sea-green-500 pl-4">
-              <p className="mb-2 text-[11px] font-bold text-sea-green-700">
+              <p className="mb-2 text-[12px] font-bold text-sea-green-700">
                 Detail Kegiatan
               </p>
 
@@ -175,7 +175,7 @@ export default function EventDashboard({
                   </div>
 
                   <div className="min-w-0 flex-1 py-0.5">
-                    <p className="mb-0.5 text-[11px] font-medium text-slate-400">
+                    <p className="mb-0.5 text-[12px] font-medium text-slate-400">
                       {label}
                     </p>
 
