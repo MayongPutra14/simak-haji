@@ -222,17 +222,6 @@ export const formatPercentage = (value) => {
 };
 
 /**
- * Format a decimal number with Indonesian separators.
- * Example: formatDecimal(3529.41) → '3.529,41'; formatDecimal(4250, 0) → '4.250'
- */
-export const formatDecimal = (value, digits = 2) => {
-  const number = toNullableNumber(value);
-  if (number === null) return '-';
-
-  return getDecimalFormatter(digits).format(number);
-};
-
-/**
  * Format a SAR amount with its currency prefix.
  * Example: formatSarAmount(3529.41) → 'SAR 3.529,41'; formatSarAmount(null) → '-'
  */

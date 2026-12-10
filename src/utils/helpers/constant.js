@@ -373,7 +373,7 @@ export const FINANCE_CATEGORY = {
   HOLY_LAND_PAYMENT: 'holy_land_payment',
 };
 
-export const OBLIGATION_STATUS = {
+const OBLIGATION_STATUS = {
   PAID: 'paid',
   PARTIAL: 'partial',
   UNPAID: 'unpaid',
@@ -406,33 +406,28 @@ export const FINANCE_CATEGORY_OPTIONS = [
 export const FINANCE_ADMIN_LEADER_PER_PAGE = 10;
 
 // ADMIN & LEADER FINANCE — CONTRACT §5 ENUMS (docs/finance-simak/admin-leader/documents/api-contract.md)
-export const FINANCE_AGGREGATE_STATUS = {
+const FINANCE_AGGREGATE_STATUS = {
   PAID: 'paid',
   PARTIAL: 'partial',
   UNPAID: 'unpaid',
 };
 
-export const FINANCE_TX_STATUS = {
+const FINANCE_TX_STATUS = {
   POSTED: 'posted',
   PENDING: 'pending',
   CORRECTED: 'corrected',
   CANCELLED: 'cancelled',
 };
 
-export const FINANCE_ORG_TYPE = {
+const FINANCE_ORG_TYPE = {
   INCOME: 'income',
   EXPENSE: 'expense',
 };
 
-export const FINANCE_LEDGER_TYPE = {
+const FINANCE_LEDGER_TYPE = {
   JAMAAH_PAYMENT: 'jamaah_payment',
   ORGANIZATION_INCOME: 'organization_income',
   ORGANIZATION_EXPENSE: 'organization_expense',
-};
-
-export const FINANCE_LEDGER_DIRECTION = {
-  IN: 'in',
-  OUT: 'out',
 };
 
 // ZONE FILTER OPTIONS — REUSES THE EXISTING DISTRICT_BY_ZONE KEYS (A–F)
