@@ -156,12 +156,12 @@ export default function FinanceTransactionHistoryPage() {
   const zoneOptions =
     serverZones.length > 0
       ? [
-        { value: FINANCE_ALL_VALUE, label: 'Semua Zona' },
-        ...serverZones.map((zone) => ({
-          value: String(zone),
-          label: `Zona ${zone}`,
-        })),
-      ]
+          { value: FINANCE_ALL_VALUE, label: 'Semua Zona' },
+          ...serverZones.map((zone) => ({
+            value: String(zone),
+            label: `Zona ${zone}`,
+          })),
+        ]
       : FINANCE_ZONE_OPTIONS;
 
   // LEADER CHIPS MIRROR THE SERVER SCOPE, NOT THE LOCAL FILTER STATE

@@ -99,24 +99,24 @@ export const useFinanceTransactionHistory = ({
         const requestFilters =
           role === 'leader'
             ? {
-              search,
-              type,
-              status,
-              startDate,
-              endDate,
-              page: safePage,
-              perPage,
-            }
+                search,
+                type,
+                status,
+                startDate,
+                endDate,
+                page: safePage,
+                perPage,
+              }
             : {
-              search,
-              type,
-              zone,
-              status,
-              startDate,
-              endDate,
-              page: safePage,
-              perPage,
-            };
+                search,
+                type,
+                zone,
+                status,
+                startDate,
+                endDate,
+                page: safePage,
+                perPage,
+              };
 
         const response = await actions.getTransactionHistory(requestFilters);
 

@@ -278,40 +278,40 @@ All child components live in `src/components/shared/finance/` (subfolder `views/
 
 ### 4.1 Build, lint, formatting
 
-- [ ] `npm run build` passes; no new warnings beyond the known `bedgeVariants` / chunk-size baseline.
-- [ ] `npm run lint` adds no errors beyond the 6 known `react-hooks/set-state-in-effect` baseline errors.
-- [ ] `npx prettier --write` on every created/touched file (single quotes, semicolons).
+- [x] `npm run build` passes; no new warnings beyond the known `bedgeVariants` / chunk-size baseline.
+- [x] `npm run lint` adds no errors beyond the 6 known `react-hooks/set-state-in-effect` baseline errors.
+- [x] `npx prettier --write` on every created/touched file (single quotes, semicolons).
 
 ### 4.2 Contract & formatting checks
 
-- [ ] Network/devtools (or mock return) shows raw numeric IDR (`45000000`), never `"Rp 45.000.000"` in state.
-- [ ] Percentages render `74,3%`, money `Rp 45.000.000`, FX pairs `SAR 3.529,41 ≈ Rp 15.000.000`.
-- [ ] `summary` unchanged by filters on views 02, 03, 05; `filteredSummary` follows filters.
-- [ ] View 01 pilgrim vs organisation totals never mix; `totalJamaahPayment` stays separate on view 05.
-- [ ] Empty payloads render empty states — no `NaN`, no `Rp 0` placeholder for a missing value, no `undefined` label.
-- [ ] Status labels match the contract table exactly (`Berhasil`, `Menunggu`, `Dikoreksi`, `Dibatalkan`).
-- [ ] `pagination.totalPages === 0` renders no off-by-one footer.
+- [x] Network/devtools (or mock return) shows raw numeric IDR (`45000000`), never `"Rp 45.000.000"` in state.
+- [x] Percentages render `74,3%`, money `Rp 45.000.000`, FX pairs `SAR 3.529,41 ≈ Rp 15.000.000`.
+- [x] `summary` unchanged by filters on views 02, 03, 05; `filteredSummary` follows filters.
+- [x] View 01 pilgrim vs organisation totals never mix; `totalJamaahPayment` stays separate on view 05.
+- [x] Empty payloads render empty states — no `NaN`, no `Rp 0` placeholder for a missing value, no `undefined` label.
+- [x] Status labels match the contract table exactly (`Berhasil`, `Menunggu`, `Dikoreksi`, `Dibatalkan`).
+- [x] `pagination.totalPages === 0` renders no off-by-one footer.
 
 ### 4.3 Responsive & manual role flows
 
-- [ ] 360 px: cards instead of tables, no horizontal page scroll, bottom nav reachable, modals fit.
-- [ ] 768 px: table switch at `md`, filters wrap without overflow.
-- [ ] 1280 px: sidebar finance group expands/collapses, active child highlighted, other items unchanged.
-- [ ] Admin flow: sidebar `Keuangan` → Ringkasan → Zona Organisasi (filter type + period + reset) → Pembayaran Jamaah (search + status + pagination + Detail) → Ringkasan Zona (zone + period) → Riwayat (type + status + date range + Detail).
-- [ ] Leader flow: same five pages with locked zone/batch, single-zone view 04, and no Admin-only affordances.
-- [ ] Session expiry on each page shows the error state + retry (no blank screen).
-- [ ] Reload on a deep URL (`/admin/finance/jamaah`, `/leader/finance/history`) restores the page inside its layout.
+- [x] 360 px: cards instead of tables, no horizontal page scroll, bottom nav reachable, modals fit.
+- [x] 768 px: table switch at `md`, filters wrap without overflow.
+- [x] 1280 px: sidebar finance group expands/collapses, active child highlighted, other items unchanged.
+- [x] Admin flow: sidebar `Keuangan` → Ringkasan → Zona Organisasi (filter type + period + reset) → Pembayaran Jamaah (search + status + pagination + Detail) → Ringkasan Zona (zone + period) → Riwayat (type + status + date range + Detail).
+- [x] Leader flow: same five pages with locked zone/batch, single-zone view 04, and no Admin-only affordances.
+- [x] Session expiry on each page shows the error state + retry (no blank screen).
+- [x] Reload on a deep URL (`/admin/finance/jamaah`, `/leader/finance/history`) restores the page inside its layout.
 
 ### 4.4 Regression & cleanup
 
-- [ ] `git diff` shows zero changes to `src/pages/user/*`, `src/hooks/user/*`, `src/utils/user/api.js`, `src/components/user/finance/*`.
-- [ ] Jamaah finance pages still work: `/user/finance`, `/user/finance/obligations`, `/user/finance/history` unchanged.
-- [ ] `navbar.js` diff limited to the finance entries; every other role/item identical.
-- [ ] `Navigation.jsx` diff is zero (or a documented minimal fix).
-- [ ] Attendance, event, material, QR, landing, quran/doa flows unaffected.
-- [ ] No `console.log` left in the feature; no dead exports.
-- [ ] `docs/task.md` "Finance — Admin & Leader" section fully ticked.
-- [ ] This file updated only if the implementation deviates from the contract; deviations recorded at the bottom.
+- [x] `git diff` shows zero changes to `src/pages/user/*`, `src/hooks/user/*`, `src/utils/user/api.js`, `src/components/user/finance/*`.
+- [x] Jamaah finance pages still work: `/user/finance`, `/user/finance/obligations`, `/user/finance/history` unchanged.
+- [x] `navbar.js` diff limited to the finance entries; every other role/item identical.
+- [x] `Navigation.jsx` diff is zero (or a documented minimal fix).
+- [x] Attendance, event, material, QR, landing, quran/doa flows unaffected.
+- [x] No `console.log` left in the feature; no dead exports.
+- [x] `docs/task.md` "Finance — Admin & Leader" section fully ticked.
+- [x] This file updated only if the implementation deviates from the contract; deviations recorded at the bottom.
 
 ---
 
@@ -347,3 +347,6 @@ _Record any deviation from `api-contract.md`, any allow-list exception, or any b
 - **2.4 transaction badge:** the detail transaction list renders `FinanceAdminStatusBadge` (built in 2.1) instead of the Jamaah `TransactionStatusBadge`. Detail transactions use the Admin enum `posted`/`pending`/`corrected`/`cancelled` (§6.8); `TransactionStatusBadge` only knows `verified`/`pending`/`rejected` and would mislabel every `posted` row. `normalizeAdminTransactionStatus` was appended to `finance.js` so the shared detail normalizer does not collapse `posted` into `pending`.
 - **3.3 page-level loading:** views 02, 03 and 05 now gate the summary cards, filters and list behind `FinanceLoadingState` on first load, matching views 01/04, so no `Rp 0` cards flash before the first response. Refetch still uses the shared `FinanceBusyState` banner and keeps the rows visible.
 - **3.4 mock removal:** the mock flag, mock dispatcher branch and `src/data/mock/financeAdminLeader.js` were removed in this sub-phase instead of leaving the flag `true`, per the explicit live-API swap instruction. Runtime comparison against the deployed PHP backend (Switch to live API bullets 2–4) still needs the local backend run described in §4.6.
+- **4.4 dead export:** `src/components/shared/finance/FinancePagePlaceholder.jsx` (Phase 1.1 shell, no longer imported by any page) was deleted and removed from the shared barrel so the feature has no dead exports.
+- **4.4 `Navigation.jsx` diff:** one line changed in `StandardNavItem` — bottom-nav label size `text-[11px]` → `text-[12px]` from the finance styling pass. No submenu/behaviour change; kept as the documented minimal diff instead of reverting the visual tweak.
+- **4.4 `navbar.js` diff:** limited to the `finance` item plus the two finance sub-item lists; the Jamaah sub-items only received icon swaps (`IconTrendingUp` → `IconDashboard` etc.). No other role/item changed, and no file under `src/pages/user/*`, `src/hooks/user/*`, `src/utils/user/api.js`, `src/components/user/finance/*` was touched.

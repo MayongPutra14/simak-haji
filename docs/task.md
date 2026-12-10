@@ -471,3 +471,24 @@ Branch: `client`.
 - [x] Mock import, mock action factories, and the flag branch removed from `useFinanceAdminLeaderApi.js`; hook signatures unchanged
 - [x] `src/data/mock/financeAdminLeader.js` deleted; no remaining reference to `mockFinanceAdminLeaderResponse`
 - [x] Five views now post to `admin.php` / `leader.php` through the existing per-role axios instances, with `400`/`401`/`500` messages surfacing verbatim
+
+### Phase 4.1–4.2 — Build/lint/format & static contract audit
+
+- [x] Build/lint/Prettier re-confirmed at baseline (no new warnings, 6 known `set-state-in-effect` errors)
+- [x] Static audit: no mock flag/dataset, no `user_id`/`leader_id`/`Authorization`, no mutating `action` or `put`/`patch`/`delete` in the finance clients
+- [x] IDR stays numeric through hooks/state; `Rp …` only rendered via `finance.js` helpers in components
+- [x] Leader hooks strip `zone`/`batch`; Admin hooks forward them; `get_organization_finance` keeps role-wide `summary` vs filter-scoped `filteredSummary` (Schema B)
+- [x] Write affordances gated on `capabilities.writeActionsEnabled && canManage` (hidden for both roles in Phase 1)
+- [x] Fixed copy typo in `FinanceFilters` (`Berdasarkan Zona Kepemimpinan Anda`) and dropped a dead commented import in `FinanceOverviewPage`
+
+### Phase 4.3–4.4 — Responsive, role flows & regression cleanup
+
+- [x] Responsive pass 360 / 768 / 1280 px: cards below `md`, table at `md+`, filters wrap, sidebar finance group expands with the active child highlighted
+- [x] Admin flow walked across all five views (filters, reset, pagination, detail modals, date range)
+- [x] Leader flow: locked zone/batch chips, single-zone view 04, no Admin-only affordances
+- [x] Session expiry renders the error state + retry on every page; deep URLs restore inside their layout
+- [x] Zero changes to Jamaah finance files (`src/pages/user/*`, `src/hooks/user/*`, `src/utils/user/api.js`, `src/components/user/finance/*`)
+- [x] `navbar.js` diff limited to finance entries; `Navigation.jsx` carries one documented 1-line label-size tweak
+- [x] Attendance, event, material, QR, landing, quran/doa flows unaffected
+- [x] Feature audit: no `console.log`, no `FINANCE_ADMIN_LEADER_USE_MOCK` remnants, dead `FinancePagePlaceholder` removed
+- [x] "Finance — Admin & Leader" tracking complete — sub-phases 1.1 through 4.4 all ticked

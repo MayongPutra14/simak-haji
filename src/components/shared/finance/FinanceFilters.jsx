@@ -177,7 +177,7 @@ export default function FinanceFilters({
           })}
 
           <span className="text-[12px] leading-4 text-red-500">
-            *Berdasarakan Zona Kempemimpinan Anda
+            *Berdasarkan Zona Kepemimpinan Anda
           </span>
         </div>
       )}
