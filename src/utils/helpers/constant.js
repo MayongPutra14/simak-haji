@@ -483,3 +483,48 @@ export const FINANCE_JAMAAH_STATUS_OPTIONS = [
   { value: FINANCE_AGGREGATE_STATUS.PARTIAL, label: 'Dibayar Sebagian' },
   { value: FINANCE_AGGREGATE_STATUS.PAID, label: 'Lunas' },
 ];
+
+// ADMIN & LEADER FINANCE — PER-PAGE FILTER DEFAULTS (CONTRACT §11 RESET LIST)
+// ONLY THE KEYS EACH PAGE ACTUALLY SENDS; `zone` / `batch` STAY IN STATE FOR THE LEADER LOCKED CHIPS
+export const FINANCE_DEFAULT_OVERVIEW_FILTERS = Object.freeze({
+  zone: FINANCE_ALL_VALUE,
+  batch: FINANCE_ALL_VALUE,
+});
+
+// VIEW 02 — `period` OPTIONS COME FROM `filterOptions.periods`, NEVER HARDCODED
+export const FINANCE_DEFAULT_ORGANIZATION_FILTERS = Object.freeze({
+  search: '',
+  type: FINANCE_ALL_VALUE,
+  zone: FINANCE_ALL_VALUE,
+  period: FINANCE_ALL_VALUE,
+  page: 1,
+  perPage: FINANCE_ADMIN_LEADER_PER_PAGE,
+});
+
+// VIEW 03 — `summary` IGNORES THESE FILTERS, ONLY `filteredSummary` FOLLOWS THEM
+export const FINANCE_DEFAULT_JAMAAH_FILTERS = Object.freeze({
+  search: '',
+  zone: FINANCE_ALL_VALUE,
+  batch: FINANCE_ALL_VALUE,
+  status: FINANCE_ALL_VALUE,
+  page: 1,
+  perPage: FINANCE_ADMIN_LEADER_PER_PAGE,
+});
+
+// VIEW 04 — NO PAGINATION (THE ACTION RETURNS AT MOST SIX ZONE ROWS)
+export const FINANCE_DEFAULT_ZONE_SUMMARY_FILTERS = Object.freeze({
+  zone: FINANCE_ALL_VALUE,
+  period: FINANCE_ALL_VALUE,
+});
+
+// VIEW 05 — DATE BOUNDS USE THE `all` SENTINEL, NEVER AN EMPTY STRING
+export const FINANCE_DEFAULT_HISTORY_FILTERS = Object.freeze({
+  search: '',
+  type: FINANCE_ALL_VALUE,
+  zone: FINANCE_ALL_VALUE,
+  status: FINANCE_ALL_VALUE,
+  startDate: FINANCE_ALL_VALUE,
+  endDate: FINANCE_ALL_VALUE,
+  page: 1,
+  perPage: FINANCE_ADMIN_LEADER_PER_PAGE,
+});

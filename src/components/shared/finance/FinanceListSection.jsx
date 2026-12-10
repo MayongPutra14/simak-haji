@@ -1,3 +1,4 @@
+import { useCallback, useRef } from 'react';
 import {
   FinanceBusyState,
   FinanceEmptyState,
@@ -56,6 +57,20 @@ export default function FinanceListSection({
   getRowKey,
   className = '',
 }) {
+  const sectionRef = useRef(null);
+
+  // PAGINATION SCROLLS THE LIST TOP INTO VIEW; FILTER EDITS NEVER DO
+  const handlePageChange = useCallback(
+    (nextPage) => {
+      onPageChange?.(nextPage);
+      sectionRef.current?.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start',
+      });
+    },
+    [onPageChange],
+  );
+
   if (error) {
     return (
       <div className={className}>
@@ -103,9 +118,10 @@ export default function FinanceListSection({
 
   return (
     <section
+      ref={sectionRef}
       aria-label="Daftar data keuangan"
       aria-busy={isBusy}
-      className={className}
+      className={`scroll-mt-24 ${className}`}
     >
       {isBusy && (
         <FinanceBusyState label="Memperbarui data..." className="mb-2" />
@@ -137,7 +153,7 @@ export default function FinanceListSection({
 
       <FinancePagination
         pagination={pagination}
-        onPageChange={onPageChange}
+        onPageChange={handlePageChange}
         isLoading={isBusy}
         itemLabel={itemLabel}
         className="mt-4"

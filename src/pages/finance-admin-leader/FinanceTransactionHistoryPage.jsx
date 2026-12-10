@@ -14,21 +14,12 @@ import {
 } from '../../components/shared/finance/index';
 import {
   FINANCE_ALL_VALUE,
+  FINANCE_DEFAULT_HISTORY_FILTERS,
   FINANCE_HISTORY_STATUS_OPTIONS,
   FINANCE_HISTORY_TYPE_OPTIONS,
   FINANCE_ZONE_OPTIONS,
 } from '../../utils/helpers/constant';
-import { getLedgerDetailRows } from '../../utils/helpers/finance';
-
-const DEFAULT_FILTERS = {
-  search: '',
-  type: FINANCE_ALL_VALUE,
-  zone: FINANCE_ALL_VALUE,
-  status: FINANCE_ALL_VALUE,
-  startDate: FINANCE_ALL_VALUE,
-  endDate: FINANCE_ALL_VALUE,
-  page: 1,
-};
+import { clampPage, getLedgerDetailRows } from '../../utils/helpers/finance';
 
 const LEADER_LOCKED_FIELDS = ['zone'];
 const SEARCH_DEBOUNCE_MS = 300;
@@ -64,11 +55,16 @@ export default function FinanceTransactionHistoryPage() {
   const role = String(user?.role ?? '').toLowerCase();
   const isLeader = role === 'leader';
 
-  const [filters, setFilters] = useState(DEFAULT_FILTERS);
+  const [filters, setFilters] = useState(FINANCE_DEFAULT_HISTORY_FILTERS);
   // THE LAST VALID FILTER SET THAT WAS ACTUALLY SENT TO THE ACTION
-  const [appliedFilters, setAppliedFilters] = useState(DEFAULT_FILTERS);
+  const [appliedFilters, setAppliedFilters] = useState(
+    FINANCE_DEFAULT_HISTORY_FILTERS,
+  );
   const [selectedRow, setSelectedRow] = useState(null);
   const debouncedSearch = useDebouncedValue(filters.search, SEARCH_DEBOUNCE_MS);
+
+  // AN EMPTY QUERY APPLIES INSTANTLY, SO "ATUR ULANG" FIRES A SINGLE REQUEST
+  const appliedSearch = filters.search.trim() ? debouncedSearch.trim() : '';
 
   const {
     items,
@@ -83,13 +79,14 @@ export default function FinanceTransactionHistoryPage() {
     error,
     refetch,
   } = useFinanceTransactionHistory({
-    search: debouncedSearch.trim(),
+    search: appliedSearch,
     type: appliedFilters.type,
     zone: isLeader ? FINANCE_ALL_VALUE : appliedFilters.zone,
     status: appliedFilters.status,
     startDate: appliedFilters.startDate,
     endDate: appliedFilters.endDate,
     page: appliedFilters.page,
+    perPage: appliedFilters.perPage,
   });
 
   const handleFilterChange = useCallback(
@@ -119,14 +116,21 @@ export default function FinanceTransactionHistoryPage() {
   );
 
   const handleResetFilters = useCallback(() => {
-    setFilters(DEFAULT_FILTERS);
-    setAppliedFilters(DEFAULT_FILTERS);
+    setFilters(FINANCE_DEFAULT_HISTORY_FILTERS);
+    setAppliedFilters(FINANCE_DEFAULT_HISTORY_FILTERS);
   }, []);
 
-  const handlePageChange = useCallback((page) => {
-    setFilters((previous) => ({ ...previous, page }));
-    setAppliedFilters((previous) => ({ ...previous, page }));
-  }, []);
+  // PAGE CHANGES ARE CLAMPED TO THE AVAILABLE RANGE BEFORE THEY REACH THE HOOK
+  const totalPages = pagination?.totalPages;
+  const handlePageChange = useCallback(
+    (page) => {
+      const nextPage = clampPage(page, totalPages);
+
+      setFilters((previous) => ({ ...previous, page: nextPage }));
+      setAppliedFilters((previous) => ({ ...previous, page: nextPage }));
+    },
+    [totalPages],
+  );
 
   const isDateRangeError = isDateRangeInvalid(
     filters.startDate,

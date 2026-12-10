@@ -95,16 +95,30 @@ export const useFinanceTransactionHistory = ({
       setError(null);
 
       try {
-        const response = await actions.getTransactionHistory({
-          search,
-          type,
-          zone,
-          status,
-          startDate,
-          endDate,
-          page: safePage,
-          perPage,
-        });
+        // LEADER SCOPE COMES FROM THE SESSION — ZONE IS NEVER SENT
+        const requestFilters =
+          role === 'leader'
+            ? {
+              search,
+              type,
+              status,
+              startDate,
+              endDate,
+              page: safePage,
+              perPage,
+            }
+            : {
+              search,
+              type,
+              zone,
+              status,
+              startDate,
+              endDate,
+              page: safePage,
+              perPage,
+            };
+
+        const response = await actions.getTransactionHistory(requestFilters);
 
         if (!isSubscribed) return;
 

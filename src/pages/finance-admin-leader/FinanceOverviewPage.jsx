@@ -17,13 +17,11 @@ import {
   FinancePilgrimSummaryCards,
   FinanceScopeBar,
 } from '../../components/shared/finance/index';
-import { FINANCE_ALL_VALUE } from '../../utils/helpers/constant';
+import {
+  FINANCE_ALL_VALUE,
+  FINANCE_DEFAULT_OVERVIEW_FILTERS,
+} from '../../utils/helpers/constant';
 import { IconArrowRight } from '../../utils/helpers/decorations';
-
-const DEFAULT_FILTERS = {
-  zone: FINANCE_ALL_VALUE,
-  batch: FINANCE_ALL_VALUE,
-};
 
 const LEADER_LOCKED_FIELDS = ['zone', 'batch'];
 const RECENT_LIMIT = 5;
@@ -55,7 +53,7 @@ export default function FinanceOverviewPage() {
   const isLeader = role === 'leader';
   const historyPath = `/${isLeader ? 'leader' : 'admin'}/finance/history`;
 
-  const [filters, setFilters] = useState(DEFAULT_FILTERS);
+  const [filters, setFilters] = useState(FINANCE_DEFAULT_OVERVIEW_FILTERS);
 
   const { data, isLoading, isBusy, error, refetch } = useFinanceOverview({
     zone: isLeader ? FINANCE_ALL_VALUE : filters.zone,
@@ -75,7 +73,7 @@ export default function FinanceOverviewPage() {
   );
 
   const handleResetFilters = useCallback(() => {
-    setFilters(DEFAULT_FILTERS);
+    setFilters(FINANCE_DEFAULT_OVERVIEW_FILTERS);
   }, []);
 
   const isFilterActive =

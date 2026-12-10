@@ -15,17 +15,15 @@ import {
   FinanceZoneSummaryCards,
   FinanceZoneSummaryTable,
 } from '../../components/shared/finance/index';
-import { FINANCE_ALL_VALUE } from '../../utils/helpers/constant';
+import {
+  FINANCE_ALL_VALUE,
+  FINANCE_DEFAULT_ZONE_SUMMARY_FILTERS,
+} from '../../utils/helpers/constant';
 import {
   buildFinancePeriodOptions,
   formatFinancePeriodLabel,
 } from '../../utils/helpers/finance';
 import { IconReceiptOutline } from '../../utils/helpers/decorations';
-
-const DEFAULT_FILTERS = {
-  zone: FINANCE_ALL_VALUE,
-  period: FINANCE_ALL_VALUE,
-};
 
 const LEADER_LOCKED_FIELDS = ['zone'];
 
@@ -54,7 +52,7 @@ export default function FinanceZoneSummaryPage() {
   const role = String(user?.role ?? '').toLowerCase();
   const isLeader = role === 'leader';
 
-  const [filters, setFilters] = useState(DEFAULT_FILTERS);
+  const [filters, setFilters] = useState(FINANCE_DEFAULT_ZONE_SUMMARY_FILTERS);
 
   const {
     zones,
@@ -81,7 +79,7 @@ export default function FinanceZoneSummaryPage() {
   );
 
   const handleResetFilters = useCallback(() => {
-    setFilters(DEFAULT_FILTERS);
+    setFilters(FINANCE_DEFAULT_ZONE_SUMMARY_FILTERS);
   }, []);
 
   const isFilterActive =

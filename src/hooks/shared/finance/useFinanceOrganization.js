@@ -93,14 +93,13 @@ export const useFinanceOrganization = ({
       setError(null);
 
       try {
-        const response = await actions.getOrganizationFinance({
-          search,
-          type,
-          zone,
-          period,
-          page: safePage,
-          perPage,
-        });
+        // LEADER SCOPE COMES FROM THE SESSION — ZONE IS NEVER SENT
+        const requestFilters =
+          role === 'leader'
+            ? { search, type, period, page: safePage, perPage }
+            : { search, type, zone, period, page: safePage, perPage };
+
+        const response = await actions.getOrganizationFinance(requestFilters);
 
         if (!isSubscribed) return;
 

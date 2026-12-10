@@ -14,20 +14,14 @@ import {
 } from '../../components/shared/finance/index';
 import {
   FINANCE_ALL_VALUE,
+  FINANCE_DEFAULT_ORGANIZATION_FILTERS,
   FINANCE_ORG_TYPE_OPTIONS,
 } from '../../utils/helpers/constant';
 import {
+  clampPage,
   formatFinancePeriodLabel,
   getOrganizationDetailRows,
 } from '../../utils/helpers/finance';
-
-const DEFAULT_FILTERS = {
-  search: '',
-  type: FINANCE_ALL_VALUE,
-  zone: FINANCE_ALL_VALUE,
-  period: FINANCE_ALL_VALUE,
-  page: 1,
-};
 
 const LEADER_LOCKED_FIELDS = ['zone'];
 const SEARCH_DEBOUNCE_MS = 300;
@@ -46,9 +40,12 @@ export default function FinanceOrganizationPage() {
   const role = String(user?.role ?? '').toLowerCase();
   const isLeader = role === 'leader';
 
-  const [filters, setFilters] = useState(DEFAULT_FILTERS);
+  const [filters, setFilters] = useState(FINANCE_DEFAULT_ORGANIZATION_FILTERS);
   const [selectedRow, setSelectedRow] = useState(null);
   const debouncedSearch = useDebouncedValue(filters.search, SEARCH_DEBOUNCE_MS);
+
+  // AN EMPTY QUERY APPLIES INSTANTLY, SO "ATUR ULANG" FIRES A SINGLE REQUEST
+  const appliedSearch = filters.search.trim() ? debouncedSearch.trim() : '';
 
   const {
     items,
@@ -63,11 +60,12 @@ export default function FinanceOrganizationPage() {
     error,
     refetch,
   } = useFinanceOrganization({
-    search: debouncedSearch.trim(),
+    search: appliedSearch,
     type: filters.type,
     zone: isLeader ? FINANCE_ALL_VALUE : filters.zone,
     period: filters.period,
     page: filters.page,
+    perPage: filters.perPage,
   });
 
   const handleFilterChange = useCallback(
@@ -81,12 +79,20 @@ export default function FinanceOrganizationPage() {
   );
 
   const handleResetFilters = useCallback(() => {
-    setFilters(DEFAULT_FILTERS);
+    setFilters(FINANCE_DEFAULT_ORGANIZATION_FILTERS);
   }, []);
 
-  const handlePageChange = useCallback((page) => {
-    setFilters((previous) => ({ ...previous, page }));
-  }, []);
+  // PAGE CHANGES ARE CLAMPED TO THE AVAILABLE RANGE BEFORE THEY REACH THE HOOK
+  const totalPages = pagination?.totalPages;
+  const handlePageChange = useCallback(
+    (page) => {
+      setFilters((previous) => ({
+        ...previous,
+        page: clampPage(page, totalPages),
+      }));
+    },
+    [totalPages],
+  );
 
   const isFilterActive =
     Boolean(filters.search.trim()) ||

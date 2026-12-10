@@ -66,7 +66,11 @@ export const useFinanceZoneSummary = ({
       setError(null);
 
       try {
-        const response = await actions.getZoneFinanceSummary({ zone, period });
+        // LEADER SCOPE COMES FROM THE SESSION — ZONE IS NEVER SENT
+        const requestFilters =
+          role === 'leader' ? { period } : { zone, period };
+
+        const response = await actions.getZoneFinanceSummary(requestFilters);
 
         if (!isSubscribed) return;
 

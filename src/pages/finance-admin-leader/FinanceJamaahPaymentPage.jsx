@@ -17,17 +17,14 @@ import {
 } from '../../components/shared/finance/index';
 import {
   FINANCE_ALL_VALUE,
+  FINANCE_DEFAULT_JAMAAH_FILTERS,
   FINANCE_JAMAAH_STATUS_OPTIONS,
 } from '../../utils/helpers/constant';
-import { formatIDR, formatNumberID } from '../../utils/helpers/finance';
-
-const DEFAULT_FILTERS = {
-  search: '',
-  zone: FINANCE_ALL_VALUE,
-  batch: FINANCE_ALL_VALUE,
-  status: FINANCE_ALL_VALUE,
-  page: 1,
-};
+import {
+  clampPage,
+  formatIDR,
+  formatNumberID,
+} from '../../utils/helpers/finance';
 
 const LEADER_LOCKED_FIELDS = ['zone', 'batch'];
 const SEARCH_DEBOUNCE_MS = 300;
@@ -50,9 +47,12 @@ export default function FinanceJamaahPaymentPage() {
   const role = String(user?.role ?? '').toLowerCase();
   const isLeader = role === 'leader';
 
-  const [filters, setFilters] = useState(DEFAULT_FILTERS);
+  const [filters, setFilters] = useState(FINANCE_DEFAULT_JAMAAH_FILTERS);
   const [selectedJamaah, setSelectedJamaah] = useState(null);
   const debouncedSearch = useDebouncedValue(filters.search, SEARCH_DEBOUNCE_MS);
+
+  // AN EMPTY QUERY APPLIES INSTANTLY, SO "ATUR ULANG" FIRES A SINGLE REQUEST
+  const appliedSearch = filters.search.trim() ? debouncedSearch.trim() : '';
 
   const {
     items,
@@ -67,11 +67,12 @@ export default function FinanceJamaahPaymentPage() {
     error,
     refetch,
   } = useFinanceJamaahPayments({
-    search: debouncedSearch.trim(),
+    search: appliedSearch,
     zone: isLeader ? FINANCE_ALL_VALUE : filters.zone,
     batch: isLeader ? FINANCE_ALL_VALUE : filters.batch,
     status: filters.status,
     page: filters.page,
+    perPage: filters.perPage,
   });
 
   // LAZY DRILL-DOWN — THE REQUEST FIRES ONLY WHILE A JAMAHA IS OPENED
@@ -97,12 +98,20 @@ export default function FinanceJamaahPaymentPage() {
   );
 
   const handleResetFilters = useCallback(() => {
-    setFilters(DEFAULT_FILTERS);
+    setFilters(FINANCE_DEFAULT_JAMAAH_FILTERS);
   }, []);
 
-  const handlePageChange = useCallback((page) => {
-    setFilters((previous) => ({ ...previous, page }));
-  }, []);
+  // PAGE CHANGES ARE CLAMPED TO THE AVAILABLE RANGE BEFORE THEY REACH THE HOOK
+  const totalPages = pagination?.totalPages;
+  const handlePageChange = useCallback(
+    (page) => {
+      setFilters((previous) => ({
+        ...previous,
+        page: clampPage(page, totalPages),
+      }));
+    },
+    [totalPages],
+  );
 
   const handleOpenDetail = useCallback((row) => {
     setSelectedJamaah(row);

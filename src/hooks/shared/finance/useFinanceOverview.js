@@ -59,11 +59,11 @@ export const useFinanceOverview = ({
       setError(null);
 
       try {
-        const response = await actions.getOverview({
-          zone,
-          batch,
-          recentLimit,
-        });
+        // LEADER SCOPE COMES FROM THE SESSION — ZONE/BATCH ARE NEVER SENT
+        const requestFilters =
+          role === 'leader' ? { recentLimit } : { zone, batch, recentLimit };
+
+        const response = await actions.getOverview(requestFilters);
 
         if (!isSubscribed) return;
 

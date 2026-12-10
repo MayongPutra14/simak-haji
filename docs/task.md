@@ -427,3 +427,20 @@ Branch: `client`.
 - [x] `search` debounced 300 ms; Leader `zone` renders as a locked chip and is never sent; zone options come from `filterOptions.zones` with the constant only as boot fallback
 - [x] Inverted date ranges are blocked before the request: the inputs hold the draft, `appliedFilters` keeps the last valid range, and non-date filter edits still apply; pagination state unchanged
 - [x] `src/components/shared/finance/index.js` exports the two new components
+
+### Phase 3.1 — Filter, search, pagination state
+
+- [x] `constant.js` (append-only): `FINANCE_DEFAULT_OVERVIEW_FILTERS` (`zone`, `batch`), `FINANCE_DEFAULT_ORGANIZATION_FILTERS` (`search`, `type`, `zone`, `period`, `page`, `perPage`), `FINANCE_DEFAULT_JAMAAH_FILTERS` (`search`, `zone`, `batch`, `status`, `page`, `perPage`), `FINANCE_DEFAULT_ZONE_SUMMARY_FILTERS` (`zone`, `period`), `FINANCE_DEFAULT_HISTORY_FILTERS` (`search`, `type`, `zone`, `status`, `startDate`, `endDate`, `page`, `perPage`) — only the keys each page sends, all frozen
+- [x] All five pages consume the shared defaults (`useState`, `Atur Ulang`, and the applied-filter copies on view 05); no page-local `DEFAULT_FILTERS` remains
+- [x] `search` debounced 300 ms via `useDebouncedValue`; selects/dates stay immediate; an empty query applies instantly so `Atur Ulang` fires exactly one request (no trailing debounce request)
+- [x] Every filter/search edit sets `page: 1`; `handlePageChange` clamps through `clampPage(page, pagination.totalPages)` before the hook call (view 05 clamps both the draft and the applied filters)
+- [x] `FinanceListSection` wraps `onPageChange` and scrolls its section top into view (`scroll-mt-24`); filter edits never scroll
+
+### Phase 3.2 — Capabilities, scope & role differences
+
+- [x] `FinanceScopeBar` keeps reading `capabilities` + `scope` from the active response; `actions` stay hidden unless `canManage && writeActionsEnabled` (Phase 1 renders no write affordance for either role)
+- [x] Admin: `zone` / `batch` filters enabled with the six-zone constants (view 05 prefers `filterOptions.zones` as-is, the constant is only the boot fallback)
+- [x] Leader: `zone` / `batch` render as locked chips; the four hooks that previously forwarded the `'all'` sentinel (`useFinanceOverview`, `useFinanceOrganization`, `useFinanceZoneSummary`, `useFinanceTransactionHistory`) now build a leader body without `zone` / `batch`, matching `useFinanceJamaahPayments`
+- [x] Cross-zone / session errors arrive as the hook's Indonesian message and render verbatim in `FinanceErrorState` (inside `FinanceListSection` or directly); no redirect and no silent empty table
+- [x] Wrong-role deep URLs stay blocked by the existing `ProtectedRoute` role guards; no new guard
+- [x] `role` from `useAuth()` is still the only client selector — pages import hooks, never `src/utils/{admin,leader}/api.js`

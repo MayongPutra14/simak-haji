@@ -239,21 +239,21 @@ All child components live in `src/components/shared/finance/` (subfolder `views/
 
 ### 3.1 Filter, search, pagination state
 
-- [ ] Append one `FINANCE_DEFAULT_*_FILTERS` object per page to `src/utils/helpers/constant.js` (`FINANCE_DEFAULT_OVERVIEW_FILTERS`, `…_ORGANIZATION_FILTERS`, `…_JAMAAH_FILTERS`, `…_ZONE_SUMMARY_FILTERS`, `…_HISTORY_FILTERS`) matching §11 of the contract reset list: `search: ''`, `type: 'all'`, `zone: 'all'`, `batch: 'all'`, `status: 'all'`, `period: 'all'`, `startDate: 'all'`, `endDate: 'all'`, `page: 1`, `perPage: 10` (only the keys the page actually sends).
-- [ ] Use the existing `src/hooks/global/useDebouncedValue.js` (300 ms) for `search` before the hook call; never debounce selects or dates.
-- [ ] Reset `page` to `1` on every filter/search change and clamp with `clampPage` after each response.
-- [ ] `Atur Ulang` restores defaults and triggers exactly one request.
-- [ ] Filters are owned by the page, passed down as props — no duplicated filter state inside `FinanceFilters` or list sections.
-- [ ] Page changes scroll the list top into view only on pagination, not on filter edits.
+- [x] Append one `FINANCE_DEFAULT_*_FILTERS` object per page to `src/utils/helpers/constant.js` (`FINANCE_DEFAULT_OVERVIEW_FILTERS`, `…_ORGANIZATION_FILTERS`, `…_JAMAAH_FILTERS`, `…_ZONE_SUMMARY_FILTERS`, `…_HISTORY_FILTERS`) matching §11 of the contract reset list: `search: ''`, `type: 'all'`, `zone: 'all'`, `batch: 'all'`, `status: 'all'`, `period: 'all'`, `startDate: 'all'`, `endDate: 'all'`, `page: 1`, `perPage: 10` (only the keys the page actually sends).
+- [x] Use the existing `src/hooks/global/useDebouncedValue.js` (300 ms) for `search` before the hook call; never debounce selects or dates.
+- [x] Reset `page` to `1` on every filter/search change and clamp with `clampPage` after each response.
+- [x] `Atur Ulang` restores defaults and triggers exactly one request.
+- [x] Filters are owned by the page, passed down as props — no duplicated filter state inside `FinanceFilters` or list sections.
+- [x] Page changes scroll the list top into view only on pagination, not on filter edits.
 
 ### 3.2 Capabilities, scope & role differences
 
-- [ ] `FinanceScopeBar` reads `capabilities` + `scope` from the active response; when `writeActionsEnabled === false` no write affordance is rendered anywhere, for either role.
-- [ ] Admin: zone + batch filters enabled (`zoneLocked === false`), all six zones visible, `filterOptions.zones` used as-is.
-- [ ] Leader: zone/batch filters rendered as locked chips, body never sends `zone`/`batch`, `filterOptions.zones` contains one entry.
-- [ ] Cross-zone / session errors (`401` messages from §8) render verbatim in `FinanceErrorState`; no redirect loop, no silent empty table.
-- [ ] Direct URL as the wrong role (`/admin/finance` while logged in as Leader, and vice versa) is blocked by the existing guards — no new guard added.
-- [ ] `role` from `useAuth()` is the single source of client selection; no component imports an admin/leader API function directly.
+- [x] `FinanceScopeBar` reads `capabilities` + `scope` from the active response; when `writeActionsEnabled === false` no write affordance is rendered anywhere, for either role.
+- [x] Admin: zone + batch filters enabled (`zoneLocked === false`), all six zones visible, `filterOptions.zones` used as-is.
+- [x] Leader: zone/batch filters rendered as locked chips, body never sends `zone`/`batch`, `filterOptions.zones` contains one entry.
+- [x] Cross-zone / session errors (`401` messages from §8) render verbatim in `FinanceErrorState`; no redirect loop, no silent empty table.
+- [x] Direct URL as the wrong role (`/admin/finance` while logged in as Leader, and vice versa) is blocked by the existing guards — no new guard added.
+- [x] `role` from `useAuth()` is the single source of client selection; no component imports an admin/leader API function directly.
 
 ### 3.3 Loading, empty, error, stale-response guard
 
