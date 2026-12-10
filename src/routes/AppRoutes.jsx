@@ -72,7 +72,14 @@ import {
   FinanceJamaahPaymentPage,
   FinanceZoneSummaryPage,
   FinanceTransactionHistoryPage,
+  FinanceAuditLogPage,
 } from '../pages/finance-admin-leader/index';
+
+// FINANCE (ADMIN ONLY)
+import {
+  FinancePaymentItemPage,
+  FinanceHolyLandPaymentPage,
+} from '../pages/finance-admin-only/index';
 
 // LEADER
 import {
@@ -173,6 +180,15 @@ export default function AppRoutes() {
             path="finance/history"
             element={<FinanceTransactionHistoryPage />}
           />
+          <Route
+            path="finance/payment-items"
+            element={<FinancePaymentItemPage />}
+          />
+          <Route
+            path="finance/holy-land"
+            element={<FinanceHolyLandPaymentPage />}
+          />
+          <Route path="finance/audit-log" element={<FinanceAuditLogPage />} />
         </Route>
       </Route>
 
@@ -211,6 +227,7 @@ export default function AppRoutes() {
             path="finance/history"
             element={<FinanceTransactionHistoryPage />}
           />
+          <Route path="finance/audit-log" element={<FinanceAuditLogPage />} />
         </Route>
       </Route>
 

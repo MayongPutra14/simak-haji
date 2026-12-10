@@ -160,27 +160,27 @@ Foundation for PRD §7.1, §7.2, §7.6, §7.7, §7.9. No feature UI beyond the s
 
 Goal: after this sub-phase, `/admin/finance/payment-items`, `/admin/finance/holy-land`, `/admin/finance/audit-log`, and `/leader/finance/audit-log` all render a real shell inside their existing layout, and the sidebar shows the new entries. No data, no hook, no API call.
 
-- [ ] Create `src/pages/finance-admin-only/FinancePaymentItemPage.jsx` — render `FinancePageHeader` with title `Manajemen Item Pembayaran` and an Indonesian subtitle; body is a neutral "Halaman sedang disiapkan" card. No hook, no mock, no API.
-- [ ] Create `src/pages/finance-admin-only/FinanceHolyLandPaymentPage.jsx` — same shell, title `Laporan Holy Land Payment`.
-- [ ] Create `src/pages/finance-admin-only/index.js` — barrel exporting both pages (mirror `src/pages/finance-admin-leader/index.js`).
-- [ ] Create `src/pages/finance-admin-leader/FinanceAuditLogPage.jsx` — same shell, title `Log Audit Keuangan`; one component for both roles.
-- [ ] Add `FinanceAuditLogPage` to `src/pages/finance-admin-leader/index.js`.
-- [ ] Do **not** create a separate placeholder component. Each shell file is the final page file that Phase 2 fills in, so no dead export is introduced.
-- [ ] In `src/routes/AppRoutes.jsx`, add a new import block for `../pages/finance-admin-only/index` and add `FinanceAuditLogPage` to the existing finance-admin-leader import.
-- [ ] In the `ProtectedRoute allowedRoles={['admin']}` → `path="admin"` / `AdminLayout` branch, add exactly:
+- [x] Create `src/pages/finance-admin-only/FinancePaymentItemPage.jsx` — render `FinancePageHeader` with title `Manajemen Item Pembayaran` and an Indonesian subtitle; body is a neutral "Halaman sedang disiapkan" card. No hook, no mock, no API.
+- [x] Create `src/pages/finance-admin-only/FinanceHolyLandPaymentPage.jsx` — same shell, title `Laporan Holy Land Payment`.
+- [x] Create `src/pages/finance-admin-only/index.js` — barrel exporting both pages (mirror `src/pages/finance-admin-leader/index.js`).
+- [x] Create `src/pages/finance-admin-leader/FinanceAuditLogPage.jsx` — same shell, title `Log Audit Keuangan`; one component for both roles.
+- [x] Add `FinanceAuditLogPage` to `src/pages/finance-admin-leader/index.js`.
+- [x] Do **not** create a separate placeholder component. Each shell file is the final page file that Phase 2 fills in, so no dead export is introduced.
+- [x] In `src/routes/AppRoutes.jsx`, add a new import block for `../pages/finance-admin-only/index` and add `FinanceAuditLogPage` to the existing finance-admin-leader import.
+- [x] In the `ProtectedRoute allowedRoles={['admin']}` → `path="admin"` / `AdminLayout` branch, add exactly:
       `finance/payment-items`, `finance/holy-land`, `finance/audit-log`.
-- [ ] In the `ProtectedRoute allowedRoles={['leader']}` → `path="leader"` / `LeaderLayout` branch, add exactly: `finance/audit-log`.
-- [ ] Do not add a layout, guard, redirect, or a second audit-log route alias.
-- [ ] In `src/utils/helpers/navbar.js`, split the finance sub-item config into a shared base (the existing five) plus role extras:
+- [x] In the `ProtectedRoute allowedRoles={['leader']}` → `path="leader"` / `LeaderLayout` branch, add exactly: `finance/audit-log`.
+- [x] Do not add a layout, guard, redirect, or a second audit-log route alias.
+- [x] In `src/utils/helpers/navbar.js`, split the finance sub-item config into a shared base (the existing five) plus role extras:
       Admin extras → `Item Pembayaran` (`payment-items`, `IconReceiptOutline`), `Holy Land` (`holy-land`, `IconMecah`), `Log Audit` (`audit-log`, `IconHistoryArrow`);
       Leader extras → `Log Audit` only.
-- [ ] Keep the existing five labels/order unchanged and append the extras after them. Paths resolve from `FINANCE_ROOT_BY_ROLE`; never hardcode `/admin/...` inside the page components.
-- [ ] Confirm the Admin/Leader mobile bottom nav still has exactly five items and `Keuangan` still points at the role root. `Navigation.jsx` diff must be zero.
-- [ ] Confirm `/maintenance` and `UnderDevelopmentPage` stay registered.
-- [ ] Append a "Finance — Admin Only & Audit Log" section to `docs/task.md` with this sub-phase's checkboxes.
-- [ ] Manual check as Admin: all three new URLs render inside `AdminLayout`, the sidebar group auto-expands, the active child is highlighted.
-- [ ] Manual check as Leader: `/leader/finance/audit-log` renders; `/admin/finance/*` is blocked by the existing guard.
-- [ ] `npm run build` passes.
+- [x] Keep the existing five labels/order unchanged and append the extras after them. Paths resolve from `FINANCE_ROOT_BY_ROLE`; never hardcode `/admin/...` inside the page components.
+- [x] Confirm the Admin/Leader mobile bottom nav still has exactly five items and `Keuangan` still points at the role root. `Navigation.jsx` diff must be zero.
+- [x] Confirm `/maintenance` and `UnderDevelopmentPage` stay registered.
+- [x] Append a "Finance — Admin Only & Audit Log" section to `docs/task.md` with this sub-phase's checkboxes.
+- [x] Manual check as Admin: all three new URLs render inside `AdminLayout`, the sidebar group auto-expands, the active child is highlighted.
+- [x] Manual check as Leader: `/leader/finance/audit-log` renders; `/admin/finance/*` is blocked by the existing guard.
+- [x] `npm run build` passes.
 
 **Out of scope for 1.1:** mock data, hooks, API calls, tables, filters, modal forms, any change to the five existing finance pages.
 

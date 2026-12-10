@@ -3,6 +3,7 @@ import FinanceOrganizationPage from './FinanceOrganizationPage';
 import FinanceJamaahPaymentPage from './FinanceJamaahPaymentPage';
 import FinanceZoneSummaryPage from './FinanceZoneSummaryPage';
 import FinanceTransactionHistoryPage from './FinanceTransactionHistoryPage';
+import FinanceAuditLogPage from './FinanceAuditLogPage';
 
 export {
   FinanceOverviewPage,
@@ -10,4 +11,5 @@ export {
   FinanceJamaahPaymentPage,
   FinanceZoneSummaryPage,
   FinanceTransactionHistoryPage,
+  FinanceAuditLogPage,
 };

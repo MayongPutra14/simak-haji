@@ -13,6 +13,7 @@ import {
   IconPeopleFill,
   IconPeople,
   IconReceiptOutline,
+  IconMecah,
   IconHistoryArrow,
   IconSpreadsheet,
   IconLandmark,
@@ -82,11 +83,44 @@ const FINANCE_ROOT_BY_ROLE = {
   user: '/user/finance',
 };
 
+// ROLE EXTRAS — APPENDED AFTER THE SHARED FIVE, DESKTOP SUBMENU ONLY
+const FINANCE_ADMIN_LEADER_ROLE_EXTRA_CONFIG = {
+  admin: [
+    {
+      id: 'finance-payment-items',
+      label: 'Item Pembayaran',
+      segment: 'payment-items',
+      IconOutline: IconReceiptOutline,
+    },
+    {
+      id: 'finance-holy-land',
+      label: 'Holy Land',
+      segment: 'holy-land',
+      IconOutline: IconMecah,
+    },
+    {
+      id: 'finance-audit-log',
+      label: 'Log Audit',
+      segment: 'audit-log',
+      IconOutline: IconHistoryArrow,
+    },
+  ],
+  leader: [
+    {
+      id: 'finance-audit-log',
+      label: 'Log Audit',
+      segment: 'audit-log',
+      IconOutline: IconHistoryArrow,
+    },
+  ],
+};
+
 // BUILD ROLE-AWARE FINANCE SUB-ITEMS FOR ADMIN & LEADER
 const getFinanceAdminLeaderSubItems = (role) => {
   const rootPath = FINANCE_ROOT_BY_ROLE[role] ?? FINANCE_ROOT_BY_ROLE.leader;
+  const roleExtras = FINANCE_ADMIN_LEADER_ROLE_EXTRA_CONFIG[role] ?? [];
 
-  return FINANCE_ADMIN_LEADER_SUB_ITEM_CONFIG.map(
+  return [...FINANCE_ADMIN_LEADER_SUB_ITEM_CONFIG, ...roleExtras].map(
     ({ segment, ...subItem }) => ({
       ...subItem,
       path: segment ? `${rootPath}/${segment}` : rootPath,

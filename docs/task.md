@@ -492,3 +492,26 @@ Branch: `client`.
 - [x] Attendance, event, material, QR, landing, quran/doa flows unaffected
 - [x] Feature audit: no `console.log`, no `FINANCE_ADMIN_LEADER_USE_MOCK` remnants, dead `FinancePagePlaceholder` removed
 - [x] "Finance — Admin & Leader" tracking complete — sub-phases 1.1 through 4.4 all ticked
+
+---
+
+# Finance — Admin Only & Audit Log
+
+Refs: `docs/finance-simak/admin_only/documents/tasks.md`, `docs/finance-simak/admin_only/documents/api-contract.md`
+Branch: `client`
+
+Rules: routing first, one shared Audit Log implementation for both roles, no new layout/guard/redirect, no sixth bottom-nav item, and no change to the five existing finance pages or the Jamaah finance files.
+
+## Phase 1 — Routing, Navigation, Mock, Helpers, API, Hooks
+
+### 1.1 Routing-first shells
+
+- [x] `src/pages/finance-admin-only/FinancePaymentItemPage.jsx` — `FinancePageHeader` (`Manajemen Item Pembayaran`) + neutral "Halaman sedang disiapkan" card; no hook, mock, or API
+- [x] `src/pages/finance-admin-only/FinanceHolyLandPaymentPage.jsx` — same shell with title `Laporan Holy Land Payment`
+- [x] `src/pages/finance-admin-only/index.js` exports both admin-only pages
+- [x] `src/pages/finance-admin-leader/FinanceAuditLogPage.jsx` — one shared shell (`Log Audit Keuangan`) for Admin and Leader, exported from the existing barrel
+- [x] `AppRoutes.jsx`: `finance/payment-items`, `finance/holy-land`, `finance/audit-log` under `AdminLayout`; `finance/audit-log` under `LeaderLayout`; `/maintenance` untouched
+- [x] `navbar.js`: shared five sub-items kept in order, Admin extras `Item Pembayaran` → `Holy Land` → `Log Audit`, Leader extra `Log Audit`; paths resolve from `FINANCE_ROOT_BY_ROLE`
+- [x] Mobile bottom nav still five items with `Keuangan` pointing at the role root; `Navigation.jsx` untouched
+- [x] No placeholder component, mock data, constants, helpers, API clients, or data hooks added in this sub-phase
+
