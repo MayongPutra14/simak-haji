@@ -538,4 +538,12 @@ Rules: routing first, one shared Audit Log implementation for both roles, no new
 - [x] `src/utils/schemas/financeAdminOnly.js` exports `paymentItemFormSchema`, `jamaahPaymentFormSchema`, `jamaahPaymentCorrectionSchema`, `overrideObligationSchema`, `organizationTransactionFormSchema`, `confirmNoteSchema` with the contract §13 Indonesian messages
 - [x] No Jamaah finance file, global UI file, route, hook, or API client touched in this sub-phase
 
+### 1.4 API clients (append-only)
+
+- [x] `src/utils/admin/api.js` appends `getAdminPaymentItems`, `createAdminPaymentItem`, `updateAdminPaymentItem`, `setAdminPaymentItemActive`, `getAdminHolyLandPaymentReport`, `getAdminFinanceAuditLogs`
+- [x] `src/utils/admin/api.js` appends `recordAdminJamaahPayment`, `updateAdminJamaahPayment`, `verifyAdminJamaahPayment`, `rejectAdminJamaahPayment`, `overrideAdminObligationStatus`, `recordAdminOrganizationTransaction`, `updateAdminOrganizationTransaction`, `voidAdminOrganizationTransaction`
+- [x] `src/utils/leader/api.js` mirrors `getLeaderFinanceAuditLogs` (no `zone`) plus the eight `Leader` mutations on `leader.php`, never sending `zone`
+- [x] Pure JSON bodies (`{ action, ...params }`), no query string, no `Authorization`, no `userId`/`leaderId`/`role`; existing per-role `api` axios instances reused
+- [x] Failures surface `error.response?.data?.message` with an Indonesian fallback; the success envelope is returned untouched for the hooks
+
 

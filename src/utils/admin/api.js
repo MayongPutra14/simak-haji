@@ -592,3 +592,484 @@ export const getAdminFinanceTransactionHistory = async ({
     throw new Error(serverMessage, { cause: error });
   }
 };
+
+// FINANCE (ADMIN) — ADMIN-ONLY READS & PHASE 2 MUTATIONS, SEE docs/finance-simak/admin_only/documents/api-contract.md §8–§11
+// PURE JSON BODY ONLY: NO QUERY STRING, NO AUTHORIZATION HEADER, NO userId/leaderId/role
+export const getAdminPaymentItems = async ({
+  search = '',
+  category = 'all',
+  status = 'all',
+  page = 1,
+  perPage = 8,
+} = {}) => {
+  try {
+    const response = await api.post('admin.php', {
+      action: 'get_payment_items',
+      search,
+      category,
+      status,
+      page,
+      perPage,
+    });
+
+    return response.data;
+  } catch (error) {
+    const serverMessage =
+      error.response?.data?.message ||
+      'Gagal mengambil daftar item pembayaran. Silakan coba lagi.';
+
+    throw new Error(serverMessage, { cause: error });
+  }
+};
+
+export const createAdminPaymentItem = async ({
+  name,
+  description,
+  category,
+  amount,
+} = {}) => {
+  try {
+    const response = await api.post('admin.php', {
+      action: 'create_payment_item',
+      name,
+      description,
+      category,
+      amount,
+    });
+
+    return response.data;
+  } catch (error) {
+    const serverMessage =
+      error.response?.data?.message ||
+      'Gagal membuat item pembayaran. Silakan coba lagi.';
+
+    throw new Error(serverMessage, { cause: error });
+  }
+};
+
+export const updateAdminPaymentItem = async ({
+  itemId,
+  name,
+  description,
+  category,
+  amount,
+} = {}) => {
+  try {
+    const response = await api.post('admin.php', {
+      action: 'update_payment_item',
+      itemId,
+      name,
+      description,
+      category,
+      amount,
+    });
+
+    return response.data;
+  } catch (error) {
+    const serverMessage =
+      error.response?.data?.message ||
+      'Gagal memperbarui item pembayaran. Silakan coba lagi.';
+
+    throw new Error(serverMessage, { cause: error });
+  }
+};
+
+export const setAdminPaymentItemActive = async ({
+  itemId,
+  isActive,
+  note,
+} = {}) => {
+  try {
+    const body = {
+      action: 'set_payment_item_active',
+      itemId,
+      isActive,
+    };
+
+    if (note !== undefined) {
+      body.note = note;
+    }
+
+    const response = await api.post('admin.php', body);
+
+    return response.data;
+  } catch (error) {
+    const serverMessage =
+      error.response?.data?.message ||
+      'Gagal mengubah status item pembayaran. Silakan coba lagi.';
+
+    throw new Error(serverMessage, { cause: error });
+  }
+};
+
+export const getAdminHolyLandPaymentReport = async ({
+  searchJamaah = '',
+  searchItem = '',
+  zone = 'all',
+  status = 'all',
+  startDate = 'all',
+  endDate = 'all',
+  page = 1,
+  perPage = 8,
+  obligationPage = 1,
+  obligationPerPage = 10,
+} = {}) => {
+  try {
+    const response = await api.post('admin.php', {
+      action: 'get_holy_land_payment_report',
+      searchJamaah,
+      searchItem,
+      zone,
+      status,
+      startDate,
+      endDate,
+      page,
+      perPage,
+      obligationPage,
+      obligationPerPage,
+    });
+
+    return response.data;
+  } catch (error) {
+    const serverMessage =
+      error.response?.data?.message ||
+      'Gagal mengambil laporan Holy Land Payment. Silakan coba lagi.';
+
+    throw new Error(serverMessage, { cause: error });
+  }
+};
+
+export const getAdminFinanceAuditLogs = async ({
+  search = '',
+  zone = 'all',
+  entityType = 'all',
+  actionType = 'all',
+  startDate = 'all',
+  endDate = 'all',
+  page = 1,
+  perPage = 10,
+} = {}) => {
+  try {
+    const response = await api.post('admin.php', {
+      action: 'get_finance_audit_logs',
+      search,
+      zone,
+      entityType,
+      actionType,
+      startDate,
+      endDate,
+      page,
+      perPage,
+    });
+
+    return response.data;
+  } catch (error) {
+    const serverMessage =
+      error.response?.data?.message ||
+      'Gagal mengambil log audit keuangan. Silakan coba lagi.';
+
+    throw new Error(serverMessage, { cause: error });
+  }
+};
+
+export const recordAdminJamaahPayment = async ({
+  obligationId,
+  currency,
+  amount,
+  originalAmount,
+  paidAt,
+  method,
+  notes,
+  note,
+} = {}) => {
+  try {
+    const body = {
+      action: 'record_jamaah_payment',
+      obligationId,
+      currency,
+      paidAt,
+    };
+
+    // IDR SENDS amount ONLY; SAR SENDS originalAmount ONLY (CONTRACT §10.1)
+    if (currency === 'IDR') {
+      body.amount = amount;
+    }
+
+    if (currency === 'SAR') {
+      body.originalAmount = originalAmount;
+    }
+
+    if (method !== undefined) {
+      body.method = method;
+    }
+
+    if (notes !== undefined) {
+      body.notes = notes;
+    }
+
+    if (note !== undefined) {
+      body.note = note;
+    }
+
+    const response = await api.post('admin.php', body);
+
+    return response.data;
+  } catch (error) {
+    const serverMessage =
+      error.response?.data?.message ||
+      'Gagal mencatat pembayaran jamaah. Silakan coba lagi.';
+
+    throw new Error(serverMessage, { cause: error });
+  }
+};
+
+export const updateAdminJamaahPayment = async ({
+  transactionId,
+  amount,
+  currency,
+  originalAmount,
+  paidAt,
+  method,
+  notes,
+  note,
+} = {}) => {
+  try {
+    const body = {
+      action: 'update_jamaah_payment',
+      transactionId,
+      note,
+    };
+
+    if (amount !== undefined) {
+      body.amount = amount;
+    }
+
+    if (currency !== undefined) {
+      body.currency = currency;
+    }
+
+    if (originalAmount !== undefined) {
+      body.originalAmount = originalAmount;
+    }
+
+    if (paidAt !== undefined) {
+      body.paidAt = paidAt;
+    }
+
+    if (method !== undefined) {
+      body.method = method;
+    }
+
+    if (notes !== undefined) {
+      body.notes = notes;
+    }
+
+    const response = await api.post('admin.php', body);
+
+    return response.data;
+  } catch (error) {
+    const serverMessage =
+      error.response?.data?.message ||
+      'Gagal memperbarui pembayaran jamaah. Silakan coba lagi.';
+
+    throw new Error(serverMessage, { cause: error });
+  }
+};
+
+export const verifyAdminJamaahPayment = async ({
+  transactionId,
+  note,
+} = {}) => {
+  try {
+    const body = {
+      action: 'verify_jamaah_payment',
+      transactionId,
+    };
+
+    if (note !== undefined) {
+      body.note = note;
+    }
+
+    const response = await api.post('admin.php', body);
+
+    return response.data;
+  } catch (error) {
+    const serverMessage =
+      error.response?.data?.message ||
+      'Gagal memverifikasi pembayaran jamaah. Silakan coba lagi.';
+
+    throw new Error(serverMessage, { cause: error });
+  }
+};
+
+export const rejectAdminJamaahPayment = async ({
+  transactionId,
+  note,
+} = {}) => {
+  try {
+    const response = await api.post('admin.php', {
+      action: 'reject_jamaah_payment',
+      transactionId,
+      note,
+    });
+
+    return response.data;
+  } catch (error) {
+    const serverMessage =
+      error.response?.data?.message ||
+      'Gagal menolak pembayaran jamaah. Silakan coba lagi.';
+
+    throw new Error(serverMessage, { cause: error });
+  }
+};
+
+export const overrideAdminObligationStatus = async ({
+  obligationId,
+  status,
+  statusNote,
+} = {}) => {
+  try {
+    const response = await api.post('admin.php', {
+      action: 'override_obligation_status',
+      obligationId,
+      status,
+      statusNote,
+    });
+
+    return response.data;
+  } catch (error) {
+    const serverMessage =
+      error.response?.data?.message ||
+      'Gagal mengubah status kewajiban. Silakan coba lagi.';
+
+    throw new Error(serverMessage, { cause: error });
+  }
+};
+
+export const recordAdminOrganizationTransaction = async ({
+  zone,
+  type,
+  amount,
+  description,
+  party,
+  relatedUserId,
+  occurredAt,
+  notes,
+} = {}) => {
+  try {
+    const body = {
+      action: 'record_organization_transaction',
+      zone,
+      type,
+      amount,
+      description,
+      occurredAt,
+    };
+
+    if (party !== undefined) {
+      body.party = party;
+    }
+
+    if (relatedUserId !== undefined) {
+      body.relatedUserId = relatedUserId;
+    }
+
+    if (notes !== undefined) {
+      body.notes = notes;
+    }
+
+    const response = await api.post('admin.php', body);
+
+    return response.data;
+  } catch (error) {
+    const serverMessage =
+      error.response?.data?.message ||
+      'Gagal mencatat transaksi keuangan organisasi. Silakan coba lagi.';
+
+    throw new Error(serverMessage, { cause: error });
+  }
+};
+
+export const updateAdminOrganizationTransaction = async ({
+  transactionId,
+  zone,
+  type,
+  amount,
+  description,
+  party,
+  relatedUserId,
+  occurredAt,
+  notes,
+  note,
+} = {}) => {
+  try {
+    const body = {
+      action: 'update_organization_transaction',
+      transactionId,
+      note,
+    };
+
+    if (zone !== undefined) {
+      body.zone = zone;
+    }
+
+    if (type !== undefined) {
+      body.type = type;
+    }
+
+    if (amount !== undefined) {
+      body.amount = amount;
+    }
+
+    if (description !== undefined) {
+      body.description = description;
+    }
+
+    if (party !== undefined) {
+      body.party = party;
+    }
+
+    if (relatedUserId !== undefined) {
+      body.relatedUserId = relatedUserId;
+    }
+
+    if (occurredAt !== undefined) {
+      body.occurredAt = occurredAt;
+    }
+
+    if (notes !== undefined) {
+      body.notes = notes;
+    }
+
+    const response = await api.post('admin.php', body);
+
+    return response.data;
+  } catch (error) {
+    const serverMessage =
+      error.response?.data?.message ||
+      'Gagal memperbarui transaksi keuangan organisasi. Silakan coba lagi.';
+
+    throw new Error(serverMessage, { cause: error });
+  }
+};
+
+export const voidAdminOrganizationTransaction = async ({
+  transactionId,
+  note,
+} = {}) => {
+  try {
+    const response = await api.post('admin.php', {
+      action: 'void_organization_transaction',
+      transactionId,
+      note,
+    });
+
+    return response.data;
+  } catch (error) {
+    const serverMessage =
+      error.response?.data?.message ||
+      'Gagal membatalkan transaksi keuangan organisasi. Silakan coba lagi.';
+
+    throw new Error(serverMessage, { cause: error });
+  }
+};

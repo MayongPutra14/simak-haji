@@ -238,20 +238,20 @@ Goal: after this sub-phase, `/admin/finance/payment-items`, `/admin/finance/holy
 
 ### 1.4 API clients (append-only)
 
-- [ ] In `src/utils/admin/api.js`, append `getAdminPaymentItems({ search, category, status, page, perPage })` → `get_payment_items`.
-- [ ] Append `createAdminPaymentItem({ name, description, category, amount })` → `create_payment_item`.
-- [ ] Append `updateAdminPaymentItem({ itemId, name, description, category, amount })` → `update_payment_item`.
-- [ ] Append `setAdminPaymentItemActive({ itemId, isActive, note })` → `set_payment_item_active`.
-- [ ] Append `getAdminHolyLandPaymentReport({ searchJamaah, searchItem, zone, status, startDate, endDate, page, perPage, obligationPage, obligationPerPage })` → `get_holy_land_payment_report`.
-- [ ] Append `getAdminFinanceAuditLogs({ search, zone, entityType, actionType, startDate, endDate, page, perPage })` → `get_finance_audit_logs`.
-- [ ] Append `recordAdminJamaahPayment`, `updateAdminJamaahPayment`, `verifyAdminJamaahPayment`, `rejectAdminJamaahPayment`, `overrideAdminObligationStatus` with the exact contract fields.
-- [ ] Append `recordAdminOrganizationTransaction`, `updateAdminOrganizationTransaction`, `voidAdminOrganizationTransaction` with the exact contract fields.
-- [ ] Mirror the audit read and all eight mutations into `src/utils/leader/api.js` with the `Leader` prefix, posting to `leader.php`.
-- [ ] Every function posts a pure JSON body `{ action, ...params }`; no query string, no `Authorization`, no `userId`, no `leaderId`, no `role`.
-- [ ] Send `zone` only for the Admin organization target field and the Admin audit filter. Never send `zone` from the Leader mutations or the Leader audit filter.
-- [ ] Error path matches the existing module convention: surface `error.response?.data?.message` with a generic Indonesian fallback; keep the success envelope untouched for hooks.
-- [ ] Reuse the existing `api` axios instances in both modules — no third client.
-- [ ] Grep check: no `put`, `patch`, `delete`, no query string, no token.
+- [x] In `src/utils/admin/api.js`, append `getAdminPaymentItems({ search, category, status, page, perPage })` → `get_payment_items`.
+- [x] Append `createAdminPaymentItem({ name, description, category, amount })` → `create_payment_item`.
+- [x] Append `updateAdminPaymentItem({ itemId, name, description, category, amount })` → `update_payment_item`.
+- [x] Append `setAdminPaymentItemActive({ itemId, isActive, note })` → `set_payment_item_active`.
+- [x] Append `getAdminHolyLandPaymentReport({ searchJamaah, searchItem, zone, status, startDate, endDate, page, perPage, obligationPage, obligationPerPage })` → `get_holy_land_payment_report`.
+- [x] Append `getAdminFinanceAuditLogs({ search, zone, entityType, actionType, startDate, endDate, page, perPage })` → `get_finance_audit_logs`.
+- [x] Append `recordAdminJamaahPayment`, `updateAdminJamaahPayment`, `verifyAdminJamaahPayment`, `rejectAdminJamaahPayment`, `overrideAdminObligationStatus` with the exact contract fields.
+- [x] Append `recordAdminOrganizationTransaction`, `updateAdminOrganizationTransaction`, `voidAdminOrganizationTransaction` with the exact contract fields.
+- [x] Mirror the audit read and all eight mutations into `src/utils/leader/api.js` with the `Leader` prefix, posting to `leader.php`.
+- [x] Every function posts a pure JSON body `{ action, ...params }`; no query string, no `Authorization`, no `userId`, no `leaderId`, no `role`.
+- [x] Send `zone` only for the Admin organization target field and the Admin audit filter. Never send `zone` from the Leader mutations or the Leader audit filter.
+- [x] Error path matches the existing module convention: surface `error.response?.data?.message` with a generic Indonesian fallback; keep the success envelope untouched for hooks.
+- [x] Reuse the existing `api` axios instances in both modules — no third client.
+- [x] Grep check: no `put`, `patch`, `delete`, no query string, no token.
 
 ### 1.5 Data hooks and the mutation runner
 
