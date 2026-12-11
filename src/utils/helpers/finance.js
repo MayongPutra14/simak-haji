@@ -6,7 +6,7 @@
  * for the finance pages; components must never format money themselves.
  */
 import { normalizeEventDate } from './attendance';
-import { formatShortDate } from './dateConversion';
+import { formatDateTimeWib, formatShortDate } from './dateConversion';
 
 // BADGE TONES REUSED BY THE PHASE 2 COMPONENTS (KEYS MIRROR src/index.css TOKENS)
 const TONE_CLASS = {
@@ -1565,4 +1565,924 @@ export const normalizeAdminTransactionStatus = (status) => {
     .toLowerCase();
 
   return ADMIN_TRANSACTION_STATUS_META[key] ? key : 'pending';
+};
+
+/* ---------------------------------------------------------------------------
+ * ADMIN-ONLY FINANCE — SUB-PHASE 1.3 HELPERS (APPEND-ONLY)
+ * Contract: docs/finance-simak/admin_only/documents/api-contract.md (§6 enums,
+ * §7 shared objects, §13 error catalogue). Every export below is new; the
+ * exports above keep their exact behavior.
+ * ------------------------------------------------------------------------- */
+
+// CONTRACT §6 — BADGE META. TONES AND ICON KEYS REUSE THE EXISTING TOKENS.
+const PAYMENT_ITEM_STATUS_META = {
+  active: { label: 'Aktif', toneClass: TONE_CLASS.emerald, iconKey: 'check' },
+  inactive: {
+    label: 'Tidak Aktif',
+    toneClass: TONE_CLASS.slate,
+    iconKey: 'close',
+  },
+};
+
+const PAYMENT_ITEM_STATUS_FALLBACK = {
+  label: 'Tidak Aktif',
+  toneClass: TONE_CLASS.slate,
+  iconKey: 'close',
+};
+
+// CONTRACT §6.1 — AUDIT ACTION LABELS (READY TO RENDER INDONESIAN)
+const AUDIT_ACTION_META = {
+  create: {
+    label: 'Pembuatan',
+    toneClass: TONE_CLASS.emerald,
+    iconKey: 'check',
+  },
+  update: { label: 'Pembaruan', toneClass: TONE_CLASS.slate, iconKey: 'edit' },
+  correct: { label: 'Koreksi', toneClass: TONE_CLASS.amber, iconKey: 'edit' },
+  manual_override: {
+    label: 'Manual Override',
+    toneClass: TONE_CLASS.amber,
+    iconKey: 'alert',
+  },
+  deactivate: {
+    label: 'Penonaktifan',
+    toneClass: TONE_CLASS.rose,
+    iconKey: 'close',
+  },
+  reactivate: {
+    label: 'Pengaktifan',
+    toneClass: TONE_CLASS.emerald,
+    iconKey: 'check',
+  },
+  verify: {
+    label: 'Verifikasi',
+    toneClass: TONE_CLASS.emerald,
+    iconKey: 'check',
+  },
+  reject: { label: 'Penolakan', toneClass: TONE_CLASS.rose, iconKey: 'close' },
+  void: {
+    label: 'Pembatalan Transaksi',
+    toneClass: TONE_CLASS.rose,
+    iconKey: 'close',
+  },
+};
+
+const AUDIT_ACTION_FALLBACK = {
+  label: 'Aktivitas Lain',
+  toneClass: TONE_CLASS.slate,
+  iconKey: 'clock',
+};
+
+// CONTRACT §6.2 — AUDIT ENTITY LABELS
+const AUDIT_ENTITY_META = {
+  payment_item: {
+    label: 'Pos Tagihan',
+    toneClass: TONE_CLASS.emerald,
+    iconKey: 'user',
+  },
+  jamaah_payment: {
+    label: 'Pembayaran Jamaah',
+    toneClass: TONE_CLASS.emerald,
+    iconKey: 'in',
+  },
+  jamaah_obligation: {
+    label: 'Kewajiban Jamaah',
+    toneClass: TONE_CLASS.amber,
+    iconKey: 'alert',
+  },
+  organization_transaction: {
+    label: 'Kas Organisasi',
+    toneClass: TONE_CLASS.slate,
+    iconKey: 'out',
+  },
+};
+
+const AUDIT_ENTITY_FALLBACK = {
+  label: 'Entitas Lain',
+  toneClass: TONE_CLASS.slate,
+  iconKey: 'clock',
+};
+
+// PAYMENT CURRENCY — `SAR` ROWS CARRY THE FROZEN FX PAIR
+const CURRENCY_META = {
+  IDR: { label: 'IDR', toneClass: TONE_CLASS.emerald, iconKey: 'in' },
+  SAR: { label: 'SAR', toneClass: TONE_CLASS.amber, iconKey: 'out' },
+};
+
+const CURRENCY_FALLBACK = {
+  label: 'IDR',
+  toneClass: TONE_CLASS.slate,
+  iconKey: 'in',
+};
+
+// ENUM ALIASES — TOLERATE camelCase / snake_case / kebab-case PAYLOADS
+const PAYMENT_ITEM_STATUS_ALIASES = buildEnumAliases(['active', 'inactive']);
+
+const AUDIT_ACTION_ALIASES = buildEnumAliases([
+  'create',
+  'update',
+  'correct',
+  'manual_override',
+  'deactivate',
+  'reactivate',
+  'verify',
+  'reject',
+  'void',
+]);
+
+const AUDIT_ENTITY_ALIASES = buildEnumAliases([
+  'payment_item',
+  'jamaah_payment',
+  'jamaah_obligation',
+  'organization_transaction',
+]);
+
+const CURRENCY_ALIASES = { idr: 'IDR', sar: 'SAR' };
+
+// OBJECT FIELDS MUST STAY `null` (NOT `{}`) SO `beforeValues` READS AS "NO SNAPSHOT"
+const toNullableRecord = (value) =>
+  value && typeof value === 'object' && !Array.isArray(value) ? value : null;
+
+const toTextArray = (value) =>
+  (Array.isArray(value) ? value : [])
+    .map((entry) => toText(entry))
+    .filter(Boolean);
+
+/**
+ * Payment item status label + badge tone + icon key (§6).
+ * Example: getFinancePaymentItemStatusMeta(false) → { label: 'Tidak Aktif', toneClass: '…', iconKey: 'close' }
+ */
+export const getFinancePaymentItemStatusMeta = (isActive) => {
+  const textKey = normalizeEnumValue(isActive, PAYMENT_ITEM_STATUS_ALIASES);
+  const key = textKey || (toBoolean(isActive) ? 'active' : 'inactive');
+
+  return PAYMENT_ITEM_STATUS_META[key] ?? PAYMENT_ITEM_STATUS_FALLBACK;
+};
+
+/**
+ * Audit action label + badge tone + icon key (§6.1).
+ * Example: getFinanceAuditActionMeta('manual_override') → { label: 'Manual Override', toneClass: '…', iconKey: 'alert' }
+ */
+export const getFinanceAuditActionMeta = (actionType) => {
+  const key = normalizeEnumValue(actionType, AUDIT_ACTION_ALIASES);
+
+  return AUDIT_ACTION_META[key] ?? AUDIT_ACTION_FALLBACK;
+};
+
+/**
+ * Audit entity label + badge tone + icon key (§6.2).
+ * Example: getFinanceAuditEntityMeta('organization_transaction') → { label: 'Kas Organisasi', toneClass: '…', iconKey: 'out' }
+ */
+export const getFinanceAuditEntityMeta = (entityType) => {
+  const key = normalizeEnumValue(entityType, AUDIT_ENTITY_ALIASES);
+
+  return AUDIT_ENTITY_META[key] ?? AUDIT_ENTITY_FALLBACK;
+};
+
+/**
+ * Payment currency label + badge tone + icon key (§10.1).
+ * Example: getFinanceCurrencyMeta('sar') → { label: 'SAR', toneClass: '…', iconKey: 'out' }
+ */
+export const getFinanceCurrencyMeta = (currency) => {
+  const key = normalizeEnumValue(currency, CURRENCY_ALIASES);
+
+  return CURRENCY_META[key] ?? CURRENCY_FALLBACK;
+};
+
+/**
+ * Map one §7.1 PaymentItem (camelCase or snake_case) into the UI shape.
+ * Example: normalizePaymentItem({ is_active: 0, amount_idr: 150000 }) → { isActive: false, amount: 150000, … }
+ */
+export const normalizePaymentItem = (row = {}) => {
+  const source = asRecord(row);
+
+  return {
+    id: toNumber(pickFirstValue(source.id, source.itemId, source.item_id)),
+    name: toText(source.name),
+    description: toNullableText(source.description),
+    category: normalizeEnumValue(source.category, CATEGORY_ALIASES),
+    amount: toMoney(pickFirstValue(source.amount, source.amount_idr)),
+    isActive: toBoolean(
+      pickFirstValue(source.isActive, source.is_active, false),
+    ),
+    createdAt: normalizeTimestamp(
+      pickFirstValue(source.createdAt, source.created_at),
+    ),
+    updatedAt: normalizeTimestamp(
+      pickFirstValue(source.updatedAt, source.updated_at),
+    ),
+  };
+};
+
+/**
+ * Defensive PaymentItem list mapping — always returns an array.
+ * Example: normalizePaymentItemList(null) → []
+ */
+export const normalizePaymentItemList = (rows) =>
+  (Array.isArray(rows) ? rows : [])
+    .filter((row) => row && typeof row === 'object')
+    .map((row) => normalizePaymentItem(row));
+
+/**
+ * Normalize the §8.1 payment item `summary` block.
+ * Example: normalizePaymentItemSummary({ category_counts: { holy_land_payment: 4 } }).categoryCounts.holyLandPayment → 4
+ */
+export const normalizePaymentItemSummary = (payload) => {
+  const source = asRecord(payload);
+  const counts = asRecord(
+    pickFirstValue(source.categoryCounts, source.category_counts),
+  );
+
+  return {
+    totalItems: toNumber(pickFirstValue(source.totalItems, source.total_items)),
+    activeItems: toNumber(
+      pickFirstValue(source.activeItems, source.active_items),
+    ),
+    inactiveItems: toNumber(
+      pickFirstValue(source.inactiveItems, source.inactive_items),
+    ),
+    categoryCounts: {
+      pilgrimPayment: toNumber(
+        pickFirstValue(counts.pilgrimPayment, counts.pilgrim_payment),
+      ),
+      holyLandPayment: toNumber(
+        pickFirstValue(counts.holyLandPayment, counts.holy_land_payment),
+      ),
+    },
+  };
+};
+
+/**
+ * Map one §7.3 HolyLandTransaction into the UI shape.
+ * `status` is the owning obligation status; `paymentStatus` is the ledger state.
+ * Example: normalizeHolyLandTransaction({ original_currency: 'SAR', original_amount: 869.12 }) → { originalCurrency: 'SAR', originalAmount: 869.12, … }
+ */
+export const normalizeHolyLandTransaction = (row = {}) => {
+  const source = asRecord(row);
+  const jamaahSource = asRecord(pickFirstValue(source.jamaah, source.pilgrim));
+  const originalCurrency = toNullableText(
+    pickFirstValue(source.originalCurrency, source.original_currency),
+  );
+  const hasForeignAmount = Boolean(
+    originalCurrency && originalCurrency !== 'IDR',
+  );
+  const paidAt = normalizeTimestamp(
+    pickFirstValue(source.paidAt, source.paid_at),
+  );
+  const rawRateDate = pickFirstValue(
+    source.exchangeRateDate,
+    source.exchange_rate_date,
+  );
+  const rawOriginalAmount = pickFirstValue(
+    source.originalAmount,
+    source.original_amount,
+  );
+  const rawExchangeRate = pickFirstValue(
+    source.exchangeRate,
+    source.exchange_rate,
+  );
+  const originalAmount = hasForeignAmount
+    ? toNullableNumber(rawOriginalAmount)
+    : null;
+  const exchangeRate = hasForeignAmount
+    ? toNullableNumber(rawExchangeRate)
+    : null;
+  const exchangeRateDate = hasForeignAmount
+    ? normalizeEventDate(rawRateDate) || null
+    : null;
+
+  return {
+    id: toNumber(pickFirstValue(source.id, source.transaction_id)),
+    referenceNo: toText(
+      pickFirstValue(source.referenceNo, source.reference_no, source.reference),
+    ),
+    obligationId: toNumber(
+      pickFirstValue(source.obligationId, source.obligation_id),
+    ),
+    paidAt,
+    date: normalizeEventDate(pickFirstValue(source.date, paidAt)) || null,
+    jamaah: {
+      userId: toNumber(
+        pickFirstValue(jamaahSource.userId, jamaahSource.user_id),
+      ),
+      fullName: toText(
+        pickFirstValue(jamaahSource.fullName, jamaahSource.full_name),
+      ),
+    },
+    zone: toNullableText(source.zone),
+    paymentItemId: toNumber(
+      pickFirstValue(source.paymentItemId, source.payment_item_id),
+    ),
+    paymentItemName: toText(
+      pickFirstValue(source.paymentItemName, source.payment_item_name),
+    ),
+    category: normalizeEnumValue(
+      pickFirstValue(source.category, source.item_category),
+      CATEGORY_ALIASES,
+    ),
+    amount: toMoney(
+      pickFirstValue(source.amount, source.amount_idr, source.credited_amount),
+    ),
+    currency: toText(source.currency, 'IDR'),
+    originalCurrency: hasForeignAmount ? originalCurrency : null,
+    originalAmount,
+    exchangeRate,
+    exchangeRateDate,
+    method: toNullableText(source.method),
+    status:
+      normalizeEnumValue(
+        pickFirstValue(source.status, source.obligation_status),
+        OBLIGATION_STATUS_ALIASES,
+      ) || 'unpaid',
+    paymentStatus:
+      normalizeEnumValue(
+        pickFirstValue(source.paymentStatus, source.payment_status),
+        FINANCE_TX_STATUS_ALIASES,
+      ) || 'posted',
+    notes: toNullableText(source.notes),
+    recordedBy: toNullableText(
+      pickFirstValue(source.recordedBy, source.recorded_by, source.actor_name),
+    ),
+  };
+};
+
+/**
+ * Defensive HolyLandTransaction list mapping — always returns an array.
+ * Example: normalizeHolyLandTransactionList('oops') → []
+ */
+export const normalizeHolyLandTransactionList = (rows) =>
+  (Array.isArray(rows) ? rows : [])
+    .filter((row) => row && typeof row === 'object')
+    .map((row) => normalizeHolyLandTransaction(row));
+
+/**
+ * Map one §7.4 HolyLandObligation into the UI shape (reuses `normalizeObligation`).
+ * Example: normalizeHolyLandObligation({ obligation_id: 501, payment_item_name: 'Tenda' })
+ *   → { obligationId: 501, paymentItemName: 'Tenda', paidAmount: 0, remainingAmount: 0, … }
+ */
+export const normalizeHolyLandObligation = (row = {}) => {
+  const source = asRecord(row);
+  const base = normalizeObligation(source);
+  const jamaahSource = asRecord(pickFirstValue(source.jamaah, source.pilgrim));
+
+  return {
+    obligationId: toNumber(
+      pickFirstValue(source.obligationId, source.obligation_id, base.id),
+    ),
+    jamaah: {
+      userId: toNumber(
+        pickFirstValue(jamaahSource.userId, jamaahSource.user_id),
+      ),
+      fullName: toText(
+        pickFirstValue(jamaahSource.fullName, jamaahSource.full_name),
+      ),
+    },
+    zone: toNullableText(source.zone),
+    batch: toNullableText(pickFirstValue(source.batch, source.kloter)),
+    paymentItemId: base.paymentItemId,
+    paymentItemName: base.name,
+    amount: base.amount,
+    paidAmount: base.paidAmount,
+    remainingAmount: base.remainingAmount,
+    status: base.status,
+    dueDate: base.dueDate,
+    lastPaymentAt: base.lastPaymentAt,
+  };
+};
+
+/**
+ * Defensive HolyLandObligation list mapping — always returns an array.
+ * Example: normalizeHolyLandObligationList(null) → []
+ */
+export const normalizeHolyLandObligationList = (rows) =>
+  (Array.isArray(rows) ? rows : [])
+    .filter((row) => row && typeof row === 'object')
+    .map((row) => normalizeHolyLandObligation(row));
+
+/**
+ * Normalize the §9.1 Holy Land `summary` block (unfiltered within caller scope).
+ * Example: normalizeHolyLandSummary({ total_paid: 492450000, paid_percentage: 71.9 })
+ *   → { totalPaid: 492450000, paidPercentage: 71.9, jamaahCount: 0, … }
+ */
+export const normalizeHolyLandSummary = (payload) => {
+  const source = asRecord(payload);
+
+  return {
+    totalObligation: toMoney(
+      pickFirstValue(source.totalObligation, source.total_obligation),
+    ),
+    totalPaid: toMoney(pickFirstValue(source.totalPaid, source.total_paid)),
+    totalOutstanding: toMoney(
+      pickFirstValue(source.totalOutstanding, source.total_outstanding),
+    ),
+    paidPercentage: toNumber(
+      pickFirstValue(source.paidPercentage, source.paid_percentage),
+    ),
+    jamaahCount: toNumber(
+      pickFirstValue(source.jamaahCount, source.jamaah_count),
+    ),
+    transactionCount: toNumber(
+      pickFirstValue(source.transactionCount, source.transaction_count),
+    ),
+  };
+};
+
+// ONE OBLIGATION STATUS BUCKET (§9.1 `statusBreakdown.paid` / `.partial` / `.unpaid`)
+const normalizeStatusBucket = (payload) => {
+  const source = asRecord(payload);
+
+  return {
+    count: toNumber(source.count),
+    percentage: toNumber(pickFirstValue(source.percentage, source.percent)),
+  };
+};
+
+/**
+ * Normalize the §9.1 `statusBreakdown` block (computed over obligations, not transactions).
+ * Example: normalizeHolyLandStatusBreakdown({ total_obligations: 340, paid: { count: 198, percentage: 58.2 } })
+ *   → { totalObligations: 340, paid: { count: 198, percentage: 58.2 }, partial: { count: 0, percentage: 0 }, … }
+ */
+export const normalizeHolyLandStatusBreakdown = (payload) => {
+  const source = asRecord(payload);
+
+  return {
+    totalObligations: toNumber(
+      pickFirstValue(source.totalObligations, source.total_obligations),
+    ),
+    paid: normalizeStatusBucket(source.paid),
+    partial: normalizeStatusBucket(source.partial),
+    unpaid: normalizeStatusBucket(source.unpaid),
+  };
+};
+
+/**
+ * Map one §7.5 FinanceAuditLogRow into the UI shape.
+ * Example: normalizeAuditLogRow({ actor: { full_name: 'Ahmad' }, changed_keys: ['amount'] })
+ *   → { actor: { fullName: 'Ahmad', … }, changedKeys: ['amount'], beforeValues: null, … }
+ */
+export const normalizeAuditLogRow = (row = {}) => {
+  const source = asRecord(row);
+  const actorSource = asRecord(source.actor);
+  const actionType = normalizeEnumValue(
+    pickFirstValue(source.actionType, source.action_type),
+    AUDIT_ACTION_ALIASES,
+  );
+  const entityType = normalizeEnumValue(
+    pickFirstValue(source.entityType, source.entity_type),
+    AUDIT_ENTITY_ALIASES,
+  );
+  const occurredAt = normalizeTimestamp(
+    pickFirstValue(source.occurredAt, source.occurred_at),
+  );
+  const zone = toNullableText(source.zone);
+
+  return {
+    id: toNumber(source.id),
+    occurredAt,
+    date: normalizeEventDate(pickFirstValue(source.date, occurredAt)) || null,
+    actor: {
+      userId: toNumber(pickFirstValue(actorSource.userId, actorSource.user_id)),
+      fullName: toText(
+        pickFirstValue(
+          actorSource.fullName,
+          actorSource.full_name,
+          source.actor_name,
+        ),
+      ),
+      role: toText(actorSource.role).toLowerCase(),
+    },
+    actionType,
+    actionLabel: toText(
+      pickFirstValue(source.actionLabel, source.action_label),
+      getFinanceAuditActionMeta(actionType).label,
+    ),
+    entityType,
+    entityLabel: toText(
+      pickFirstValue(source.entityLabel, source.entity_label),
+      getFinanceAuditEntityMeta(entityType).label,
+    ),
+    entityId: toNumber(pickFirstValue(source.entityId, source.entity_id)),
+    referenceNo: toNullableText(
+      pickFirstValue(source.referenceNo, source.reference_no),
+    ),
+    zone,
+    zoneLabel: toText(
+      pickFirstValue(source.zoneLabel, source.zone_label),
+      zone ? `Zona ${zone}` : 'Global',
+    ),
+    beforeValues: toNullableRecord(
+      pickFirstValue(source.beforeValues, source.before_values),
+    ),
+    afterValues: toNullableRecord(
+      pickFirstValue(source.afterValues, source.after_values),
+    ),
+    changedKeys: toTextArray(
+      pickFirstValue(source.changedKeys, source.changed_keys),
+    ),
+    note: toNullableText(source.note),
+  };
+};
+
+/**
+ * Defensive FinanceAuditLogRow list mapping — always returns an array.
+ * Example: normalizeAuditLogList(null) → []
+ */
+export const normalizeAuditLogList = (rows) =>
+  (Array.isArray(rows) ? rows : [])
+    .filter((row) => row && typeof row === 'object')
+    .map((row) => normalizeAuditLogRow(row));
+
+/**
+ * Normalize the §11.1 audit `summary` block (it follows the active filters).
+ * Example: normalizeAuditSummary({ total_activities: 12, entity_type_count: 4 })
+ *   → { totalActivities: 12, todayActivities: 0, changeActivities: 0, entityTypeCount: 4 }
+ */
+export const normalizeAuditSummary = (payload) => {
+  const source = asRecord(payload);
+
+  return {
+    totalActivities: toNumber(
+      pickFirstValue(source.totalActivities, source.total_activities),
+    ),
+    todayActivities: toNumber(
+      pickFirstValue(source.todayActivities, source.today_activities),
+    ),
+    changeActivities: toNumber(
+      pickFirstValue(source.changeActivities, source.change_activities),
+    ),
+    entityTypeCount: toNumber(
+      pickFirstValue(source.entityTypeCount, source.entity_type_count),
+    ),
+  };
+};
+
+/**
+ * Normalize the `data` block of any Phase 2 mutation (§10) into the UI shape.
+ * The jamaah transaction keeps the Admin ledger enum (`posted`) instead of
+ * collapsing into the Jamaah `verified`/`pending`/`rejected` width.
+ * Example: normalizeFinanceMutationResult({ audit_id: 202, obligation: { paid_amount: 0 } })
+ *   → { auditId: 202, item: null, transaction: null, obligation: { paidAmount: 0, … }, … }
+ */
+export const normalizeFinanceMutationResult = (payload) => {
+  const source = asRecord(payload);
+  const itemSource = pickFirstValue(
+    source.item,
+    source.paymentItem,
+    source.payment_item,
+  );
+  const transactionSource = asRecord(source.transaction);
+  const obligationSource = pickFirstValue(
+    source.obligation,
+    source.obligationSummary,
+    source.obligation_summary,
+  );
+  const assignmentSource = asRecord(source.assignment);
+  const impactSource = asRecord(
+    pickFirstValue(source.obligationImpact, source.obligation_impact),
+  );
+  const obligationRecord = toNullableRecord(obligationSource);
+  const hasTransaction = Object.keys(transactionSource).length > 0;
+  const isOrganizationRow = Boolean(
+    pickFirstValue(
+      transactionSource.type,
+      transactionSource.direction,
+      transactionSource.occurredAt,
+      transactionSource.occurred_at,
+    ),
+  );
+
+  let transaction = null;
+
+  if (hasTransaction) {
+    transaction = isOrganizationRow
+      ? normalizeOrganizationRow(transactionSource)
+      : normalizeTransaction(transactionSource);
+
+    // THE MUTATION RESPONSE USES THE ADMIN LEDGER ENUM (`posted`), NOT `verified`
+    transaction.status = normalizeAdminTransactionStatus(
+      pickFirstValue(
+        transactionSource.status,
+        transactionSource.transaction_status,
+      ),
+    );
+  }
+
+  return {
+    auditId: toNumber(pickFirstValue(source.auditId, source.audit_id)),
+    item: itemSource ? normalizePaymentItem(itemSource) : null,
+    transaction,
+    obligation: obligationRecord ? normalizeObligation(obligationRecord) : null,
+    assignment: {
+      assignedCount: toNumber(
+        pickFirstValue(
+          assignmentSource.assignedCount,
+          assignmentSource.assigned_count,
+        ),
+      ),
+      skippedCount: toNumber(
+        pickFirstValue(
+          assignmentSource.skippedCount,
+          assignmentSource.skipped_count,
+        ),
+      ),
+    },
+    obligationImpact: {
+      updatedCount: toNumber(
+        pickFirstValue(impactSource.updatedCount, impactSource.updated_count),
+      ),
+      preservedCount: toNumber(
+        pickFirstValue(
+          impactSource.preservedCount,
+          impactSource.preserved_count,
+        ),
+      ),
+    },
+  };
+};
+
+// DISPLAY-ONLY FORMATTER FOR ONE AUDIT SNAPSHOT VALUE
+const AUDIT_STATUS_LABELS = {
+  paid: 'Lunas',
+  partial: 'Dibayar Sebagian',
+  unpaid: 'Belum Lunas',
+  posted: 'Berhasil',
+  pending: 'Menunggu',
+  corrected: 'Dikoreksi',
+  cancelled: 'Dibatalkan',
+  active: 'Aktif',
+  inactive: 'Tidak Aktif',
+};
+
+const formatAuditValue = (key, value) => {
+  if (value === null || value === undefined || value === '') return '-';
+
+  switch (key) {
+    case 'amount':
+      return formatIDR(value);
+    case 'originalAmount':
+      return formatSarAmount(value);
+    case 'exchangeRate':
+      return formatNumberID(value);
+    case 'paidAt':
+    case 'occurredAt':
+      return formatDateTimeWib(value);
+    case 'date':
+    case 'exchangeRateDate':
+      return formatShortDate(value);
+    case 'isActive':
+      return toBoolean(value) ? 'Ya' : 'Tidak';
+    case 'category':
+      return getCategoryMeta(value).label;
+    case 'type':
+      return getOrganizationTypeMeta(value).label;
+    case 'relatedUserId':
+    case 'obligationId':
+    case 'userId':
+      return formatNumberID(value);
+    case 'status':
+      return AUDIT_STATUS_LABELS[toText(value).toLowerCase()] ?? toText(value);
+    default:
+      if (Array.isArray(value)) return value.join(', ');
+      if (typeof value === 'object') return JSON.stringify(value);
+
+      return String(value);
+  }
+};
+
+// CANONICAL AUDIT FIELD LABELS — UNKNOWN KEYS FALL BACK TO THE RAW KEY (§7.5)
+const FINANCE_AUDIT_FIELD_LABELS = {
+  name: 'Nama',
+  description: 'Deskripsi',
+  category: 'Kategori',
+  amount: 'Nominal',
+  isActive: 'Status Aktif',
+  status: 'Status',
+  statusNote: 'Catatan Status',
+  paidAt: 'Tanggal Bayar',
+  currency: 'Mata Uang',
+  originalCurrency: 'Mata Uang Asal',
+  originalAmount: 'Nominal Asal',
+  exchangeRate: 'Kurs',
+  exchangeRateDate: 'Tanggal Kurs',
+  method: 'Metode',
+  notes: 'Catatan',
+  zone: 'Zona',
+  type: 'Tipe',
+  party: 'Pihak',
+  relatedUserId: 'Jamaah Terkait',
+  occurredAt: 'Tanggal Transaksi',
+  obligationId: 'Kewajiban',
+  userId: 'Jamaah',
+};
+
+/**
+ * Before/after diff rows for the Design 03 audit diff modal (§7.5).
+ * Keys come from `changedKeys`; an empty `changedKeys` falls back to the union of
+ * the two snapshots so metadata-only changes still render unchanged values.
+ * Example: buildFinanceAuditDiff(row) → [{ key: 'amount', label: 'Nominal', before: 'Rp 150.000', after: 'Rp 175.000', isChanged: true }]
+ */
+export const buildFinanceAuditDiff = (row = {}) => {
+  const auditRow = normalizeAuditLogRow(row);
+  const before = auditRow.beforeValues ?? {};
+  const after = auditRow.afterValues ?? {};
+  const changedKeys = auditRow.changedKeys;
+  const keys =
+    changedKeys.length > 0 ? changedKeys : Object.keys({ ...before, ...after });
+
+  return keys.map((key) => {
+    const beforeValue = before[key] ?? null;
+    const afterValue = after[key] ?? null;
+
+    return {
+      key,
+      label: FINANCE_AUDIT_FIELD_LABELS[key] ?? key,
+      before: formatAuditValue(key, beforeValue),
+      after: formatAuditValue(key, afterValue),
+      isChanged:
+        changedKeys.length > 0
+          ? changedKeys.includes(key)
+          : String(beforeValue) !== String(afterValue),
+    };
+  });
+};
+
+/**
+ * Read-only detail rows for the Payment Item detail modal (§8.1).
+ * Example: getPaymentItemDetailRows(item) → [{ label: 'Nama Item', value: 'Syal SIMAK', badge: null }, …]
+ */
+export const getPaymentItemDetailRows = (item = {}) => {
+  const row = normalizePaymentItem(item);
+  const categoryMeta = getCategoryMeta(row.category);
+  const statusMeta = getFinancePaymentItemStatusMeta(row.isActive);
+
+  return [
+    { label: 'Nama Item', value: toText(row.name, '-') },
+    { label: 'Kategori', value: categoryMeta.label },
+    { label: 'Nominal', value: formatIDR(row.amount) },
+    { label: 'Status', value: statusMeta.label },
+    { label: 'Deskripsi', value: toText(row.description, '-') },
+    { label: 'Dibuat', value: formatShortDate(row.createdAt) },
+    { label: 'Diperbarui', value: formatShortDate(row.updatedAt) },
+  ].map((entry) => ({ ...entry, badge: null }));
+};
+
+/**
+ * Read-only detail rows for the Holy Land transaction detail modal (§7.3).
+ * Example: getHolyLandTransactionDetailRows(row) → [{ label: 'Tanggal', value: '18 Mei 2025', badge: null }, …]
+ */
+export const getHolyLandTransactionDetailRows = (row = {}) => {
+  const transaction = normalizeHolyLandTransaction(row);
+  const statusMeta = getObligationStatusMeta(transaction.status);
+  const paymentStatusMeta = getAdminTransactionStatusMeta(
+    transaction.paymentStatus,
+  );
+  const jamaahName = transaction.jamaah.fullName;
+  const hasForeignAmount = Boolean(transaction.originalCurrency);
+  const rateDateLabel = transaction.exchangeRateDate
+    ? formatShortDate(transaction.exchangeRateDate)
+    : '-';
+
+  const rows = [
+    { label: 'Tanggal', value: formatShortDate(transaction.date) },
+    {
+      label: 'Referensi',
+      value: toText(transaction.referenceNo, '-'),
+    },
+    {
+      label: 'Jamaah',
+      value: jamaahName || `ID ${transaction.jamaah.userId}`,
+    },
+    {
+      label: 'Zona',
+      value: transaction.zone ? `Zona ${transaction.zone}` : '-',
+    },
+    {
+      label: 'Item Pembayaran',
+      value: toText(transaction.paymentItemName, '-'),
+    },
+    { label: 'Kategori', value: getCategoryMeta(transaction.category).label },
+    { label: 'Nominal', value: formatIDR(transaction.amount) },
+  ];
+
+  // THE FX PAIR ONLY RENDERS FOR A FOREIGN PAYMENT (IDR ROWS KEEP IT HIDDEN)
+  if (hasForeignAmount) {
+    rows.push({
+      label: 'Nominal Asal',
+      value: `${formatSarAmount(transaction.originalAmount)} ≈ ${formatIDR(transaction.amount)}`,
+    });
+    rows.push({
+      label: 'Kurs',
+      value: `${formatNumberID(transaction.exchangeRate)} (${rateDateLabel})`,
+    });
+  }
+
+  rows.push(
+    { label: 'Metode', value: toText(transaction.method, '-') },
+    { label: 'Status Kewajiban', value: statusMeta.label },
+    { label: 'Status Pembayaran', value: paymentStatusMeta.label },
+    { label: 'Catatan', value: toText(transaction.notes, '-') },
+    { label: 'Dicatat Oleh', value: toText(transaction.recordedBy, '-') },
+  );
+
+  return rows.map((entry) => ({ ...entry, badge: null }));
+};
+
+/**
+ * Read-only detail rows for the Holy Land obligation detail modal (§7.4).
+ * Example: getHolyLandObligationDetailRows(row) → [{ label: 'Total Kewajiban', value: 'Rp 8.500.000', badge: null }, …]
+ */
+export const getHolyLandObligationDetailRows = (row = {}) => {
+  const obligation = normalizeHolyLandObligation(row);
+  const statusMeta = getObligationStatusMeta(obligation.status);
+  const jamaahName = obligation.jamaah.fullName;
+
+  return [
+    {
+      label: 'Jamaah',
+      value: jamaahName || `ID ${obligation.jamaah.userId}`,
+    },
+    {
+      label: 'Zona',
+      value: obligation.zone ? `Zona ${obligation.zone}` : '-',
+    },
+    { label: 'Kloter', value: toText(obligation.batch, '-') },
+    {
+      label: 'Item Pembayaran',
+      value: toText(obligation.paymentItemName, '-'),
+    },
+    { label: 'Total Kewajiban', value: formatIDR(obligation.amount) },
+    { label: 'Terbayar', value: formatIDR(obligation.paidAmount) },
+    { label: 'Sisa Kewajiban', value: formatIDR(obligation.remainingAmount) },
+    { label: 'Status', value: statusMeta.label },
+    { label: 'Jatuh Tempo', value: formatShortDate(obligation.dueDate) },
+    {
+      label: 'Pembayaran Terakhir',
+      value: formatDateTimeWib(obligation.lastPaymentAt),
+    },
+  ].map((entry) => ({ ...entry, badge: null }));
+};
+
+/**
+ * Read-only detail rows for the Audit Log diff modal header fields (§7.5).
+ * `buildFinanceAuditDiff` supplies the before/after panels.
+ * Example: getAuditLogDetailRows(row) → [{ label: 'Pengguna', value: 'Ahmad Fauzi (admin)', badge: null }, …]
+ */
+export const getAuditLogDetailRows = (row = {}) => {
+  const auditRow = normalizeAuditLogRow(row);
+  const actorName = auditRow.actor.fullName;
+  const actorRole = auditRow.actor.role;
+
+  return [
+    {
+      label: 'Pengguna',
+      value: actorName
+        ? `${actorName}${actorRole ? ` (${actorRole})` : ''}`
+        : '-',
+    },
+    { label: 'Aksi', value: auditRow.actionLabel },
+    {
+      label: 'Entitas',
+      value: auditRow.entityId
+        ? `${auditRow.entityLabel} #${formatNumberID(auditRow.entityId)}`
+        : auditRow.entityLabel,
+    },
+    { label: 'Referensi', value: toText(auditRow.referenceNo, '-') },
+    { label: 'Zona', value: auditRow.zoneLabel },
+    { label: 'Waktu', value: formatDateTimeWib(auditRow.occurredAt) },
+    { label: 'Catatan', value: toText(auditRow.note, '-') },
+  ].map((entry) => ({ ...entry, badge: null }));
+};
+
+/**
+ * Flatten the §4 `errors` object into `{ field: message }` for the forms.
+ * The backend text is kept verbatim; an empty/invalid response maps to {}.
+ * Example: mapFinanceFieldErrors({ errors: { amount: 'amount harus bilangan bulat positif.' } })
+ *   → { amount: 'amount harus bilangan bulat positif.' }
+ */
+export const mapFinanceFieldErrors = (response) => {
+  const source = asRecord(response);
+  const errorBlock = asRecord(
+    pickFirstValue(source.errors, asRecord(source.error).errors),
+  );
+
+  return Object.entries(errorBlock).reduce((accumulator, [field, message]) => {
+    const text = toText(Array.isArray(message) ? message[0] : message);
+    if (text) accumulator[field] = text;
+
+    return accumulator;
+  }, {});
+};
+
+/**
+ * True when the date range is absent or ascending; a set range with
+ * `startDate > endDate` is blocked before the request (§9.1, §11.1).
+ * Example: isFinanceDateRangeValid('2026-12-10', '2026-12-01') → false
+ */
+export const isFinanceDateRangeValid = (startDate, endDate) => {
+  const start = toText(startDate);
+  const end = toText(endDate);
+
+  if (!start || !end || start === 'all' || end === 'all') return true;
+
+  return start <= end;
 };

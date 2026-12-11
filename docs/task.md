@@ -529,4 +529,13 @@ Rules: routing first, one shared Audit Log implementation for both roles, no new
 - [x] Every non-idempotent mutation appends exactly one audit row from ID `113` with timestamps derived from `MOCK_FINANCE_NOW`; validation/401 envelopes use the exact Indonesian messages
 - [x] Mock file header documents in-memory state, reload reset, Phase 4 deletion, and the aggregate-vs-list caveat
 
+### 1.3 Constants, helper extensions, schemas (append-only)
+
+- [x] `constant.js` appends `FINANCE_PAYMENT_ITEM_STATUS(_OPTIONS)`, `FINANCE_AUDIT_ENTITY_TYPE(_OPTIONS)`, `FINANCE_AUDIT_ACTION_TYPE(_OPTIONS)`, `FINANCE_AUDIT_ZONE_OPTIONS`, `FINANCE_CURRENCY_OPTIONS`, `FINANCE_PER_PAGE_OPTIONS`; existing category / status / zone / `all` exports reused, none renamed
+- [x] `constant.js` appends `FINANCE_DEFAULT_PAYMENT_ITEM_FILTERS`, `FINANCE_DEFAULT_HOLY_LAND_FILTERS`, `FINANCE_DEFAULT_AUDIT_FILTERS`
+- [x] `finance.js` appends meta getters (`getFinancePaymentItemStatusMeta`, `getFinanceAuditActionMeta`, `getFinanceAuditEntityMeta`, `getFinanceCurrencyMeta`) plus the payment item / Holy Land / audit normalizers and summaries
+- [x] `finance.js` appends `getPaymentItemDetailRows`, `getHolyLandTransactionDetailRows`, `getHolyLandObligationDetailRows`, `getAuditLogDetailRows`, `buildFinanceAuditDiff`, `mapFinanceFieldErrors`, `isFinanceDateRangeValid`; every new export carries an `Example: input → output` comment
+- [x] `src/utils/schemas/financeAdminOnly.js` exports `paymentItemFormSchema`, `jamaahPaymentFormSchema`, `jamaahPaymentCorrectionSchema`, `overrideObligationSchema`, `organizationTransactionFormSchema`, `confirmNoteSchema` with the contract §13 Indonesian messages
+- [x] No Jamaah finance file, global UI file, route, hook, or API client touched in this sub-phase
+
 
