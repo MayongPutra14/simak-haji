@@ -2550,35 +2550,35 @@ export function mockFinanceAdminOnlyResponse(
   }
 
   switch (action) {
-    case 'get_payment_items':
-      return handleGetPaymentItems(params, role);
-    case 'create_payment_item':
-      return handleCreatePaymentItem(params, role);
-    case 'update_payment_item':
-      return handleUpdatePaymentItem(params, role);
-    case 'set_payment_item_active':
-      return handleSetPaymentItemActive(params, role);
-    case 'get_holy_land_payment_report':
-      return handleGetHolyLandPaymentReport(params, role);
-    case 'get_finance_audit_logs':
-      return handleGetFinanceAuditLogs(params, role);
-    case 'record_jamaah_payment':
-      return handleRecordJamaahPayment(params, role);
-    case 'update_jamaah_payment':
-      return handleUpdateJamaahPayment(params, role);
-    case 'verify_jamaah_payment':
-      return handleVerifyJamaahPayment(params, role);
-    case 'reject_jamaah_payment':
-      return handleRejectJamaahPayment(params, role);
-    case 'override_obligation_status':
-      return handleOverrideObligationStatus(params, role);
-    case 'record_organization_transaction':
-      return handleRecordOrganizationTransaction(params, role);
-    case 'update_organization_transaction':
-      return handleUpdateOrganizationTransaction(params, role);
-    case 'void_organization_transaction':
-      return handleVoidOrganizationTransaction(params, role);
-    default:
-      return failed({ action: 'action tidak dikenali.' });
+  case 'get_payment_items':
+    return handleGetPaymentItems(params, role);
+  case 'create_payment_item':
+    return handleCreatePaymentItem(params, role);
+  case 'update_payment_item':
+    return handleUpdatePaymentItem(params, role);
+  case 'set_payment_item_active':
+    return handleSetPaymentItemActive(params, role);
+  case 'get_holy_land_payment_report':
+    return handleGetHolyLandPaymentReport(params, role);
+  case 'get_finance_audit_logs':
+    return handleGetFinanceAuditLogs(params, role);
+  case 'record_jamaah_payment':
+    return handleRecordJamaahPayment(params, role);
+  case 'update_jamaah_payment':
+    return handleUpdateJamaahPayment(params, role);
+  case 'verify_jamaah_payment':
+    return handleVerifyJamaahPayment(params, role);
+  case 'reject_jamaah_payment':
+    return handleRejectJamaahPayment(params, role);
+  case 'override_obligation_status':
+    return handleOverrideObligationStatus(params, role);
+  case 'record_organization_transaction':
+    return handleRecordOrganizationTransaction(params, role);
+  case 'update_organization_transaction':
+    return handleUpdateOrganizationTransaction(params, role);
+  case 'void_organization_transaction':
+    return handleVoidOrganizationTransaction(params, role);
+  default:
+    return failed({ action: 'action tidak dikenali.' });
   }
 }

@@ -546,4 +546,14 @@ Rules: routing first, one shared Audit Log implementation for both roles, no new
 - [x] Pure JSON bodies (`{ action, ...params }`), no query string, no `Authorization`, no `userId`/`leaderId`/`role`; existing per-role `api` axios instances reused
 - [x] Failures surface `error.response?.data?.message` with an Indonesian fallback; the success envelope is returned untouched for the hooks
 
+### 1.5 Data hooks and the mutation runner
+
+- [x] `useFinanceAdminOnlyApi` routes every Phase 2 action by role: mock dispatcher while `FINANCE_ADMIN_ONLY_USE_MOCK`, otherwise the Admin/Leader API clients with `zone` stripped for Leader
+- [x] `useFinancePaymentItems` (admin-only) normalizes items, summary, filter options, capabilities, scope, and pagination; `clampPage` + `isSubscribed` + `requestId` guards
+- [x] `useFinanceHolyLandReport` (admin-only) keeps `txPage` and `obligationPage` independent, clamps each against its own pagination, and normalizes summary, status breakdown, transactions, and obligations
+- [x] `useFinanceAuditLogs` (shared) normalizes rows, summary, filter options, capabilities, scope, and pagination; Leader never sends `zone`
+- [x] `useFinanceMutations` normalizes the mutation result, maps field errors, keeps `401`/`500` messages verbatim, blocks double submit, and returns structured feedback (`onSuccess` triggers caller refetch)
+- [x] Shared hooks barrel exports all five new hooks; existing exports untouched
+- [x] No Jamaah file, global UI file, or existing hook behavior changed in this sub-phase
+
 

@@ -255,18 +255,18 @@ Goal: after this sub-phase, `/admin/finance/payment-items`, `/admin/finance/holy
 
 ### 1.5 Data hooks and the mutation runner
 
-- [ ] Create `src/hooks/admin/finance/useFinanceAdminOnlyApi.js` — admin-only action set (`getPaymentItems`, `createPaymentItem`, `updatePaymentItem`, `setPaymentItemActive`, `getHolyLandReport`); when `FINANCE_ADMIN_ONLY_USE_MOCK` is `true`, each key short-circuits to `mockFinanceAdminOnlyResponse(<action>, params, { role: 'admin' })`. No axios instance here.
-- [ ] Create `src/hooks/admin/finance/useFinancePaymentItems.js` → `{ items, summary, filterOptions, capabilities, scope, pagination, isLoading, isBusy, error, refetch }`; accepts `{ search, category, status, page, perPage }`.
-- [ ] Create `src/hooks/admin/finance/useFinanceHolyLandPaymentReport.js` → `{ summary, statusBreakdown, transactions, obligations, pagination, obligationPagination, capabilities, scope, isLoading, isBusy, error, refetch }`; accepts all 10 filter params from contract §9.1.
-- [ ] Create `src/hooks/admin/finance/index.js` barrel.
-- [ ] Create `src/hooks/shared/finance/useFinanceAuditLogs.js` → role-aware `{ items, summary, filterOptions, capabilities, scope, pagination, isLoading, isBusy, error, refetch }`; accepts `{ search, zone, entityType, actionType, startDate, endDate, page, perPage }`; Leader omits `zone` from the body.
-- [ ] Create `src/hooks/shared/finance/useFinanceMutationAction.js` — generic runner: takes an async action, returns `{ submit, isSubmitting, error, fieldErrors, lastResult, reset }`; prevents double submit, maps `response.status === 'failed'` + `errors` through `mapFinanceFieldErrors`, keeps `401`/`500` messages verbatim, and exposes `data.auditId` without rendering it to users.
-- [ ] Create `src/hooks/shared/finance/useFinanceJamaahPaymentActions.js` — returns `recordPayment`, `correctPayment`, `verifyPayment`, `rejectPayment`, `overrideStatus`, each backed by the shared action set, with one `useFinanceMutationAction` instance per action.
-- [ ] Create `src/hooks/shared/finance/useFinanceOrganizationActions.js` — returns `recordTransaction`, `correctTransaction`, `voidTransaction` with the same pattern.
-- [ ] Extend `src/hooks/shared/finance/useFinanceAdminLeaderApi.js` action sets with `getAuditLog` and the eight mutation keys for both roles; only these new keys short-circuit to `mockFinanceAdminOnlyResponse` while the flag is `true`. Existing read keys keep their current live behavior and signatures.
-- [ ] Update the shared hooks barrel with every new hook.
-- [ ] Every new hook follows the shipped pattern: `isSubscribed` cleanup, `requestId` refetch, `clampPage` after each response, previous rows kept during refetch, errors normalized to an Indonesian string, role change clears cached data.
-- [ ] Hooks return camelCase only; raw snake_case never reaches a component.
+- [x] Create `src/hooks/admin/finance/useFinanceAdminOnlyApi.js` — admin-only action set (`getPaymentItems`, `createPaymentItem`, `updatePaymentItem`, `setPaymentItemActive`, `getHolyLandReport`); when `FINANCE_ADMIN_ONLY_USE_MOCK` is `true`, each key short-circuits to `mockFinanceAdminOnlyResponse(<action>, params, { role: 'admin' })`. No axios instance here.
+- [x] Create `src/hooks/admin/finance/useFinancePaymentItems.js` → `{ items, summary, filterOptions, capabilities, scope, pagination, isLoading, isBusy, error, refetch }`; accepts `{ search, category, status, page, perPage }`.
+- [x] Create `src/hooks/admin/finance/useFinanceHolyLandPaymentReport.js` → `{ summary, statusBreakdown, transactions, obligations, pagination, obligationPagination, capabilities, scope, isLoading, isBusy, error, refetch }`; accepts all 10 filter params from contract §9.1.
+- [x] Create `src/hooks/admin/finance/index.js` barrel.
+- [x] Create `src/hooks/shared/finance/useFinanceAuditLogs.js` → role-aware `{ items, summary, filterOptions, capabilities, scope, pagination, isLoading, isBusy, error, refetch }`; accepts `{ search, zone, entityType, actionType, startDate, endDate, page, perPage }`; Leader omits `zone` from the body.
+- [x] Create `src/hooks/shared/finance/useFinanceMutationAction.js` — generic runner: takes an async action, returns `{ submit, isSubmitting, error, fieldErrors, lastResult, reset }`; prevents double submit, maps `response.status === 'failed'` + `errors` through `mapFinanceFieldErrors`, keeps `401`/`500` messages verbatim, and exposes `data.auditId` without rendering it to users.
+- [x] Create `src/hooks/shared/finance/useFinanceJamaahPaymentActions.js` — returns `recordPayment`, `correctPayment`, `verifyPayment`, `rejectPayment`, `overrideStatus`, each backed by the shared action set, with one `useFinanceMutationAction` instance per action.
+- [x] Create `src/hooks/shared/finance/useFinanceOrganizationActions.js` — returns `recordTransaction`, `correctTransaction`, `voidTransaction` with the same pattern.
+- [x] Extend `src/hooks/shared/finance/useFinanceAdminLeaderApi.js` action sets with `getAuditLog` and the eight mutation keys for both roles; only these new keys short-circuit to `mockFinanceAdminOnlyResponse` while the flag is `true`. Existing read keys keep their current live behavior and signatures.
+- [x] Update the shared hooks barrel with every new hook.
+- [x] Every new hook follows the shipped pattern: `isSubscribed` cleanup, `requestId` refetch, `clampPage` after each response, previous rows kept during refetch, errors normalized to an Indonesian string, role change clears cached data.
+- [x] Hooks return camelCase only; raw snake_case never reaches a component.
 
 ---
 
