@@ -64,7 +64,7 @@ export const getFinanceHolyLandObligationColumns = () => [
     key: 'amount',
     header: 'Total Kewajiban',
     align: 'left',
-    className:`${MONEY_CLASS} text-slate-700`,
+    className: `${MONEY_CLASS} text-slate-700`,
     render: (row) => formatIDR(row.amount),
   },
   {

@@ -20,6 +20,8 @@ const getOutstandingClass = (row) =>
 export default function FinanceJamaahPaymentCard({
   row = {},
   onDetail,
+  onManage,
+  canWrite = false,
   className = '',
 }) {
   return (
@@ -88,14 +90,27 @@ export default function FinanceJamaahPaymentCard({
           Terakhir: {formatShortDate(row.lastPaymentAt)}
         </p>
 
-        <button
-          type="button"
-          onClick={() => onDetail?.(row)}
-          aria-label={`Lihat detail ${row.fullName || 'jamaah'}`}
-          className="inline-flex cursor-pointer items-center rounded-lg bg-sea-green-700 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-sea-green-800 focus:outline-none focus:ring-2 focus:ring-sea-green-300"
-        >
-          Detail
-        </button>
+        <div className="flex items-center gap-2">
+          {canWrite && (
+            <button
+              type="button"
+              onClick={() => onManage?.(row)}
+              aria-label={`Kelola pembayaran ${row.fullName || 'jamaah'}`}
+              className="inline-flex cursor-pointer items-center rounded-lg bg-sea-green-700 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-sea-green-800 focus:outline-none focus:ring-2 focus:ring-sea-green-300"
+            >
+              Kelola
+            </button>
+          )}
+
+          <button
+            type="button"
+            onClick={() => onDetail?.(row)}
+            aria-label={`Lihat detail ${row.fullName || 'jamaah'}`}
+            className="inline-flex cursor-pointer items-center rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-slate-300"
+          >
+            Detail
+          </button>
+        </div>
       </div>
     </article>
   );

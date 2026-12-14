@@ -60,13 +60,13 @@ Create only what does not exist. New files and folders must contain the word `fi
 
 ## 2. Page → route → action map (frozen)
 
-| # | View | Admin route | Leader route | Page component | Reads | Writes |
-|---|------|-------------|--------------|----------------|-------|--------|
-| 01 | Manajemen Item Pembayaran | `/admin/finance/payment-items` | — | `FinancePaymentItemPage` | `get_payment_items` | `create_payment_item`, `update_payment_item`, `set_payment_item_active` |
-| 02 | Laporan Holy Land Payment | `/admin/finance/holy-land` | — | `FinanceHolyLandPaymentPage` | `get_holy_land_payment_report` | — |
-| 03 | Log Audit Keuangan | `/admin/finance/audit-log` | `/leader/finance/audit-log` | `FinanceAuditLogPage` | `get_finance_audit_logs` | — |
-| 04 | Pembayaran Jamaah (existing) | `/admin/finance/jamaah` | `/leader/finance/jamaah` | existing `FinanceJamaahPaymentPage` | existing | `record_jamaah_payment`, `update_jamaah_payment`, `verify_jamaah_payment`, `reject_jamaah_payment`, `override_obligation_status` |
-| 05 | Keuangan Zona Organisasi (existing) | `/admin/finance/zones` | `/leader/finance/zones` | existing `FinanceOrganizationPage` | existing | `record_organization_transaction`, `update_organization_transaction`, `void_organization_transaction` |
+| #   | View                                | Admin route                    | Leader route                | Page component                      | Reads                          | Writes                                                                                                                           |
+| --- | ----------------------------------- | ------------------------------ | --------------------------- | ----------------------------------- | ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------- |
+| 01  | Manajemen Item Pembayaran           | `/admin/finance/payment-items` | —                           | `FinancePaymentItemPage`            | `get_payment_items`            | `create_payment_item`, `update_payment_item`, `set_payment_item_active`                                                          |
+| 02  | Laporan Holy Land Payment           | `/admin/finance/holy-land`     | —                           | `FinanceHolyLandPaymentPage`        | `get_holy_land_payment_report` | —                                                                                                                                |
+| 03  | Log Audit Keuangan                  | `/admin/finance/audit-log`     | `/leader/finance/audit-log` | `FinanceAuditLogPage`               | `get_finance_audit_logs`       | —                                                                                                                                |
+| 04  | Pembayaran Jamaah (existing)        | `/admin/finance/jamaah`        | `/leader/finance/jamaah`    | existing `FinanceJamaahPaymentPage` | existing                       | `record_jamaah_payment`, `update_jamaah_payment`, `verify_jamaah_payment`, `reject_jamaah_payment`, `override_obligation_status` |
+| 05  | Keuangan Zona Organisasi (existing) | `/admin/finance/zones`         | `/leader/finance/zones`     | existing `FinanceOrganizationPage`  | existing                       | `record_organization_transaction`, `update_organization_transaction`, `void_organization_transaction`                            |
 
 **Sidebar labels (Indonesian, desktop submenu only):**
 
@@ -131,24 +131,24 @@ Create only what does not exist. New files and folders must contain the word `fi
 
 ## 4. Verified findings (planning pass — treat as current state)
 
-| Finding | Consequence |
-|---------|-------------|
-| `FinancePageHeader`, `FinanceScopeBar`, `FinanceFilters`, `FinanceListSection`, `FinanceDetailModal` exist in `src/components/shared/finance/` and are exported from its barrel. | Import and reuse; do not copy their JSX. |
-| `FinanceDetailModal` is read-only but already accepts a `footer` slot and declarative `sections`. | Use its `footer` for mutation triggers; do not fork it into a form modal. |
-| `FinanceScopeBar` still prints "Aksi tulis dinonaktifkan pada Phase 1." and gates `actions` on `canManage && writeActionsEnabled`. | Phase 2 copy and per-capability gating are required edits in 2.1/3.4. |
-| `FinanceListSection` renders exactly one pagination footer and one list. | The Holy Land page renders two independent list shells (transactions + obligations). |
-| `FinanceFilters` currently renders one `search` plus `zone` / `batch` / `status` / `type` / `period` / dates only. | Audit needs `entityType` + `actionType`, Holy Land needs `searchJamaah` + `searchItem`; extend the component append-only without changing any existing field. |
-| `FinancePagination` returns nothing when `total = 0`, and `FinanceListSection` handles the empty state before the footer. | A page past the last row must render the empty state, not a broken footer. |
-| `navbar.js` already builds role-aware finance sub-items from one config array. | Extend the config per role; `Navigation.jsx` diff should be zero. |
-| `src/pages/finance-admin-leader/` is the existing home of the dual-role pages. | Put the shared Audit Log page there; put admin-only pages in `src/pages/finance-admin-only/`. |
-| `src/hooks/admin/` exists (`event`, `landing`, `user`) but has no `finance` folder. | Create `src/hooks/admin/finance/`. |
-| `src/components/admin/` exists but has no `finance` folder. | Create `src/components/admin/finance/`. |
-| `src/data/mock/` exists and is empty; `FINANCE_ADMIN_LEADER_USE_MOCK` no longer exists. | No collision with an older mock; the new flag is the only mock gate. |
-| Admin/Leader reads already call the live API through `useFinanceAdminLeaderApi`. | Do not wrap existing read actions in the mock; only new keys short-circuit. |
-| The global `Modal.jsx` is alert-only (title, description, one confirm button). | Build `FinanceFormModal` / `FinanceConfirmModal` with `createPortal`, Escape, backdrop, body scroll lock. |
-| Column configs live in `src/features/finance/` and are consumed by the global `Table`. | Add new configs there instead of inline column arrays. |
-| `formatIDR`, `formatNumberID`, `formatPercentage`, `formatSarIdrPair`, `formatShortDate`, `formatDateTimeWib`, `clampPage`, `normalizePagination` already exist. | Reuse; never duplicate formatting or date parsing. |
-| Icons `IconReceiptOutline`, `IconMecah`, `IconHistoryArrow`, `IconVerified`, `IconAdd`, `IconCheck`, `IconClose`, `IconTrash`, `IconLock` are exported from `decorations.js`. | Use them for the new nav/actions; no new icon dependency. |
+| Finding                                                                                                                                                                          | Consequence                                                                                                                                                   |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `FinancePageHeader`, `FinanceScopeBar`, `FinanceFilters`, `FinanceListSection`, `FinanceDetailModal` exist in `src/components/shared/finance/` and are exported from its barrel. | Import and reuse; do not copy their JSX.                                                                                                                      |
+| `FinanceDetailModal` is read-only but already accepts a `footer` slot and declarative `sections`.                                                                                | Use its `footer` for mutation triggers; do not fork it into a form modal.                                                                                     |
+| `FinanceScopeBar` still prints "Aksi tulis dinonaktifkan pada Phase 1." and gates `actions` on `canManage && writeActionsEnabled`.                                               | Phase 2 copy and per-capability gating are required edits in 2.1/3.4.                                                                                         |
+| `FinanceListSection` renders exactly one pagination footer and one list.                                                                                                         | The Holy Land page renders two independent list shells (transactions + obligations).                                                                          |
+| `FinanceFilters` currently renders one `search` plus `zone` / `batch` / `status` / `type` / `period` / dates only.                                                               | Audit needs `entityType` + `actionType`, Holy Land needs `searchJamaah` + `searchItem`; extend the component append-only without changing any existing field. |
+| `FinancePagination` returns nothing when `total = 0`, and `FinanceListSection` handles the empty state before the footer.                                                        | A page past the last row must render the empty state, not a broken footer.                                                                                    |
+| `navbar.js` already builds role-aware finance sub-items from one config array.                                                                                                   | Extend the config per role; `Navigation.jsx` diff should be zero.                                                                                             |
+| `src/pages/finance-admin-leader/` is the existing home of the dual-role pages.                                                                                                   | Put the shared Audit Log page there; put admin-only pages in `src/pages/finance-admin-only/`.                                                                 |
+| `src/hooks/admin/` exists (`event`, `landing`, `user`) but has no `finance` folder.                                                                                              | Create `src/hooks/admin/finance/`.                                                                                                                            |
+| `src/components/admin/` exists but has no `finance` folder.                                                                                                                      | Create `src/components/admin/finance/`.                                                                                                                       |
+| `src/data/mock/` exists and is empty; `FINANCE_ADMIN_LEADER_USE_MOCK` no longer exists.                                                                                          | No collision with an older mock; the new flag is the only mock gate.                                                                                          |
+| Admin/Leader reads already call the live API through `useFinanceAdminLeaderApi`.                                                                                                 | Do not wrap existing read actions in the mock; only new keys short-circuit.                                                                                   |
+| The global `Modal.jsx` is alert-only (title, description, one confirm button).                                                                                                   | Build `FinanceFormModal` / `FinanceConfirmModal` with `createPortal`, Escape, backdrop, body scroll lock.                                                     |
+| Column configs live in `src/features/finance/` and are consumed by the global `Table`.                                                                                           | Add new configs there instead of inline column arrays.                                                                                                        |
+| `formatIDR`, `formatNumberID`, `formatPercentage`, `formatSarIdrPair`, `formatShortDate`, `formatDateTimeWib`, `clampPage`, `normalizePagination` already exist.                 | Reuse; never duplicate formatting or date parsing.                                                                                                            |
+| Icons `IconReceiptOutline`, `IconMecah`, `IconHistoryArrow`, `IconVerified`, `IconAdd`, `IconCheck`, `IconClose`, `IconTrash`, `IconLock` are exported from `decorations.js`.    | Use them for the new nav/actions; no new icon dependency.                                                                                                     |
 
 ---
 
@@ -321,7 +321,7 @@ Components live in `src/components/admin/finance/` (admin-only) or `src/componen
 - [x] `filterOptions` drives the zone/entity/action option lists; never hardcode them.
 - [x] Audit rows are append-only state: no mutation, no local re-sorting beyond the server order, no caching across role changes.
 - [x] After a Phase 3 mutation, opening/reloading the Audit Log shows the new row while the mock flag is `true` (mock appends) and after the live swap (server appends).
-- [ ] Manual check as Admin: all zones + Global visible, filters, diff for create/update/correction/override/void, empty/error states. As Leader: only the session zone, no Global, locked zone chip, direct `/admin/finance/audit-log` blocked.
+- [x] Manual check as Admin: all zones + Global visible, filters, diff for create/update/correction/override/void, empty/error states. As Leader: only the session zone, no Global, locked zone chip, direct `/admin/finance/audit-log` blocked.
 
 ---
 
@@ -331,15 +331,15 @@ No new route. Add actions to the shipped pages in `src/pages/finance-admin-leade
 
 ### 3.1 Pilgrim payment mutations (PRD §7.2 FR-10…FR-19; §7.8 FR-49…FR-56)
 
-- [ ] `FinanceJamaahPaymentRecordModal.jsx` — obligation context (jamaah, item, amount, paid, remaining, status from the server), currency toggle `IDR`/`SAR`, `paidAt` (default today WIB), `method` (≤60), `notes` (≤255), optional audit `note` (≤255). IDR sends `amount` only; SAR sends `originalAmount` only (max 2 decimals) and omits `amount`. IDR amount is pre-checked against `remainingAmount` for UX only; the server stays authoritative.
-- [ ] `FinanceJamaahPaymentCorrectModal.jsx` — prefilled from the transaction row; currency toggle, corrected amount, `paidAt`, `method`, `notes`, required correction `note` (1–255). Rejected rows have no edit action. A verified row may be corrected and stays money-effective.
-- [ ] `FinanceConfirmModal` instances for `verify` (optional note) and `reject` (required note). Copy explains: recording inserts `pending`; only verification makes the money count; rejection keeps the row visible as `cancelled` and never counts.
-- [ ] `FinanceJamaahPaymentOverrideModal.jsx` — status select `paid`/`partial`/`unpaid` + required `statusNote` (1–255). Warning: amounts are never rewritten, `paid` may coexist with `remainingAmount > 0`, and the override persists until changed again.
-- [ ] SAR handling: no client rate lookup, no fabricated rate. Show `Kurs ditentukan server saat disimpan` before submit; after success render the frozen `originalAmount`, `exchangeRate`, `exchangeRateDate`, `amount`. On `errors.exchangeRate`, keep the modal open and show the exact Indonesian message; never retry with a guessed rate.
-- [ ] Extend `FinanceJamaahPaymentTable.jsx` / `FinanceJamaahPaymentCard.jsx` with a capability-gated action entry (row menu or action column) and `FinanceJamaahPaymentDetailModal.jsx` with a footer action bar. Do not fork either component.
-- [ ] Wire `src/pages/finance-admin-leader/FinanceJamaahPaymentPage.jsx`: action bar reads `capabilities.canRecordPayments`, `capabilities.canOverrideObligationStatus`, `capabilities.writeActionsEnabled`; Leader row scope stays zone-locked. No `zone` is sent as authority.
-- [ ] After success: replace the affected row/detail data from the returned `obligation` (`ObligationSummary`) and `transaction`; never recompute `paidAmount`, `remainingAmount`, or `status`. Refetch the list in the background so `filteredSummary` and pagination stay correct.
-- [ ] Keep the detail modal usable if a mutation fails: show the verbatim backend message and allow retry; the list behind it stays intact.
+- [x] `FinanceJamaahPaymentRecordModal.jsx` — obligation context (jamaah, item, amount, paid, remaining, status from the server), currency toggle `IDR`/`SAR`, `paidAt` (default today WIB), `method` (≤60), `notes` (≤255), optional audit `note` (≤255). IDR sends `amount` only; SAR sends `originalAmount` only (max 2 decimals) and omits `amount`. IDR amount is pre-checked against `remainingAmount` for UX only; the server stays authoritative.
+- [x] `FinanceJamaahPaymentCorrectModal.jsx` — prefilled from the transaction row; currency toggle, corrected amount, `paidAt`, `method`, `notes`, required correction `note` (1–255). Rejected rows have no edit action. A verified row may be corrected and stays money-effective.
+- [x] `FinanceConfirmModal` instances for `verify` (optional note) and `reject` (required note). Copy explains: recording inserts `pending`; only verification makes the money count; rejection keeps the row visible as `cancelled` and never counts.
+- [x] `FinanceJamaahPaymentOverrideModal.jsx` — status select `paid`/`partial`/`unpaid` + required `statusNote` (1–255). Warning: amounts are never rewritten, `paid` may coexist with `remainingAmount > 0`, and the override persists until changed again.
+- [x] SAR handling: no client rate lookup, no fabricated rate. Show `Kurs ditentukan server saat disimpan` before submit; after success render the frozen `originalAmount`, `exchangeRate`, `exchangeRateDate`, `amount`. On `errors.exchangeRate`, keep the modal open and show the exact Indonesian message; never retry with a guessed rate.
+- [x] Extend `FinanceJamaahPaymentTable.jsx` / `FinanceJamaahPaymentCard.jsx` with a capability-gated action entry (row menu or action column) and `FinanceJamaahPaymentDetailModal.jsx` with a footer action bar. Do not fork either component.
+- [x] Wire `src/pages/finance-admin-leader/FinanceJamaahPaymentPage.jsx`: action bar reads `capabilities.canRecordPayments`, `capabilities.canOverrideObligationStatus`, `capabilities.writeActionsEnabled`; Leader row scope stays zone-locked. No `zone` is sent as authority.
+- [x] After success: replace the affected row/detail data from the returned `obligation` (`ObligationSummary`) and `transaction`; never recompute `paidAmount`, `remainingAmount`, or `status`. Refetch the list in the background so `filteredSummary` and pagination stay correct.
+- [x] Keep the detail modal usable if a mutation fails: show the verbatim backend message and allow retry; the list behind it stays intact.
 - [ ] Manual check: record IDR → `pending`, verify → `posted` and totals move, reject → `cancelled`, correct `posted` → `corrected`, override `paid` with remaining > 0, SAR record → frozen FX pair, missing-rate error, Leader cannot target another zone.
 
 ### 3.2 Organization zone finance mutations (PRD §7.6, FR-36…FR-43)

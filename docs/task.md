@@ -598,4 +598,12 @@ Rules: routing first, one shared Audit Log implementation for both roles, no new
 - [x] Invalid date range is blocked locally with an inline Indonesian message; page-level empty states offer reset
 - [ ] Manual check as Admin: all zones + Global visible, filters, diff for create/update/correction/override/void, empty/error states. As Leader: only the session zone, no Global, locked zone chip, direct `/admin/finance/audit-log` blocked
 
+### Phase 3.1 — Pilgrim payment mutations (PRD §7.2, §7.8)
 
+- [x] `FinanceJamaahPaymentRecordModal.jsx` — server obligation context, `IDR`/`SAR` toggle, WIB `paidAt` default, method/notes/audit note; IDR sends `amount`, SAR sends `originalAmount` only with no client rate guess
+- [x] `FinanceJamaahPaymentCorrectModal.jsx` — prefilled transaction correction with mandatory `note`; rejected rows expose no edit action
+- [x] `FinanceJamaahPaymentOverrideModal.jsx` — `paid`/`partial`/`unpaid` select plus required `statusNote`; amounts are never rewritten
+- [x] `FinanceConfirmModal` wired for `verify` (optional note) and `reject` (required note)
+- [x] Table/card capability-gated action entry and detail-modal footer action bar, all gated on `writeActionsEnabled` + `canRecordPayments` / `canOverrideObligationStatus`
+- [x] `FinanceJamaahPaymentPage.jsx` uses `useFinanceMutations` + the shared action set; success refetches the list/detail and renders the backend message plus the frozen SAR FX pair
+- [ ] Manual check: record IDR → `pending`, verify → `posted`, reject → `cancelled`, correct → `corrected`, override `paid` with remaining > 0, SAR frozen FX, Leader zone lock

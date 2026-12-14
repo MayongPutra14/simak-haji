@@ -14,7 +14,11 @@ const getOutstandingClass = (row) =>
  * payment sits under the name so the contract column set stays unchanged.
  * Example: getFinanceJamaahPaymentColumns({ onDetail: openDetail })
  */
-export const getFinanceJamaahPaymentColumns = ({ onDetail } = {}) => [
+export const getFinanceJamaahPaymentColumns = ({
+  onDetail,
+  onManage,
+  canWrite = false,
+} = {}) => [
   {
     key: 'fullName',
     header: 'Nama',
@@ -110,19 +114,35 @@ export const getFinanceJamaahPaymentColumns = ({ onDetail } = {}) => [
     align: 'center',
     className: 'whitespace-nowrap',
     render: (row) => (
-      <button
-        type="button"
-        onClick={(event) => {
-          // THE ROW ITSELF ALSO OPENS THE MODAL — NEVER FIRE TWICE
-          event.stopPropagation();
-          onDetail?.(row);
-        }}
-        aria-label={`Lihat detail ${row.fullName || 'jamaah'}`}
-        className="inline-flex gap-2 cursor-pointer items-center rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-200 focus:outline-none focus:ring-2 focus:ring-slate-300"
-      >
-        <IconEye className="w-4 h-4" />
-        Detail
-      </button>
+      <div className="flex items-center justify-center gap-1">
+        <button
+          type="button"
+          onClick={(event) => {
+            // THE ROW ITSELF ALSO OPENS THE MODAL — NEVER FIRE TWICE
+            event.stopPropagation();
+            onDetail?.(row);
+          }}
+          aria-label={`Lihat detail ${row.fullName || 'jamaah'}`}
+          className="inline-flex gap-2 cursor-pointer items-center rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-200 focus:outline-none focus:ring-2 focus:ring-slate-300"
+        >
+          <IconEye className="w-4 h-4" />
+          Detail
+        </button>
+
+        {canWrite && (
+          <button
+            type="button"
+            onClick={(event) => {
+              event.stopPropagation();
+              onManage?.(row);
+            }}
+            aria-label={`Kelola pembayaran ${row.fullName || 'jamaah'}`}
+            className="inline-flex cursor-pointer items-center rounded-lg bg-sea-green-700 px-2.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-sea-green-800 focus:outline-none focus:ring-2 focus:ring-sea-green-300"
+          >
+            Kelola
+          </button>
+        )}
+      </div>
     ),
   },
 ];
