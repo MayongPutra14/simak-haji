@@ -295,19 +295,19 @@ Components live in `src/components/admin/finance/` (admin-only) or `src/componen
 
 ### 2.2 Holy Land Payment Report (PRD §7.7, FR-44…FR-48)
 
-- [ ] `FinanceHolyLandSummaryCards.jsx` — Total Kewajiban, Total Terbayar, Sisa Kewajiban (`idr`), Persentase Lunas (`percentage`); helper text carries `jamaahCount` and `transactionCount`.
-- [ ] `FinanceHolyLandStatusBreakdown.jsx` — one row per `paid` / `partial` / `unpaid` with the server `count` and `percentage`, rendered as a labelled progress bar plus `formatPercentage`. No client aggregation.
-- [ ] `src/features/finance/FinanceHolyLandTransactionColumns.jsx` — Tanggal, Referensi, Jamaah (+ zona), Item Pembayaran, Nominal IDR, Kurs (SAR/IDR pair), Metode, Status (obligation + payment status), Dicatat Oleh.
-- [ ] `FinanceHolyLandTransactionTable.jsx` + `FinanceHolyLandTransactionCard.jsx` — desktop/mobile; FX pair only when `originalCurrency` is non-null, through `formatSarIdrPair`.
-- [ ] `src/features/finance/FinanceHolyLandObligationColumns.jsx` — Jamaah, Zona, Kloter, Item Pembayaran, Total Kewajiban, Terbayar, Sisa, Status, Jatuh Tempo, Pembayaran Terakhir.
-- [ ] `FinanceHolyLandObligationTable.jsx` + `FinanceHolyLandObligationCard.jsx` — desktop/mobile; inactive items remain visible; `dueDate` / `lastPaymentAt` null renders `-`.
-- [ ] Transactions and obligations open the same read-only `FinanceDetailModal` with their respective row builders.
-- [ ] Compose `src/pages/finance-admin-only/FinanceHolyLandPaymentPage.jsx`: `FinancePageHeader` → `FinanceScopeBar` → summary cards → status breakdown → `FinanceFilters` (`searchJamaah`, `searchItem`, `zone`, `status`, `startDate`, `endDate`) → transactions section → obligations section.
-- [ ] Two independent paginations on one page: transaction `page` / `perPage` and obligation `obligationPage` / `obligationPerPage`. Each section renders its own `FinanceListSection` (or an equivalent two-shell composition) and its own `FinancePagination`. Changing one page refetches the single action and keeps both lists visible.
-- [ ] Per-page select (8/10/20/50, contract bounds 5–50) for both sections; changing it resets the relevant page to `1`.
-- [ ] Dates map to `YYYY-MM-DD` or `all`; `isFinanceDateRangeValid` blocks an invalid range before the request and shows an inline Indonesian message.
-- [ ] The page is read-only: no create/edit/delete/verify affordance. No duplicate report table, no second transaction list per item (FR-45/FR-46).
-- [ ] Empty states are section-specific (`Belum ada transaksi Holy Land`, `Belum ada kewajiban Holy Land`); filtered empty offers reset.
+- [x] `FinanceHolyLandSummaryCards.jsx` — Total Kewajiban, Total Terbayar, Sisa Kewajiban (`idr`), Persentase Lunas (`percentage`); helper text carries `jamaahCount` and `transactionCount`.
+- [x] `FinanceHolyLandStatusBreakdown.jsx` — one row per `paid` / `partial` / `unpaid` with the server `count` and `percentage`, rendered as a labelled progress bar plus `formatPercentage`. No client aggregation.
+- [x] `src/features/finance/FinanceHolyLandTransactionColumns.jsx` — Tanggal, Referensi, Jamaah (+ zona), Item Pembayaran, Nominal IDR, Kurs (SAR/IDR pair), Metode, Status (obligation + payment status), Dicatat Oleh.
+- [x] `FinanceHolyLandTransactionTable.jsx` + `FinanceHolyLandTransactionCard.jsx` — desktop/mobile; FX pair only when `originalCurrency` is non-null, through `formatSarIdrPair`. (Rendered inside `FinanceHolyLandTransactionsSection.jsx`.)
+- [x] `src/features/finance/FinanceHolyLandObligationColumns.jsx` — Jamaah, Zona, Kloter, Item Pembayaran, Total Kewajiban, Terbayar, Sisa, Status, Jatuh Tempo, Pembayaran Terakhir.
+- [x] `FinanceHolyLandObligationTable.jsx` + `FinanceHolyLandObligationCard.jsx` — desktop/mobile; inactive items remain visible; `dueDate` / `lastPaymentAt` null renders `-`. (Rendered inside `FinanceHolyLandObligationsSection.jsx`.)
+- [x] Transactions and obligations open the same read-only `FinanceDetailModal` with their respective row builders.
+- [x] Compose `src/pages/finance-admin-only/FinanceHolyLandPaymentPage.jsx`: `FinancePageHeader` → `FinanceScopeBar` → summary cards → status breakdown → `FinanceFilters` (`searchJamaah`, `searchItem`, `zone`, `status`, `startDate`, `endDate`) → transactions section → obligations section.
+- [x] Two independent paginations on one page: transaction `page` / `perPage` and obligation `obligationPage` / `obligationPerPage`. Each section renders its own `FinanceListSection` (or an equivalent two-shell composition) and its own `FinancePagination`. Changing one page refetches the single action and keeps both lists visible.
+- [x] Per-page select (8/10/20/50, contract bounds 5–50) for both sections; changing it resets the relevant page to `1`.
+- [x] Dates map to `YYYY-MM-DD` or `all`; `isFinanceDateRangeValid` blocks an invalid range before the request and shows an inline Indonesian message.
+- [x] The page is read-only: no create/edit/delete/verify affordance. No duplicate report table, no second transaction list per item (FR-45/FR-46).
+- [x] Empty states are section-specific (`Belum ada transaksi Holy Land`, `Belum ada kewajiban Holy Land`); filtered empty offers reset.
 - [ ] Manual check: filters, date range, both paginations independently, FX and IDR-only rows, cancelled/pending/corrected badges, inactive-item obligation still visible, empty/error states, responsive.
 
 ### 2.3 Shared Audit Log + before/after diff modal (PRD §7.9, FR-57…FR-62)

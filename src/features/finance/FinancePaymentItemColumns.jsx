@@ -84,7 +84,7 @@ export const getFinancePaymentItemColumns = ({
           onClick={() => onDetail?.(row)}
           className={`${ACTION_BUTTON_CLASS} border-slate-100 bg-slate-50 text-slate-00 hover:bg-slate-700 hover:text-white focus:ring-slate-300`}
         >
-          <IconEye className='w-4 h-4' />
+          <IconEye className="w-4 h-4" />
           Detail
         </button>
 

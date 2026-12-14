@@ -570,4 +570,20 @@ Rules: routing first, one shared Audit Log implementation for both roles, no new
 - [x] Write affordances gated on `capabilities.canManagePaymentItems && capabilities.writeActionsEnabled`; IDR stays a raw integer in state and payloads
 - [ ] Manual check: create → assignment counts; edit → warning; deactivate/reactivate; detail modal; empty/filter/error states; 360/768/1280 px
 
+### 2.2 Holy Land Payment Report (PRD §7.7, FR-44…FR-48)
+
+- [x] `FinanceHolyLandSummaryCards.jsx` — Total Kewajiban / Terbayar / Sisa (`idr`) + Persentase Lunas (`percentage`); helper text carries `jamaahCount` and `transactionCount`; values always the unfiltered server `summary`
+- [x] `FinanceHolyLandStatusBreakdown.jsx` — segmented bar plus one row per `paid` / `partial` / `unpaid` using the server `count` + `percentage`; no client aggregation
+- [x] `src/features/finance/FinanceHolyLandTransactionColumns.jsx` — Tanggal, Referensi, Jamaah (+ zona), Item Pembayaran, Nominal IDR, Kurs (SAR/IDR pair + frozen rate metadata), Metode, Status badges, Dicatat Oleh
+- [x] `src/features/finance/FinanceHolyLandObligationColumns.jsx` — Jamaah, Zona, Kloter, Item Pembayaran, Total/Terbayar/Sisa, Status, Jatuh Tempo, Pembayaran Terakhir; inactive items stay visible
+- [x] `FinanceHolyLandTransactionsSection.jsx` — read-only desktop table + mobile card, FX pair only for `originalCurrency`, own `FinanceListSection`/pagination and per-page select
+- [x] `FinanceHolyLandObligationsSection.jsx` — read-only desktop table + mobile card, independent `obligationPage` / `obligationPerPage`, manual override badge + note when `isManualOverride` is true
+- [x] Transactions and obligations open the shared read-only `FinanceDetailModal` with their respective row builders
+- [x] `FinanceHolyLandPaymentPage.jsx` wired to `useFinanceHolyLandReport`: header → scope bar → cards → breakdown → filters (`searchJamaah`, `searchItem`, `zone`, `status`, `startDate`, `endDate`) → transactions → obligations
+- [x] Two independent paginations keep both lists visible; per-page select resets only its own page; filter changes reset the relevant page to `1`
+- [x] `isFinanceDateRangeValid` blocks an invalid range before the request and shows an inline Indonesian message; dates never apply to obligations
+- [x] Read-only page with no write affordance; section-specific empty states with reset; IDR values stay raw integers until render
+- [x] `constant.js` appends the missing `FINANCE_PER_PAGE_OPTIONS` (`8/10/20/50`); `finance.js` appends `getHolyLandObligationOverrideMeta`
+- [ ] Manual check: filters, date range, both paginations independently, FX and IDR-only rows, cancelled/pending/corrected badges, inactive-item obligation visible, empty/error states, responsive
+
 

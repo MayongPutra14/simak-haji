@@ -1924,6 +1924,9 @@ export const normalizeHolyLandObligation = (row = {}) => {
   const source = asRecord(row);
   const base = normalizeObligation(source);
   const jamaahSource = asRecord(pickFirstValue(source.jamaah, source.pilgrim));
+  // MANUAL OVERRIDE IS NOT PART OF `normalizeObligation`; KEEP IT ON THE ROW SO
+  // THE REPORT CAN EXPLAIN WHY A STATUS DIFFERS FROM THE PAID AMOUNT (FR-17/18)
+  const override = getHolyLandObligationOverrideMeta(source);
 
   return {
     obligationId: toNumber(
@@ -1947,6 +1950,8 @@ export const normalizeHolyLandObligation = (row = {}) => {
     status: base.status,
     dueDate: base.dueDate,
     lastPaymentAt: base.lastPaymentAt,
+    isManualOverride: override.isManualOverride,
+    statusNote: override.statusNote,
   };
 };
 
@@ -2217,35 +2222,35 @@ const formatAuditValue = (key, value) => {
   if (value === null || value === undefined || value === '') return '-';
 
   switch (key) {
-  case 'amount':
-    return formatIDR(value);
-  case 'originalAmount':
-    return formatSarAmount(value);
-  case 'exchangeRate':
-    return formatNumberID(value);
-  case 'paidAt':
-  case 'occurredAt':
-    return formatDateTimeWib(value);
-  case 'date':
-  case 'exchangeRateDate':
-    return formatShortDate(value);
-  case 'isActive':
-    return toBoolean(value) ? 'Ya' : 'Tidak';
-  case 'category':
-    return getCategoryMeta(value).label;
-  case 'type':
-    return getOrganizationTypeMeta(value).label;
-  case 'relatedUserId':
-  case 'obligationId':
-  case 'userId':
-    return formatNumberID(value);
-  case 'status':
-    return AUDIT_STATUS_LABELS[toText(value).toLowerCase()] ?? toText(value);
-  default:
-    if (Array.isArray(value)) return value.join(', ');
-    if (typeof value === 'object') return JSON.stringify(value);
+    case 'amount':
+      return formatIDR(value);
+    case 'originalAmount':
+      return formatSarAmount(value);
+    case 'exchangeRate':
+      return formatNumberID(value);
+    case 'paidAt':
+    case 'occurredAt':
+      return formatDateTimeWib(value);
+    case 'date':
+    case 'exchangeRateDate':
+      return formatShortDate(value);
+    case 'isActive':
+      return toBoolean(value) ? 'Ya' : 'Tidak';
+    case 'category':
+      return getCategoryMeta(value).label;
+    case 'type':
+      return getOrganizationTypeMeta(value).label;
+    case 'relatedUserId':
+    case 'obligationId':
+    case 'userId':
+      return formatNumberID(value);
+    case 'status':
+      return AUDIT_STATUS_LABELS[toText(value).toLowerCase()] ?? toText(value);
+    default:
+      if (Array.isArray(value)) return value.join(', ');
+      if (typeof value === 'object') return JSON.stringify(value);
 
-    return String(value);
+      return String(value);
   }
 };
 
@@ -2485,4 +2490,27 @@ export const isFinanceDateRangeValid = (startDate, endDate) => {
   if (!start || !end || start === 'all' || end === 'all') return true;
 
   return start <= end;
+};
+
+/**
+ * Manual-override metadata of a Holy Land obligation row (PRD FR-17 / FR-18).
+ * The row may expose the override flag and note in camelCase or snake_case; a
+ * present note is enough to treat the obligation status as manually overridden.
+ * Example: getHolyLandObligationOverrideMeta({ statusNote: 'Kwitansi fisik diterima.' })
+ *   → { isManualOverride: true, statusNote: 'Kwitansi fisik diterima.' }
+ */
+export const getHolyLandObligationOverrideMeta = (row = {}) => {
+  const source = asRecord(row);
+  const statusNote = toNullableText(
+    pickFirstValue(source.statusNote, source.status_note),
+  );
+  const rawFlag = pickFirstValue(
+    source.isManualOverride,
+    source.is_manual_override,
+  );
+
+  return {
+    isManualOverride: Boolean(rawFlag) || Boolean(statusNote),
+    statusNote,
+  };
 };
