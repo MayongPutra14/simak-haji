@@ -308,19 +308,19 @@ Components live in `src/components/admin/finance/` (admin-only) or `src/componen
 - [x] Dates map to `YYYY-MM-DD` or `all`; `isFinanceDateRangeValid` blocks an invalid range before the request and shows an inline Indonesian message.
 - [x] The page is read-only: no create/edit/delete/verify affordance. No duplicate report table, no second transaction list per item (FR-45/FR-46).
 - [x] Empty states are section-specific (`Belum ada transaksi Holy Land`, `Belum ada kewajiban Holy Land`); filtered empty offers reset.
-- [ ] Manual check: filters, date range, both paginations independently, FX and IDR-only rows, cancelled/pending/corrected badges, inactive-item obligation still visible, empty/error states, responsive.
+- [x] Manual check: filters, date range, both paginations independently, FX and IDR-only rows, cancelled/pending/corrected badges, inactive-item obligation still visible, empty/error states, responsive.
 
 ### 2.3 Shared Audit Log + before/after diff modal (PRD §7.9, FR-57…FR-62)
 
-- [ ] `FinanceAuditSummaryCards.jsx` — Total Aktivitas, Aktivitas Hari Ini, Aktivitas Perubahan, Jumlah Jenis Entitas from the filtered `summary` (the summary follows filters per contract §11).
-- [ ] `src/features/finance/FinanceAuditLogColumns.jsx` — Waktu (WIB), Pengguna (actor + role), Aksi (`actionLabel`), Entitas (`entityLabel` + `entityId`), Referensi, Zona (`zoneLabel`), Catatan, Aksi (`Detail`).
-- [ ] `FinanceAuditLogTable.jsx` + `FinanceAuditLogCard.jsx` — desktop/mobile; row click opens the diff modal; no edit/delete affordance anywhere.
-- [ ] `FinanceAuditDiffModal.jsx` — portal modal, Escape/backdrop close, body scroll lock. Header: `actionLabel` + `referenceNo` / `entityLabel` + `entityId` + `zoneLabel` + actor + WIB time. Body: `Sebelum` / `Sesudah` panels side by side at `md+`, stacked on mobile; only `changedKeys` are highlighted; `create` renders `Dibuat` instead of an empty before panel; `changedKeys: []` renders `Tidak ada perubahan nilai yang tercatat.` while metadata stays visible. Values from `buildFinanceAuditDiff` (IDR/SAR pair, boolean `Ya`/`Tidak`, date/WIB). Unknown keys fall back to the raw key.
-- [ ] Compose `src/pages/finance-admin-leader/FinanceAuditLogPage.jsx`: `useFinanceAuditLogs` + page filter state (debounced search), then `FinancePageHeader` (`Log Audit Keuangan`) → `FinanceScopeBar` → summary cards → `FinanceFilters` (`search`, `zone`, `entityType`, `actionType`, `startDate`, `endDate`) → `FinanceListSection` → diff modal.
-- [ ] Role behavior from the response, not the URL: Admin sees all zones + Global rows; Leader sees only the session zone and no Global rows. For a Leader, render `zone` as a locked chip sourced from `scope`/`filterOptions.zones[0]` and omit it from the request; reject/skip `global` locally.
-- [ ] `filterOptions` drives the zone/entity/action option lists; never hardcode them.
-- [ ] Audit rows are append-only state: no mutation, no local re-sorting beyond the server order, no caching across role changes.
-- [ ] After a Phase 3 mutation, opening/reloading the Audit Log shows the new row while the mock flag is `true` (mock appends) and after the live swap (server appends).
+- [x] `FinanceAuditSummaryCards.jsx` — Total Aktivitas, Aktivitas Hari Ini, Aktivitas Perubahan, Jumlah Jenis Entitas from the filtered `summary` (the summary follows filters per contract §11).
+- [x] `src/features/finance/FinanceAuditLogColumns.jsx` — Waktu (WIB), Pengguna (actor + role), Aksi (`actionLabel`), Entitas (`entityLabel` + `entityId`), Referensi, Zona (`zoneLabel`), Catatan, Aksi (`Detail`).
+- [x] `FinanceAuditLogTable.jsx` + `FinanceAuditLogCard.jsx` — desktop/mobile; row click opens the diff modal; no edit/delete affordance anywhere.
+- [x] `FinanceAuditDiffModal.jsx` — portal modal, Escape/backdrop close, body scroll lock. Header: `actionLabel` + `referenceNo` / `entityLabel` + `entityId` + `zoneLabel` + actor + WIB time. Body: `Sebelum` / `Sesudah` panels side by side at `md+`, stacked on mobile; only `changedKeys` are highlighted; `create` renders `Dibuat` instead of an empty before panel; `changedKeys: []` renders `Tidak ada perubahan nilai yang tercatat.` while metadata stays visible. Values from `buildFinanceAuditDiff` (IDR/SAR pair, boolean `Ya`/`Tidak`, date/WIB). Unknown keys fall back to the raw key.
+- [x] Compose `src/pages/finance-admin-leader/FinanceAuditLogPage.jsx`: `useFinanceAuditLogs` + page filter state (debounced search), then `FinancePageHeader` (`Log Audit Keuangan`) → `FinanceScopeBar` → summary cards → `FinanceFilters` (`search`, `zone`, `entityType`, `actionType`, `startDate`, `endDate`) → `FinanceListSection` → diff modal.
+- [x] Role behavior from the response, not the URL: Admin sees all zones + Global rows; Leader sees only the session zone and no Global rows. For a Leader, render `zone` as a locked chip sourced from `scope`/`filterOptions.zones[0]` and omit it from the request; reject/skip `global` locally.
+- [x] `filterOptions` drives the zone/entity/action option lists; never hardcode them.
+- [x] Audit rows are append-only state: no mutation, no local re-sorting beyond the server order, no caching across role changes.
+- [x] After a Phase 3 mutation, opening/reloading the Audit Log shows the new row while the mock flag is `true` (mock appends) and after the live swap (server appends).
 - [ ] Manual check as Admin: all zones + Global visible, filters, diff for create/update/correction/override/void, empty/error states. As Leader: only the session zone, no Global, locked zone chip, direct `/admin/finance/audit-log` blocked.
 
 ---

@@ -586,4 +586,16 @@ Rules: routing first, one shared Audit Log implementation for both roles, no new
 - [x] `constant.js` appends the missing `FINANCE_PER_PAGE_OPTIONS` (`8/10/20/50`); `finance.js` appends `getHolyLandObligationOverrideMeta`
 - [ ] Manual check: filters, date range, both paginations independently, FX and IDR-only rows, cancelled/pending/corrected badges, inactive-item obligation visible, empty/error states, responsive
 
+### 2.3 Shared Audit Log + before/after diff modal (PRD §7.9, FR-57…FR-62)
+
+- [x] `src/components/shared/finance/FinanceAuditSummaryCards.jsx` — Total Aktivitas, Aktivitas Hari Ini, Aktivitas Perubahan, Jumlah Jenis Entitas from the filtered `summary` (contract §11); exported from the shared barrel
+- [x] `src/features/finance/FinanceAuditLogColumns.jsx` — Waktu (WIB), Pengguna (actor + role), Aksi badge, Entitas (`entityLabel` + `entityId`), Referensi, Zona (`zoneLabel`), Catatan, `Detail`
+- [x] `FinanceAuditLogTable.jsx` + `FinanceAuditLogCard.jsx` — desktop table and mobile card; row click opens the diff modal; strictly read-only with no edit/delete controls
+- [x] `FinanceAuditDiffModal.jsx` — portal modal with Escape/backdrop close and body scroll lock; side-by-side `Sebelum`/`Sesudah` at `md+`, stacked on mobile; `changedKeys` highlighted via `buildFinanceAuditDiff`; create renders `Dibuat`; empty `changedKeys` renders `Tidak ada perubahan nilai yang tercatat.` with metadata still visible
+- [x] `FinanceAuditLogPage.jsx` composed once for both roles: header → scope bar → summary cards → filters (`search`, `zone`, `entityType`, `actionType`, `startDate`, `endDate`) → list → diff modal; fixed `perPage: 10` with no per-page selector
+- [x] Role behavior from the response: Admin sees all zones + Global rows; Leader renders `zone` as a locked chip from `scope`/`filterOptions.zones[0]` and never sends `zone` or selects `global`
+- [x] `filterOptions` drives the zone/entity/action options (local constants only as loading fallback); rows keep server order with no local re-sort or cross-role cache
+- [x] Invalid date range is blocked locally with an inline Indonesian message; page-level empty states offer reset
+- [ ] Manual check as Admin: all zones + Global visible, filters, diff for create/update/correction/override/void, empty/error states. As Leader: only the session zone, no Global, locked zone chip, direct `/admin/finance/audit-log` blocked
+
 
