@@ -607,3 +607,12 @@ Rules: routing first, one shared Audit Log implementation for both roles, no new
 - [x] Table/card capability-gated action entry and detail-modal footer action bar, all gated on `writeActionsEnabled` + `canRecordPayments` / `canOverrideObligationStatus`
 - [x] `FinanceJamaahPaymentPage.jsx` uses `useFinanceMutations` + the shared action set; success refetches the list/detail and renders the backend message plus the frozen SAR FX pair
 - [ ] Manual check: record IDR → `pending`, verify → `posted`, reject → `cancelled`, correct → `corrected`, override `paid` with remaining > 0, SAR frozen FX, Leader zone lock
+
+### Phase 3.2 — Organization zone finance mutations (PRD §7.6, FR-36…FR-43)
+
+- [x] `FinanceOrganizationTransactionFormModal.jsx` — create/edit with Admin zone select (A–F), Leader locked zone chip that is never sent, raw IDR amount, required free-text description, party, optional numeric `relatedUserId`, WIB `occurredAt` default, notes, and required correction `note` on edit
+- [x] `FinanceConfirmModal` wired for void with a mandatory reason and copy explaining the row stays in history/audit as `cancelled` but leaves income/expense/balance totals
+- [x] Organization table/card expose capability-gated `Edit` / `Batalkan` actions; cancelled rows show an immutable explanation and no write controls
+- [x] Detail-modal footer gates `Edit` / `Batalkan` on `canManageOrganizationFinance && writeActionsEnabled`; header exposes `Catat Transaksi` under the same gate
+- [x] `FinanceOrganizationPage.jsx` uses `useFinanceMutations` + the shared action set; success shows the backend message and refetches list + server summary without local balance changes
+- [ ] Manual check: Admin create income/expense in two zones, edit, move zone, void; Leader writes only in the session zone; voided row cannot be edited

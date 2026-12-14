@@ -10,10 +10,15 @@ const getAmountClass = (direction) =>
 /**
  * Column config for the "Keuangan Zona Organisasi" desktop table (design 02).
  * Right-aligns the money cell and routes every amount through `formatSignedIDR`.
- * No action column: the whole row is clickable and opens the read-only modal.
- * Example: getFinanceOrganizationColumns()
+ * The optional action column is capability-gated; a cancelled row shows why it
+ * is immutable instead of edit/void buttons.
+ * Example: getFinanceOrganizationColumns({ canManage: true, onEdit, onVoid })
  */
-export const getFinanceOrganizationColumns = () => [
+export const getFinanceOrganizationColumns = ({
+  canManage = false,
+  onEdit,
+  onVoid,
+} = {}) => [
   {
     key: 'date',
     header: 'Tanggal',
@@ -89,4 +94,41 @@ export const getFinanceOrganizationColumns = () => [
     className: 'whitespace-nowrap',
     render: (row) => <FinanceAdminStatusBadge status={row.status} />,
   },
+  ...(canManage
+    ? [
+      {
+        key: 'actions',
+        header: 'Aksi',
+        align: 'center',
+        className: 'whitespace-nowrap',
+        render: (row) =>
+          row.status === 'cancelled' ? (
+            <span className="text-[12px] font-medium text-slate-400">
+              Dibatalkan — tidak dapat diubah
+            </span>
+          ) : (
+            <div
+              className="flex items-center justify-center gap-1.5"
+              onClick={(event) => event.stopPropagation()}
+            >
+              <button
+                type="button"
+                onClick={() => onEdit?.(row)}
+                className="inline-flex cursor-pointer items-center justify-center rounded-lg border border-sea-green-200 bg-sea-green-50 px-2.5 py-1.5 text-xs font-semibold text-sea-green-700 transition-colors hover:bg-sea-green-100 focus:outline-none focus:ring-2 focus:ring-sea-green-300"
+              >
+                Edit
+              </button>
+
+              <button
+                type="button"
+                onClick={() => onVoid?.(row)}
+                className="inline-flex cursor-pointer items-center justify-center rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-1.5 text-xs font-semibold text-rose-600 transition-colors hover:bg-rose-100 focus:outline-none focus:ring-2 focus:ring-rose-300"
+              >
+                Batalkan
+              </button>
+            </div>
+          ),
+      },
+    ]
+    : []),
 ];

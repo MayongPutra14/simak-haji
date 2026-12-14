@@ -1,8 +1,6 @@
+import { useMemo } from 'react';
 import Table from '../../ui/global/Table';
 import { getFinanceOrganizationColumns } from '../../../features/finance/FinanceOrganizationColumns';
-
-// COLUMNS ARE STATIC — BUILD THE CONFIG ONCE PER MODULE LOAD
-const ORGANIZATION_COLUMNS = getFinanceOrganizationColumns();
 
 /**
  * Desktop table for the "Keuangan Zona Organisasi" view (design 02).
@@ -22,15 +20,22 @@ const ORGANIZATION_COLUMNS = getFinanceOrganizationColumns();
 export default function FinanceOrganizationTable({
   items = [],
   pagination,
+  canManage = false,
+  onEdit,
+  onVoid,
   onRowClick,
   className = '',
 }) {
   const rows = Array.isArray(items) ? items : [];
+  const columns = useMemo(
+    () => getFinanceOrganizationColumns({ canManage, onEdit, onVoid }),
+    [canManage, onEdit, onVoid],
+  );
 
   return (
     <div className={className}>
       <Table
-        columns={ORGANIZATION_COLUMNS}
+        columns={columns}
         data={rows}
         rowKey="id"
         currentPage={pagination?.page ?? 1}

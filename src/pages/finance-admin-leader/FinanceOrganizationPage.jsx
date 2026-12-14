@@ -1,14 +1,20 @@
 import { useCallback, useState } from 'react';
 import { useAuth } from '../../features/auth/useAuth';
 import { useDebouncedValue } from '../../hooks/global/useDebouncedValue';
-import { useFinanceOrganization } from '../../hooks/shared/finance/index';
 import {
+  useFinanceAdminOnlyApi,
+  useFinanceMutations,
+  useFinanceOrganization,
+} from '../../hooks/shared/finance/index';
+import {
+  FinanceConfirmModal,
   FinanceDetailModal,
   FinanceFilters,
   FinanceListSection,
   FinanceOrganizationCard,
   FinanceOrganizationSummaryCards,
   FinanceOrganizationTable,
+  FinanceOrganizationTransactionFormModal,
   FinancePageHeader,
   FinanceScopeBar,
 } from '../../components/shared/finance/index';
@@ -26,6 +32,11 @@ import {
   formatFinancePeriodLabel,
   getOrganizationDetailRows,
 } from '../../utils/helpers/finance';
+import {
+  IconAdd,
+  IconCheckCircleFill,
+  IconClose,
+} from '../../utils/helpers/decorations';
 
 const LEADER_LOCKED_FIELDS = ['zone'];
 const SEARCH_DEBOUNCE_MS = 300;
@@ -46,6 +57,9 @@ export default function FinanceOrganizationPage() {
 
   const [filters, setFilters] = useState(FINANCE_DEFAULT_ORGANIZATION_FILTERS);
   const [selectedRow, setSelectedRow] = useState(null);
+  const [formState, setFormState] = useState(null);
+  const [voidTarget, setVoidTarget] = useState(null);
+  const [feedback, setFeedback] = useState(null);
   const debouncedSearch = useDebouncedValue(filters.search, SEARCH_DEBOUNCE_MS);
 
   // AN EMPTY QUERY APPLIES INSTANTLY, SO "ATUR ULANG" FIRES A SINGLE REQUEST
@@ -72,6 +86,21 @@ export default function FinanceOrganizationPage() {
     perPage: filters.perPage,
   });
 
+  // WRITES GO THROUGH THE SHARED ACTION SET (MOCK-AWARE WHILE THE FLAG IS ON)
+  const { actions } = useFinanceAdminOnlyApi();
+  const {
+    runMutation,
+    isSubmitting,
+    error: mutationError,
+    fieldErrors,
+    clearErrors,
+  } = useFinanceMutations();
+
+  const canManage = Boolean(
+    capabilities?.canManageOrganizationFinance &&
+    capabilities?.writeActionsEnabled,
+  );
+
   const handleFilterChange = useCallback(
     (field, value) => {
       // THE LOCKED LEADER ZONE IS NEVER WRITTEN OR SENT
@@ -96,6 +125,99 @@ export default function FinanceOrganizationPage() {
       }));
     },
     [totalPages],
+  );
+
+  const openCreate = useCallback(() => {
+    clearErrors();
+    setFeedback(null);
+    setFormState({ mode: 'create', row: null });
+  }, [clearErrors]);
+
+  const openEdit = useCallback(
+    (row) => {
+      clearErrors();
+      setFeedback(null);
+      setFormState({ mode: 'edit', row });
+    },
+    [clearErrors],
+  );
+
+  const openVoid = useCallback(
+    (row) => {
+      clearErrors();
+      setFeedback(null);
+      setVoidTarget(row);
+    },
+    [clearErrors],
+  );
+
+  const closeForm = useCallback(() => {
+    if (isSubmitting) return;
+
+    setFormState(null);
+    clearErrors();
+  }, [clearErrors, isSubmitting]);
+
+  const closeVoid = useCallback(() => {
+    if (isSubmitting) return;
+
+    setVoidTarget(null);
+    clearErrors();
+  }, [clearErrors, isSubmitting]);
+
+  // SERVER VALUES ARE APPLIED THROUGH A REFETCH; NO BALANCE IS ADJUSTED HERE
+  const handleMutationSuccess = useCallback(
+    (_result, response) => {
+      setFormState(null);
+      setVoidTarget(null);
+      setSelectedRow(null);
+      setFeedback({
+        tone: 'success',
+        message:
+          response?.message ??
+          'Transaksi keuangan organisasi berhasil disimpan.',
+      });
+      refetch();
+    },
+    [refetch],
+  );
+
+  const handleFormSubmit = useCallback(
+    (values) => {
+      const isEdit = formState?.mode === 'edit';
+
+      runMutation({
+        action: isEdit
+          ? 'update_organization_transaction'
+          : 'record_organization_transaction',
+        request: () =>
+          isEdit
+            ? actions.updateOrganizationTransaction({
+                transactionId: formState.row.id,
+                ...values,
+              })
+            : actions.recordOrganizationTransaction(values),
+        onSuccess: handleMutationSuccess,
+      });
+    },
+    [actions, formState, handleMutationSuccess, runMutation],
+  );
+
+  const handleVoidConfirm = useCallback(
+    (note) => {
+      if (!voidTarget) return;
+
+      runMutation({
+        action: 'void_organization_transaction',
+        request: () =>
+          actions.voidOrganizationTransaction({
+            transactionId: voidTarget.id,
+            note,
+          }),
+        onSuccess: handleMutationSuccess,
+      });
+    },
+    [actions, handleMutationSuccess, runMutation, voidTarget],
   );
 
   const isFilterActive =
@@ -127,9 +249,45 @@ export default function FinanceOrganizationPage() {
       <FinancePageHeader
         title="Keuangan Zona Organisasi"
         subtitle="Kelola dan pantau pemasukan serta pengeluaran kas organisasi di seluruh zona SIMAK."
+        actions={
+          canManage ? (
+            <button
+              type="button"
+              onClick={openCreate}
+              className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-sea-green-700 px-3.5 py-2 text-xs font-bold text-white shadow-sm transition-colors hover:bg-sea-green-800 focus:outline-none focus:ring-2 focus:ring-sea-green-300"
+            >
+              <IconAdd className="h-4 w-4" aria-hidden="true" />
+              Catat Transaksi
+            </button>
+          ) : null
+        }
       />
 
       <FinanceScopeBar capabilities={capabilities} scope={scope} />
+
+      {feedback && (
+        <div
+          role="status"
+          className="flex items-start justify-between gap-3 rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs font-medium text-emerald-800"
+        >
+          <span className="flex items-start gap-2">
+            <IconCheckCircleFill
+              className="mt-0.5 h-4 w-4 shrink-0"
+              aria-hidden="true"
+            />
+            <span className="leading-relaxed">{feedback.message}</span>
+          </span>
+
+          <button
+            type="button"
+            onClick={() => setFeedback(null)}
+            aria-label="Tutup notifikasi"
+            className="shrink-0 cursor-pointer rounded-full p-0.5 text-emerald-700 transition-colors hover:text-emerald-900 focus:outline-none focus:ring-2 focus:ring-emerald-300"
+          >
+            <IconClose className="h-4 w-4" aria-hidden="true" />
+          </button>
+        </div>
+      )}
 
       {/* FIRST LOAD SHOWS THE PAGE SKELETON, NEVER Rp 0 CARDS */}
       {error ? (
@@ -165,11 +323,20 @@ export default function FinanceOrganizationPage() {
               <FinanceOrganizationTable
                 items={rows}
                 pagination={pagination}
+                canManage={canManage}
+                onEdit={openEdit}
+                onVoid={openVoid}
                 onRowClick={setSelectedRow}
               />
             )}
             renderCard={(row) => (
-              <FinanceOrganizationCard row={row} onSelect={setSelectedRow} />
+              <FinanceOrganizationCard
+                row={row}
+                canManage={canManage}
+                onSelect={setSelectedRow}
+                onEdit={openEdit}
+                onVoid={openVoid}
+              />
             )}
             pagination={pagination}
             onPageChange={handlePageChange}
@@ -191,17 +358,82 @@ export default function FinanceOrganizationPage() {
         subtitle={selectedRow?.referenceNo}
         sections={[{ label: 'Rincian Transaksi', rows: detailRows }]}
         footer={
-          <div className="flex justify-end">
-            <button
-              type="button"
-              onClick={() => setSelectedRow(null)}
-              className="cursor-pointer rounded-lg bg-sea-green-700 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-sea-green-800 focus:outline-none focus:ring-2 focus:ring-sea-green-300"
-            >
-              Tutup
-            </button>
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+            {canManage && selectedRow?.status === 'cancelled' ? (
+              <p className="text-[12px] leading-4 text-slate-400">
+                Transaksi dibatalkan — tetap tersimpan di riwayat dan audit,
+                tidak dapat diubah.
+              </p>
+            ) : (
+              <span />
+            )}
+
+            <div className="flex flex-wrap items-center justify-end gap-2">
+              {canManage && selectedRow?.status !== 'cancelled' && (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => openEdit(selectedRow)}
+                    className="cursor-pointer rounded-lg border border-sea-green-200 bg-sea-green-50 px-3 py-1.5 text-xs font-semibold text-sea-green-700 transition-colors hover:bg-sea-green-100 focus:outline-none focus:ring-2 focus:ring-sea-green-300"
+                  >
+                    Edit
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => openVoid(selectedRow)}
+                    className="cursor-pointer rounded-lg border border-rose-200 bg-rose-50 px-3 py-1.5 text-xs font-semibold text-rose-600 transition-colors hover:bg-rose-100 focus:outline-none focus:ring-2 focus:ring-rose-300"
+                  >
+                    Batalkan
+                  </button>
+                </>
+              )}
+
+              <button
+                type="button"
+                onClick={() => setSelectedRow(null)}
+                className="cursor-pointer rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-600 transition-colors hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-slate-300"
+              >
+                Tutup
+              </button>
+            </div>
           </div>
         }
       />
+
+      {formState && (
+        <FinanceOrganizationTransactionFormModal
+          key={`${formState.mode}-${formState.row?.id ?? 'new'}`}
+          open
+          mode={formState.mode}
+          row={formState.row}
+          isLeader={isLeader}
+          lockedZone={scope?.zone ?? FINANCE_ALL_VALUE}
+          onClose={closeForm}
+          onSubmit={handleFormSubmit}
+          isSubmitting={isSubmitting}
+          error={mutationError}
+          fieldErrors={fieldErrors}
+        />
+      )}
+
+      {voidTarget && (
+        <FinanceConfirmModal
+          open
+          onClose={closeVoid}
+          title="Batalkan Transaksi?"
+          description={`Transaksi "${voidTarget.description || voidTarget.referenceNo || '-'}" tetap tersimpan di riwayat dan log audit sebagai dibatalkan (cancelled), tetapi dikeluarkan dari total pemasukan, pengeluaran, dan saldo. Tindakan ini tidak menghapus data.`}
+          confirmLabel="Ya, Batalkan"
+          pendingLabel="Membatalkan..."
+          tone="danger"
+          noteRequired
+          noteLabel="Alasan Pembatalan (wajib)"
+          onConfirm={handleVoidConfirm}
+          isSubmitting={isSubmitting}
+          error={mutationError}
+          fieldErrors={fieldErrors}
+        />
+      )}
     </div>
   );
 }

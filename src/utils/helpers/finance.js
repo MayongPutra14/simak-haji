@@ -823,8 +823,10 @@ export const formatSignedIDR = (direction, amount) => {
 
 /**
  * Normalize the shared `capabilities` object (§6.1); missing flags default to false.
- * Example: normalizeCapabilities({ can_manage: 1, write_actions_enabled: '0' })
- *   → { role: '', canManage: true, canViewAllZones: false, canViewAuditLog: false, writeActionsEnabled: false }
+ * Example: normalizeCapabilities({ can_manage: 1, can_record_payments: 1, write_actions_enabled: '0' })
+ *   → { role: '', canManage: true, canManagePaymentItems: false, canViewAllZones: false,
+ *       canViewAuditLog: false, canRecordPayments: true, canManageOrganizationFinance: false,
+ *       canOverrideObligationStatus: false, writeActionsEnabled: false }
  */
 export const normalizeCapabilities = (payload) => {
   const source = asRecord(payload);
@@ -832,11 +834,32 @@ export const normalizeCapabilities = (payload) => {
   return {
     role: toText(source.role).toLowerCase(),
     canManage: toBoolean(pickFirstValue(source.canManage, source.can_manage)),
+    canManagePaymentItems: toBoolean(
+      pickFirstValue(
+        source.canManagePaymentItems,
+        source.can_manage_payment_items,
+      ),
+    ),
     canViewAllZones: toBoolean(
       pickFirstValue(source.canViewAllZones, source.can_view_all_zones),
     ),
     canViewAuditLog: toBoolean(
       pickFirstValue(source.canViewAuditLog, source.can_view_audit_log),
+    ),
+    canRecordPayments: toBoolean(
+      pickFirstValue(source.canRecordPayments, source.can_record_payments),
+    ),
+    canManageOrganizationFinance: toBoolean(
+      pickFirstValue(
+        source.canManageOrganizationFinance,
+        source.can_manage_organization_finance,
+      ),
+    ),
+    canOverrideObligationStatus: toBoolean(
+      pickFirstValue(
+        source.canOverrideObligationStatus,
+        source.can_override_obligation_status,
+      ),
     ),
     writeActionsEnabled: toBoolean(
       pickFirstValue(source.writeActionsEnabled, source.write_actions_enabled),

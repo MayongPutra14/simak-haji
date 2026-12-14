@@ -14,7 +14,7 @@ import {
 /**
  * page component to display protected event reading material
  */
-export const UserMaterialPage = () => {
+const UserMaterialPage = () => {
   const navigate = useNavigate();
   const { user } = useAuth();
   const { isLoading, eventData, errorMessage } = useMaterialAccess(user?.id);

@@ -342,12 +342,12 @@ No new route. Add actions to the shipped pages in `src/pages/finance-admin-leade
 
 ### 3.2 Organization zone finance mutations (PRD §7.6, FR-36…FR-43)
 
-- [ ] `FinanceOrganizationTransactionFormModal.jsx` — create and edit modes. Fields: `zone` (Admin select A–F; Leader locked chip and never sent), `type` (`income`/`expense`), `amount` (IDR integer ≥1), `description` (1–255, required, free text — no category list), `party` (≤150), optional `relatedUserId` (existing Jamaah; must be in the allowed zone), `occurredAt` (default today WIB), `notes` (≤255), and a required correction `note` in edit mode.
-- [ ] `relatedUserId` uses the existing Jamaah search available to the Admin/Leader surface if one already exists; otherwise a plain optional numeric input with the contract message. Do not invent a new search endpoint.
-- [ ] Reuse `FinanceConfirmModal` for `void`: required reason, copy explains the row stays in history and audit, is excluded from income/expense/balance, and reads as `cancelled`.
-- [ ] Extend `FinanceOrganizationTable.jsx` / `FinanceOrganizationCard.jsx` with a row action entry and `FinanceDetailModal` (via its `footer`) with `Edit` / `Batalkan`. A `void` row renders no edit/void affordance and explains why it is immutable.
-- [ ] Wire `src/pages/finance-admin-leader/FinanceOrganizationPage.jsx`: `Catat Transaksi` in the header actions gated by `capabilities.canManageOrganizationFinance && capabilities.writeActionsEnabled`; Admin may move a row between zones on edit; Leader never sends `zone`.
-- [ ] After success: close the modal, show the backend `message`, then refetch the list and the server-derived summary/balance. Never adjust the balance locally.
+- [x] `FinanceOrganizationTransactionFormModal.jsx` — create and edit modes. Fields: `zone` (Admin select A–F; Leader locked chip and never sent), `type` (`income`/`expense`), `amount` (IDR integer ≥1), `description` (1–255, required, free text — no category list), `party` (≤150), optional `relatedUserId` (existing Jamaah; must be in the allowed zone), `occurredAt` (default today WIB), `notes` (≤255), and a required correction `note` in edit mode.
+- [x] `relatedUserId` uses the existing Jamaah search available to the Admin/Leader surface if one already exists; otherwise a plain optional numeric input with the contract message. Do not invent a new search endpoint.
+- [x] Reuse `FinanceConfirmModal` for `void`: required reason, copy explains the row stays in history and audit, is excluded from income/expense/balance, and reads as `cancelled`.
+- [x] Extend `FinanceOrganizationTable.jsx` / `FinanceOrganizationCard.jsx` with a row action entry and `FinanceDetailModal` (via its `footer`) with `Edit` / `Batalkan`. A `void` row renders no edit/void affordance and explains why it is immutable.
+- [x] Wire `src/pages/finance-admin-leader/FinanceOrganizationPage.jsx`: `Catat Transaksi` in the header actions gated by `capabilities.canManageOrganizationFinance && capabilities.writeActionsEnabled`; Admin may move a row between zones on edit; Leader never sends `zone`.
+- [x] After success: close the modal, show the backend `message`, then refetch the list and the server-derived summary/balance. Never adjust the balance locally.
 - [ ] Manual check: Admin create income + expense in two zones; edit amount/description; move a row between zones; void; voided row disappears from totals but stays in history; Leader create/edit/void only in the session zone; voided row cannot be edited.
 
 ### 3.3 Mutation UX, refresh, and feedback

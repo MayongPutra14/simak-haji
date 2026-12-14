@@ -116,11 +116,13 @@ export default function FinanceJamaahPaymentDetailModal({
     : [];
   const transactionsTotal = Number(detail?.transactionsTotal) || 0;
 
-  // EVERY WRITE AFFORDANCE IS GATED ON THE SERVER CAPABILITIES
-  const writeEnabled = Boolean(capabilities?.writeActionsEnabled);
-  const canRecord = writeEnabled && Boolean(capabilities?.canRecordPayments);
+  // FRESH DETAIL CAPABILITIES WIN OVER THE LIST SNAPSHOT
+  const resolvedCapabilities = detail?.capabilities ?? capabilities;
+  const writeEnabled = Boolean(resolvedCapabilities?.writeActionsEnabled);
+  const canRecord =
+    writeEnabled && Boolean(resolvedCapabilities?.canRecordPayments);
   const canOverride =
-    writeEnabled && Boolean(capabilities?.canOverrideObligationStatus);
+    writeEnabled && Boolean(resolvedCapabilities?.canOverrideObligationStatus);
   const activeObligation =
     obligations.find((obligation) => obligation.id === activeObligationId) ??
     obligations[0] ??
