@@ -1,4 +1,7 @@
-import { FINANCE_ALL_VALUE } from '../../../utils/helpers/constant';
+import {
+  FINANCE_ADMIN_ONLY_USE_MOCK,
+  FINANCE_ALL_VALUE,
+} from '../../../utils/helpers/constant';
 import { IconLock, IconPerson } from '../../../utils/helpers/decorations';
 
 const CHIP_CLASS =
@@ -15,6 +18,8 @@ const buildScopeLabel = (value, prefix, emptyLabel) =>
  * (`canManage && writeActionsEnabled`); a page can narrow the gate to one
  * capability with `actionCapability` or override it explicitly with
  * `canShowActions`. Omitted props therefore keep every existing page unchanged.
+ * While `FINANCE_ADMIN_ONLY_USE_MOCK` is on, a small simulation notice renders
+ * so no one mistakes in-memory mutation results for live backend data.
  *
  * Example:
  * <FinanceScopeBar
@@ -100,6 +105,13 @@ export default function FinanceScopeBar({
       {hint && (
         <p className="text-[12px] leading-4 text-slate-500 sm:ml-auto">
           {hint}
+        </p>
+      )}
+
+      {FINANCE_ADMIN_ONLY_USE_MOCK && (
+        <p className="rounded-full bg-amber-50 px-2.5 py-1 text-[11px] font-medium leading-4 text-amber-700">
+          Mode simulasi mutasi aktif (data tulis disimpan di memori sesi hingga
+          tahap integrasi API penuh).
         </p>
       )}
 
