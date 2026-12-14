@@ -2,9 +2,7 @@ import { useMemo } from 'react';
 import FinanceListSection from '../../shared/finance/FinanceListSection';
 import Table from '../../ui/global/Table';
 import { ObligationStatusBadge } from '../../user/finance/FinanceBadges';
-import { FinanceHolyLandPerPageSelect } from './FinanceHolyLandTransactionsSection';
 import { getFinanceHolyLandObligationColumns } from '../../../features/finance/FinanceHolyLandObligationColumns';
-import { FINANCE_PER_PAGE_OPTIONS } from '../../../utils/helpers/constant';
 import {
   formatDateTimeWib,
   formatShortDate,
@@ -16,7 +14,7 @@ import {
 import { IconAdjust } from '../../../utils/helpers/decorations';
 
 /**
- * Mobile card for one Holy Land obligation (design 02).
+ * Mobile card for one Tanah Suci obligation (design 02).
  *
  * Shows the four money columns, the status badge, the due date, and the last
  * payment. Inactive payment items stay visible (BR-09) and a manual status
@@ -50,7 +48,7 @@ function FinanceHolyLandObligationCard({ row, onDetail }) {
           <div className="shrink-0 text-right">
             <p className="text-[11px] text-slate-400">Sisa</p>
             <p
-              className={`text-sm font-bold tabular-nums ${
+              className={`text-sm font-bold  ${
                 hasRemaining ? 'text-rose-600' : 'text-slate-500'
               }`}
             >
@@ -66,13 +64,13 @@ function FinanceHolyLandObligationCard({ row, onDetail }) {
         <dl className="mt-2 grid grid-cols-3 gap-2 rounded-xl border border-slate-100 bg-slate-50/60 p-2.5 text-center">
           <div>
             <dt className="text-[10px] text-slate-400">Kewajiban</dt>
-            <dd className="text-[12px] font-semibold text-slate-700 tabular-nums">
+            <dd className="text-[12px] font-semibold text-slate-700 ">
               {formatIDR(row.amount)}
             </dd>
           </div>
           <div>
             <dt className="text-[10px] text-slate-400">Terbayar</dt>
-            <dd className="text-[12px] font-semibold text-emerald-700 tabular-nums">
+            <dd className="text-[12px] font-semibold text-emerald-600 ">
               {formatIDR(row.paidAmount)}
             </dd>
           </div>
@@ -120,19 +118,17 @@ function FinanceHolyLandObligationCard({ row, onDetail }) {
 }
 
 /**
- * OBLIGATIONS SECTION — LAPORAN HOLY LAND PAYMENT (PRD §7.7, FR-44…FR-48)
+ * OBLIGATIONS SECTION — LAPORAN Tanah Suci PAYMENT (PRD §7.7, FR-44…FR-48)
  *
  * Independent pagination (`obligationPage` / `obligationPerPage`) and no date
  * filter: the date range only narrows the transaction list. Obligations keep
- * every Holy Land item, including the ones whose item was deactivated, and the
+ * every Tanah Suci item, including the ones whose item was deactivated, and the
  * whole section is read-only.
  *
  * Example:
  * <FinanceHolyLandObligationsSection
  *   obligations={data.obligations}
  *   pagination={data.obligationPagination}
- *   perPage={filters.obligationPerPage}
- *   onPerPageChange={handleObligationPerPageChange}
  *   onPageChange={handleObligationPageChange}
  *   onDetail={openObligationDetail}
  *   isFilterActive={isFilterActive}
@@ -143,9 +139,6 @@ function FinanceHolyLandObligationCard({ row, onDetail }) {
 export default function FinanceHolyLandObligationsSection({
   obligations = [],
   pagination,
-  perPage,
-  perPageOptions = FINANCE_PER_PAGE_OPTIONS,
-  onPerPageChange,
   onPageChange,
   onDetail,
   isFilterActive = false,
@@ -161,26 +154,17 @@ export default function FinanceHolyLandObligationsSection({
       aria-labelledby="finance-holy-land-obligations-title"
       className={className}
     >
-      <div className="mb-3 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-        <div className="min-w-0 space-y-1">
-          <h2
-            id="finance-holy-land-obligations-title"
-            className="text-base font-bold tracking-tight text-slate-900"
-          >
-            Rincian Kewajiban Holy Land Payment
-          </h2>
-          <p className="text-xs leading-relaxed text-slate-500">
-            Rincian kewajiban per jamaah dan item pembayaran untuk memantau sisa
-            tagihan. Filter tanggal hanya berlaku pada riwayat transaksi.
-          </p>
-        </div>
-
-        <FinanceHolyLandPerPageSelect
-          id="finance-holy-land-obligation-per-page"
-          value={perPage}
-          options={perPageOptions}
-          onChange={onPerPageChange}
-        />
+      <div className="mb-3 min-w-0 space-y-1">
+        <h2
+          id="finance-holy-land-obligations-title"
+          className="text-base font-bold tracking-tight text-slate-900"
+        >
+          Rincian Kewajiban Tanah Suci Payment
+        </h2>
+        <p className="text-xs leading-relaxed text-slate-500">
+          Rincian kewajiban per jamaah dan item pembayaran untuk memantau sisa
+          tagihan. Filter tanggal hanya berlaku pada riwayat transaksi.
+        </p>
       </div>
 
       <FinanceListSection
@@ -212,13 +196,13 @@ export default function FinanceHolyLandObligationsSection({
         itemLabel="kewajiban"
         emptyTitle={
           isFilterActive
-            ? 'Kewajiban Holy Land Tidak Ditemukan'
-            : 'Belum Ada Kewajiban Holy Land'
+            ? 'Kewajiban Tanah Suci Tidak Ditemukan'
+            : 'Belum Ada Kewajiban Tanah Suci'
         }
         emptyDescription={
           isFilterActive
             ? 'Tidak ada kewajiban yang sesuai dengan filter. Coba ubah atau atur ulang filter.'
-            : 'Kewajiban Holy Land akan muncul di sini setelah item pembayaran Holy Land ditambahkan.'
+            : 'Kewajiban Tanah Suci akan muncul di sini setelah item pembayaran Tanah Suci ditambahkan.'
         }
       />
     </section>

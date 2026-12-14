@@ -260,7 +260,7 @@ export default function FinancePaymentItemPage() {
     <div className="flex flex-col w-[95%] md:w-[98%] mx-auto p-4 my-4 bg-white rounded-xl shadow-md border border-slate-200">
       <FinancePageHeader
         title="Manajemen Item Pembayaran"
-        subtitle="Kelola pos tagihan pembayaran jamaah dan Holy Land yang berlaku."
+        subtitle="Kelola pos tagihan pembayaran jamaah dan Tanah Suci yang berlaku."
         actions={
           canManage ? (
             <button

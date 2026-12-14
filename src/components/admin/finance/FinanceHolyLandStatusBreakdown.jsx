@@ -41,7 +41,7 @@ const BUCKETS = [
 ];
 
 /**
- * STATUS BREAKDOWN — LAPORAN HOLY LAND PAYMENT (design 02)
+ * STATUS BREAKDOWN — LAPORAN Tanah Suci PAYMENT (design 02)
  *
  * One labelled row per obligation status plus a segmented progress bar. The
  * `count` and `percentage` are rendered exactly as the server sends them; the
@@ -84,12 +84,12 @@ export default function FinanceHolyLandStatusBreakdown({
             Status Pembayaran
           </h2>
           <p className="text-xs leading-relaxed text-slate-500">
-            Distribusi dihitung dari status kewajiban Holy Land Payment, bukan
+            Distribusi dihitung dari status kewajiban Tanah Suci Payment, bukan
             dari jumlah transaksi cicilan.
           </p>
         </div>
 
-        <span className="shrink-0 rounded-full border border-slate-200 bg-white px-2.5 py-1 text-[12px] font-semibold text-slate-700 tabular-nums">
+        <span className="shrink-0 rounded-full border border-slate-200 bg-white px-2.5 py-1 text-[12px] font-semibold text-slate-700 ">
           Total: {formatNumberID(source.totalObligations)} Kewajiban
         </span>
       </div>
@@ -133,7 +133,7 @@ export default function FinanceHolyLandStatusBreakdown({
               </div>
             </div>
 
-            <div className="shrink-0 text-right tabular-nums">
+            <div className="shrink-0 text-right ">
               <p className={`text-[13px] font-bold ${bucket.countClass}`}>
                 {formatNumberID(bucket.count)}
               </p>

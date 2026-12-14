@@ -53,7 +53,7 @@ const buildObligationDetailSections = (row) => {
 };
 
 /**
- * ADMIN-ONLY PAGE — LAPORAN HOLY LAND PAYMENT (PRD §7.7, FR-44…FR-48)
+ * ADMIN-ONLY PAGE — LAPORAN Tanah Suci PAYMENT (PRD §7.7, FR-44…FR-48)
  *
  * A read-only report over the same `payment_transactions` and
  * `user_payment_obligations` rows as Jamaah history: one action returns the
@@ -156,18 +156,6 @@ export default function FinanceHolyLandPaymentPage() {
     [obligationPagination?.totalPages],
   );
 
-  const handleTransactionPerPageChange = useCallback((perPage) => {
-    setFilters((previous) => ({ ...previous, perPage, page: 1 }));
-  }, []);
-
-  const handleObligationPerPageChange = useCallback((perPage) => {
-    setFilters((previous) => ({
-      ...previous,
-      obligationPerPage: perPage,
-      obligationPage: 1,
-    }));
-  }, []);
-
   const openTransactionDetail = useCallback((row) => {
     setDetailTarget({ type: 'transaction', row });
   }, []);
@@ -206,8 +194,8 @@ export default function FinanceHolyLandPaymentPage() {
   return (
     <div className="my-4 mx-auto flex w-[95%] flex-col rounded-xl border border-slate-200 bg-white p-4 shadow-md md:w-[98%]">
       <FinancePageHeader
-        title="Laporan Holy Land Payment"
-        subtitle="Pantau kewajiban dan pembayaran jamaah untuk pos Holy Land Payment."
+        title="Laporan Pembayaran Tanah Suci"
+        subtitle="Pantau kewajiban dan pembayaran jamaah untuk pos Pembayaran Tanah Suci."
       />
 
       <FinanceScopeBar
@@ -245,7 +233,7 @@ export default function FinanceHolyLandPaymentPage() {
             onReset={handleResetFilters}
             isFilterActive={isFilterActive}
             searchPlaceholders={{
-              searchJamaah: 'Cari nama jamaah Holy Land...',
+              searchJamaah: 'Cari nama jamaah Tanah Suci...',
               searchItem: 'Cari nama item pembayaran...',
             }}
           />
@@ -263,8 +251,6 @@ export default function FinanceHolyLandPaymentPage() {
           <FinanceHolyLandTransactionsSection
             transactions={transactions}
             pagination={pagination}
-            perPage={filters.perPage}
-            onPerPageChange={handleTransactionPerPageChange}
             onPageChange={handleTransactionPageChange}
             onDetail={openTransactionDetail}
             isFilterActive={isFilterActive}
@@ -275,8 +261,6 @@ export default function FinanceHolyLandPaymentPage() {
           <FinanceHolyLandObligationsSection
             obligations={obligations}
             pagination={obligationPagination}
-            perPage={filters.obligationPerPage}
-            onPerPageChange={handleObligationPerPageChange}
             onPageChange={handleObligationPageChange}
             onDetail={openObligationDetail}
             isFilterActive={isObligationFilterActive}
@@ -292,8 +276,8 @@ export default function FinanceHolyLandPaymentPage() {
           onClose={() => setDetailTarget(null)}
           title={
             detailTarget.type === 'transaction'
-              ? 'Detail Transaksi Holy Land'
-              : 'Detail Kewajiban Holy Land'
+              ? 'Detail Transaksi Tanah Suci'
+              : 'Detail Kewajiban Tanah Suci'
           }
           subtitle={
             detailTarget.type === 'transaction'

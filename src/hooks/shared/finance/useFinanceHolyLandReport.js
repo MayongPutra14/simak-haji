@@ -16,7 +16,7 @@ import {
 } from '../../../utils/helpers/finance';
 import { useFinanceAdminOnlyApi } from './useFinanceAdminOnlyApi';
 
-const FALLBACK_ERROR_MESSAGE = 'Gagal memuat laporan Holy Land Payment.';
+const FALLBACK_ERROR_MESSAGE = 'Gagal memuat laporan Tanah Suci Payment.';
 
 const EMPTY_DATA = Object.freeze({
   summary: normalizeHolyLandSummary(),
@@ -30,7 +30,7 @@ const EMPTY_DATA = Object.freeze({
 });
 
 /**
- * Data hook for the Admin-only "Laporan Holy Land Payment" page (design 02).
+ * Data hook for the Admin-only "Laporan Tanah Suci Payment" page (design 02).
  *
  * One request returns both lists, so `txPage` and `obligationPage` are sent
  * together and clamp independently: moving one page never resets the other.

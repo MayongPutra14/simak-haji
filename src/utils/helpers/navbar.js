@@ -94,7 +94,7 @@ const FINANCE_ADMIN_LEADER_ROLE_EXTRA_CONFIG = {
     },
     {
       id: 'finance-holy-land',
-      label: 'Holy Land',
+      label: 'Tanah Suci',
       segment: 'holy-land',
       IconOutline: IconMecah,
     },

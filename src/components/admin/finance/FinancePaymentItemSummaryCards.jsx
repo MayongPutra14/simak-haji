@@ -66,7 +66,7 @@ export default function FinancePaymentItemSummaryCards({
       format: 'text',
       tone: 'orange',
       icon: IconCategory,
-      helper: `${formatNumberID(pilgrimCount)} Jamaah • ${formatNumberID(holyLandCount)} Holy Land`,
+      helper: `${formatNumberID(pilgrimCount)} Jamaah • ${formatNumberID(holyLandCount)} Tanah Suci`,
     },
   ];
 

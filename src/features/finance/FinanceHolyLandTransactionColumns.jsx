@@ -1,5 +1,5 @@
-import { ObligationStatusBadge } from '../../components/user/finance/FinanceBadges';
 import FinanceAdminStatusBadge from '../../components/shared/finance/FinanceAdminStatusBadge';
+import FinanceJamaahStatusBadge from '../../components/shared/finance/FinanceJamaahStatusBadge';
 import { formatShortDate } from '../../utils/helpers/dateConversion';
 import {
   formatIDR,
@@ -12,9 +12,9 @@ const PRIMARY_TEXT_CLASS =
 const SECONDARY_TEXT_CLASS = 'mt-0.5 text-[11px] leading-4 text-slate-400';
 
 /**
- * COLUMN CONFIG — RIWAYAT TRANSAKSI HOLY LAND PAYMENT (design 02)
+ * COLUMN CONFIG — RIWAYAT TRANSAKSI Tanah Suci PAYMENT (design 02)
  *
- * One row per `payment_transactions` entry: the Holy Land report is a filtered
+ * One row per `payment_transactions` entry: the Tanah Suci report is a filtered
  * read of the pilgrim ledger, never a second transaction list. Money is
  * formatted once through `formatIDR`; the frozen FX pair only renders when the
  * row actually carried a SAR original amount, and the rate + rate date stay
@@ -66,9 +66,8 @@ export const getFinanceHolyLandTransactionColumns = () => [
   {
     key: 'amount',
     header: 'Nominal IDR',
-    align: 'right',
-    className:
-      'whitespace-nowrap text-sm font-bold text-slate-800 tabular-nums',
+    align: 'left',
+    className: 'whitespace-nowrap text-sm font-bold text-slate-700 ',
     render: (row) => formatIDR(row.amount),
   },
   {
@@ -84,7 +83,7 @@ export const getFinanceHolyLandTransactionColumns = () => [
 
       return (
         <div className="flex flex-col items-center">
-          <span className="text-[12px] font-semibold text-slate-700 tabular-nums">
+          <span className="text-[12px] font-semibold text-slate-700 ">
             {formatSarIdrPair(row.originalAmount, row.exchangeRate)}
           </span>
           <span className={SECONDARY_TEXT_CLASS}>
@@ -102,16 +101,18 @@ export const getFinanceHolyLandTransactionColumns = () => [
     render: (row) => row.method || '-',
   },
   {
-    key: 'status',
-    header: 'Status',
+    key: 'paymentStatus',
+    header: 'Status Transaksi',
     align: 'center',
     className: 'whitespace-nowrap',
-    render: (row) => (
-      <div className="flex flex-col items-center gap-1">
-        <ObligationStatusBadge status={row.status} />
-        <FinanceAdminStatusBadge status={row.paymentStatus} />
-      </div>
-    ),
+    render: (row) => <FinanceAdminStatusBadge status={row.paymentStatus} />,
+  },
+  {
+    key: 'status',
+    header: 'Status Kewajiban',
+    align: 'center',
+    className: 'whitespace-nowrap',
+    render: (row) => <FinanceJamaahStatusBadge status={row.status} />,
   },
   {
     key: 'recordedBy',

@@ -144,7 +144,7 @@ const normalizeTimestamp = (value) => {
 
 /**
  * Canonical enum value from API/camelCase/snake_case input.
- * Example: 'Holy Land Payment' → 'holy_land_payment'; 'anything' → ''
+ * Example: 'Tanah Suci Payment' → 'holy_land_payment'; 'anything' → ''
  */
 const normalizeEnumValue = (value, aliases) => {
   const key = String(value ?? '')
@@ -1965,7 +1965,7 @@ export const normalizeHolyLandObligationList = (rows) =>
     .map((row) => normalizeHolyLandObligation(row));
 
 /**
- * Normalize the §9.1 Holy Land `summary` block (unfiltered within caller scope).
+ * Normalize the §9.1 Tanah Suci `summary` block (unfiltered within caller scope).
  * Example: normalizeHolyLandSummary({ total_paid: 492450000, paid_percentage: 71.9 })
  *   → { totalPaid: 492450000, paidPercentage: 71.9, jamaahCount: 0, … }
  */
@@ -2332,7 +2332,7 @@ export const getPaymentItemDetailRows = (item = {}) => {
 };
 
 /**
- * Read-only detail rows for the Holy Land transaction detail modal (§7.3).
+ * Read-only detail rows for the Tanah Suci transaction detail modal (§7.3).
  * Example: getHolyLandTransactionDetailRows(row) → [{ label: 'Tanggal', value: '18 Mei 2025', badge: null }, …]
  */
 export const getHolyLandTransactionDetailRows = (row = {}) => {
@@ -2393,7 +2393,7 @@ export const getHolyLandTransactionDetailRows = (row = {}) => {
 };
 
 /**
- * Read-only detail rows for the Holy Land obligation detail modal (§7.4).
+ * Read-only detail rows for the Tanah Suci obligation detail modal (§7.4).
  * Example: getHolyLandObligationDetailRows(row) → [{ label: 'Total Kewajiban', value: 'Rp 8.500.000', badge: null }, …]
  */
 export const getHolyLandObligationDetailRows = (row = {}) => {
@@ -2493,7 +2493,7 @@ export const isFinanceDateRangeValid = (startDate, endDate) => {
 };
 
 /**
- * Manual-override metadata of a Holy Land obligation row (PRD FR-17 / FR-18).
+ * Manual-override metadata of a Tanah Suci obligation row (PRD FR-17 / FR-18).
  * The row may expose the override flag and note in camelCase or snake_case; a
  * present note is enough to treat the obligation status as manually overridden.
  * Example: getHolyLandObligationOverrideMeta({ statusNote: 'Kwitansi fisik diterima.' })

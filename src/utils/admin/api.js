@@ -733,7 +733,7 @@ export const getAdminHolyLandPaymentReport = async ({
   } catch (error) {
     const serverMessage =
       error.response?.data?.message ||
-      'Gagal mengambil laporan Holy Land Payment. Silakan coba lagi.';
+      'Gagal mengambil laporan Tanah Suci Payment. Silakan coba lagi.';
 
     throw new Error(serverMessage, { cause: error });
   }

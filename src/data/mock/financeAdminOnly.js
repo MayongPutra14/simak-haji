@@ -260,7 +260,7 @@ const hasAnyError = (errors) => Object.keys(errors).length > 0;
 const buildScope = (role, zone = ALL_VALUE) =>
   role === 'leader' ? MOCK_FINANCE_SCOPE.leader : mockFinanceAdminScope(zone);
 
-// PAYMENT ITEMS — 8 ROWS, 4 PILGRIM + 4 HOLY LAND, 6 ACTIVE + 2 INACTIVE
+// PAYMENT ITEMS — 8 ROWS, 4 PILGRIM + 4 Tanah Suci, 6 ACTIVE + 2 INACTIVE
 export const MOCK_FINANCE_PAYMENT_ITEMS = [
   {
     id: 1,
@@ -673,7 +673,7 @@ const TRANSACTION_SEEDS = [
     amount: 4250000,
     method: 'Transfer Bank',
     paymentStatus: 'posted',
-    notes: 'Pembayaran awal Holy Land.',
+    notes: 'Pembayaran awal Tanah Suci.',
     recordedBy: 'Admin SIMAK',
   },
 ];
@@ -1205,7 +1205,7 @@ const LEADER_ZONE_ERROR =
 // PAYMENT ITEM HANDLERS
 const handleGetPaymentItems = (params, role) => {
   const errors = {};
-  const pagination = resolvePaginationParams(params, 'page', 'perPage', 1, 8);
+  const pagination = resolvePaginationParams(params, 'page', 'perPage', 1, 10);
 
   const search = readSearchText(params, 'search');
   if (search.error) errors.search = search.error;
@@ -1472,7 +1472,7 @@ const handleSetPaymentItemActive = (params, role) => {
   );
 };
 
-// HOLY LAND READ HANDLER
+// Tanah Suci READ HANDLER
 const handleGetHolyLandPaymentReport = (params, role) => {
   const errors = {};
 
@@ -1516,7 +1516,7 @@ const handleGetHolyLandPaymentReport = (params, role) => {
     errors.startDate = 'startDate tidak boleh melebihi endDate.';
   }
 
-  const pagination = resolvePaginationParams(params, 'page', 'perPage', 1, 8);
+  const pagination = resolvePaginationParams(params, 'page', 'perPage', 1, 10);
   Object.assign(errors, pagination.errors);
 
   const obligationPagination = resolvePaginationParams(
@@ -1584,7 +1584,7 @@ const handleGetHolyLandPaymentReport = (params, role) => {
     return left.obligationId - right.obligationId;
   });
 
-  return succeed('Laporan Holy Land Payment berhasil diambil.', {
+  return succeed('Laporan Tanah Suci Payment berhasil diambil.', {
     capabilities: MOCK_FINANCE_CAPABILITIES[role],
     scope: buildScope(role),
     summary: MOCK_FINANCE_HOLY_LAND_REPORT.summary,
@@ -2550,35 +2550,35 @@ export function mockFinanceAdminOnlyResponse(
   }
 
   switch (action) {
-  case 'get_payment_items':
-    return handleGetPaymentItems(params, role);
-  case 'create_payment_item':
-    return handleCreatePaymentItem(params, role);
-  case 'update_payment_item':
-    return handleUpdatePaymentItem(params, role);
-  case 'set_payment_item_active':
-    return handleSetPaymentItemActive(params, role);
-  case 'get_holy_land_payment_report':
-    return handleGetHolyLandPaymentReport(params, role);
-  case 'get_finance_audit_logs':
-    return handleGetFinanceAuditLogs(params, role);
-  case 'record_jamaah_payment':
-    return handleRecordJamaahPayment(params, role);
-  case 'update_jamaah_payment':
-    return handleUpdateJamaahPayment(params, role);
-  case 'verify_jamaah_payment':
-    return handleVerifyJamaahPayment(params, role);
-  case 'reject_jamaah_payment':
-    return handleRejectJamaahPayment(params, role);
-  case 'override_obligation_status':
-    return handleOverrideObligationStatus(params, role);
-  case 'record_organization_transaction':
-    return handleRecordOrganizationTransaction(params, role);
-  case 'update_organization_transaction':
-    return handleUpdateOrganizationTransaction(params, role);
-  case 'void_organization_transaction':
-    return handleVoidOrganizationTransaction(params, role);
-  default:
-    return failed({ action: 'action tidak dikenali.' });
+    case 'get_payment_items':
+      return handleGetPaymentItems(params, role);
+    case 'create_payment_item':
+      return handleCreatePaymentItem(params, role);
+    case 'update_payment_item':
+      return handleUpdatePaymentItem(params, role);
+    case 'set_payment_item_active':
+      return handleSetPaymentItemActive(params, role);
+    case 'get_holy_land_payment_report':
+      return handleGetHolyLandPaymentReport(params, role);
+    case 'get_finance_audit_logs':
+      return handleGetFinanceAuditLogs(params, role);
+    case 'record_jamaah_payment':
+      return handleRecordJamaahPayment(params, role);
+    case 'update_jamaah_payment':
+      return handleUpdateJamaahPayment(params, role);
+    case 'verify_jamaah_payment':
+      return handleVerifyJamaahPayment(params, role);
+    case 'reject_jamaah_payment':
+      return handleRejectJamaahPayment(params, role);
+    case 'override_obligation_status':
+      return handleOverrideObligationStatus(params, role);
+    case 'record_organization_transaction':
+      return handleRecordOrganizationTransaction(params, role);
+    case 'update_organization_transaction':
+      return handleUpdateOrganizationTransaction(params, role);
+    case 'void_organization_transaction':
+      return handleVoidOrganizationTransaction(params, role);
+    default:
+      return failed({ action: 'action tidak dikenali.' });
   }
 }

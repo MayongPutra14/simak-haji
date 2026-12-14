@@ -5,13 +5,13 @@ import {
 } from '../../../utils/helpers/finance';
 import {
   IconAlertCircle,
-  IconBalance,
+  IconmoneyBag,
   IconCheckCircle,
   IconInsights,
 } from '../../../utils/helpers/decorations';
 
 /**
- * SUMMARY CARDS — LAPORAN HOLY LAND PAYMENT (PRD §7.7, design 02)
+ * SUMMARY CARDS — LAPORAN Tanah Suci PAYMENT (PRD §7.7, design 02)
  *
  * Every value is read from the unfiltered server `summary` block: total
  * obligation, total paid, outstanding, and the paid percentage. Nothing is
@@ -34,16 +34,16 @@ export default function FinanceHolyLandSummaryCards({
       label: 'Total Kewajiban',
       value: source.totalObligation,
       format: 'idr',
-      tone: 'blue',
-      icon: IconBalance,
-      helper: 'Kewajiban Holy Land',
+      tone: 'emerald',
+      icon: IconmoneyBag,
+      helper: 'Kewajiban Tanah Suci',
     },
     {
       key: 'totalPaid',
       label: 'Total Terbayar',
       value: source.totalPaid,
       format: 'idr',
-      tone: 'emerald',
+      tone: 'orange',
       icon: IconCheckCircle,
       helper: `${formatPercentage(source.paidPercentage)} telah dibayar`,
     },
@@ -61,7 +61,7 @@ export default function FinanceHolyLandSummaryCards({
       label: 'Persentase Lunas',
       value: source.paidPercentage,
       format: 'percentage',
-      tone: 'orange',
+      tone: 'blue',
       icon: IconInsights,
       helper: `${formatNumberID(source.jamaahCount)} jamaah • ${formatNumberID(source.transactionCount)} transaksi`,
     },

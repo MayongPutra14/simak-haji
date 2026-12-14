@@ -12,13 +12,12 @@ import { IconAdjust } from '../../utils/helpers/decorations';
 const PRIMARY_TEXT_CLASS =
   'text-sm font-semibold wrap-break-words text-slate-700';
 const SECONDARY_TEXT_CLASS = 'mt-0.5 text-[11px] leading-4 text-slate-400';
-const MONEY_CLASS =
-  'whitespace-nowrap text-sm font-semibold text-slate-700 tabular-nums';
+const MONEY_CLASS = 'whitespace-nowrap text-sm font-semibold ';
 
 /**
- * COLUMN CONFIG — RINCIAN KEWAJIBAN HOLY LAND PAYMENT (design 02)
+ * COLUMN CONFIG — RINCIAN KEWAJIBAN Tanah Suci PAYMENT (design 02)
  *
- * Obligations keep every Holy Land item, including the ones whose payment item
+ * Obligations keep every Tanah Suci item, including the ones whose payment item
  * was deactivated (BR-09); nothing is filtered out client-side. Amounts are the
  * server values rendered through `formatIDR` — the remaining balance is never
  * recalculated here. A manual status override adds its badge and note so the
@@ -64,21 +63,21 @@ export const getFinanceHolyLandObligationColumns = () => [
   {
     key: 'amount',
     header: 'Total Kewajiban',
-    align: 'right',
-    className: MONEY_CLASS,
+    align: 'left',
+    className:`${MONEY_CLASS} text-slate-700`,
     render: (row) => formatIDR(row.amount),
   },
   {
     key: 'paidAmount',
     header: 'Terbayar',
-    align: 'right',
-    className: `${MONEY_CLASS} text-emerald-700`,
+    align: 'left',
+    className: `${MONEY_CLASS} text-emerald-600`,
     render: (row) => formatIDR(row.paidAmount),
   },
   {
     key: 'remainingAmount',
     header: 'Sisa',
-    align: 'right',
+    align: 'left',
     className: MONEY_CLASS,
     render: (row) => (
       <span
