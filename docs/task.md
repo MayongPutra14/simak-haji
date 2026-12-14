@@ -556,4 +556,18 @@ Rules: routing first, one shared Audit Log implementation for both roles, no new
 - [x] Shared hooks barrel exports all five new hooks; existing exports untouched
 - [x] No Jamaah file, global UI file, or existing hook behavior changed in this sub-phase
 
+## Phase 2 — New page UI slicing
+
+### 2.1 Payment Item Management (PRD §7.1, FR-01…FR-09)
+
+- [x] `FinanceScopeBar.jsx`: Phase 1 note removed, optional `canShowActions` / `actionCapability` gate added, read-only default preserved
+- [x] `FinanceFilters.jsx`: append-only `searchJamaah` / `searchItem` inputs and `entityType` / `actionType` selects with constant fallbacks
+- [x] `src/features/finance/FinancePaymentItemColumns.jsx` — name + description, category, IDR amount (right), status, created date, action column
+- [x] `src/components/admin/finance/` — status badge, summary cards, table, card, and create/edit form modal, all exported from its `index.js`
+- [x] Shared `FinanceFormModal.jsx` + `FinanceConfirmModal.jsx` (portal, Escape/backdrop guard, scroll lock, pending state, optional/required note) exported from the shared barrel
+- [x] `FinancePaymentItemPage.jsx` wired to `useFinancePaymentItems` + `useFinanceMutations` with `create_payment_item`, `update_payment_item`, `set_payment_item_active`
+- [x] Zod `paymentItemFormSchema`, `mapFinanceFieldErrors` server mapping, debounced search, server filter options, per-page select
+- [x] Write affordances gated on `capabilities.canManagePaymentItems && capabilities.writeActionsEnabled`; IDR stays a raw integer in state and payloads
+- [ ] Manual check: create → assignment counts; edit → warning; deactivate/reactivate; detail modal; empty/filter/error states; 360/768/1280 px
+
 

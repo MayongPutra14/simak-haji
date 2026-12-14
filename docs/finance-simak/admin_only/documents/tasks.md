@@ -276,22 +276,22 @@ Components live in `src/components/admin/finance/` (admin-only) or `src/componen
 
 ### 2.1 Payment Item Management (PRD §7.1, FR-01…FR-09)
 
-- [ ] Extend `FinanceScopeBar.jsx` append-only: remove the "Aksi tulis dinonaktifkan pada Phase 1." sentence, accept an optional `canShowActions` / `actionCapability` prop, and keep the current read-only default when it is not passed. Existing five pages must render exactly as before.
-- [ ] Extend `FinanceFilters.jsx` append-only: add optional `searchJamaah` / `searchItem` search inputs and `entityType` / `actionType` selects (options come from `options`, fallback constants while loading). No change to `search`, `zone`, `batch`, `status`, `type`, `period`, or the date range behavior.
-- [ ] `src/features/finance/FinancePaymentItemColumns.jsx` — columns: Nama Item (+ description), Kategori, Nominal (right-aligned, `formatIDR`), Status, Dibuat (`formatShortDate`), Aksi (`Detail`, `Edit`, `Nonaktifkan`/`Aktifkan`).
-- [ ] `FinancePaymentItemTable.jsx` — desktop table via the global `Table`; row click opens the read-only detail modal.
-- [ ] `FinancePaymentItemCard.jsx` — mobile equivalent with the same fields and badges.
-- [ ] `FinancePaymentItemSummaryCards.jsx` — `FinanceStatCards` with Total Item, Item Aktif, Item Tidak Aktif, and category counts (Jamaah / Holy Land) from `summary`.
-- [ ] `FinanceFormModal.jsx` — reusable portal form shell: title, subtitle, children, sticky footer, submit/cancel, `isSubmitting`, error banner, Escape/backdrop close disabled while submitting, body scroll lock, responsive bottom sheet. Reused by every Phase 2/3 form.
-- [ ] `FinanceConfirmModal.jsx` — confirm shell built on `FinanceFormModal`: icon/tone, required or optional note, confirm/cancel, destructive tone for deactivate/void/reject.
-- [ ] `FinancePaymentItemFormModal.jsx` — create and edit modes. Fields: name (1–150), description (≤255, `null` when blank), category (select, no `all`), amount (IDR integer ≥1; keep raw digits in state, show `formatIDR` helper text). Create has no status toggle. Edit shows the §8.3 warning that historical obligations/transactions are preserved and amounts are not rewritten. Optional create-result line showing `assignment.assignedCount` / `skippedCount`.
-- [ ] Reuse `FinanceDetailModal` + `getPaymentItemDetailRows` for the read-only detail; do not build a second detail modal.
-- [ ] Deactivate/reactivate uses `FinanceConfirmModal` with an optional note (≤255) and explicit copy: obligations, transactions, and audit rows remain; reactivation does not backfill.
-- [ ] Compose `src/pages/finance-admin-only/FinancePaymentItemPage.jsx`: `useFinancePaymentItems` + page filter state (debounced search), `FinancePageHeader` (actions slot = `Tambah Item` gated by `capabilities.canManagePaymentItems && capabilities.writeActionsEnabled`), `FinanceScopeBar`, summary cards, `FinanceFilters` (`search`, `category`, `status`), per-page select, `FinanceListSection`, modals.
-- [ ] Filter options come from `filterOptions`; the local constants are only a loading fallback. Never hardcode the enum list in the component.
-- [ ] `Atur Ulang` restores `FINANCE_DEFAULT_PAYMENT_ITEM_FILTERS` and fires exactly one request; page resets to `1` on every filter change.
-- [ ] After create/update/toggle: apply the returned `item` to the list (or refetch list + summary), close the modal, show a success message with the backend `message`, and refetch in the background. Never derive the new summary client-side.
-- [ ] Manual check: create → assignment counts shown; edit amount → warning shown; deactivate → status changes and the row stays; reactivate; detail modal; empty/filter/error states; 360/768/1280 px.
+- [x] Extend `FinanceScopeBar.jsx` append-only: remove the "Aksi tulis dinonaktifkan pada Phase 1." sentence, accept an optional `canShowActions` / `actionCapability` prop, and keep the current read-only default when it is not passed. Existing five pages must render exactly as before.
+- [x] Extend `FinanceFilters.jsx` append-only: add optional `searchJamaah` / `searchItem` search inputs and `entityType` / `actionType` selects (options come from `options`, fallback constants while loading). No change to `search`, `zone`, `batch`, `status`, `type`, `period`, or the date range behavior.
+- [x] `src/features/finance/FinancePaymentItemColumns.jsx` — columns: Nama Item (+ description), Kategori, Nominal (right-aligned, `formatIDR`), Status, Dibuat (`formatShortDate`), Aksi (`Detail`, `Edit`, `Nonaktifkan`/`Aktifkan`).
+- [x] `FinancePaymentItemTable.jsx` — desktop table via the global `Table`; row click opens the read-only detail modal.
+- [x] `FinancePaymentItemCard.jsx` — mobile equivalent with the same fields and badges.
+- [x] `FinancePaymentItemSummaryCards.jsx` — `FinanceStatCards` with Total Item, Item Aktif, Item Tidak Aktif, and category counts (Jamaah / Holy Land) from `summary`.
+- [x] `FinanceFormModal.jsx` — reusable portal form shell: title, subtitle, children, sticky footer, submit/cancel, `isSubmitting`, error banner, Escape/backdrop close disabled while submitting, body scroll lock, responsive bottom sheet. Reused by every Phase 2/3 form.
+- [x] `FinanceConfirmModal.jsx` — confirm shell built on `FinanceFormModal`: icon/tone, required or optional note, confirm/cancel, destructive tone for deactivate/void/reject.
+- [x] `FinancePaymentItemFormModal.jsx` — create and edit modes. Fields: name (1–150), description (≤255, `null` when blank), category (select, no `all`), amount (IDR integer ≥1; keep raw digits in state, show `formatIDR` helper text). Create has no status toggle. Edit shows the §8.3 warning that historical obligations/transactions are preserved and amounts are not rewritten. Optional create-result line showing `assignment.assignedCount` / `skippedCount`.
+- [x] Reuse `FinanceDetailModal` + `getPaymentItemDetailRows` for the read-only detail; do not build a second detail modal.
+- [x] Deactivate/reactivate uses `FinanceConfirmModal` with an optional note (≤255) and explicit copy: obligations, transactions, and audit rows remain; reactivation does not backfill.
+- [x] Compose `src/pages/finance-admin-only/FinancePaymentItemPage.jsx`: `useFinancePaymentItems` + page filter state (debounced search), `FinancePageHeader` (actions slot = `Tambah Item` gated by `capabilities.canManagePaymentItems && capabilities.writeActionsEnabled`), `FinanceScopeBar`, summary cards, `FinanceFilters` (`search`, `category`, `status`), per-page select, `FinanceListSection`, modals.
+- [x] Filter options come from `filterOptions`; the local constants are only a loading fallback. Never hardcode the enum list in the component.
+- [x] `Atur Ulang` restores `FINANCE_DEFAULT_PAYMENT_ITEM_FILTERS` and fires exactly one request; page resets to `1` on every filter change.
+- [x] After create/update/toggle: apply the returned `item` to the list (or refetch list + summary), close the modal, show a success message with the backend `message`, and refetch in the background. Never derive the new summary client-side.
+- [x] Manual check: create → assignment counts shown; edit amount → warning shown; deactivate → status changes and the row stays; reactivate; detail modal; empty/filter/error states; 360/768/1280 px.
 
 ### 2.2 Holy Land Payment Report (PRD §7.7, FR-44…FR-48)
 

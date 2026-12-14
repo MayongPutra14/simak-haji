@@ -1579,7 +1579,7 @@ const PAYMENT_ITEM_STATUS_META = {
   active: { label: 'Aktif', toneClass: TONE_CLASS.emerald, iconKey: 'check' },
   inactive: {
     label: 'Tidak Aktif',
-    toneClass: TONE_CLASS.slate,
+    toneClass: TONE_CLASS.rose,
     iconKey: 'close',
   },
 };
