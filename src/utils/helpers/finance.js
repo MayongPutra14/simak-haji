@@ -2222,35 +2222,35 @@ const formatAuditValue = (key, value) => {
   if (value === null || value === undefined || value === '') return '-';
 
   switch (key) {
-    case 'amount':
-      return formatIDR(value);
-    case 'originalAmount':
-      return formatSarAmount(value);
-    case 'exchangeRate':
-      return formatNumberID(value);
-    case 'paidAt':
-    case 'occurredAt':
-      return formatDateTimeWib(value);
-    case 'date':
-    case 'exchangeRateDate':
-      return formatShortDate(value);
-    case 'isActive':
-      return toBoolean(value) ? 'Ya' : 'Tidak';
-    case 'category':
-      return getCategoryMeta(value).label;
-    case 'type':
-      return getOrganizationTypeMeta(value).label;
-    case 'relatedUserId':
-    case 'obligationId':
-    case 'userId':
-      return formatNumberID(value);
-    case 'status':
-      return AUDIT_STATUS_LABELS[toText(value).toLowerCase()] ?? toText(value);
-    default:
-      if (Array.isArray(value)) return value.join(', ');
-      if (typeof value === 'object') return JSON.stringify(value);
+  case 'amount':
+    return formatIDR(value);
+  case 'originalAmount':
+    return formatSarAmount(value);
+  case 'exchangeRate':
+    return formatNumberID(value);
+  case 'paidAt':
+  case 'occurredAt':
+    return formatDateTimeWib(value);
+  case 'date':
+  case 'exchangeRateDate':
+    return formatShortDate(value);
+  case 'isActive':
+    return toBoolean(value) ? 'Ya' : 'Tidak';
+  case 'category':
+    return getCategoryMeta(value).label;
+  case 'type':
+    return getOrganizationTypeMeta(value).label;
+  case 'relatedUserId':
+  case 'obligationId':
+  case 'userId':
+    return formatNumberID(value);
+  case 'status':
+    return AUDIT_STATUS_LABELS[toText(value).toLowerCase()] ?? toText(value);
+  default:
+    if (Array.isArray(value)) return value.join(', ');
+    if (typeof value === 'object') return JSON.stringify(value);
 
-      return String(value);
+    return String(value);
   }
 };
 
@@ -2457,6 +2457,7 @@ export const getAuditLogDetailRows = (row = {}) => {
     { label: 'Catatan', value: toText(auditRow.note, '-') },
   ].map((entry) => ({ ...entry, badge: null }));
 };
+
 
 /**
  * Flatten the §4 `errors` object into `{ field: message }` for the forms.

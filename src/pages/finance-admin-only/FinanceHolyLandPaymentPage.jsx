@@ -182,11 +182,11 @@ export default function FinanceHolyLandPaymentPage() {
   const detailSections =
     detailTarget?.type === 'transaction'
       ? [
-          {
-            label: 'Informasi Transaksi',
-            rows: getHolyLandTransactionDetailRows(detailTarget.row),
-          },
-        ]
+        {
+          label: 'Informasi Transaksi',
+          rows: getHolyLandTransactionDetailRows(detailTarget.row),
+        },
+      ]
       : detailTarget?.type === 'obligation'
         ? buildObligationDetailSections(detailTarget.row)
         : [];

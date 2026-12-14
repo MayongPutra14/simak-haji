@@ -44,7 +44,7 @@ export default function FinanceAuditSummaryCards({ summary, className = '' }) {
       label: 'Aktivitas Perubahan',
       value: source.changeActivities,
       format: 'number',
-      tone: 'yellow',
+      tone: 'orange',
       icon: IconTrendingUp,
       helper: 'Pembaruan, status & override',
     },

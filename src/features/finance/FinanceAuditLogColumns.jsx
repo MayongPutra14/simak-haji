@@ -1,4 +1,5 @@
 import { formatDateTimeWib } from '../../utils/helpers/dateConversion';
+import { IconEye } from '../../utils/helpers/decorations';
 import {
   getFinanceAuditActionMeta,
   getFinanceAuditEntityMeta,
@@ -9,7 +10,7 @@ const PRIMARY_TEXT_CLASS =
 const SECONDARY_TEXT_CLASS = 'mt-0.5 text-[11px] leading-4 text-slate-400';
 
 // ACTION BADGE — LABEL + TONE COME FROM finance.js META (NO LOCAL ENUM COPY)
-function AuditActionBadge({ actionType, actionLabel }) {
+function renderAuditActionBadge({ actionType, actionLabel }) {
   const meta = getFinanceAuditActionMeta(actionType);
 
   return (
@@ -59,12 +60,11 @@ export const getFinanceAuditLogColumns = ({ onDetail } = {}) => [
     key: 'actionType',
     header: 'Aksi',
     className: 'whitespace-nowrap',
-    render: (row) => (
-      <AuditActionBadge
-        actionType={row.actionType}
-        actionLabel={row.actionLabel}
-      />
-    ),
+    render: (row) =>
+      renderAuditActionBadge({
+        actionType: row.actionType,
+        actionLabel: row.actionLabel,
+      }),
   },
   {
     key: 'entityType',
@@ -90,8 +90,12 @@ export const getFinanceAuditLogColumns = ({ onDetail } = {}) => [
   {
     key: 'zone',
     header: 'Zona',
-    className: 'whitespace-nowrap text-xs text-slate-600',
-    render: (row) => row.zoneLabel || '-',
+    className: 'whitespace-nowrap',
+    render: (row) => (
+      <span className="inline-flex rounded-md bg-slate-100 px-2.5 py-1 text-[12px] font-semibold text-slate-700">
+        {row.zoneLabel || '-'}
+      </span>
+    ),
   },
   {
     key: 'note',
@@ -115,8 +119,9 @@ export const getFinanceAuditLogColumns = ({ onDetail } = {}) => [
           event.stopPropagation();
           onDetail?.(row);
         }}
-        className="inline-flex cursor-pointer items-center justify-center rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-[11px] font-semibold text-slate-600 transition-colors hover:bg-slate-50 focus:ring-2 focus:ring-slate-300 focus:outline-none"
+        className="inline-flex gap-1.5 cursor-pointer items-center rounded-lg bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-600 hover:text-white"
       >
+        <IconEye className="w-4 h-4" />
         Detail
       </button>
     ),
