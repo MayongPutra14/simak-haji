@@ -132,6 +132,7 @@ import {
   FaRegComments as IconMessage,
   FaKaaba as IconMecah,
   FaBan as IconBan,
+  FaLightbulb as IconBulb,
 } from 'react-icons/fa';
 
 export const bgImage = {
@@ -146,6 +147,7 @@ export const bgImage = {
 };
 
 export {
+  IconBulb,
   IconBan,
   IconEdit,
   IconDashboard,

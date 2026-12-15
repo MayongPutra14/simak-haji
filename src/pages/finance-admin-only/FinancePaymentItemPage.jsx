@@ -164,9 +164,9 @@ export default function FinancePaymentItemPage() {
         request: () =>
           isEdit
             ? actions.updatePaymentItem({
-                itemId: formState.item.id,
-                ...values,
-              })
+              itemId: formState.item.id,
+              ...values,
+            })
             : actions.createPaymentItem(values),
         onSuccess: (result, response) => {
           setFormState(null);

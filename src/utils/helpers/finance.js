@@ -10,9 +10,21 @@ import { formatDateTimeWib, formatShortDate } from './dateConversion';
 
 // BADGE TONES REUSED BY THE PHASE 2 COMPONENTS (KEYS MIRROR src/index.css TOKENS)
 const TONE_CLASS = {
+  // Hijau: Pembuatan & Pengaktifan
   emerald: 'bg-sea-green-100 text-sea-green-700',
+  // Biru Langit: Verifikasi / Persetujuan
+  sky: 'bg-sky-100 text-sky-700',
+  // Indigo: Pembaruan Rutin
+  indigo: 'bg-indigo-100 text-indigo-700',
+  // Kuning/Emas: Koreksi Data
   amber: 'bg-galliano-100 text-galliano-700',
+  // Oranye: Peringatan / Intervensi Khusus (Override)
+  orange: 'bg-orange-100 text-orange-700',
+  // Ungu: Penonaktifan (Status Non-aktif, bukan penghapusan permanen)
+  violet: 'bg-violet-100 text-violet-700',
+  // Merah/Rose: Penolakan & Pembatalan Kritis
   rose: 'bg-rose-100 text-rose-700',
+  // Abu-abu: Cadangan / Netral
   slate: 'bg-slate-100 text-slate-700',
 };
 
@@ -1645,22 +1657,11 @@ const PAYMENT_ITEM_STATUS_FALLBACK = {
 
 // CONTRACT §6.1 — AUDIT ACTION LABELS (READY TO RENDER INDONESIAN)
 const AUDIT_ACTION_META = {
+  // --- POSITIF GROUP ---
   create: {
     label: 'Pembuatan',
     toneClass: TONE_CLASS.emerald,
     iconKey: 'check',
-  },
-  update: { label: 'Pembaruan', toneClass: TONE_CLASS.slate, iconKey: 'edit' },
-  correct: { label: 'Koreksi', toneClass: TONE_CLASS.amber, iconKey: 'edit' },
-  manual_override: {
-    label: 'Manual Override',
-    toneClass: TONE_CLASS.amber,
-    iconKey: 'alert',
-  },
-  deactivate: {
-    label: 'Penonaktifan',
-    toneClass: TONE_CLASS.rose,
-    iconKey: 'close',
   },
   reactivate: {
     label: 'Pengaktifan',
@@ -1669,10 +1670,38 @@ const AUDIT_ACTION_META = {
   },
   verify: {
     label: 'Verifikasi',
-    toneClass: TONE_CLASS.emerald,
+    toneClass: TONE_CLASS.sky,
     iconKey: 'check',
   },
-  reject: { label: 'Penolakan', toneClass: TONE_CLASS.rose, iconKey: 'close' },
+
+  // --- GROUP CHANGES ---
+  update: {
+    label: 'Pembaruan',
+    toneClass: TONE_CLASS.indigo,
+    iconKey: 'edit',
+  },
+  correct: {
+    label: 'Koreksi',
+    toneClass: TONE_CLASS.amber,
+    iconKey: 'edit',
+  },
+  manual_override: {
+    label: 'Manual Override',
+    toneClass: TONE_CLASS.orange,
+    iconKey: 'alert',
+  },
+
+  // ---  NEGATIVE / REJECT GROUP ---
+  deactivate: {
+    label: 'Penonaktifan',
+    toneClass: TONE_CLASS.violet,
+    iconKey: 'close',
+  },
+  reject: {
+    label: 'Penolakan',
+    toneClass: TONE_CLASS.rose,
+    iconKey: 'close',
+  },
   void: {
     label: 'Pembatalan Transaksi',
     toneClass: TONE_CLASS.rose,
@@ -2275,35 +2304,35 @@ const formatAuditValue = (key, value) => {
   if (value === null || value === undefined || value === '') return '-';
 
   switch (key) {
-    case 'amount':
-      return formatIDR(value);
-    case 'originalAmount':
-      return formatSarAmount(value);
-    case 'exchangeRate':
-      return formatNumberID(value);
-    case 'paidAt':
-    case 'occurredAt':
-      return formatDateTimeWib(value);
-    case 'date':
-    case 'exchangeRateDate':
-      return formatShortDate(value);
-    case 'isActive':
-      return toBoolean(value) ? 'Ya' : 'Tidak';
-    case 'category':
-      return getCategoryMeta(value).label;
-    case 'type':
-      return getOrganizationTypeMeta(value).label;
-    case 'relatedUserId':
-    case 'obligationId':
-    case 'userId':
-      return formatNumberID(value);
-    case 'status':
-      return AUDIT_STATUS_LABELS[toText(value).toLowerCase()] ?? toText(value);
-    default:
-      if (Array.isArray(value)) return value.join(', ');
-      if (typeof value === 'object') return JSON.stringify(value);
+  case 'amount':
+    return formatIDR(value);
+  case 'originalAmount':
+    return formatSarAmount(value);
+  case 'exchangeRate':
+    return formatNumberID(value);
+  case 'paidAt':
+  case 'occurredAt':
+    return formatDateTimeWib(value);
+  case 'date':
+  case 'exchangeRateDate':
+    return formatShortDate(value);
+  case 'isActive':
+    return toBoolean(value) ? 'Ya' : 'Tidak';
+  case 'category':
+    return getCategoryMeta(value).label;
+  case 'type':
+    return getOrganizationTypeMeta(value).label;
+  case 'relatedUserId':
+  case 'obligationId':
+  case 'userId':
+    return formatNumberID(value);
+  case 'status':
+    return AUDIT_STATUS_LABELS[toText(value).toLowerCase()] ?? toText(value);
+  default:
+    if (Array.isArray(value)) return value.join(', ');
+    if (typeof value === 'object') return JSON.stringify(value);
 
-      return String(value);
+    return String(value);
   }
 };
 

@@ -200,9 +200,9 @@ export default function FinanceOrganizationPage() {
         request: () =>
           isEdit
             ? actions.updateOrganizationTransaction({
-                transactionId: formState.row.id,
-                ...values,
-              })
+              transactionId: formState.row.id,
+              ...values,
+            })
             : actions.recordOrganizationTransaction(values),
         onSuccess: handleMutationSuccess,
       });

@@ -7,6 +7,7 @@ import {
 } from '../../user/finance/FinanceState';
 import FinancePagination from '../../user/finance/FinancePagination';
 import Table from '../../ui/global/Table';
+import { IconBulb } from '../../../utils/helpers/decorations';
 
 /**
  * Shared list shell for the finance views (02, 03, 05).
@@ -129,7 +130,8 @@ export default function FinanceListSection({
       )}
 
       {hint && (
-        <p className="mb-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-[12px] leading-5 text-slate-500">
+        <p className="flex gap-2 items-center mb-2 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-[12px] leading-5 text-amber-500">
+          <IconBulb />
           {hint}
         </p>
       )}

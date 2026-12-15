@@ -179,9 +179,9 @@ export default function FinanceJamaahPaymentPage() {
 
       const frozenFx = result?.transaction?.originalCurrency
         ? ` Kurs ${formatSarIdrPair(
-            result.transaction.originalAmount,
-            result.transaction.exchangeRate,
-          )} (${result.transaction.exchangeRateDate ?? '-'}).`
+          result.transaction.originalAmount,
+          result.transaction.exchangeRate,
+        )} (${result.transaction.exchangeRateDate ?? '-'}).`
         : '';
 
       setFeedback({
