@@ -295,7 +295,7 @@ export default function FinancePaymentItemPage() {
       <FinanceActionFeedback
         tone={feedback?.tone}
         message={feedback?.message}
-        // onClose={() => setFeedback(null)}
+        onClose={() => setFeedback(null)}
       />
 
       {/* FIRST LOAD SHOWS THE PAGE SKELETON, NEVER Rp 0 CARDS */}

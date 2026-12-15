@@ -1745,18 +1745,6 @@ const AUDIT_ENTITY_FALLBACK = {
   iconKey: 'clock',
 };
 
-// PAYMENT CURRENCY — `SAR` ROWS CARRY THE FROZEN FX PAIR
-const CURRENCY_META = {
-  IDR: { label: 'IDR', toneClass: TONE_CLASS.emerald, iconKey: 'in' },
-  SAR: { label: 'SAR', toneClass: TONE_CLASS.amber, iconKey: 'out' },
-};
-
-const CURRENCY_FALLBACK = {
-  label: 'IDR',
-  toneClass: TONE_CLASS.slate,
-  iconKey: 'in',
-};
-
 // ENUM ALIASES — TOLERATE camelCase / snake_case / kebab-case PAYLOADS
 const PAYMENT_ITEM_STATUS_ALIASES = buildEnumAliases(['active', 'inactive']);
 
@@ -1778,8 +1766,6 @@ const AUDIT_ENTITY_ALIASES = buildEnumAliases([
   'jamaah_obligation',
   'organization_transaction',
 ]);
-
-const CURRENCY_ALIASES = { idr: 'IDR', sar: 'SAR' };
 
 // OBJECT FIELDS MUST STAY `null` (NOT `{}`) SO `beforeValues` READS AS "NO SNAPSHOT"
 const toNullableRecord = (value) =>
@@ -1819,16 +1805,6 @@ export const getFinanceAuditEntityMeta = (entityType) => {
   const key = normalizeEnumValue(entityType, AUDIT_ENTITY_ALIASES);
 
   return AUDIT_ENTITY_META[key] ?? AUDIT_ENTITY_FALLBACK;
-};
-
-/**
- * Payment currency label + badge tone + icon key (§10.1).
- * Example: getFinanceCurrencyMeta('sar') → { label: 'SAR', toneClass: '…', iconKey: 'out' }
- */
-export const getFinanceCurrencyMeta = (currency) => {
-  const key = normalizeEnumValue(currency, CURRENCY_ALIASES);
-
-  return CURRENCY_META[key] ?? CURRENCY_FALLBACK;
 };
 
 /**

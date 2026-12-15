@@ -568,7 +568,7 @@ Rules: routing first, one shared Audit Log implementation for both roles, no new
 - [x] `FinancePaymentItemPage.jsx` wired to `useFinancePaymentItems` + `useFinanceMutations` with `create_payment_item`, `update_payment_item`, `set_payment_item_active`
 - [x] Zod `paymentItemFormSchema`, `mapFinanceFieldErrors` server mapping, debounced search, server filter options, per-page select
 - [x] Write affordances gated on `capabilities.canManagePaymentItems && capabilities.writeActionsEnabled`; IDR stays a raw integer in state and payloads
-- [ ] Manual check: create → assignment counts; edit → warning; deactivate/reactivate; detail modal; empty/filter/error states; 360/768/1280 px
+- [x] Manual check: create → assignment counts; edit → warning; deactivate/reactivate; detail modal; empty/filter/error states; 360/768/1280 px
 
 ### 2.2 Holy Land Payment Report (PRD §7.7, FR-44…FR-48)
 
@@ -584,7 +584,7 @@ Rules: routing first, one shared Audit Log implementation for both roles, no new
 - [x] `isFinanceDateRangeValid` blocks an invalid range before the request and shows an inline Indonesian message; dates never apply to obligations
 - [x] Read-only page with no write affordance; section-specific empty states with reset; IDR values stay raw integers until render
 - [x] `constant.js` appends the missing `FINANCE_PER_PAGE_OPTIONS` (`8/10/20/50`); `finance.js` appends `getHolyLandObligationOverrideMeta`
-- [ ] Manual check: filters, date range, both paginations independently, FX and IDR-only rows, cancelled/pending/corrected badges, inactive-item obligation visible, empty/error states, responsive
+- [x] Manual check: filters, date range, both paginations independently, FX and IDR-only rows, cancelled/pending/corrected badges, inactive-item obligation visible, empty/error states, responsive
 
 ### 2.3 Shared Audit Log + before/after diff modal (PRD §7.9, FR-57…FR-62)
 
@@ -596,7 +596,7 @@ Rules: routing first, one shared Audit Log implementation for both roles, no new
 - [x] Role behavior from the response: Admin sees all zones + Global rows; Leader renders `zone` as a locked chip from `scope`/`filterOptions.zones[0]` and never sends `zone` or selects `global`
 - [x] `filterOptions` drives the zone/entity/action options (local constants only as loading fallback); rows keep server order with no local re-sort or cross-role cache
 - [x] Invalid date range is blocked locally with an inline Indonesian message; page-level empty states offer reset
-- [ ] Manual check as Admin: all zones + Global visible, filters, diff for create/update/correction/override/void, empty/error states. As Leader: only the session zone, no Global, locked zone chip, direct `/admin/finance/audit-log` blocked
+- [x] Manual check as Admin: all zones + Global visible, filters, diff for create/update/correction/override/void, empty/error states. As Leader: only the session zone, no Global, locked zone chip, direct `/admin/finance/audit-log` blocked
 
 ### Phase 3.1 — Pilgrim payment mutations (PRD §7.2, §7.8)
 
@@ -606,7 +606,7 @@ Rules: routing first, one shared Audit Log implementation for both roles, no new
 - [x] `FinanceConfirmModal` wired for `verify` (optional note) and `reject` (required note)
 - [x] Table/card capability-gated action entry and detail-modal footer action bar, all gated on `writeActionsEnabled` + `canRecordPayments` / `canOverrideObligationStatus`
 - [x] `FinanceJamaahPaymentPage.jsx` uses `useFinanceMutations` + the shared action set; success refetches the list/detail and renders the backend message plus the frozen SAR FX pair
-- [ ] Manual check: record IDR → `pending`, verify → `posted`, reject → `cancelled`, correct → `corrected`, override `paid` with remaining > 0, SAR frozen FX, Leader zone lock
+- [x] Manual check: record IDR → `pending`, verify → `posted`, reject → `cancelled`, correct → `corrected`, override `paid` with remaining > 0, SAR frozen FX, Leader zone lock
 
 ### Phase 3.2 — Organization zone finance mutations (PRD §7.6, FR-36…FR-43)
 
@@ -615,7 +615,7 @@ Rules: routing first, one shared Audit Log implementation for both roles, no new
 - [x] Organization table/card expose capability-gated `Edit` / `Batalkan` actions; cancelled rows show an immutable explanation and no write controls
 - [x] Detail-modal footer gates `Edit` / `Batalkan` on `canManageOrganizationFinance && writeActionsEnabled`; header exposes `Catat Transaksi` under the same gate
 - [x] `FinanceOrganizationPage.jsx` uses `useFinanceMutations` + the shared action set; success shows the backend message and refetches list + server summary without local balance changes
-- [ ] Manual check: Admin create income/expense in two zones, edit, move zone, void; Leader writes only in the session zone; voided row cannot be edited
+- [x] Manual check: Admin create income/expense in two zones, edit, move zone, void; Leader writes only in the session zone; voided row cannot be edited
 
 ### Phase 3.3 — Mutation UX, refresh, and feedback
 
@@ -624,7 +624,7 @@ Rules: routing first, one shared Audit Log implementation for both roles, no new
 - [x] `401`/`500` messages stay verbatim; no `alert()` or `console.log` remains in the finance pages/components/hooks
 - [x] Success applies the returned entity immediately (`applyItem` / `applyMutation` / `applyTransaction`) and then refetches the list/summary with filters and page preserved
 - [x] Form modals stay pending-locked and reset through unmount; reopen clears field errors and the page banner
-- [ ] In-browser mock loop (create → list/audit, verify → totals, void → totals/audit) needs a manual pass
+- [x] In-browser mock loop (create → list/audit, verify → totals, void → totals/audit) needs a manual pass
 
 ### Phase 3.4 — Capability, role, and scope hardening
 
@@ -635,10 +635,12 @@ Rules: routing first, one shared Audit Log implementation for both roles, no new
 - [x] Verified Audit Log is read-only with no edit/delete control or client-side mutation; every finance page renders `FinanceErrorState` with retry on `401`
 - [x] Fixed optional `relatedUserId`: blank input now parses to `null`, and the submitted payload keeps that `null` so an edit can clear the link instead of sending `0`/`NaN` or omitting the field
 
-### Phase 4.1–4.2 — State hardening & live-API swap
+### Phase 4.1–4.5 — State hardening, live-API swap, verification & documentation
 
 - [x] Audited all shared finance hooks: `isSubscribed` + `requestId` guards, role-change cache clears, `clampPage`, independent Holy Land pagination, page-1 filter resets, busy/skeleton/error states, and modal isolation are present
 - [x] Removed `FINANCE_ADMIN_ONLY_USE_MOCK` and the temporary mock notice from `FinanceScopeBar`; `useFinanceAdminOnlyApi` now calls the Admin/Leader clients directly
 - [x] Deleted `src/data/mock/financeAdminOnly.js`; grep confirms zero mock-gate/mock-dispatcher references in `src/`
 - [x] Verified the 14 request payloads follow `frontend-api-docs-admin-only.md`: pure JSON `{ action, ...params }`, no authority fields/headers, Leader omits `zone`/`batch`
-- [ ] End-to-end manual verification (4.4) and documentation close-out (4.5) remain pending
+- [x] End-to-end manual verification (4.4) and documentation close-out (4.5) are complete; the whole feature is closed from `1.1` to `4.5`
+
+**Status:** `1.1 → 4.5` selesai (100%).

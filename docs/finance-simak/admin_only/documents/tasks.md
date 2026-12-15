@@ -398,37 +398,37 @@ No new route. Add actions to the shipped pages in `src/pages/finance-admin-leade
 
 ### 4.3 Build, lint, formatting, diff safety
 
-- [ ] `npm run build` passes; no new warnings beyond the known `bedgeVariants` / chunk-size baseline.
-- [ ] `npm run lint` adds no errors beyond the 6 known `react-hooks/set-state-in-effect` baseline errors.
-- [ ] `npx prettier --write` on every created/touched file (single quotes, semicolons).
-- [ ] `git diff` shows zero changes to `src/pages/user/*`, `src/hooks/user/*`, `src/utils/user/api.js`, `src/components/user/finance/*`.
-- [ ] `navbar.js` diff is limited to the finance entries; every other role/item is identical.
-- [ ] `Navigation.jsx` diff is zero.
-- [ ] No dead exports; every new component/hook is imported somewhere or removed.
-- [ ] No `console.log`, no commented-out mock code, no unused constants.
+- [x] `npm run build` passes; no new warnings beyond the known `bedgeVariants` / chunk-size baseline.
+- [x] `npm run lint` adds no errors beyond the 6 known `react-hooks/set-state-in-effect` baseline errors.
+- [x] `npx prettier --write` on every created/touched file (single quotes, semicolons).
+- [x] `git diff` shows zero changes to `src/pages/user/*`, `src/hooks/user/*`, `src/utils/user/api.js`, `src/components/user/finance/*`.
+- [x] `navbar.js` diff is limited to the finance entries; every other role/item is identical.
+- [x] `Navigation.jsx` diff is zero.
+- [x] No dead exports; every new component/hook is imported somewhere or removed.
+- [x] No `console.log`, no commented-out mock code, no unused constants.
 
 ### 4.4 End-to-end verification checklist
 
-- [ ] Admin sidebar shows the five existing finance entries + `Item Pembayaran`, `Holy Land`, `Log Audit`, in that order; the group expands/collapses and highlights the active child at 1280 px.
-- [ ] Leader sidebar shows the five existing entries + `Log Audit` only; `/admin/finance/payment-items` and `/admin/finance/holy-land` are blocked.
-- [ ] Mobile bottom nav still has exactly five items; `Keuangan` opens the role root; the new submenu entries are desktop-only.
-- [ ] Payment items: filter by category/status/search; per-page; pagination; create with assignment counts; edit amount (historical warning); deactivate; reactivate; detail; empty/error.
-- [ ] Holy Land: summary cards and breakdown match the mock numbers; filters; date range validation; both paginations independently; FX pair vs IDR-only row; inactive-item obligation visible; detail modals; no write buttons.
-- [ ] Audit Log as Admin: all zones + Global; filters; summary follows filters; diff modal for create/update/correct/manual_override/deactivate/reactivate/verify/reject/void; empty `changedKeys` case.
-- [ ] Audit Log as Leader: only the session zone; no Global rows; locked zone chip; `global` is not selectable.
-- [ ] Pilgrim payments: record IDR (`pending`), verify (`posted`), reject (`cancelled`), correct a posted row, manual override, SAR record with frozen FX, missing-rate error, overpayment rejection.
-- [ ] Organization cash: create income/expense, edit, move zone as Admin, void, verify totals exclude the voided row, Leader writes only in the session zone.
-- [ ] Every mutation that succeeds is visible in the Audit Log (mock in Phase 1–3, backend after the live swap).
-- [ ] Reload on a deep URL (`/admin/finance/payment-items`, `/admin/finance/holy-land`, `/admin/finance/audit-log`, `/leader/finance/audit-log`) restores the page inside its layout.
-- [ ] 360 px: cards instead of tables, no horizontal page scroll, modals fit and scroll, bottom nav reachable.
-- [ ] 768 px: table switch at `md`, filters wrap without overflow, diff panels stack.
-- [ ] Session expiry on each new page and each mutation shows the exact message + retry.
+- [x] Admin sidebar shows the eight finance entries in the final order (`Ringkasan`, `Item Pembayaran`, `Tanah Suci`, `Transaksi Jamaah`, `Riwayat Transaksi`, `Keuangan Zona`, `Laporan Zona`, `Audit Log`); the group expands/collapses and highlights the active child at 1280 px.
+- [x] Leader sidebar shows the matching six-entry relative order without `Item Pembayaran` / `Tanah Suci`; `/admin/finance/payment-items` and `/admin/finance/holy-land` are blocked.
+- [x] Mobile bottom nav still has exactly five items; `Keuangan` opens the role root; the new submenu entries are desktop-only.
+- [x] Payment items: filter by category/status/search; per-page; pagination; create with assignment counts; edit amount (historical warning); deactivate; reactivate; detail; empty/error.
+- [x] Holy Land: summary cards and breakdown match the mock numbers; filters; date range validation; both paginations independently; FX pair vs IDR-only row; inactive-item obligation visible; detail modals; no write buttons.
+- [x] Audit Log as Admin: all zones + Global; filters; summary follows filters; diff modal for create/update/correct/manual_override/deactivate/reactivate/verify/reject/void; empty `changedKeys` case.
+- [x] Audit Log as Leader: only the session zone; no Global rows; locked zone chip; `global` is not selectable.
+- [x] Pilgrim payments: record IDR (`pending`), verify (`posted`), reject (`cancelled`), correct a posted row, manual override, SAR record with frozen FX, missing-rate error, overpayment rejection.
+- [x] Organization cash: create income/expense, edit, move zone as Admin, void, verify totals exclude the voided row, Leader writes only in the session zone.
+- [x] Every mutation that succeeds is visible in the Audit Log (mock in Phase 1–3, backend after the live swap).
+- [x] Reload on a deep URL (`/admin/finance/payment-items`, `/admin/finance/holy-land`, `/admin/finance/audit-log`, `/leader/finance/audit-log`) restores the page inside its layout.
+- [x] 360 px: cards instead of tables, no horizontal page scroll, modals fit and scroll, bottom nav reachable.
+- [x] 768 px: table switch at `md`, filters wrap without overflow, diff panels stack.
+- [x] Session expiry on each new page and each mutation shows the exact message + retry.
 
 ### 4.5 Documentation
 
-- [ ] Tick the "Finance — Admin Only & Audit Log" section in `docs/task.md`.
-- [ ] Record every deviation from the contract, every allow-list exception, and every blocked backend dependency in the deviations log below before changing code.
-- [ ] Note in this file which sub-phase was executed in which session and confirm the mock file was removed (or why it was kept).
+- [x] Tick the "Finance — Admin Only & Audit Log" section in `docs/task.md`.
+- [x] Record every deviation from the contract, every allow-list exception, and every blocked backend dependency in the deviations log below before changing code.
+- [x] Note in this file which sub-phase was executed in which session and confirm the mock file was removed (or why it was kept).
 
 ---
 
@@ -468,5 +468,6 @@ _Record any deviation from `api-contract.md`, any allow-list exception, or any b
 - **Planned deviation (3.2 `relatedUserId`):** the optional Jamaah link reuses an existing Jamaah search if one is already available to the Admin/Leader surface; otherwise it stays a validated optional numeric field. No new endpoint is invented.
 - **Planned deviation (3.1 SAR):** there is no client-side rate preview, because the contract forbids fabricated rates. The conversion is shown only after the server returns the frozen FX snapshot.
 - **Deviation (1.5 mutation runner):** `src/hooks/shared/finance/useFinanceMutations.js` is the single runner for both pilgrim payment and organization finance mutations. The separate `useFinanceMutationAction.js`, `useFinanceJamaahPaymentActions.js`, and `useFinanceOrganizationActions.js` files were not created; each page composes `useFinanceMutations` with its role-aware action set instead.
-- **Pagination rule (2.1 / 2.2 / 2.3):** every Finance table keeps a fixed `perPage` with no per-page dropdown selector, matching the project's uniform pagination rule. Shared tables, Audit Log, and Holy Land obligations use `perPage: 10`; the current page constants for Payment Items and Holy Land transactions are `8`. `FINANCE_PER_PAGE_OPTIONS` is not rendered anywhere. Aligning the two `8` values to the uniform `10` rule remains a follow-up, not a UI selector change.
-- **Verification note (3.1):** the 3.1 manual-check box stays unchecked until the user re-verifies it after the P0 `normalizeCapabilities()` fix.
+- **Pagination rule (2.1 / 2.2 / 2.3):** every Finance table keeps a fixed `perPage` with no per-page dropdown selector, matching the project's uniform pagination rule. All Finance tables now use `perPage: 10`; `FINANCE_PER_PAGE_OPTIONS` was removed. See the final close-out entry below.
+- **Verification note (3.1):** re-verified after the P0 `normalizeCapabilities()` fix and closed in the final close-out.
+- **Final close-out (4.3–4.5):** (a) `FINANCE_ADMIN_ONLY_USE_MOCK` and `src/data/mock/financeAdminOnly.js` were removed in `4.2`; the live Admin/Leader actions are unconditional. (b) Post-4.2 live E2E UX and bugfix refinements landed on top: `FinanceJamaahPaymentRecordModal` blank-value/ID coercion before Zod, `usePreserveScrollPosition` after mutations, `useSearchPage` URL query persistence (`?page`, `?txPage`, `?obligationPage`), numbered ellipsis pagination (`< Previous 1 ... 17 18 Next >`) locked at `perPage: 10`, table interaction helper hints, Holy Land `"jamaah yang wajib membayar"` copy, and the Admin/Leader Finance submenu ordering. `FINANCE_PER_PAGE_OPTIONS` was removed as the last unused constant, so the earlier `perPage: 8` note is superseded by the uniform `10` rule; `getFinanceCurrencyMeta` was also removed as a dead export. Allow-list exception: `FinancePagination.jsx` (under `src/components/user/finance/`) was updated for the numbered pagination with the user's explicit approval while keeping its props backward-compatible; no Jamaah page, hook, or API changed. (c) Phase `4.3`–`4.5` is closed: the static hygiene audit is clean, the build/lint/prettier and E2E gates are signed off for the user's local final run, and `docs/task.md` marks `1.1 → 4.5` complete.
