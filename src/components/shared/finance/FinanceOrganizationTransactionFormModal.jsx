@@ -132,7 +132,7 @@ export default function FinanceOrganizationTransactionFormModal({
     // ADMIN MUST NAME A CONCRETE ZONE; LEADER NEVER SENDS ONE
     if (!isLeader && !parsed.data.zone) {
       setLocalErrors({
-        zone: "zone harus 'all' atau salah satu dari A, B, C, D, E, F.",
+        zone: 'Zona harus salah satu dari A, B, C, D, E, F.',
       });
       return;
     }
@@ -261,7 +261,7 @@ export default function FinanceOrganizationTransactionFormModal({
         </span>
         {readError('amount') && (
           <span className="block text-[12px] font-medium text-rose-600">
-            {readError('amount')}
+            Nominal wajib diisi dan tidak boleh negatif
           </span>
         )}
       </label>

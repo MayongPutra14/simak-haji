@@ -62,6 +62,18 @@ export const useFinancePaymentItems = ({
     [],
   );
 
+  // APPLY THE RETURNED ENTITY IMMEDIATELY; THE REFETCH STILL OWNS THE SUMMARY
+  const applyItem = useCallback((item) => {
+    if (!item?.id) return;
+
+    setData((previous) => ({
+      ...previous,
+      items: previous.items.map((row) =>
+        row.id === item.id ? { ...row, ...item } : row,
+      ),
+    }));
+  }, []);
+
   useEffect(() => {
     let isSubscribed = true;
 
@@ -124,5 +136,5 @@ export const useFinancePaymentItems = ({
     };
   }, [role, search, category, status, safePage, perPage, requestId, actions]);
 
-  return { data, isLoading, isBusy, error, refetch };
+  return { data, isLoading, isBusy, error, refetch, applyItem };
 };

@@ -1,6 +1,7 @@
 // SHARED ADMIN & LEADER FINANCE COMPONENTS
 export { default as FinancePageHeader } from './FinancePageHeader';
 export { default as FinanceScopeBar } from './FinanceScopeBar';
+export { default as FinanceActionFeedback } from './FinanceActionFeedback';
 export { default as FinanceFilters } from './FinanceFilters';
 export { default as FinanceListSection } from './FinanceListSection';
 export { default as FinanceDetailModal } from './FinanceDetailModal';

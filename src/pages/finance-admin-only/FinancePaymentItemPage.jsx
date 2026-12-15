@@ -6,6 +6,7 @@ import {
   useFinancePaymentItems,
 } from '../../hooks/shared/finance/index';
 import {
+  FinanceActionFeedback,
   FinanceConfirmModal,
   FinanceDetailModal,
   FinanceFilters,
@@ -36,11 +37,7 @@ import {
   getFinancePaymentItemStatusMeta,
   getPaymentItemDetailRows,
 } from '../../utils/helpers/finance';
-import {
-  IconAdd,
-  IconCheckCircleFill,
-  IconClose,
-} from '../../utils/helpers/decorations';
+import { IconAdd } from '../../utils/helpers/decorations';
 
 const SEARCH_DEBOUNCE_MS = 300;
 
@@ -68,13 +65,14 @@ export default function FinancePaymentItemPage() {
   // AN EMPTY QUERY APPLIES INSTANTLY, SO "ATUR ULANG" FIRES A SINGLE REQUEST
   const appliedSearch = filters.search.trim() ? debouncedSearch.trim() : '';
 
-  const { data, isLoading, isBusy, error, refetch } = useFinancePaymentItems({
-    search: appliedSearch,
-    category: filters.category,
-    status: filters.status,
-    page: filters.page,
-    perPage: filters.perPage,
-  });
+  const { data, isLoading, isBusy, error, refetch, applyItem } =
+    useFinancePaymentItems({
+      search: appliedSearch,
+      category: filters.category,
+      status: filters.status,
+      page: filters.page,
+      perPage: filters.perPage,
+    });
 
   const { items, summary, filterOptions, capabilities, scope, pagination } =
     data;
@@ -163,6 +161,7 @@ export default function FinancePaymentItemPage() {
             : actions.createPaymentItem(values),
         onSuccess: (result, response) => {
           setFormState(null);
+          if (result?.item) applyItem(result.item);
 
           // THE SERVER REPORTS HOW MANY OBLIGATIONS THE CREATE ASSIGNED
           const assignment = result?.assignment;
@@ -181,7 +180,7 @@ export default function FinancePaymentItemPage() {
         },
       });
     },
-    [actions, formState, refetch, runMutation],
+    [actions, applyItem, formState, refetch, runMutation],
   );
 
   const handleToggleConfirm = useCallback(
@@ -196,8 +195,9 @@ export default function FinancePaymentItemPage() {
             isActive: !toggleTarget.isActive,
             ...(note ? { note } : {}),
           }),
-        onSuccess: (_result, response) => {
+        onSuccess: (result, response) => {
           setToggleTarget(null);
+          if (result?.item) applyItem(result.item);
           setFeedback({
             tone: 'success',
             message:
@@ -208,7 +208,7 @@ export default function FinancePaymentItemPage() {
         },
       });
     },
-    [actions, refetch, runMutation, toggleTarget],
+    [actions, applyItem, refetch, runMutation, toggleTarget],
   );
 
   // SERVER OPTIONS DRIVE THE SELECTS; THE CONSTANTS ARE ONLY A LOADING FALLBACK
@@ -281,29 +281,11 @@ export default function FinancePaymentItemPage() {
         actionCapability="canManagePaymentItems"
       />
 
-      {feedback && (
-        <div
-          role="status"
-          className="flex items-start justify-between gap-3 rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs font-medium text-emerald-800"
-        >
-          <span className="flex items-start gap-2">
-            <IconCheckCircleFill
-              className="mt-0.5 h-4 w-4 shrink-0"
-              aria-hidden="true"
-            />
-            <span className="leading-relaxed">{feedback.message}</span>
-          </span>
-
-          <button
-            type="button"
-            onClick={() => setFeedback(null)}
-            aria-label="Tutup notifikasi"
-            className="shrink-0 cursor-pointer rounded-full p-0.5 text-emerald-700 transition-colors hover:text-emerald-900 focus:outline-none focus:ring-2 focus:ring-emerald-300"
-          >
-            <IconClose className="h-4 w-4" aria-hidden="true" />
-          </button>
-        </div>
-      )}
+      <FinanceActionFeedback
+        tone={feedback?.tone}
+        message={feedback?.message}
+        // onClose={() => setFeedback(null)}
+      />
 
       {/* FIRST LOAD SHOWS THE PAGE SKELETON, NEVER Rp 0 CARDS */}
       {error ? (

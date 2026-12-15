@@ -616,3 +616,12 @@ Rules: routing first, one shared Audit Log implementation for both roles, no new
 - [x] Detail-modal footer gates `Edit` / `Batalkan` on `canManageOrganizationFinance && writeActionsEnabled`; header exposes `Catat Transaksi` under the same gate
 - [x] `FinanceOrganizationPage.jsx` uses `useFinanceMutations` + the shared action set; success shows the backend message and refetches list + server summary without local balance changes
 - [ ] Manual check: Admin create income/expense in two zones, edit, move zone, void; Leader writes only in the session zone; voided row cannot be edited
+
+### Phase 3.3 — Mutation UX, refresh, and feedback
+
+- [x] `FinanceActionFeedback.jsx` added as the single inline success/error surface and exported; the three mutation pages use it instead of local banner markup
+- [x] Axios-thrown `400` responses now keep their field errors: `useFinanceMutations` reads the original response from the error cause and maps it through `mapFinanceFieldErrors`
+- [x] `401`/`500` messages stay verbatim; no `alert()` or `console.log` remains in the finance pages/components/hooks
+- [x] Success applies the returned entity immediately (`applyItem` / `applyMutation` / `applyTransaction`) and then refetches the list/summary with filters and page preserved
+- [x] Form modals stay pending-locked and reset through unmount; reopen clears field errors and the page banner
+- [ ] In-browser mock loop (create → list/audit, verify → totals, void → totals/audit) needs a manual pass

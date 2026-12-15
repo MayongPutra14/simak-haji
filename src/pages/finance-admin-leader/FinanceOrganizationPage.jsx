@@ -7,6 +7,7 @@ import {
   useFinanceOrganization,
 } from '../../hooks/shared/finance/index';
 import {
+  FinanceActionFeedback,
   FinanceConfirmModal,
   FinanceDetailModal,
   FinanceFilters,
@@ -32,11 +33,7 @@ import {
   formatFinancePeriodLabel,
   getOrganizationDetailRows,
 } from '../../utils/helpers/finance';
-import {
-  IconAdd,
-  IconCheckCircleFill,
-  IconClose,
-} from '../../utils/helpers/decorations';
+import { IconAdd } from '../../utils/helpers/decorations';
 import Button from '../../components/ui/global/Button';
 
 const LEADER_LOCKED_FIELDS = ['zone'];
@@ -78,6 +75,7 @@ export default function FinanceOrganizationPage() {
     isBusy,
     error,
     refetch,
+    applyTransaction,
   } = useFinanceOrganization({
     search: appliedSearch,
     type: filters.type,
@@ -166,12 +164,13 @@ export default function FinanceOrganizationPage() {
     clearErrors();
   }, [clearErrors, isSubmitting]);
 
-  // SERVER VALUES ARE APPLIED THROUGH A REFETCH; NO BALANCE IS ADJUSTED HERE
+  // SERVER VALUES ARE APPLIED IMMEDIATELY, THEN RECONCILED BY A REFETCH
   const handleMutationSuccess = useCallback(
-    (_result, response) => {
+    (result, response) => {
       setFormState(null);
       setVoidTarget(null);
       setSelectedRow(null);
+      if (result?.transaction) applyTransaction(result.transaction);
       setFeedback({
         tone: 'success',
         message:
@@ -180,7 +179,7 @@ export default function FinanceOrganizationPage() {
       });
       refetch();
     },
-    [refetch],
+    [applyTransaction, refetch],
   );
 
   const handleFormSubmit = useCallback(
@@ -262,29 +261,11 @@ export default function FinanceOrganizationPage() {
 
       <FinanceScopeBar capabilities={capabilities} scope={scope} />
 
-      {feedback && (
-        <div
-          role="status"
-          className="flex items-start justify-between gap-3 rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs font-medium text-emerald-800"
-        >
-          <span className="flex items-start gap-2">
-            <IconCheckCircleFill
-              className="mt-0.5 h-4 w-4 shrink-0"
-              aria-hidden="true"
-            />
-            <span className="leading-relaxed">{feedback.message}</span>
-          </span>
-
-          <button
-            type="button"
-            onClick={() => setFeedback(null)}
-            aria-label="Tutup notifikasi"
-            className="shrink-0 cursor-pointer rounded-full p-0.5 text-emerald-700 transition-colors hover:text-emerald-900 focus:outline-none focus:ring-2 focus:ring-emerald-300"
-          >
-            <IconClose className="h-4 w-4" aria-hidden="true" />
-          </button>
-        </div>
-      )}
+      <FinanceActionFeedback
+        tone={feedback?.tone}
+        message={feedback?.message}
+        onClose={() => setFeedback(null)}
+      />
 
       {/* FIRST LOAD SHOWS THE PAGE SKELETON, NEVER Rp 0 CARDS */}
       {error ? (

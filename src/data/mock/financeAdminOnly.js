@@ -1487,7 +1487,7 @@ const handleGetHolyLandPaymentReport = (params, role) => {
     'zone',
     [ALL_VALUE, ...ZONE_VALUES],
     ALL_VALUE,
-    "zone harus 'all' atau salah satu dari A, B, C, D, E, F.",
+    'zone harus salah satu dari A, B, C, D, E, F.',
   );
   if (zone.error) errors.zone = zone.error;
 
@@ -2221,7 +2221,7 @@ const handleRecordOrganizationTransaction = (params, role) => {
   const zone = role === 'leader' ? SESSION_ZONE : params.zone;
 
   if (role === 'admin' && !ZONE_VALUES.includes(zone)) {
-    errors.zone = "zone harus 'all' atau salah satu dari A, B, C, D, E, F.";
+    errors.zone = 'zone harus salah satu dari A, B, C, D, E, F.';
   }
 
   if (!['income', 'expense'].includes(params.type)) {
@@ -2348,7 +2348,7 @@ const handleUpdateOrganizationTransaction = (params, role) => {
 
   if (role === 'admin' && params.zone !== undefined) {
     if (!ZONE_VALUES.includes(params.zone)) {
-      errors.zone = "zone harus 'all' atau salah satu dari A, B, C, D, E, F.";
+      errors.zone = 'zone harus salah satu dari A, B, C, D, E, F.';
     }
   }
 

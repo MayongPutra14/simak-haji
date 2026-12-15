@@ -188,7 +188,7 @@ export default function FinancePaymentItemFormModal({
         </select>
         {readError('category') && (
           <span className="block text-[12px] font-medium text-rose-600">
-            {readError('category')}
+            Kategori wajib diisi
           </span>
         )}
       </label>
@@ -213,7 +213,7 @@ export default function FinancePaymentItemFormModal({
         </span>
         {readError('amount') && (
           <span className="block text-[12px] font-medium text-rose-600">
-            {readError('amount')}
+            Nominal wajib diisi dan tidak boleh negatif
           </span>
         )}
       </label>

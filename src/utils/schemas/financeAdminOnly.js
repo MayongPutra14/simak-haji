@@ -92,7 +92,7 @@ const FINANCE_ZONE_VALUES = Object.keys(DISTRICT_BY_ZONE);
 
 const financeZoneSchema = () =>
   z.enum(FINANCE_ZONE_VALUES, {
-    error: "zone harus 'all' atau salah satu dari A, B, C, D, E, F.",
+    error: 'zone harus salah satu dari A, B, C, D, E, F.',
   });
 
 // CURRENCY-CONDITIONAL AMOUNT CHECK SHARED BY RECORD AND CORRECTION FORMS

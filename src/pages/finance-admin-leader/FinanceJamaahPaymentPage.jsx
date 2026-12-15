@@ -8,6 +8,7 @@ import {
   useFinanceMutations,
 } from '../../hooks/shared/finance/index';
 import {
+  FinanceActionFeedback,
   FinanceConfirmModal,
   FinanceFilters,
   FinanceJamaahPaymentCard,
@@ -36,10 +37,6 @@ import {
   formatNumberID,
   formatSarIdrPair,
 } from '../../utils/helpers/finance';
-import {
-  IconCheckCircleFill,
-  IconClose,
-} from '../../utils/helpers/decorations';
 
 const LEADER_LOCKED_FIELDS = ['zone', 'batch'];
 const SEARCH_DEBOUNCE_MS = 300;
@@ -98,6 +95,7 @@ export default function FinanceJamaahPaymentPage() {
     isLoading: isDetailLoading,
     error: detailError,
     refetch: refetchDetail,
+    applyMutation: applyDetailMutation,
   } = useFinanceJamaahPaymentDetail({
     userId: selectedJamaah?.userId,
     transactionLimit: DETAIL_TRANSACTION_LIMIT,
@@ -168,6 +166,10 @@ export default function FinanceJamaahPaymentPage() {
   const handleMutationSuccess = useCallback(
     (result, response) => {
       setActionState(null);
+      applyDetailMutation({
+        obligation: result?.obligation,
+        transaction: result?.transaction,
+      });
 
       const frozenFx = result?.transaction?.originalCurrency
         ? ` Kurs ${formatSarIdrPair(
@@ -183,7 +185,7 @@ export default function FinanceJamaahPaymentPage() {
       refetch();
       refetchDetail();
     },
-    [refetch, refetchDetail],
+    [applyDetailMutation, refetch, refetchDetail],
   );
 
   const handleRecordSubmit = useCallback(
@@ -291,29 +293,11 @@ export default function FinanceJamaahPaymentPage() {
 
       <FinanceScopeBar capabilities={capabilities} scope={scope} />
 
-      {feedback && (
-        <div
-          role="status"
-          className="flex items-start justify-between gap-3 rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs font-medium text-emerald-800"
-        >
-          <span className="flex items-start gap-2">
-            <IconCheckCircleFill
-              className="mt-0.5 h-4 w-4 shrink-0"
-              aria-hidden="true"
-            />
-            <span className="leading-relaxed">{feedback.message}</span>
-          </span>
-
-          <button
-            type="button"
-            onClick={() => setFeedback(null)}
-            aria-label="Tutup notifikasi"
-            className="shrink-0 cursor-pointer rounded-full p-0.5 text-emerald-700 transition-colors hover:text-emerald-900 focus:outline-none focus:ring-2 focus:ring-emerald-300"
-          >
-            <IconClose className="h-4 w-4" aria-hidden="true" />
-          </button>
-        </div>
-      )}
+      <FinanceActionFeedback
+        tone={feedback?.tone}
+        message={feedback?.message}
+        onClose={() => setFeedback(null)}
+      />
 
       {/* FIRST LOAD SHOWS THE PAGE SKELETON, NEVER Rp 0 CARDS */}
       {error ? (

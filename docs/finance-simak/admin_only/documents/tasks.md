@@ -352,12 +352,12 @@ No new route. Add actions to the shipped pages in `src/pages/finance-admin-leade
 
 ### 3.3 Mutation UX, refresh, and feedback
 
-- [ ] All forms use `FinanceFormModal` + `useFinanceMutationAction`: double submit blocked, submit disabled while pending, footer shows the pending label, error banner appears above the fields.
-- [ ] `400` field errors map to the matching input via `mapFinanceFieldErrors` and keep the exact Indonesian text; `401` role/zone/session messages render verbatim; `500` shows the generic message. No alert boxes, no `console.log`.
-- [ ] Add `FinanceActionFeedback.jsx` (shared folder) — one inline success/error surface for page-level mutation feedback; no new toast library.
-- [ ] On success, close the modal, apply the returned entity where the contract provides one, and refetch the list/summary. Preserve the current filters and page during refetch.
-- [ ] On modal close, reset the form and field errors. Reopening the same row starts clean and does not reuse a previous response.
-- [ ] Never build a modal from stale list state when the response already returns the updated entity.
+- [x] All forms use `FinanceFormModal` + `useFinanceMutations`: double submit blocked, submit disabled while pending, footer shows the pending label, error banner appears above the fields.
+- [x] `400` field errors map to the matching input via `mapFinanceFieldErrors` and keep the exact Indonesian text; `401` role/zone/session messages render verbatim; `500` shows the generic message. No alert boxes, no `console.log`.
+- [x] Add `FinanceActionFeedback.jsx` (shared folder) — one inline success/error surface for page-level mutation feedback; no new toast library.
+- [x] On success, close the modal, apply the returned entity where the contract provides one, and refetch the list/summary. Preserve the current filters and page during refetch.
+- [x] On modal close, reset the form and field errors. Reopening the same row starts clean and does not reuse a previous response.
+- [x] Never build a modal from stale list state when the response already returns the updated entity.
 - [ ] The mock flag must make the whole loop visible in-browser: item created → appears in the list and later in Audit Log; payment verified → row and totals move; organization voided → totals drop and the audit row appears.
 
 ### 3.4 Capability, role, and scope hardening

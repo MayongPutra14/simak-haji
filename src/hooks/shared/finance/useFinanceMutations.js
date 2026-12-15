@@ -87,18 +87,28 @@ export const useFinanceMutations = () => {
         response,
       };
     } catch (requestError) {
-      const message = requestError?.message || FALLBACK_ERROR_MESSAGE;
+      // AXIOS THROWS; THE FIELD ERRORS LIVE ON THE ORIGINAL RESPONSE
+      const errorResponse =
+        requestError?.response?.data ??
+        requestError?.cause?.response?.data ??
+        null;
+      const mappedErrors = mapFinanceFieldErrors(errorResponse);
+      const message =
+        errorResponse?.message ||
+        requestError?.message ||
+        FALLBACK_ERROR_MESSAGE;
 
       if (isMountedRef.current) {
+        setFieldErrors(mappedErrors);
         setError(message);
       }
 
       return {
         ok: false,
-        status: 'error',
+        status: errorResponse?.status ?? 'error',
         message,
         data: null,
-        response: null,
+        response: errorResponse,
       };
     } finally {
       inFlightRef.current = false;
