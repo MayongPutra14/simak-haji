@@ -1,3 +1,4 @@
+import ButtonsActionTable from '../../components/ui/global/ButtonsActionTable';
 import { formatDateTimeWib } from '../../utils/helpers/dateConversion';
 import { IconEye } from '../../utils/helpers/decorations';
 import {
@@ -113,17 +114,16 @@ export const getFinanceAuditLogColumns = ({ onDetail } = {}) => [
     align: 'center',
     className: 'whitespace-nowrap',
     render: (row) => (
-      <button
-        type="button"
+      <ButtonsActionTable
+        variant="default"
+        title="Lihat detail"
         onClick={(event) => {
+          // THE ROW ITSELF ALSO OPENS THE MODAL — NEVER FIRE TWICE
           event.stopPropagation();
           onDetail?.(row);
         }}
-        className="inline-flex gap-1.5 cursor-pointer items-center rounded-lg bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-600 hover:text-white"
-      >
-        <IconEye className="w-4 h-4" />
-        Detail
-      </button>
+        icon={<IconEye className="w-5 h-5" />}
+      />
     ),
   },
 ];

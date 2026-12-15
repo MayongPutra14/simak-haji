@@ -37,6 +37,7 @@ import {
   IconCheckCircleFill,
   IconClose,
 } from '../../utils/helpers/decorations';
+import Button from '../../components/ui/global/Button';
 
 const LEADER_LOCKED_FIELDS = ['zone'];
 const SEARCH_DEBOUNCE_MS = 300;
@@ -193,9 +194,9 @@ export default function FinanceOrganizationPage() {
         request: () =>
           isEdit
             ? actions.updateOrganizationTransaction({
-                transactionId: formState.row.id,
-                ...values,
-              })
+              transactionId: formState.row.id,
+              ...values,
+            })
             : actions.recordOrganizationTransaction(values),
         onSuccess: handleMutationSuccess,
       });
@@ -251,14 +252,10 @@ export default function FinanceOrganizationPage() {
         subtitle="Kelola dan pantau pemasukan serta pengeluaran kas organisasi di seluruh zona SIMAK."
         actions={
           canManage ? (
-            <button
-              type="button"
-              onClick={openCreate}
-              className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-sea-green-700 px-3.5 py-2 text-xs font-bold text-white shadow-sm transition-colors hover:bg-sea-green-800 focus:outline-none focus:ring-2 focus:ring-sea-green-300"
-            >
+            <Button type="button" onClick={openCreate}>
               <IconAdd className="h-4 w-4" aria-hidden="true" />
               Catat Transaksi
-            </button>
+            </Button>
           ) : null
         }
       />

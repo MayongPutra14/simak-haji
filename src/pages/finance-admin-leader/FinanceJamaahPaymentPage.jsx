@@ -114,11 +114,6 @@ export default function FinanceJamaahPaymentPage() {
     clearErrors,
   } = useFinanceMutations();
 
-  const writeEnabled = Boolean(capabilities?.writeActionsEnabled);
-  const canRecord = writeEnabled && Boolean(capabilities?.canRecordPayments);
-  const canOverride =
-    writeEnabled && Boolean(capabilities?.canOverrideObligationStatus);
-
   const handleFilterChange = useCallback(
     (field, value) => {
       // THE LOCKED LEADER SCOPE IS NEVER WRITTEN OR SENT
@@ -176,9 +171,9 @@ export default function FinanceJamaahPaymentPage() {
 
       const frozenFx = result?.transaction?.originalCurrency
         ? ` Kurs ${formatSarIdrPair(
-            result.transaction.originalAmount,
-            result.transaction.exchangeRate,
-          )} (${result.transaction.exchangeRateDate ?? '-'}).`
+          result.transaction.originalAmount,
+          result.transaction.exchangeRate,
+        )} (${result.transaction.exchangeRateDate ?? '-'}).`
         : '';
 
       setFeedback({
@@ -371,18 +366,11 @@ export default function FinanceJamaahPaymentPage() {
                 items={rows}
                 pagination={pagination}
                 onDetail={handleOpenDetail}
-                onManage={handleOpenDetail}
-                canWrite={canRecord || canOverride}
                 onRowClick={handleOpenDetail}
               />
             )}
             renderCard={(row) => (
-              <FinanceJamaahPaymentCard
-                row={row}
-                onDetail={handleOpenDetail}
-                onManage={handleOpenDetail}
-                canWrite={canRecord || canOverride}
-              />
+              <FinanceJamaahPaymentCard row={row} onDetail={handleOpenDetail} />
             )}
             pagination={pagination}
             onPageChange={handlePageChange}

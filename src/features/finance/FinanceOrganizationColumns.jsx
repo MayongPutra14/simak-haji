@@ -2,6 +2,8 @@ import FinanceAdminStatusBadge from '../../components/shared/finance/FinanceAdmi
 import FinanceOrganizationTypeBadge from '../../components/shared/finance/FinanceOrganizationTypeBadge';
 import { formatShortDate } from '../../utils/helpers/dateConversion';
 import { formatSignedIDR } from '../../utils/helpers/finance';
+import { IconEdit, IconTrash } from '../../utils/helpers/decorations';
+import ButtonsActionTable from '../../components/ui/global/ButtonsActionTable';
 
 // MONEY TONE MIRRORS THE SIGN PRODUCED BY formatSignedIDR
 const getAmountClass = (direction) =>
@@ -104,28 +106,26 @@ export const getFinanceOrganizationColumns = ({
         render: (row) =>
           row.status === 'cancelled' ? (
             <span className="text-[12px] font-medium text-slate-400">
-              Dibatalkan — tidak dapat diubah
+                Dibatalkan — tidak dapat diubah
             </span>
           ) : (
             <div
               className="flex items-center justify-center gap-1.5"
               onClick={(event) => event.stopPropagation()}
             >
-              <button
-                type="button"
+              <ButtonsActionTable
+                variant="teal"
+                title="Edit Data"
                 onClick={() => onEdit?.(row)}
-                className="inline-flex cursor-pointer items-center justify-center rounded-lg border border-sea-green-200 bg-sea-green-50 px-2.5 py-1.5 text-xs font-semibold text-sea-green-700 transition-colors hover:bg-sea-green-100 focus:outline-none focus:ring-2 focus:ring-sea-green-300"
-              >
-                Edit
-              </button>
+                icon={<IconEdit className="w-4 h-4" />}
+              />
 
-              <button
-                type="button"
+              <ButtonsActionTable
+                variant="rose"
+                title="Hapus data"
                 onClick={() => onVoid?.(row)}
-                className="inline-flex cursor-pointer items-center justify-center rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-1.5 text-xs font-semibold text-rose-600 transition-colors hover:bg-rose-100 focus:outline-none focus:ring-2 focus:ring-rose-300"
-              >
-                Batalkan
-              </button>
+                icon={<IconTrash className="w-4 h-4" />}
+              />
             </div>
           ),
       },

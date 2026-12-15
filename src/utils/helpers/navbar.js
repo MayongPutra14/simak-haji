@@ -58,7 +58,7 @@ const FINANCE_ADMIN_LEADER_SUB_ITEM_CONFIG = [
   },
   {
     id: 'finance-jamaah',
-    label: 'Iuran Jamaah',
+    label: 'Transaksi Jamaah',
     segment: 'jamaah',
     IconOutline: IconPeople,
   },

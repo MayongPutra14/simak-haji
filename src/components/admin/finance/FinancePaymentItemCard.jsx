@@ -78,7 +78,7 @@ export default function FinancePaymentItemCard({
           onClick={() => onDetail?.(row)}
           className={`${ACTION_BUTTON_CLASS} border-slate-200 bg-white text-slate-600 hover:bg-slate-50 focus:ring-slate-300`}
         >
-          Detail
+          Lihat Detail
         </button>
 
         {canManage && (

@@ -75,7 +75,7 @@ export default function FinanceAuditLogCard({
           onClick={() => onDetail?.(row)}
           className="inline-flex shrink-0 cursor-pointer items-center justify-center rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-[11px] font-semibold text-slate-600 transition-colors hover:bg-slate-50 focus:ring-2 focus:ring-slate-300 focus:outline-none"
         >
-          Detail
+          Lihat Detail
         </button>
       </div>
     </article>

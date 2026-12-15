@@ -389,7 +389,7 @@ export default function FinanceJamaahPaymentDetailModal({
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        className="flex max-h-[92vh] w-[95%] max-w-4xl flex-col overflow-hidden rounded-t-2xl bg-white shadow-2xl sm:rounded-2xl"
+        className="flex max-h-[92vh] my-auto w-[95%] max-w-4xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl sm:rounded-2xl"
       >
         <header className="flex items-start justify-between gap-3 border-b border-slate-100 px-4 py-3 sm:px-5">
           <div className="min-w-0 space-y-0.5">

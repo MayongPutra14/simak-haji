@@ -22,16 +22,12 @@ export default function FinanceJamaahPaymentTable({
   items = [],
   pagination,
   onDetail,
-  onManage,
-  canWrite = false,
   onRowClick,
   className = '',
 }) {
   const rows = Array.isArray(items) ? items : [];
   const columns = getFinanceJamaahPaymentColumns({
     onDetail,
-    onManage,
-    canWrite,
   });
 
   return (

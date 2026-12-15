@@ -2,7 +2,13 @@ import { CategoryBadge } from '../../components/user/finance/FinanceBadges';
 import FinancePaymentItemStatusBadge from '../../components/admin/finance/FinancePaymentItemStatusBadge';
 import { formatShortDate } from '../../utils/helpers/dateConversion';
 import { formatIDR } from '../../utils/helpers/finance';
-import { IconEye } from '../../utils/helpers/decorations';
+import {
+  IconEye,
+  IconEdit,
+  IconBan,
+  IconCheckCircle,
+} from '../../utils/helpers/decorations';
+import ButtonsActionTable from '../../components/ui/global/ButtonsActionTable';
 
 // SMALL ROW ACTIONS — THE WRAPPER STOPS THE ROW-CLICK DETAIL HANDLER
 const ACTION_BUTTON_CLASS =
@@ -79,27 +85,29 @@ export const getFinancePaymentItemColumns = ({
         className="flex items-center justify-center gap-1.5"
         onClick={(event) => event.stopPropagation()}
       >
-        <button
-          type="button"
-          onClick={() => onDetail?.(row)}
-          className={`${ACTION_BUTTON_CLASS} border-slate-100 bg-slate-50 text-slate-00 hover:bg-slate-700 hover:text-white focus:ring-slate-300`}
-        >
-          <IconEye className="w-4 h-4" />
-          Detail
-        </button>
+        <ButtonsActionTable
+          variant="default"
+          title="Lihat detail"
+          onClick={(event) => {
+            // THE ROW ITSELF ALSO OPENS THE MODAL — NEVER FIRE TWICE
+            event.stopPropagation();
+            onDetail?.(row);
+          }}
+          icon={<IconEye className="w-5 h-5" />}
+        />
 
         {canManage && (
           <>
-            <button
-              type="button"
+            <ButtonsActionTable
+              variant="teal"
+              title="Edit data"
               onClick={() => onEdit?.(row)}
-              className={`${ACTION_BUTTON_CLASS} border-sea-green-200 bg-sea-green-50 text-sea-green-700 hover:bg-sea-green-100 focus:ring-sea-green-300`}
-            >
-              Edit
-            </button>
+              icon={<IconEdit className="w-4 h-4" />}
+            />
 
             <button
               type="button"
+              title={row.isActive ? 'Non Aktifkan' : 'Aktifkan'}
               onClick={() => onToggleActive?.(row)}
               className={`${ACTION_BUTTON_CLASS} ${
                 row.isActive
@@ -107,7 +115,11 @@ export const getFinancePaymentItemColumns = ({
                   : 'border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 focus:ring-emerald-300'
               }`}
             >
-              {row.isActive ? 'Nonaktifkan' : 'Aktifkan'}
+              {row.isActive ? (
+                <IconBan className="w-3 h-3" />
+              ) : (
+                <IconCheckCircle className="w-4 h-4" />
+              )}
             </button>
           </>
         )}
