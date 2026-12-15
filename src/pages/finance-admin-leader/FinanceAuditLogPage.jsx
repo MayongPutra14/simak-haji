@@ -1,5 +1,6 @@
 import { useCallback, useMemo, useState } from 'react';
 import { useDebouncedValue } from '../../hooks/global/useDebouncedValue';
+import { useSearchPage } from '../../hooks/global/useSearchPage';
 import { useFinanceAuditLogs } from '../../hooks/shared/finance/index';
 import {
   FinanceAuditDiffModal,
@@ -23,6 +24,7 @@ import {
   FINANCE_AUDIT_GLOBAL_ZONE,
   FINANCE_AUDIT_ZONE_OPTIONS,
   FINANCE_DEFAULT_AUDIT_FILTERS,
+  FINANCE_TABLE_DETAIL_HINT,
 } from '../../utils/helpers/constant';
 import {
   clampPage,
@@ -93,6 +95,7 @@ const buildActionOptions = (actionTypes) => {
  * role change. A row opens the read-only before/after diff modal.
  */
 export default function FinanceAuditLogPage() {
+  const [page, setPage] = useSearchPage('page');
   const [filters, setFilters] = useState({ ...FINANCE_DEFAULT_AUDIT_FILTERS });
   const [detailRow, setDetailRow] = useState(null);
 
@@ -118,7 +121,7 @@ export default function FinanceAuditLogPage() {
     actionType: filters.actionType,
     startDate: appliedStartDate,
     endDate: appliedEndDate,
-    page: filters.page,
+    page,
     perPage: FINANCE_ADMIN_ONLY_AUDIT_PER_PAGE,
   });
 
@@ -147,23 +150,25 @@ export default function FinanceAuditLogPage() {
     [filterOptions],
   );
 
-  const handleFilterChange = useCallback((field, value) => {
-    setFilters((previous) => ({ ...previous, [field]: value, page: 1 }));
-  }, []);
+  const handleFilterChange = useCallback(
+    (field, value) => {
+      setFilters((previous) => ({ ...previous, [field]: value, page: 1 }));
+      setPage(1);
+    },
+    [setPage],
+  );
 
   const handleResetFilters = useCallback(() => {
     setFilters({ ...FINANCE_DEFAULT_AUDIT_FILTERS });
-  }, []);
+    setPage(1);
+  }, [setPage]);
 
   // PAGE CHANGES ARE CLAMPED TO THE AVAILABLE RANGE BEFORE THEY REACH THE HOOK
   const handlePageChange = useCallback(
-    (page) => {
-      setFilters((previous) => ({
-        ...previous,
-        page: clampPage(page, pagination?.totalPages),
-      }));
+    (nextPage) => {
+      setPage(clampPage(nextPage, pagination?.totalPages));
     },
-    [pagination?.totalPages],
+    [pagination?.totalPages, setPage],
   );
 
   const isFilterActive =
@@ -255,6 +260,7 @@ export default function FinanceAuditLogPage() {
             onReset={handleResetFilters}
             isFilterActive={isFilterActive}
             itemLabel="aktivitas"
+            hint={FINANCE_TABLE_DETAIL_HINT}
             emptyTitle={
               isFilterActive
                 ? 'Aktivitas Audit Tidak Ditemukan'

@@ -532,6 +532,13 @@ export const FINANCE_PER_PAGE_OPTIONS = Object.freeze([8, 10, 20, 50]);
 
 export const FINANCE_ADMIN_ONLY_AUDIT_PER_PAGE = 10;
 
+// INTERACTION HINTS RENDERED ABOVE EVERY FINANCE TABLE / LIST
+export const FINANCE_TABLE_ACTION_HINT =
+  'Ketuk baris yang diinginkan atau gunakan tombol pada kolom Aksi untuk melihat rincian lengkap dan mengelola data.';
+
+export const FINANCE_TABLE_DETAIL_HINT =
+  'Ketuk salah satu baris data pada tabel di bawah ini untuk melihat rincian lengkap.';
+
 /* ---------------------------------------------------------------------------
  * ADMIN-ONLY FINANCE — SUB-PHASE 1.3 CONSTANTS (APPEND-ONLY)
  * Contract: docs/finance-simak/admin_only/documents/api-contract.md (enums §6).

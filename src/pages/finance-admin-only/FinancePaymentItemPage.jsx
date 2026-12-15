@@ -1,5 +1,7 @@
 import { useCallback, useMemo, useState } from 'react';
 import { useDebouncedValue } from '../../hooks/global/useDebouncedValue';
+import { usePreserveScrollPosition } from '../../hooks/global/usePreserveScrollPosition';
+import { useSearchPage } from '../../hooks/global/useSearchPage';
 import {
   useFinanceAdminOnlyApi,
   useFinanceMutations,
@@ -29,6 +31,7 @@ import {
   FINANCE_CATEGORY_OPTIONS,
   FINANCE_DEFAULT_PAYMENT_ITEM_FILTERS,
   FINANCE_PAYMENT_ITEM_STATUS_OPTIONS,
+  FINANCE_TABLE_ACTION_HINT,
 } from '../../utils/helpers/constant';
 import {
   clampPage,
@@ -53,6 +56,7 @@ const SEARCH_DEBOUNCE_MS = 300;
  */
 export default function FinancePaymentItemPage() {
   const { actions } = useFinanceAdminOnlyApi();
+  const [page, setPage] = useSearchPage('page');
   const [filters, setFilters] = useState({
     ...FINANCE_DEFAULT_PAYMENT_ITEM_FILTERS,
   });
@@ -70,9 +74,12 @@ export default function FinancePaymentItemPage() {
       search: appliedSearch,
       category: filters.category,
       status: filters.status,
-      page: filters.page,
+      page,
       perPage: filters.perPage,
     });
+
+  // RESTORES THE VIEWPORT WHEN THE LIST REFETCHES AFTER A MUTATION
+  const captureScroll = usePreserveScrollPosition(isBusy);
 
   const { items, summary, filterOptions, capabilities, scope, pagination } =
     data;
@@ -89,23 +96,25 @@ export default function FinancePaymentItemPage() {
     capabilities?.canManagePaymentItems && capabilities?.writeActionsEnabled,
   );
 
-  const handleFilterChange = useCallback((field, value) => {
-    setFilters((previous) => ({ ...previous, [field]: value, page: 1 }));
-  }, []);
+  const handleFilterChange = useCallback(
+    (field, value) => {
+      setFilters((previous) => ({ ...previous, [field]: value, page: 1 }));
+      setPage(1);
+    },
+    [setPage],
+  );
 
   const handleResetFilters = useCallback(() => {
     setFilters({ ...FINANCE_DEFAULT_PAYMENT_ITEM_FILTERS });
-  }, []);
+    setPage(1);
+  }, [setPage]);
 
   // PAGE CHANGES ARE CLAMPED TO THE AVAILABLE RANGE BEFORE THEY REACH THE HOOK
   const handlePageChange = useCallback(
-    (page) => {
-      setFilters((previous) => ({
-        ...previous,
-        page: clampPage(page, pagination?.totalPages),
-      }));
+    (nextPage) => {
+      setPage(clampPage(nextPage, pagination?.totalPages));
     },
-    [pagination?.totalPages],
+    [pagination?.totalPages, setPage],
   );
 
   const openCreate = useCallback(() => {
@@ -155,9 +164,9 @@ export default function FinancePaymentItemPage() {
         request: () =>
           isEdit
             ? actions.updatePaymentItem({
-              itemId: formState.item.id,
-              ...values,
-            })
+                itemId: formState.item.id,
+                ...values,
+              })
             : actions.createPaymentItem(values),
         onSuccess: (result, response) => {
           setFormState(null);
@@ -176,11 +185,12 @@ export default function FinancePaymentItemPage() {
             tone: 'success',
             message: `${response?.message ?? 'Item pembayaran berhasil disimpan.'}${assignmentNote}`,
           });
+          captureScroll();
           refetch();
         },
       });
     },
-    [actions, applyItem, formState, refetch, runMutation],
+    [actions, applyItem, captureScroll, formState, refetch, runMutation],
   );
 
   const handleToggleConfirm = useCallback(
@@ -204,11 +214,12 @@ export default function FinancePaymentItemPage() {
               response?.message ??
               'Status item pembayaran berhasil diperbarui.',
           });
+          captureScroll();
           refetch();
         },
       });
     },
-    [actions, applyItem, refetch, runMutation, toggleTarget],
+    [actions, applyItem, captureScroll, refetch, runMutation, toggleTarget],
   );
 
   // SERVER OPTIONS DRIVE THE SELECTS; THE CONSTANTS ARE ONLY A LOADING FALLBACK
@@ -337,6 +348,7 @@ export default function FinancePaymentItemPage() {
             onReset={handleResetFilters}
             isFilterActive={isFilterActive}
             itemLabel="item"
+            hint={FINANCE_TABLE_ACTION_HINT}
             emptyTitle={
               isFilterActive
                 ? 'Item Pembayaran Tidak Ditemukan'

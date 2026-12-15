@@ -14,38 +14,38 @@ Phase 2 is additive to the six Phase 1 read actions. Their names, shapes, envelo
 
 ### 1.1 Admin-only pages
 
-| Page | Design | Actions |
-| ---- | ------ | ------- |
-| Payment Item Management | `01_payment_item_management_admin.html` | `get_payment_items`, `create_payment_item`, `update_payment_item`, `set_payment_item_active` |
-| Holy Land Payment Report | `02_holy_land_payment_report_admin.html` | `get_holy_land_payment_report` |
-| Audit Log (Admin) | `03_audit_log_admin_leader.html` | `get_finance_audit_logs` — organization-wide |
+| Page                     | Design                                   | Actions                                                                                      |
+| ------------------------ | ---------------------------------------- | -------------------------------------------------------------------------------------------- |
+| Payment Item Management  | `01_payment_item_management_admin.html`  | `get_payment_items`, `create_payment_item`, `update_payment_item`, `set_payment_item_active` |
+| Holy Land Payment Report | `02_holy_land_payment_report_admin.html` | `get_holy_land_payment_report`                                                               |
+| Audit Log (Admin)        | `03_audit_log_admin_leader.html`         | `get_finance_audit_logs` — organization-wide                                                 |
 
 ### 1.2 Shared Admin & Leader surface
 
-| Flow | Existing page | Actions |
-| ---- | ------------- | ------- |
-| Pilgrim payments | Pembayaran Jamaah | `record_jamaah_payment`, `update_jamaah_payment`, `verify_jamaah_payment`, `reject_jamaah_payment`, `override_obligation_status` |
-| Organization cash | Keuangan Zona Organisasi | `record_organization_transaction`, `update_organization_transaction`, `void_organization_transaction` |
-| Audit Log (Leader) | `03_audit_log_admin_leader.html` | `get_finance_audit_logs` — session zone only |
+| Flow               | Existing page                    | Actions                                                                                                                          |
+| ------------------ | -------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| Pilgrim payments   | Pembayaran Jamaah                | `record_jamaah_payment`, `update_jamaah_payment`, `verify_jamaah_payment`, `reject_jamaah_payment`, `override_obligation_status` |
+| Organization cash  | Keuangan Zona Organisasi         | `record_organization_transaction`, `update_organization_transaction`, `void_organization_transaction`                            |
+| Audit Log (Leader) | `03_audit_log_admin_leader.html` | `get_finance_audit_logs` — session zone only                                                                                     |
 
 ### 1.3 Role matrix
 
-| Action | `admin.php` | `leader.php` | Leader restriction |
-| ------ | ----------- | ------------ | ------------------ |
-| `get_payment_items` | yes | no | `401` |
-| `create_payment_item` | yes | no | `401` |
-| `update_payment_item` | yes | no | `401` |
-| `set_payment_item_active` | yes | no | `401` |
-| `get_holy_land_payment_report` | yes | no | `401` |
-| `get_finance_audit_logs` | all zones + Global | session zone | `zone` forced; Global rows excluded |
-| `record_jamaah_payment` | any zone | own zone | target obligation must belong to a jamaah in the session zone |
-| `update_jamaah_payment` | any zone | own zone | same |
-| `verify_jamaah_payment` | any zone | own zone | same |
-| `reject_jamaah_payment` | any zone | own zone | same |
-| `override_obligation_status` | any zone | own zone | same |
-| `record_organization_transaction` | any zone | own zone | body `zone` ignored; session zone inserted |
-| `update_organization_transaction` | any zone | own zone | row must be in the session zone |
-| `void_organization_transaction` | any zone | own zone | row must be in the session zone |
+| Action                            | `admin.php`        | `leader.php` | Leader restriction                                            |
+| --------------------------------- | ------------------ | ------------ | ------------------------------------------------------------- |
+| `get_payment_items`               | yes                | no           | `401`                                                         |
+| `create_payment_item`             | yes                | no           | `401`                                                         |
+| `update_payment_item`             | yes                | no           | `401`                                                         |
+| `set_payment_item_active`         | yes                | no           | `401`                                                         |
+| `get_holy_land_payment_report`    | yes                | no           | `401`                                                         |
+| `get_finance_audit_logs`          | all zones + Global | session zone | `zone` forced; Global rows excluded                           |
+| `record_jamaah_payment`           | any zone           | own zone     | target obligation must belong to a jamaah in the session zone |
+| `update_jamaah_payment`           | any zone           | own zone     | same                                                          |
+| `verify_jamaah_payment`           | any zone           | own zone     | same                                                          |
+| `reject_jamaah_payment`           | any zone           | own zone     | same                                                          |
+| `override_obligation_status`      | any zone           | own zone     | same                                                          |
+| `record_organization_transaction` | any zone           | own zone     | body `zone` ignored; session zone inserted                    |
+| `update_organization_transaction` | any zone           | own zone     | row must be in the session zone                               |
+| `void_organization_transaction`   | any zone           | own zone     | row must be in the session zone                               |
 
 A Leader calling an admin-only action on `leader.php` receives `401` · `Aksi ini hanya dapat diakses oleh admin.`
 
@@ -53,25 +53,25 @@ A Leader calling an admin-only action on `leader.php` receives `401` · `Aksi in
 
 ## 2. Transport, session & request rules
 
-| Item | Rule |
-| ---- | ---- |
-| Method / URL | `POST <VITE_API_BASE_URL>/admin.php` or `POST <VITE_API_BASE_URL>/leader.php` |
-| Body | Pure JSON object: `{ "action": "...", ...params }` |
-| Query string | Never |
-| Request header | `Content-Type: application/json` only |
-| Auth header | None — no `Authorization`, no token in body |
-| Credentials | Existing per-role axios instance with `withCredentials: true` (`PHPSESSID`) |
+| Item               | Rule                                                                                         |
+| ------------------ | -------------------------------------------------------------------------------------------- |
+| Method / URL       | `POST <VITE_API_BASE_URL>/admin.php` or `POST <VITE_API_BASE_URL>/leader.php`                |
+| Body               | Pure JSON object: `{ "action": "...", ...params }`                                           |
+| Query string       | Never                                                                                        |
+| Request header     | `Content-Type: application/json` only                                                        |
+| Auth header        | None — no `Authorization`, no token in body                                                  |
+| Credentials        | Existing per-role axios instance with `withCredentials: true` (`PHPSESSID`)                  |
 | Role / zone source | PHP session only. Never trust body `userId`, `leaderId`, `zone`, or `role` for authorization |
-| Client | Reuse `src/utils/admin/api.js` / `src/utils/leader/api.js`; no third axios client |
+| Client             | Reuse `src/utils/admin/api.js` / `src/utils/leader/api.js`; no third axios client            |
 
-| Guard | Response |
-| ----- | -------- |
-| No / expired session | `401` · `Sesi login tidak valid, silakan login kembali.` |
-| `admin.php` called by a non-admin | `401` · `Endpoint ini hanya dapat diakses oleh admin.` |
-| `leader.php` called by a non-leader | `401` · `Endpoint ini hanya dapat diakses oleh leader.` |
-| Leader without a session zone | `401` · `Akun leader belum memiliki zona yang ditetapkan. Hubungi admin.` |
-| Leader targets another zone | `401` · `Anda tidak memiliki akses ke data di luar zona Anda.` |
-| Leader calls an admin-only action on `leader.php` | `401` · `Aksi ini hanya dapat diakses oleh admin.` |
+| Guard                                             | Response                                                                  |
+| ------------------------------------------------- | ------------------------------------------------------------------------- |
+| No / expired session                              | `401` · `Sesi login tidak valid, silakan login kembali.`                  |
+| `admin.php` called by a non-admin                 | `401` · `Endpoint ini hanya dapat diakses oleh admin.`                    |
+| `leader.php` called by a non-leader               | `401` · `Endpoint ini hanya dapat diakses oleh leader.`                   |
+| Leader without a session zone                     | `401` · `Akun leader belum memiliki zona yang ditetapkan. Hubungi admin.` |
+| Leader targets another zone                       | `401` · `Anda tidak memiliki akses ke data di luar zona Anda.`            |
+| Leader calls an admin-only action on `leader.php` | `401` · `Aksi ini hanya dapat diakses oleh admin.`                        |
 
 ---
 
@@ -123,42 +123,52 @@ Phase 2 reuses the Phase 1 scope shape. `batch` is always `"all"` on these pages
 { "zone": "C", "batch": "all", "zoneLocked": true, "batchLocked": false }
 ```
 
-| Caller | Effective scope |
-| ------ | --------------- |
-| Admin, payment items / Holy Land / audit | `zone: "all"`, both locks `false` |
-| Admin, audit with `zone: "D"` | `zone: "D"`, both locks `false` |
-| Leader, audit | session zone, `zoneLocked: true`; body `zone` ignored |
+| Caller                                   | Effective scope                                       |
+| ---------------------------------------- | ----------------------------------------------------- |
+| Admin, payment items / Holy Land / audit | `zone: "all"`, both locks `false`                     |
+| Admin, audit with `zone: "D"`            | `zone: "D"`, both locks `false`                       |
+| Leader, audit                            | session zone, `zoneLocked: true`; body `zone` ignored |
 | Leader, payment / organization mutations | session zone, `zoneLocked: true`; body `zone` ignored |
 
 ---
 
 ## 4. Envelopes
 
-| Code | `status` | `data` | `errors` | When |
-| ---- | -------- | ------ | -------- | ---- |
-| `200` | `success` | present, never `null` | absent | Handled |
-| `400` | `failed` | absent | exactly one key | Invalid field, malformed JSON, unknown action, missing rate, overpayment |
-| `401` | `failed` | absent | absent | No session, wrong role, leader without zone, cross-zone target |
-| `500` | `error` | absent | absent | DB / unexpected exception; never leaks SQL or stack traces |
+| Code  | `status`  | `data`                | `errors`        | When                                                                     |
+| ----- | --------- | --------------------- | --------------- | ------------------------------------------------------------------------ |
+| `200` | `success` | present, never `null` | absent          | Handled                                                                  |
+| `400` | `failed`  | absent                | exactly one key | Invalid field, malformed JSON, unknown action, missing rate, overpayment |
+| `401` | `failed`  | absent                | absent          | No session, wrong role, leader without zone, cross-zone target           |
+| `500` | `error`   | absent                | absent          | DB / unexpected exception; never leaks SQL or stack traces               |
 
 ```json
-{ "status": "success", "message": "Item pembayaran berhasil diperbarui.", "data": {} }
+{
+  "status": "success",
+  "message": "Item pembayaran berhasil diperbarui.",
+  "data": {}
+}
 ```
 
 ```json
 {
   "status": "failed",
   "message": "Parameter permintaan tidak valid.",
-  "errors": { "amount": "amount harus bilangan bulat positif." }
+  "errors": { "amount": "Nominal wajib diisi dan tidak boleh negatif" }
 }
 ```
 
 ```json
-{ "status": "failed", "message": "Sesi login tidak valid, silakan login kembali." }
+{
+  "status": "failed",
+  "message": "Sesi login tidak valid, silakan login kembali."
+}
 ```
 
 ```json
-{ "status": "error", "message": "Terjadi kesalahan pada server. Silakan coba lagi." }
+{
+  "status": "error",
+  "message": "Terjadi kesalahan pada server. Silakan coba lagi."
+}
 ```
 
 - `message` is Indonesian and safe to render verbatim.
@@ -170,19 +180,19 @@ Phase 2 reuses the Phase 1 scope shape. `batch` is always `"all"` on these pages
 
 ## 5. Data types
 
-| Kind | JSON form | Example |
-| ---- | --------- | ------- |
-| IDR money | raw integer `number`; no `"Rp"`, separators, or decimals | `4250000` |
-| SAR amount | `number`, max 2 decimals | `869.12` |
-| Exchange rate | `number`, max 4 decimals | `4890` |
-| Percentage | `number`, 0–100, 1 decimal | `71.9` |
-| Date | `YYYY-MM-DD` | `"2025-05-18"` |
-| Timestamp | ISO-8601 with `+07:00` (WIB) | `"2026-12-10T09:15:00+07:00"` |
-| Numeric ID | `number` | `41` |
-| Reference | `string` | `"TRX-20250518-0001"` |
-| Boolean | `true` / `false` | `true` |
-| Empty list | `[]` | `"items": []` |
-| Empty scalar | `null` — never `""`, `"NULL"`, `"-"` | `"zone": null` |
+| Kind          | JSON form                                                | Example                       |
+| ------------- | -------------------------------------------------------- | ----------------------------- |
+| IDR money     | raw integer `number`; no `"Rp"`, separators, or decimals | `4250000`                     |
+| SAR amount    | `number`, max 2 decimals                                 | `869.12`                      |
+| Exchange rate | `number`, max 4 decimals                                 | `4890`                        |
+| Percentage    | `number`, 0–100, 1 decimal                               | `71.9`                        |
+| Date          | `YYYY-MM-DD`                                             | `"2025-05-18"`                |
+| Timestamp     | ISO-8601 with `+07:00` (WIB)                             | `"2026-12-10T09:15:00+07:00"` |
+| Numeric ID    | `number`                                                 | `41`                          |
+| Reference     | `string`                                                 | `"TRX-20250518-0001"`         |
+| Boolean       | `true` / `false`                                         | `true`                        |
+| Empty list    | `[]`                                                     | `"items": []`                 |
+| Empty scalar  | `null` — never `""`, `"NULL"`, `"-"`                     | `"zone": null`                |
 
 - `isActive` is a JSON boolean, never `0` / `1`.
 - Money is never formatted inside a request, response, or audit JSON. Format only at render time.
@@ -192,57 +202,57 @@ Phase 2 reuses the Phase 1 scope shape. `batch` is always `"all"` on these pages
 
 ## 6. Enums & labels
 
-| Field | API value | UI label (Indonesian) |
-| ----- | --------- | --------------------- |
-| `category` | `pilgrim_payment` | Pilgrim Payment |
-| `category` | `holy_land_payment` | Holy Land Payment |
-| obligation `status` | `paid` | Lunas / Paid |
-| obligation `status` | `partial` | Dibayar Sebagian / Partially Paid |
-| obligation `status` | `unpaid` | Belum Lunas / Unpaid |
-| payment item `status` | `active` | Aktif |
-| payment item `status` | `inactive` | Tidak Aktif |
-| transaction `status` | `posted` | Berhasil |
-| transaction `status` | `pending` | Menunggu |
-| transaction `status` | `corrected` | Dikoreksi |
-| transaction `status` | `cancelled` | Dibatalkan |
-| organization `type` | `income` | Pemasukan |
-| organization `type` | `expense` | Pengeluaran |
-| `direction` | `in` | Masuk |
-| `direction` | `out` | Keluar |
+| Field                 | API value           | UI label (Indonesian)             |
+| --------------------- | ------------------- | --------------------------------- |
+| `category`            | `pilgrim_payment`   | Pilgrim Payment                   |
+| `category`            | `holy_land_payment` | Holy Land Payment                 |
+| obligation `status`   | `paid`              | Lunas / Paid                      |
+| obligation `status`   | `partial`           | Dibayar Sebagian / Partially Paid |
+| obligation `status`   | `unpaid`            | Belum Lunas / Unpaid              |
+| payment item `status` | `active`            | Aktif                             |
+| payment item `status` | `inactive`          | Tidak Aktif                       |
+| transaction `status`  | `posted`            | Berhasil                          |
+| transaction `status`  | `pending`           | Menunggu                          |
+| transaction `status`  | `corrected`         | Dikoreksi                         |
+| transaction `status`  | `cancelled`         | Dibatalkan                        |
+| organization `type`   | `income`            | Pemasukan                         |
+| organization `type`   | `expense`           | Pengeluaran                       |
+| `direction`           | `in`                | Masuk                             |
+| `direction`           | `out`               | Keluar                            |
 
 ### 6.1 Audit `actionType`
 
-| `actionType` | UI label | Used by |
-| ------------ | -------- | ------- |
-| `create` | Pembuatan | item, payment, organization |
-| `update` | Pembaruan | payment item definition |
-| `correct` | Koreksi | payment / organization correction |
-| `manual_override` | Manual Override | obligation status override |
-| `deactivate` | Penonaktifan | payment item |
-| `reactivate` | Pengaktifan | payment item |
-| `verify` | Verifikasi | payment verification (design 03 “Perubahan Status”) |
-| `reject` | Penolakan | payment rejection |
-| `void` | Pembatalan Transaksi | organization void |
+| `actionType`      | UI label             | Used by                                             |
+| ----------------- | -------------------- | --------------------------------------------------- |
+| `create`          | Pembuatan            | item, payment, organization                         |
+| `update`          | Pembaruan            | payment item definition                             |
+| `correct`         | Koreksi              | payment / organization correction                   |
+| `manual_override` | Manual Override      | obligation status override                          |
+| `deactivate`      | Penonaktifan         | payment item                                        |
+| `reactivate`      | Pengaktifan          | payment item                                        |
+| `verify`          | Verifikasi           | payment verification (design 03 “Perubahan Status”) |
+| `reject`          | Penolakan            | payment rejection                                   |
+| `void`            | Pembatalan Transaksi | organization void                                   |
 
 ### 6.2 Audit `entityType`
 
-| `entityType` | UI label |
-| ------------ | -------- |
-| `payment_item` | Pos Tagihan |
-| `jamaah_payment` | Pembayaran Jamaah |
-| `jamaah_obligation` | Kewajiban Jamaah |
-| `organization_transaction` | Kas Organisasi |
+| `entityType`               | UI label          |
+| -------------------------- | ----------------- |
+| `payment_item`             | Pos Tagihan       |
+| `jamaah_payment`           | Pembayaran Jamaah |
+| `jamaah_obligation`        | Kewajiban Jamaah  |
+| `organization_transaction` | Kas Organisasi    |
 
 ### 6.3 Transaction status precedence
 
 Reads derive the badge from the raw row plus the audit trail. Precedence is top-down:
 
-| Order | Condition | Emitted `status` | Counts toward money |
-| ----- | --------- | ---------------- | ------------------- |
-| 1 | `payment_transactions.status = 'rejected'` or `organization_transactions.status = 'void'` | `cancelled` | no |
-| 2 | raw `pending` | `pending` | no |
-| 3 | raw `verified` / `posted` + any `correct` audit row for the entity | `corrected` | yes |
-| 4 | raw `verified` / `posted` | `posted` | yes |
+| Order | Condition                                                                                 | Emitted `status` | Counts toward money |
+| ----- | ----------------------------------------------------------------------------------------- | ---------------- | ------------------- |
+| 1     | `payment_transactions.status = 'rejected'` or `organization_transactions.status = 'void'` | `cancelled`      | no                  |
+| 2     | raw `pending`                                                                             | `pending`        | no                  |
+| 3     | raw `verified` / `posted` + any `correct` audit row for the entity                        | `corrected`      | yes                 |
+| 4     | raw `verified` / `posted`                                                                 | `posted`         | yes                 |
 
 - `corrected` is derived, never stored in the source-table enum.
 - A correction stays visible as `corrected` on later reads; amounts are still counted.
@@ -254,16 +264,16 @@ Reads derive the badge from the raw row plus the audit trail. Precedence is top-
 
 ### 7.1 `PaymentItem`
 
-| Field | Type | Null | Notes |
-| ----- | ---- | ---- | ----- |
-| `id` | number | no | `payment_items.id`; React key |
-| `name` | string | no | 1–150 chars |
-| `description` | string | yes | ≤ 255 chars |
-| `category` | enum | no | `pilgrim_payment` \| `holy_land_payment` |
-| `amount` | number | no | IDR integer; current item definition |
-| `isActive` | boolean | no | `true` / `false` |
-| `createdAt` | string | no | ISO-8601 `+07:00` |
-| `updatedAt` | string | no | ISO-8601 `+07:00` |
+| Field         | Type    | Null | Notes                                    |
+| ------------- | ------- | ---- | ---------------------------------------- |
+| `id`          | number  | no   | `payment_items.id`; React key            |
+| `name`        | string  | no   | 1–150 chars                              |
+| `description` | string  | yes  | ≤ 255 chars                              |
+| `category`    | enum    | no   | `pilgrim_payment` \| `holy_land_payment` |
+| `amount`      | number  | no   | IDR integer; current item definition     |
+| `isActive`    | boolean | no   | `true` / `false`                         |
+| `createdAt`   | string  | no   | ISO-8601 `+07:00`                        |
+| `updatedAt`   | string  | no   | ISO-8601 `+07:00`                        |
 
 ### 7.2 `ObligationSummary`
 
@@ -277,29 +287,29 @@ Returned after a payment mutation so the UI can refresh the row without a second
 
 ### 7.3 `HolyLandTransaction`
 
-| Field | Type | Null | Notes |
-| ----- | ---- | ---- | ----- |
-| `id` | number | no | `payment_transactions.id`; same row as Jamaah history |
-| `referenceNo` | string | no | `payment_transactions.reference_no` |
-| `obligationId` | number | no | Owning obligation |
-| `paidAt` | string | no | ISO-8601 `+07:00` |
-| `date` | string | no | WIB `YYYY-MM-DD` |
-| `jamaah` | object | no | `{ userId, fullName }` |
-| `zone` | string | yes | Current jamaah zone `A`–`F` |
-| `paymentItemId` | number | no | `payment_items.id` |
-| `paymentItemName` | string | no | Ready to render |
-| `category` | string | no | Always `holy_land_payment` |
-| `amount` | number | no | Credited IDR integer |
-| `currency` | string | no | Always `IDR` (normalized credit) |
-| `originalCurrency` | string | yes | `SAR` or `null` |
-| `originalAmount` | number | yes | SAR amount, max 2 decimals |
-| `exchangeRate` | number | yes | Frozen historical rate |
-| `exchangeRateDate` | string | yes | `YYYY-MM-DD` of the frozen rate |
-| `method` | string | yes | Free text |
-| `status` | enum | no | Status of the owning obligation: `paid` \| `partial` \| `unpaid` — drives the design 02 badge and filter |
-| `paymentStatus` | enum | no | `posted` \| `pending` \| `corrected` \| `cancelled` |
-| `notes` | string | yes | Transaction note |
-| `recordedBy` | string | yes | Actor display name |
+| Field              | Type   | Null | Notes                                                                                                    |
+| ------------------ | ------ | ---- | -------------------------------------------------------------------------------------------------------- |
+| `id`               | number | no   | `payment_transactions.id`; same row as Jamaah history                                                    |
+| `referenceNo`      | string | no   | `payment_transactions.reference_no`                                                                      |
+| `obligationId`     | number | no   | Owning obligation                                                                                        |
+| `paidAt`           | string | no   | ISO-8601 `+07:00`                                                                                        |
+| `date`             | string | no   | WIB `YYYY-MM-DD`                                                                                         |
+| `jamaah`           | object | no   | `{ userId, fullName }`                                                                                   |
+| `zone`             | string | yes  | Current jamaah zone `A`–`F`                                                                              |
+| `paymentItemId`    | number | no   | `payment_items.id`                                                                                       |
+| `paymentItemName`  | string | no   | Ready to render                                                                                          |
+| `category`         | string | no   | Always `holy_land_payment`                                                                               |
+| `amount`           | number | no   | Credited IDR integer                                                                                     |
+| `currency`         | string | no   | Always `IDR` (normalized credit)                                                                         |
+| `originalCurrency` | string | yes  | `SAR` or `null`                                                                                          |
+| `originalAmount`   | number | yes  | SAR amount, max 2 decimals                                                                               |
+| `exchangeRate`     | number | yes  | Frozen historical rate                                                                                   |
+| `exchangeRateDate` | string | yes  | `YYYY-MM-DD` of the frozen rate                                                                          |
+| `method`           | string | yes  | Free text                                                                                                |
+| `status`           | enum   | no   | Status of the owning obligation: `paid` \| `partial` \| `unpaid` — drives the design 02 badge and filter |
+| `paymentStatus`    | enum   | no   | `posted` \| `pending` \| `corrected` \| `cancelled`                                                      |
+| `notes`            | string | yes  | Transaction note                                                                                         |
+| `recordedBy`       | string | yes  | Actor display name                                                                                       |
 
 ### 7.4 `HolyLandObligation`
 
@@ -309,24 +319,24 @@ Inactive payment items are included (BR-09). Obligations are never filtered out 
 
 ### 7.5 `FinanceAuditLogRow`
 
-| Field | Type | Null | Notes |
-| ----- | ---- | ---- | ----- |
-| `id` | number | no | `finance_audit_logs.id`; React key |
-| `occurredAt` | string | no | ISO-8601 `+07:00` |
-| `date` | string | no | WIB `YYYY-MM-DD` |
-| `actor` | object | no | `{ userId, fullName, role }` |
-| `actionType` | enum | no | §6.1 |
-| `actionLabel` | string | no | Indonesian, ready to render |
-| `entityType` | enum | no | §6.2 |
-| `entityLabel` | string | no | Indonesian, ready to render |
-| `entityId` | number | no | Source primary key |
-| `referenceNo` | string | yes | Human reference; see §14.4 |
-| `zone` | string | yes | `A`–`F`; `null` for Global payment items |
-| `zoneLabel` | string | no | `"Global"` or `"Zona X"` |
-| `beforeValues` | object | yes | Canonical snapshot; `null` on create |
-| `afterValues` | object | yes | Canonical snapshot; never `null` |
-| `changedKeys` | array | no | Derived canonical keys; `[]` on create |
-| `note` | string | yes | Reason / override note |
+| Field          | Type   | Null | Notes                                    |
+| -------------- | ------ | ---- | ---------------------------------------- |
+| `id`           | number | no   | `finance_audit_logs.id`; React key       |
+| `occurredAt`   | string | no   | ISO-8601 `+07:00`                        |
+| `date`         | string | no   | WIB `YYYY-MM-DD`                         |
+| `actor`        | object | no   | `{ userId, fullName, role }`             |
+| `actionType`   | enum   | no   | §6.1                                     |
+| `actionLabel`  | string | no   | Indonesian, ready to render              |
+| `entityType`   | enum   | no   | §6.2                                     |
+| `entityLabel`  | string | no   | Indonesian, ready to render              |
+| `entityId`     | number | no   | Source primary key                       |
+| `referenceNo`  | string | yes  | Human reference; see §14.4               |
+| `zone`         | string | yes  | `A`–`F`; `null` for Global payment items |
+| `zoneLabel`    | string | no   | `"Global"` or `"Zona X"`                 |
+| `beforeValues` | object | yes  | Canonical snapshot; `null` on create     |
+| `afterValues`  | object | yes  | Canonical snapshot; never `null`         |
+| `changedKeys`  | array  | no   | Derived canonical keys; `[]` on create   |
+| `note`         | string | yes  | Reason / override note                   |
 
 - `beforeValues` / `afterValues` use canonical camelCase keys and raw JSON values. The UI maps keys to Indonesian labels.
 - Money inside the JSON is a number (`150000`), never `"Rp150.000"`.
@@ -348,33 +358,49 @@ Inactive payment items are included (BR-09). Obligations are never filtered out 
 
 Design 01 list + summary cards + detail modal. The list row carries every detail-modal field, so there is no separate detail action.
 
-| Field | Type | Default | Accepted | `400` when |
-| ----- | ---- | ------- | -------- | ---------- |
-| `search` | string | `""` | trimmed, ≤ 100 chars; matches `name` + `description` | Not text or > 100 chars |
-| `category` | string | `"all"` | `all` \| `pilgrim_payment` \| `holy_land_payment` | Anything else |
-| `status` | string | `"all"` | `all` \| `active` \| `inactive` | Anything else |
-| `page` | number | `1` | integer ≥ 1 | `0`, negative, non-integer |
-| `perPage` | number | `8` | integer 5–50 | Out of bounds, non-integer |
+| Field      | Type   | Default | Accepted                                             | `400` when                 |
+| ---------- | ------ | ------- | ---------------------------------------------------- | -------------------------- |
+| `search`   | string | `""`    | trimmed, ≤ 100 chars; matches `name` + `description` | Not text or > 100 chars    |
+| `category` | string | `"all"` | `all` \| `pilgrim_payment` \| `holy_land_payment`    | Anything else              |
+| `status`   | string | `"all"` | `all` \| `active` \| `inactive`                      | Anything else              |
+| `page`     | number | `1`     | integer ≥ 1                                          | `0`, negative, non-integer |
+| `perPage`  | number | `8`     | integer 5–50                                         | Out of bounds, non-integer |
 
 ```json
-{ "action": "get_payment_items", "search": "", "category": "all", "status": "all", "page": 1, "perPage": 8 }
+{
+  "action": "get_payment_items",
+  "search": "",
+  "category": "all",
+  "status": "all",
+  "page": 1,
+  "perPage": 8
+}
 ```
 
 `data`: `capabilities`, `scope`, `summary`, `items`, `filterOptions`, `pagination`.
 
-| Block | Fields |
-| ----- | ------ |
-| `summary` | `totalItems`, `activeItems`, `inactiveItems`, `categoryCounts { pilgrimPayment, holyLandPayment }` — counts all items, not only the current page |
-| `items` | `PaymentItem[]`, ordered `isActive DESC, createdAt DESC, id DESC` |
-| `filterOptions` | `categories: ["pilgrim_payment","holy_land_payment"]`, `statuses: ["active","inactive"]` (no `all` sentinel) |
+| Block           | Fields                                                                                                                                           |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `summary`       | `totalItems`, `activeItems`, `inactiveItems`, `categoryCounts { pilgrimPayment, holyLandPayment }` — counts all items, not only the current page |
+| `items`         | `PaymentItem[]`, ordered `isActive DESC, createdAt DESC, id DESC`                                                                                |
+| `filterOptions` | `categories: ["pilgrim_payment","holy_land_payment"]`, `statuses: ["active","inactive"]` (no `all` sentinel)                                     |
 
 ```json
 {
   "status": "success",
   "message": "Daftar item pembayaran berhasil diambil.",
   "data": {
-    "capabilities": { "role": "admin", "canManagePaymentItems": true, "writeActionsEnabled": true },
-    "scope": { "zone": "all", "batch": "all", "zoneLocked": false, "batchLocked": false },
+    "capabilities": {
+      "role": "admin",
+      "canManagePaymentItems": true,
+      "writeActionsEnabled": true
+    },
+    "scope": {
+      "zone": "all",
+      "batch": "all",
+      "zoneLocked": false,
+      "batchLocked": false
+    },
     "summary": {
       "totalItems": 8,
       "activeItems": 6,
@@ -412,12 +438,12 @@ Rules:
 
 Design 01 “Tambah Item Pembayaran”. The item is applied to every active Jamaah in the same DB transaction (FR-03 / BR-03).
 
-| Field | Type | Required | Rules |
-| ----- | ---- | -------- | ----- |
-| `name` | string | yes | trimmed, 1–150 chars |
-| `description` | string | no | ≤ 255 chars; `null` when blank |
-| `category` | enum | yes | `pilgrim_payment` \| `holy_land_payment` |
-| `amount` | number | yes | integer ≥ 1 (IDR) |
+| Field         | Type   | Required | Rules                                    |
+| ------------- | ------ | -------- | ---------------------------------------- |
+| `name`        | string | yes      | trimmed, 1–150 chars                     |
+| `description` | string | no       | ≤ 255 chars; `null` when blank           |
+| `category`    | enum   | yes      | `pilgrim_payment` \| `holy_land_payment` |
+| `amount`      | number | yes      | integer ≥ 1 (IDR)                        |
 
 The item is always created active; the design create form has no status toggle.
 
@@ -466,13 +492,13 @@ Rules:
 
 Design 01 edit modal. Item definition changes; historical obligations and transactions are preserved (FR-06).
 
-| Field | Type | Required | Rules |
-| ----- | ---- | -------- | ----- |
-| `itemId` | number | yes | integer ≥ 1; item must exist |
-| `name` | string | yes | trimmed, 1–150 chars |
-| `description` | string | no | ≤ 255 chars |
-| `category` | enum | yes | `pilgrim_payment` \| `holy_land_payment` |
-| `amount` | number | yes | integer ≥ 1 |
+| Field         | Type   | Required | Rules                                    |
+| ------------- | ------ | -------- | ---------------------------------------- |
+| `itemId`      | number | yes      | integer ≥ 1; item must exist             |
+| `name`        | string | yes      | trimmed, 1–150 chars                     |
+| `description` | string | no       | ≤ 255 chars                              |
+| `category`    | enum   | yes      | `pilgrim_payment` \| `holy_land_payment` |
+| `amount`      | number | yes      | integer ≥ 1                              |
 
 ```json
 {
@@ -499,14 +525,19 @@ Rules:
 
 Design 01 deactivate confirmation. Deactivation/reactivation changes `is_active`; it never deletes obligations, transactions, or audit rows (FR-08 / BR-09).
 
-| Field | Type | Required | Rules |
-| ----- | ---- | -------- | ----- |
-| `itemId` | number | yes | integer ≥ 1 |
-| `isActive` | boolean | yes | `true` = reactivate, `false` = deactivate |
-| `note` | string | no | ≤ 255 chars; audit reason |
+| Field      | Type    | Required | Rules                                     |
+| ---------- | ------- | -------- | ----------------------------------------- |
+| `itemId`   | number  | yes      | integer ≥ 1                               |
+| `isActive` | boolean | yes      | `true` = reactivate, `false` = deactivate |
+| `note`     | string  | no       | ≤ 255 chars; audit reason                 |
 
 ```json
-{ "action": "set_payment_item_active", "itemId": 7, "isActive": false, "note": "Item tidak lagi digunakan." }
+{
+  "action": "set_payment_item_active",
+  "itemId": 7,
+  "isActive": false,
+  "note": "Item tidak lagi digunakan."
+}
 ```
 
 `data`: `capabilities`, `scope`, `item`, `auditId`.
@@ -526,18 +557,18 @@ Rules:
 
 Design 02. Dedicated Holy Land Payment report for the `holy_land_payment` category, separate from the general pilgrim ledger (FR-44). One action returns the five summary cards, the obligation-status distribution, the transaction history, and the obligation detail table. It reads the **same** `payment_transactions` and `user_payment_obligations` rows as Jamaah history; it never creates a report table or duplicate entry (FR-45, FR-46, BR-12).
 
-| Field | Type | Default | Accepted | `400` when |
-| ----- | ---- | ------- | -------- | ---------- |
-| `searchJamaah` | string | `""` | trimmed, ≤ 100 chars | Not text or > 100 chars |
-| `searchItem` | string | `""` | trimmed, ≤ 100 chars | Not text or > 100 chars |
-| `zone` | string | `"all"` | `all` or `A`–`F` | Anything else |
-| `status` | string | `"all"` | `all` \| `paid` \| `partial` \| `unpaid` | Anything else |
-| `startDate` | string | `"all"` | `all` or `YYYY-MM-DD` | Invalid date |
-| `endDate` | string | `"all"` | `all` or `YYYY-MM-DD` | Invalid date, or earlier than `startDate` |
-| `page` | number | `1` | integer ≥ 1 | `0`, negative, non-integer |
-| `perPage` | number | `8` | integer 5–50 | Out of bounds, non-integer |
-| `obligationPage` | number | `1` | integer ≥ 1 | `0`, negative, non-integer |
-| `obligationPerPage` | number | `10` | integer 5–50 | Out of bounds, non-integer |
+| Field               | Type   | Default | Accepted                                 | `400` when                                |
+| ------------------- | ------ | ------- | ---------------------------------------- | ----------------------------------------- |
+| `searchJamaah`      | string | `""`    | trimmed, ≤ 100 chars                     | Not text or > 100 chars                   |
+| `searchItem`        | string | `""`    | trimmed, ≤ 100 chars                     | Not text or > 100 chars                   |
+| `zone`              | string | `"all"` | `all` or `A`–`F`                         | Anything else                             |
+| `status`            | string | `"all"` | `all` \| `paid` \| `partial` \| `unpaid` | Anything else                             |
+| `startDate`         | string | `"all"` | `all` or `YYYY-MM-DD`                    | Invalid date                              |
+| `endDate`           | string | `"all"` | `all` or `YYYY-MM-DD`                    | Invalid date, or earlier than `startDate` |
+| `page`              | number | `1`     | integer ≥ 1                              | `0`, negative, non-integer                |
+| `perPage`           | number | `8`     | integer 5–50                             | Out of bounds, non-integer                |
+| `obligationPage`    | number | `1`     | integer ≥ 1                              | `0`, negative, non-integer                |
+| `obligationPerPage` | number | `10`    | integer 5–50                             | Out of bounds, non-integer                |
 
 ```json
 {
@@ -557,14 +588,14 @@ Design 02. Dedicated Holy Land Payment report for the `holy_land_payment` catego
 
 `data`: `capabilities`, `scope`, `summary`, `statusBreakdown`, `transactions`, `obligations`, `pagination`, `obligationPagination`.
 
-| Block | Fields | Filter scope |
-| ----- | ------ | ------------ |
-| `summary` | `totalObligation`, `totalPaid`, `totalOutstanding`, `paidPercentage`, `jamaahCount`, `transactionCount` | Unfiltered within caller scope (design cards are global) |
-| `statusBreakdown` | `totalObligations` + `paid`, `partial`, `unpaid`, each `{ count, percentage }` | Same as `summary` |
-| `transactions` | `HolyLandTransaction[]`, `paidAt DESC, id DESC` | Follows every filter; `startDate` / `endDate` apply here |
-| `obligations` | `HolyLandObligation[]`, `jamaah.fullName ASC, obligationId ASC` | Follows `searchJamaah`, `searchItem`, `zone`, `status`; dates do not apply |
-| `pagination` | Transaction pagination | — |
-| `obligationPagination` | Obligation pagination | — |
+| Block                  | Fields                                                                                                  | Filter scope                                                               |
+| ---------------------- | ------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| `summary`              | `totalObligation`, `totalPaid`, `totalOutstanding`, `paidPercentage`, `jamaahCount`, `transactionCount` | Unfiltered within caller scope (design cards are global)                   |
+| `statusBreakdown`      | `totalObligations` + `paid`, `partial`, `unpaid`, each `{ count, percentage }`                          | Same as `summary`                                                          |
+| `transactions`         | `HolyLandTransaction[]`, `paidAt DESC, id DESC`                                                         | Follows every filter; `startDate` / `endDate` apply here                   |
+| `obligations`          | `HolyLandObligation[]`, `jamaah.fullName ASC, obligationId ASC`                                         | Follows `searchJamaah`, `searchItem`, `zone`, `status`; dates do not apply |
+| `pagination`           | Transaction pagination                                                                                  | —                                                                          |
+| `obligationPagination` | Obligation pagination                                                                                   | —                                                                          |
 
 ```json
 {
@@ -627,7 +658,12 @@ Design 02. Dedicated Holy Land Payment report for the `holy_land_payment` catego
       }
     ],
     "pagination": { "page": 1, "perPage": 8, "total": 214, "totalPages": 27 },
-    "obligationPagination": { "page": 1, "perPage": 10, "total": 340, "totalPages": 34 }
+    "obligationPagination": {
+      "page": 1,
+      "perPage": 10,
+      "total": 340,
+      "totalPages": 34
+    }
   }
 }
 ```
@@ -661,16 +697,16 @@ Every mutation:
 
 Records a full or partial pilgrim payment (FR-10–FR-15, FR-19). New rows are inserted as `pending`; use §10.3 to make them count.
 
-| Field | Type | Required | Rules |
-| ----- | ---- | -------- | ----- |
-| `obligationId` | number | yes | integer ≥ 1; obligation must exist |
-| `currency` | enum | yes | `IDR` \| `SAR` |
-| `amount` | number | conditional | Required for `IDR`; integer ≥ 1 and ≤ `remainingAmount`. Must be omitted for `SAR` |
-| `originalAmount` | number | conditional | Required for `SAR`; > 0, max 2 decimals. Must be omitted for `IDR` |
-| `paidAt` | string | yes | `YYYY-MM-DD` or ISO-8601; default time `00:00:00+07:00` |
-| `method` | string | no | ≤ 60 chars |
-| `notes` | string | no | ≤ 255 chars |
-| `note` | string | no | ≤ 255 chars; audit note |
+| Field            | Type   | Required    | Rules                                                                              |
+| ---------------- | ------ | ----------- | ---------------------------------------------------------------------------------- |
+| `obligationId`   | number | yes         | integer ≥ 1; obligation must exist                                                 |
+| `currency`       | enum   | yes         | `IDR` \| `SAR`                                                                     |
+| `amount`         | number | conditional | Required for `IDR`; integer ≥ 1 and ≤ `remainingAmount`. Must be omitted for `SAR` |
+| `originalAmount` | number | conditional | Required for `SAR`; > 0, max 2 decimals. Must be omitted for `IDR`                 |
+| `paidAt`         | string | yes         | `YYYY-MM-DD` or ISO-8601; default time `00:00:00+07:00`                            |
+| `method`         | string | no          | ≤ 60 chars                                                                         |
+| `notes`          | string | no          | ≤ 255 chars                                                                        |
+| `note`           | string | no          | ≤ 255 chars; audit note                                                            |
 
 ```json
 {
@@ -750,16 +786,16 @@ Other rules:
 
 Corrects an existing payment. The previous and new values are preserved in the audit trail (FR-57–FR-59, BR-16).
 
-| Field | Type | Required | Rules |
-| ----- | ---- | -------- | ----- |
-| `transactionId` | number | yes | integer ≥ 1; must exist |
-| `amount` | number | conditional | IDR: integer ≥ 1. SAR: omit |
-| `currency` | enum | no | Defaults to the stored currency; `IDR` \| `SAR` |
-| `originalAmount` | number | conditional | Required when the resulting currency is `SAR` |
-| `paidAt` | string | no | Defaults to the stored value |
-| `method` | string | no | ≤ 60 chars |
-| `notes` | string | no | ≤ 255 chars |
-| `note` | string | yes | Reason for the correction; ≤ 255 chars |
+| Field            | Type   | Required    | Rules                                           |
+| ---------------- | ------ | ----------- | ----------------------------------------------- |
+| `transactionId`  | number | yes         | integer ≥ 1; must exist                         |
+| `amount`         | number | conditional | IDR: integer ≥ 1. SAR: omit                     |
+| `currency`       | enum   | no          | Defaults to the stored currency; `IDR` \| `SAR` |
+| `originalAmount` | number | conditional | Required when the resulting currency is `SAR`   |
+| `paidAt`         | string | no          | Defaults to the stored value                    |
+| `method`         | string | no          | ≤ 60 chars                                      |
+| `notes`          | string | no          | ≤ 255 chars                                     |
+| `note`           | string | yes         | Reason for the correction; ≤ 255 chars          |
 
 ```json
 {
@@ -788,13 +824,17 @@ Rules:
 
 Marks a pending payment as `verified`; this is the only action that makes money count (FR-15, FR-16).
 
-| Field | Type | Required | Rules |
-| ----- | ---- | -------- | ----- |
-| `transactionId` | number | yes | integer ≥ 1; must exist |
-| `note` | string | no | ≤ 255 chars |
+| Field           | Type   | Required | Rules                   |
+| --------------- | ------ | -------- | ----------------------- |
+| `transactionId` | number | yes      | integer ≥ 1; must exist |
+| `note`          | string | no       | ≤ 255 chars             |
 
 ```json
-{ "action": "verify_jamaah_payment", "transactionId": 9001, "note": "Kwitansi fisik diterima." }
+{
+  "action": "verify_jamaah_payment",
+  "transactionId": 9001,
+  "note": "Kwitansi fisik diterima."
+}
 ```
 
 `data`: `capabilities`, `scope`, `transaction`, `obligation`, `auditId`.
@@ -811,13 +851,17 @@ Rules:
 
 Rejects a pending payment; it never counts toward paid amounts and is never deleted.
 
-| Field | Type | Required | Rules |
-| ----- | ---- | -------- | ----- |
-| `transactionId` | number | yes | integer ≥ 1 |
-| `note` | string | yes | Reason; ≤ 255 chars |
+| Field           | Type   | Required | Rules               |
+| --------------- | ------ | -------- | ------------------- |
+| `transactionId` | number | yes      | integer ≥ 1         |
+| `note`          | string | yes      | Reason; ≤ 255 chars |
 
 ```json
-{ "action": "reject_jamaah_payment", "transactionId": 9002, "note": "Bukti transfer tidak sesuai." }
+{
+  "action": "reject_jamaah_payment",
+  "transactionId": 9002,
+  "note": "Bukti transfer tidak sesuai."
+}
 ```
 
 `data`: `capabilities`, `scope`, `transaction`, `obligation`, `auditId`.
@@ -833,11 +877,11 @@ Rules:
 
 Manual status change with a mandatory note (FR-17, FR-18, BR-08).
 
-| Field | Type | Required | Rules |
-| ----- | ---- | -------- | ----- |
-| `obligationId` | number | yes | integer ≥ 1 |
-| `status` | enum | yes | `paid` \| `partial` \| `unpaid` |
-| `statusNote` | string | yes | trimmed, 1–255 chars |
+| Field          | Type   | Required | Rules                           |
+| -------------- | ------ | -------- | ------------------------------- |
+| `obligationId` | number | yes      | integer ≥ 1                     |
+| `status`       | enum   | yes      | `paid` \| `partial` \| `unpaid` |
+| `statusNote`   | string | yes      | trimmed, 1–255 chars            |
 
 ```json
 {
@@ -863,16 +907,16 @@ Rules:
 
 Records organizational income/expense. Pilgrim payments are never mixed in (FR-36–FR-41, BR-01, BR-13).
 
-| Field | Type | Required | Rules |
-| ----- | ---- | -------- | ----- |
-| `zone` | string | Admin yes; Leader ignored | `A`–`F`. Leader always writes the session zone |
-| `type` | enum | yes | `income` \| `expense` |
-| `amount` | number | yes | integer ≥ 1 (IDR) |
-| `description` | string | yes | trimmed, 1–255 chars; free text, no category list |
-| `party` | string | no | Source/recipient; ≤ 150 chars |
-| `relatedUserId` | number | no | Existing Jamaah; must be in the allowed zone |
-| `occurredAt` | string | yes | `YYYY-MM-DD` or ISO-8601 |
-| `notes` | string | no | ≤ 255 chars |
+| Field           | Type   | Required                  | Rules                                             |
+| --------------- | ------ | ------------------------- | ------------------------------------------------- |
+| `zone`          | string | Admin yes; Leader ignored | `A`–`F`. Leader always writes the session zone    |
+| `type`          | enum   | yes                       | `income` \| `expense`                             |
+| `amount`        | number | yes                       | integer ≥ 1 (IDR)                                 |
+| `description`   | string | yes                       | trimmed, 1–255 chars; free text, no category list |
+| `party`         | string | no                        | Source/recipient; ≤ 150 chars                     |
+| `relatedUserId` | number | no                        | Existing Jamaah; must be in the allowed zone      |
+| `occurredAt`    | string | yes                       | `YYYY-MM-DD` or ISO-8601                          |
+| `notes`         | string | no                        | ≤ 255 chars                                       |
 
 ```json
 {
@@ -929,18 +973,18 @@ Rules:
 
 Corrects an organization record. The row keeps its reference number; the audit trail holds before/after values (FR-57–FR-59, BR-16).
 
-| Field | Type | Required | Rules |
-| ----- | ---- | -------- | ----- |
-| `transactionId` | number | yes | integer ≥ 1; must exist |
-| `zone` | string | no | Admin may move a row between zones; Leader ignored/forced |
-| `type` | enum | no | Defaults to stored |
-| `amount` | number | no | Defaults to stored; integer ≥ 1 |
-| `description` | string | no | 1–255 chars |
-| `party` | string | no | ≤ 150 chars |
-| `relatedUserId` | number \| null | no | `null` clears the link |
-| `occurredAt` | string | no | Defaults to stored |
-| `notes` | string | no | ≤ 255 chars |
-| `note` | string | yes | Correction reason; ≤ 255 chars |
+| Field           | Type           | Required | Rules                                                     |
+| --------------- | -------------- | -------- | --------------------------------------------------------- |
+| `transactionId` | number         | yes      | integer ≥ 1; must exist                                   |
+| `zone`          | string         | no       | Admin may move a row between zones; Leader ignored/forced |
+| `type`          | enum           | no       | Defaults to stored                                        |
+| `amount`        | number         | no       | Defaults to stored; integer ≥ 1                           |
+| `description`   | string         | no       | 1–255 chars                                               |
+| `party`         | string         | no       | ≤ 150 chars                                               |
+| `relatedUserId` | number \| null | no       | `null` clears the link                                    |
+| `occurredAt`    | string         | no       | Defaults to stored                                        |
+| `notes`         | string         | no       | ≤ 255 chars                                               |
+| `note`          | string         | yes      | Correction reason; ≤ 255 chars                            |
 
 ```json
 {
@@ -965,13 +1009,17 @@ Rules:
 
 Cancels an organization record without deleting it.
 
-| Field | Type | Required | Rules |
-| ----- | ---- | -------- | ----- |
-| `transactionId` | number | yes | integer ≥ 1 |
-| `note` | string | yes | Reason; ≤ 255 chars |
+| Field           | Type   | Required | Rules               |
+| --------------- | ------ | -------- | ------------------- |
+| `transactionId` | number | yes      | integer ≥ 1         |
+| `note`          | string | yes      | Reason; ≤ 255 chars |
 
 ```json
-{ "action": "void_organization_transaction", "transactionId": 19, "note": "Transaksi ganda." }
+{
+  "action": "void_organization_transaction",
+  "transactionId": 19,
+  "note": "Transaksi ganda."
+}
 ```
 
 `data`: `capabilities`, `scope`, `transaction`, `auditId`.
@@ -992,21 +1040,21 @@ Rules:
 
 Design 03. Mounted on both entrypoints with different visibility.
 
-| Caller | Visibility |
-| ------ | ---------- |
-| Admin (`admin.php`) | Every row: all zones `A`–`F` **and** Global `payment_items` rows (`zone = null`) |
+| Caller                | Visibility                                                                                  |
+| --------------------- | ------------------------------------------------------------------------------------------- |
+| Admin (`admin.php`)   | Every row: all zones `A`–`F` **and** Global `payment_items` rows (`zone = null`)            |
 | Leader (`leader.php`) | Only rows whose `zone` equals the session zone. Global payment-item rows are never returned |
 
-| Field | Type | Default | Accepted | `400` when |
-| ----- | ---- | ------- | -------- | ---------- |
-| `search` | string | `""` | trimmed, ≤ 100 chars; matches actor name, `reference_no`, entity label, `entity_id` | Not text or > 100 chars |
-| `zone` | string | `"all"` | `all` \| `global` \| `A`–`F` (Admin; Leader ignored) | Anything else |
-| `entityType` | string | `"all"` | `all` + §6.2 values | Anything else |
-| `actionType` | string | `"all"` | `all` + §6.1 values | Anything else |
-| `startDate` | string | `"all"` | `all` or `YYYY-MM-DD` | Invalid date |
-| `endDate` | string | `"all"` | `all` or `YYYY-MM-DD` | Invalid date, or earlier than `startDate` |
-| `page` | number | `1` | integer ≥ 1 | `0`, negative, non-integer |
-| `perPage` | number | `10` | integer 5–50 | Out of bounds, non-integer |
+| Field        | Type   | Default | Accepted                                                                            | `400` when                                |
+| ------------ | ------ | ------- | ----------------------------------------------------------------------------------- | ----------------------------------------- |
+| `search`     | string | `""`    | trimmed, ≤ 100 chars; matches actor name, `reference_no`, entity label, `entity_id` | Not text or > 100 chars                   |
+| `zone`       | string | `"all"` | `all` \| `global` \| `A`–`F` (Admin; Leader ignored)                                | Anything else                             |
+| `entityType` | string | `"all"` | `all` + §6.2 values                                                                 | Anything else                             |
+| `actionType` | string | `"all"` | `all` + §6.1 values                                                                 | Anything else                             |
+| `startDate`  | string | `"all"` | `all` or `YYYY-MM-DD`                                                               | Invalid date                              |
+| `endDate`    | string | `"all"` | `all` or `YYYY-MM-DD`                                                               | Invalid date, or earlier than `startDate` |
+| `page`       | number | `1`     | integer ≥ 1                                                                         | `0`, negative, non-integer                |
+| `perPage`    | number | `10`    | integer 5–50                                                                        | Out of bounds, non-integer                |
 
 ```json
 {
@@ -1024,19 +1072,28 @@ Design 03. Mounted on both entrypoints with different visibility.
 
 `data`: `capabilities`, `scope`, `summary`, `items`, `filterOptions`, `pagination`.
 
-| Block | Fields | Filter scope |
-| ----- | ------ | ------------ |
-| `summary` | `totalActivities`, `todayActivities`, `changeActivities`, `entityTypeCount` | Follows every filter, matching design 03 cards |
-| `items` | `FinanceAuditLogRow[]`, `occurredAt DESC, id DESC` | Follows every filter |
-| `filterOptions` | `zones`, `entityTypes`, `actionTypes` | Server-scoped; never hardcode |
+| Block           | Fields                                                                      | Filter scope                                   |
+| --------------- | --------------------------------------------------------------------------- | ---------------------------------------------- |
+| `summary`       | `totalActivities`, `todayActivities`, `changeActivities`, `entityTypeCount` | Follows every filter, matching design 03 cards |
+| `items`         | `FinanceAuditLogRow[]`, `occurredAt DESC, id DESC`                          | Follows every filter                           |
+| `filterOptions` | `zones`, `entityTypes`, `actionTypes`                                       | Server-scoped; never hardcode                  |
 
 ```json
 {
   "status": "success",
   "message": "Log audit keuangan berhasil diambil.",
   "data": {
-    "capabilities": { "role": "admin", "canViewAuditLog": true, "writeActionsEnabled": true },
-    "scope": { "zone": "all", "batch": "all", "zoneLocked": false, "batchLocked": false },
+    "capabilities": {
+      "role": "admin",
+      "canViewAuditLog": true,
+      "writeActionsEnabled": true
+    },
+    "scope": {
+      "zone": "all",
+      "batch": "all",
+      "zoneLocked": false,
+      "batchLocked": false
+    },
     "summary": {
       "totalActivities": 12,
       "todayActivities": 3,
@@ -1057,16 +1114,39 @@ Design 03. Mounted on both entrypoints with different visibility.
         "referenceNo": "ITM-0004",
         "zone": null,
         "zoneLabel": "Global",
-        "beforeValues": { "name": "Syal SIMAK", "amount": 150000, "isActive": true },
-        "afterValues": { "name": "Syal SIMAK", "amount": 175000, "isActive": true },
+        "beforeValues": {
+          "name": "Syal SIMAK",
+          "amount": 150000,
+          "isActive": true
+        },
+        "afterValues": {
+          "name": "Syal SIMAK",
+          "amount": 175000,
+          "isActive": true
+        },
         "changedKeys": ["amount"],
         "note": null
       }
     ],
     "filterOptions": {
       "zones": ["global", "A", "B", "C", "D", "E", "F"],
-      "entityTypes": ["payment_item", "jamaah_payment", "jamaah_obligation", "organization_transaction"],
-      "actionTypes": ["create", "update", "correct", "manual_override", "deactivate", "reactivate", "verify", "reject", "void"]
+      "entityTypes": [
+        "payment_item",
+        "jamaah_payment",
+        "jamaah_obligation",
+        "organization_transaction"
+      ],
+      "actionTypes": [
+        "create",
+        "update",
+        "correct",
+        "manual_override",
+        "deactivate",
+        "reactivate",
+        "verify",
+        "reject",
+        "void"
+      ]
     },
     "pagination": { "page": 1, "perPage": 10, "total": 12, "totalPages": 2 }
   }
@@ -1110,68 +1190,68 @@ Rules:
 
 All `400` responses use `"message": "Parameter permintaan tidak valid."` plus exactly one `errors` key. The first offending field wins.
 
-| `errors` key | Exact message |
-| ------------ | ------------- |
-| `body` | `Body permintaan harus berupa JSON yang valid.` |
-| `action` | `action tidak dikenali.` |
-| `search` | `search harus berupa teks.` / `search maksimal 100 karakter.` |
-| `searchJamaah` | `searchJamaah harus berupa teks.` / `searchJamaah maksimal 100 karakter.` |
-| `searchItem` | `searchItem harus berupa teks.` / `searchItem maksimal 100 karakter.` |
-| `zone` | `zone harus 'all' atau salah satu dari A, B, C, D, E, F.` |
-| `zone` (audit) | `zone harus 'all', 'global', atau salah satu dari A, B, C, D, E, F.` |
-| `zone` (Leader audit `global`) | `zone harus 'all' atau zona Anda sendiri.` |
-| `category` | `category harus salah satu dari all, pilgrim_payment, holy_land_payment.` |
-| `status` (items) | `status harus salah satu dari all, active, inactive.` |
-| `status` (Holy Land) | `status harus salah satu dari all, paid, partial, unpaid.` |
-| `status` (override) | `status harus salah satu dari paid, partial, unpaid.` |
-| `entityType` | `entityType harus salah satu dari all, payment_item, jamaah_payment, jamaah_obligation, organization_transaction.` |
-| `actionType` | `actionType tidak valid.` |
-| `startDate` | `startDate harus 'all' atau tanggal berformat YYYY-MM-DD.` |
-| `endDate` | `endDate harus 'all' atau tanggal berformat YYYY-MM-DD.` |
-| `startDate` (range) | `startDate tidak boleh melebihi endDate.` |
-| `page` | `page harus bilangan bulat minimal 1.` |
-| `perPage` | `perPage harus bilangan bulat antara 5 dan 50.` |
-| `obligationPage` | `obligationPage harus bilangan bulat minimal 1.` |
-| `obligationPerPage` | `obligationPerPage harus bilangan bulat antara 5 dan 50.` |
-| `itemId` | `itemId harus bilangan bulat positif.` |
-| `itemId` (not found) | `Item pembayaran tidak ditemukan.` |
-| `name` | `Nama item pembayaran wajib diisi.` / `name maksimal 150 karakter.` |
-| `description` (item) | `description maksimal 255 karakter.` |
-| `amount` | `amount harus bilangan bulat positif.` |
-| `amount` (overpayment) | `Nominal pembayaran melebihi sisa kewajiban.` |
-| `amount` (SAR) | `amount harus dikosongkan untuk pembayaran SAR.` |
-| `isActive` | `isActive harus berupa boolean.` |
-| `note` | `note wajib diisi untuk aksi ini.` / `note maksimal 255 karakter.` |
-| `obligationId` | `obligationId harus bilangan bulat positif.` |
-| `obligationId` (not found) | `Kewajiban pembayaran tidak ditemukan.` |
-| `transactionId` | `transactionId harus bilangan bulat positif.` |
-| `transactionId` (not found) | `Transaksi tidak ditemukan.` |
-| `transactionId` (rejected edit) | `Transaksi yang ditolak tidak dapat diubah.` |
-| `transactionId` (rejected verify) | `Transaksi yang ditolak tidak dapat diverifikasi.` |
-| `transactionId` (void edit) | `Transaksi yang dibatalkan tidak dapat diubah.` |
-| `currency` | `currency harus salah satu dari IDR, SAR.` |
-| `originalAmount` | `originalAmount harus berupa angka lebih dari 0.` |
-| `exchangeRate` | `Kurs SAR–IDR tidak tersedia. Transaksi belum dapat dicatat.` |
-| `paidAt` | `paidAt harus berupa tanggal berformat YYYY-MM-DD atau timestamp ISO-8601.` |
-| `method` | `method maksimal 60 karakter.` |
-| `notes` | `notes maksimal 255 karakter.` |
-| `statusNote` | `statusNote wajib diisi untuk perubahan status manual.` / `statusNote maksimal 255 karakter.` |
-| `type` | `type harus salah satu dari income, expense.` |
-| `description` (organization) | `description wajib diisi.` / `description maksimal 255 karakter.` |
-| `party` | `party maksimal 150 karakter.` |
-| `relatedUserId` | `relatedUserId harus bilangan bulat positif.` |
-| `relatedUserId` (not found) | `Jamaah tidak ditemukan.` |
-| `occurredAt` | `occurredAt harus berupa tanggal berformat YYYY-MM-DD atau timestamp ISO-8601.` |
+| `errors` key                      | Exact message                                                                                                      |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| `body`                            | `Body permintaan harus berupa JSON yang valid.`                                                                    |
+| `action`                          | `action tidak dikenali.`                                                                                           |
+| `search`                          | `search harus berupa teks.` / `search maksimal 100 karakter.`                                                      |
+| `searchJamaah`                    | `searchJamaah harus berupa teks.` / `searchJamaah maksimal 100 karakter.`                                          |
+| `searchItem`                      | `searchItem harus berupa teks.` / `searchItem maksimal 100 karakter.`                                              |
+| `zone`                            | `zone harus 'all' atau salah satu dari A, B, C, D, E, F.`                                                          |
+| `zone` (audit)                    | `zone harus 'all', 'global', atau salah satu dari A, B, C, D, E, F.`                                               |
+| `zone` (Leader audit `global`)    | `zone harus 'all' atau zona Anda sendiri.`                                                                         |
+| `category`                        | `category harus salah satu dari all, pilgrim_payment, holy_land_payment.`                                          |
+| `status` (items)                  | `status harus salah satu dari all, active, inactive.`                                                              |
+| `status` (Holy Land)              | `status harus salah satu dari all, paid, partial, unpaid.`                                                         |
+| `status` (override)               | `status harus salah satu dari paid, partial, unpaid.`                                                              |
+| `entityType`                      | `entityType harus salah satu dari all, payment_item, jamaah_payment, jamaah_obligation, organization_transaction.` |
+| `actionType`                      | `actionType tidak valid.`                                                                                          |
+| `startDate`                       | `startDate harus 'all' atau tanggal berformat YYYY-MM-DD.`                                                         |
+| `endDate`                         | `endDate harus 'all' atau tanggal berformat YYYY-MM-DD.`                                                           |
+| `startDate` (range)               | `startDate tidak boleh melebihi endDate.`                                                                          |
+| `page`                            | `page harus bilangan bulat minimal 1.`                                                                             |
+| `perPage`                         | `perPage harus bilangan bulat antara 5 dan 50.`                                                                    |
+| `obligationPage`                  | `obligationPage harus bilangan bulat minimal 1.`                                                                   |
+| `obligationPerPage`               | `obligationPerPage harus bilangan bulat antara 5 dan 50.`                                                          |
+| `itemId`                          | `itemId harus bilangan bulat positif.`                                                                             |
+| `itemId` (not found)              | `Item pembayaran tidak ditemukan.`                                                                                 |
+| `name`                            | `Nama item pembayaran wajib diisi.` / `name maksimal 150 karakter.`                                                |
+| `description` (item)              | `description maksimal 255 karakter.`                                                                               |
+| `amount`                          | `Nominal wajib diisi dan tidak boleh negatif`                                                                      |
+| `amount` (overpayment)            | `Nominal pembayaran melebihi sisa kewajiban.`                                                                      |
+| `amount` (SAR)                    | `amount harus dikosongkan untuk pembayaran SAR.`                                                                   |
+| `isActive`                        | `isActive harus berupa boolean.`                                                                                   |
+| `note`                            | `note wajib diisi untuk aksi ini.` / `note maksimal 255 karakter.`                                                 |
+| `obligationId`                    | `obligationId harus bilangan bulat positif.`                                                                       |
+| `obligationId` (not found)        | `Kewajiban pembayaran tidak ditemukan.`                                                                            |
+| `transactionId`                   | `transactionId harus bilangan bulat positif.`                                                                      |
+| `transactionId` (not found)       | `Transaksi tidak ditemukan.`                                                                                       |
+| `transactionId` (rejected edit)   | `Transaksi yang ditolak tidak dapat diubah.`                                                                       |
+| `transactionId` (rejected verify) | `Transaksi yang ditolak tidak dapat diverifikasi.`                                                                 |
+| `transactionId` (void edit)       | `Transaksi yang dibatalkan tidak dapat diubah.`                                                                    |
+| `currency`                        | `currency harus salah satu dari IDR, SAR.`                                                                         |
+| `originalAmount`                  | `originalAmount harus berupa angka lebih dari 0.`                                                                  |
+| `exchangeRate`                    | `Kurs SAR–IDR tidak tersedia. Transaksi belum dapat dicatat.`                                                      |
+| `paidAt`                          | `paidAt harus berupa tanggal berformat YYYY-MM-DD atau timestamp ISO-8601.`                                        |
+| `method`                          | `method maksimal 60 karakter.`                                                                                     |
+| `notes`                           | `notes maksimal 255 karakter.`                                                                                     |
+| `statusNote`                      | `statusNote wajib diisi untuk perubahan status manual.` / `statusNote maksimal 255 karakter.`                      |
+| `type`                            | `type harus salah satu dari income, expense.`                                                                      |
+| `description` (organization)      | `description wajib diisi.` / `description maksimal 255 karakter.`                                                  |
+| `party`                           | `party maksimal 150 karakter.`                                                                                     |
+| `relatedUserId`                   | `relatedUserId harus bilangan bulat positif.`                                                                      |
+| `relatedUserId` (not found)       | `Jamaah tidak ditemukan.`                                                                                          |
+| `occurredAt`                      | `occurredAt harus berupa tanggal berformat YYYY-MM-DD atau timestamp ISO-8601.`                                    |
 
-| Kind | Exact message |
-| ---- | ------------- |
-| `401` no session | `Sesi login tidak valid, silakan login kembali.` |
-| `401` wrong role on `admin.php` | `Endpoint ini hanya dapat diakses oleh admin.` |
-| `401` wrong role on `leader.php` | `Endpoint ini hanya dapat diakses oleh leader.` |
-| `401` leader without zone | `Akun leader belum memiliki zona yang ditetapkan. Hubungi admin.` |
-| `401` cross-zone target | `Anda tidak memiliki akses ke data di luar zona Anda.` |
-| `401` admin-only action on `leader.php` | `Aksi ini hanya dapat diakses oleh admin.` |
-| `500` generic | `Terjadi kesalahan pada server. Silakan coba lagi.` |
+| Kind                                    | Exact message                                                     |
+| --------------------------------------- | ----------------------------------------------------------------- |
+| `401` no session                        | `Sesi login tidak valid, silakan login kembali.`                  |
+| `401` wrong role on `admin.php`         | `Endpoint ini hanya dapat diakses oleh admin.`                    |
+| `401` wrong role on `leader.php`        | `Endpoint ini hanya dapat diakses oleh leader.`                   |
+| `401` leader without zone               | `Akun leader belum memiliki zona yang ditetapkan. Hubungi admin.` |
+| `401` cross-zone target                 | `Anda tidak memiliki akses ke data di luar zona Anda.`            |
+| `401` admin-only action on `leader.php` | `Aksi ini hanya dapat diakses oleh admin.`                        |
+| `500` generic                           | `Terjadi kesalahan pada server. Silakan coba lagi.`               |
 
 ---
 
@@ -1185,13 +1265,13 @@ All `400` responses use `"message": "Parameter permintaan tidak valid."` plus ex
 
 **Existing finance tables — no DDL, no enum changes, no column additions:**
 
-| Table | Phase 2 use |
-| ----- | ----------- |
-| `payment_items` | Item CRUD + `is_active` toggle |
-| `user_payment_obligations` | Assignment, amount snapshot, `status`, `status_note` |
-| `payment_transactions` | Record / correct / verify / reject, frozen FX snapshot |
-| `exchange_rates` | Read-only rate lookup by `ExchangeRateService.php` |
-| `organization_transactions` | Record / correct / void |
+| Table                       | Phase 2 use                                            |
+| --------------------------- | ------------------------------------------------------ |
+| `payment_items`             | Item CRUD + `is_active` toggle                         |
+| `user_payment_obligations`  | Assignment, amount snapshot, `status`, `status_note`   |
+| `payment_transactions`      | Record / correct / verify / reject, frozen FX snapshot |
+| `exchange_rates`            | Read-only rate lookup by `ExchangeRateService.php`     |
+| `organization_transactions` | Record / correct / void                                |
 
 Use `users` read-only for `fullName`, `nomorPorsi`, `zona`, `kloter`, `role`. Do not add FKs to legacy tables.
 
@@ -1241,12 +1321,12 @@ COMMIT;
 - One mutation = exactly one audit row. A failed audit insert rolls back the mutation.
 - `before_values` / `after_values` are full snapshots of the mutable canonical fields, not only the changed ones.
 
-| `entityType` | Snapshot keys |
-| ------------ | ------------- |
-| `payment_item` | `name`, `description`, `category`, `amount`, `isActive` |
-| `jamaah_payment` | `obligationId`, `userId`, `amount`, `currency`, `originalCurrency`, `originalAmount`, `exchangeRate`, `exchangeRateDate`, `method`, `paidAt`, `status`, `notes` |
-| `jamaah_obligation` | `status`, `statusNote` |
-| `organization_transaction` | `zone`, `type`, `amount`, `description`, `party`, `relatedUserId`, `occurredAt`, `status`, `notes` |
+| `entityType`               | Snapshot keys                                                                                                                                                   |
+| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `payment_item`             | `name`, `description`, `category`, `amount`, `isActive`                                                                                                         |
+| `jamaah_payment`           | `obligationId`, `userId`, `amount`, `currency`, `originalCurrency`, `originalAmount`, `exchangeRate`, `exchangeRateDate`, `method`, `paidAt`, `status`, `notes` |
+| `jamaah_obligation`        | `status`, `statusNote`                                                                                                                                          |
+| `organization_transaction` | `zone`, `type`, `amount`, `description`, `party`, `relatedUserId`, `occurredAt`, `status`, `notes`                                                              |
 
 - Store raw JSON values (`150000`, `"2026-12-10T09:15:00+07:00"`), never formatted strings.
 - `status` inside a snapshot uses the canonical API enum (§6), i.e. `posted` / `pending` / `corrected` / `cancelled`, not the raw DB enum. A correction therefore snapshots `corrected`, matching the design 03 after-panel.
@@ -1255,12 +1335,12 @@ COMMIT;
 
 ### 14.4 `reference_no` values
 
-| `entityType` | `reference_no` |
-| ------------ | -------------- |
-| `jamaah_payment` | `payment_transactions.reference_no` |
-| `organization_transaction` | `organization_transactions.reference_no` |
-| `payment_item` | `ITM-` + zero-padded 4-digit item id (`ITM-0004`) |
-| `jamaah_obligation` | `OPB-` + obligation created year + `-` + zero-padded 4-digit id (`OPB-2026-0031`) |
+| `entityType`               | `reference_no`                                                                    |
+| -------------------------- | --------------------------------------------------------------------------------- |
+| `jamaah_payment`           | `payment_transactions.reference_no`                                               |
+| `organization_transaction` | `organization_transactions.reference_no`                                          |
+| `payment_item`             | `ITM-` + zero-padded 4-digit item id (`ITM-0004`)                                 |
+| `jamaah_obligation`        | `OPB-` + obligation created year + `-` + zero-padded 4-digit id (`OPB-2026-0031`) |
 
 These values are snapshots written at audit time; they are display references, not new source-table columns.
 
@@ -1312,4 +1392,3 @@ These values are snapshots written at audit time; they are display references, n
 - Do not call a Holy Land endpoint that returns a second transaction list per item; the report reads the same transaction rows.
 - Do not cache audit rows as mutable state; the log is append-only.
 - Do not send `batch` to these Phase 2 actions; it is not part of their filters.
-

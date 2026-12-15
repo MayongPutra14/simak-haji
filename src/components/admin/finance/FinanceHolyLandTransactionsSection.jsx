@@ -10,6 +10,7 @@ import {
   formatNumberID,
   formatSarIdrPair,
 } from '../../../utils/helpers/finance';
+import { FINANCE_TABLE_DETAIL_HINT } from '../../../utils/helpers/constant';
 
 /**
  * Mobile card for one Tanah Suci payment transaction (design 02).
@@ -162,6 +163,7 @@ export default function FinanceHolyLandTransactionsSection({
         onReset={onReset}
         isFilterActive={isFilterActive}
         itemLabel="transaksi"
+        hint={FINANCE_TABLE_DETAIL_HINT}
         emptyTitle={
           isFilterActive
             ? 'Transaksi Tanah Suci Tidak Ditemukan'

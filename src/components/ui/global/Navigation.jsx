@@ -194,8 +194,8 @@ function SidebarNavGroup({ item }) {
                   joinClass(
                     'flex items-center gap-2  px-3 py-2 text-xs transition-colors',
                     isActive
-                      ? 'border-l-4 border-sea-green-400 font-semibold text-white'
-                      : 'font-medium text-sea-green-200/80 hover:bg-sea-green-900/60 hover:text-white',
+                      ? 'border-l-4 border-sea-green-400  text-white'
+                      : 'text-sea-green-200/80 hover:bg-sea-green-900/60 hover:text-white',
                   )
                 }
               >

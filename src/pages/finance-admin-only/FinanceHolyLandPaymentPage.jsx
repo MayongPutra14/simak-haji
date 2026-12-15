@@ -1,5 +1,6 @@
 import { useCallback, useState } from 'react';
 import { useDebouncedValue } from '../../hooks/global/useDebouncedValue';
+import { useSearchPages } from '../../hooks/global/useSearchPage';
 import { useFinanceHolyLandReport } from '../../hooks/shared/finance/index';
 import {
   FinanceDetailModal,
@@ -66,6 +67,11 @@ const buildObligationDetailSections = (row) => {
  * explained inline. No write affordance exists on this page.
  */
 export default function FinanceHolyLandPaymentPage() {
+  // BOTH LISTS KEEP THEIR OWN PAGE IN THE URL (`?txPage=2&obligationPage=4`)
+  const [{ txPage, obligationPage }, setPages] = useSearchPages([
+    'txPage',
+    'obligationPage',
+  ]);
   const [filters, setFilters] = useState({
     ...FINANCE_DEFAULT_HOLY_LAND_FILTERS,
   });
@@ -105,9 +111,9 @@ export default function FinanceHolyLandPaymentPage() {
     status: filters.status,
     startDate: appliedStartDate,
     endDate: appliedEndDate,
-    txPage: filters.page,
+    txPage,
     perPage: filters.perPage,
-    obligationPage: filters.obligationPage,
+    obligationPage,
     obligationPerPage: filters.obligationPerPage,
   });
 
@@ -122,38 +128,43 @@ export default function FinanceHolyLandPaymentPage() {
     scope,
   } = data;
 
-  const handleFilterChange = useCallback((field, value) => {
-    setFilters((previous) => ({
-      ...previous,
-      [field]: value,
-      page: 1,
-      ...(DATE_FILTER_KEYS.includes(field) ? {} : { obligationPage: 1 }),
-    }));
-  }, []);
+  const handleFilterChange = useCallback(
+    (field, value) => {
+      setFilters((previous) => ({
+        ...previous,
+        [field]: value,
+        page: 1,
+        ...(DATE_FILTER_KEYS.includes(field) ? {} : { obligationPage: 1 }),
+      }));
+      // DATE EDITS NARROW TRANSACTIONS ONLY, SO OBLIGATIONS KEEP THEIR PAGE
+      setPages({
+        txPage: 1,
+        ...(DATE_FILTER_KEYS.includes(field) ? {} : { obligationPage: 1 }),
+      });
+    },
+    [setPages],
+  );
 
   const handleResetFilters = useCallback(() => {
     setFilters({ ...FINANCE_DEFAULT_HOLY_LAND_FILTERS });
-  }, []);
+    setPages({ txPage: 1, obligationPage: 1 });
+  }, [setPages]);
 
   // EACH SECTION CLAMPS AGAINST ITS OWN PAGINATION META
   const handleTransactionPageChange = useCallback(
     (page) => {
-      setFilters((previous) => ({
-        ...previous,
-        page: clampPage(page, pagination?.totalPages),
-      }));
+      setPages({ txPage: clampPage(page, pagination?.totalPages) });
     },
-    [pagination?.totalPages],
+    [pagination?.totalPages, setPages],
   );
 
   const handleObligationPageChange = useCallback(
     (page) => {
-      setFilters((previous) => ({
-        ...previous,
+      setPages({
         obligationPage: clampPage(page, obligationPagination?.totalPages),
-      }));
+      });
     },
-    [obligationPagination?.totalPages],
+    [obligationPagination?.totalPages, setPages],
   );
 
   const openTransactionDetail = useCallback((row) => {
@@ -182,11 +193,11 @@ export default function FinanceHolyLandPaymentPage() {
   const detailSections =
     detailTarget?.type === 'transaction'
       ? [
-        {
-          label: 'Informasi Transaksi',
-          rows: getHolyLandTransactionDetailRows(detailTarget.row),
-        },
-      ]
+          {
+            label: 'Informasi Transaksi',
+            rows: getHolyLandTransactionDetailRows(detailTarget.row),
+          },
+        ]
       : detailTarget?.type === 'obligation'
         ? buildObligationDetailSections(detailTarget.row)
         : [];

@@ -39,8 +39,21 @@ const stripNullish = (values) =>
     return accumulator;
   }, {});
 
+// THE SERVER ROW MAY EXPOSE THE ID AS `id` OR `obligationId`; ZOD NEEDS AN INTEGER
+const resolveObligationId = (obligation) => {
+  const candidates = [obligation?.id, obligation?.obligationId];
+
+  for (const candidate of candidates) {
+    const numericId = Number(candidate);
+
+    if (Number.isInteger(numericId) && numericId >= 1) return numericId;
+  }
+
+  return '';
+};
+
 const buildInitialState = (obligation) => ({
-  obligationId: obligation?.id ?? '',
+  obligationId: resolveObligationId(obligation),
   currency: 'IDR',
   amount: '',
   originalAmount: '',
@@ -120,9 +133,11 @@ export default function FinanceJamaahPaymentRecordModal({
       return;
     }
 
-    // UX PRE-CHECK ONLY: THE SERVER RE-VALIDATES AGAINST THE LOCKED ROW
+    // UX PRE-CHECK ONLY: THE SERVER RE-VALIDATES AGAINST THE LOCKED ROW. IT IS
+    // SKIPPED WHEN THE ROW HAS NO REMAINING BALANCE TO COMPARE AGAINST.
     if (
       parsed.data.currency === 'IDR' &&
+      remainingAmount > 0 &&
       Number(parsed.data.amount) > remainingAmount
     ) {
       setLocalErrors({
@@ -149,6 +164,17 @@ export default function FinanceJamaahPaymentRecordModal({
       isSubmitting={isSubmitting}
       error={error}
     >
+      {/* A FAILED ID IS THE ONE ISSUE WITH NO INLINE FIELD, SO SURFACE IT HERE */}
+      {readError('obligationId') && (
+        <p
+          role="alert"
+          className="rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-[12px] font-medium leading-relaxed text-rose-700"
+        >
+          Kewajiban pembayaran tidak valid. Tutup formulir ini lalu pilih
+          kewajiban kembali.
+        </p>
+      )}
+
       {/* OBLIGATION CONTEXT COMES FROM THE SERVER ROW, NEVER RECOMPUTED HERE */}
       <div className="space-y-2 rounded-xl border border-slate-200 bg-slate-50/70 p-3">
         <div className="flex items-start justify-between gap-2">

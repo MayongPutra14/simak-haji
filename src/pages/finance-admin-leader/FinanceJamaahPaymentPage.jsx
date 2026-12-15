@@ -1,6 +1,8 @@
 import { useCallback, useState } from 'react';
 import { useAuth } from '../../features/auth/useAuth';
 import { useDebouncedValue } from '../../hooks/global/useDebouncedValue';
+import { usePreserveScrollPosition } from '../../hooks/global/usePreserveScrollPosition';
+import { useSearchPage } from '../../hooks/global/useSearchPage';
 import {
   useFinanceAdminOnlyApi,
   useFinanceJamaahPaymentDetail,
@@ -30,6 +32,7 @@ import {
   FINANCE_ALL_VALUE,
   FINANCE_DEFAULT_JAMAAH_FILTERS,
   FINANCE_JAMAAH_STATUS_OPTIONS,
+  FINANCE_TABLE_ACTION_HINT,
 } from '../../utils/helpers/constant';
 import {
   clampPage,
@@ -59,6 +62,7 @@ export default function FinanceJamaahPaymentPage() {
   const role = String(user?.role ?? '').toLowerCase();
   const isLeader = role === 'leader';
 
+  const [page, setPage] = useSearchPage('page');
   const [filters, setFilters] = useState(FINANCE_DEFAULT_JAMAAH_FILTERS);
   const [selectedJamaah, setSelectedJamaah] = useState(null);
   const [actionState, setActionState] = useState(null);
@@ -85,9 +89,12 @@ export default function FinanceJamaahPaymentPage() {
     zone: isLeader ? FINANCE_ALL_VALUE : filters.zone,
     batch: isLeader ? FINANCE_ALL_VALUE : filters.batch,
     status: filters.status,
-    page: filters.page,
+    page,
     perPage: filters.perPage,
   });
+
+  // RESTORES THE VIEWPORT WHEN THE LIST REFETCHES AFTER A MUTATION
+  const captureScroll = usePreserveScrollPosition(isBusy);
 
   // LAZY DRILL-DOWN — THE REQUEST FIRES ONLY WHILE A JAMAHA IS OPENED
   const {
@@ -118,24 +125,23 @@ export default function FinanceJamaahPaymentPage() {
       if (isLeader && LEADER_LOCKED_FIELDS.includes(field)) return;
 
       setFilters((previous) => ({ ...previous, [field]: value, page: 1 }));
+      setPage(1);
     },
-    [isLeader],
+    [isLeader, setPage],
   );
 
   const handleResetFilters = useCallback(() => {
     setFilters(FINANCE_DEFAULT_JAMAAH_FILTERS);
-  }, []);
+    setPage(1);
+  }, [setPage]);
 
   // PAGE CHANGES ARE CLAMPED TO THE AVAILABLE RANGE BEFORE THEY REACH THE HOOK
   const totalPages = pagination?.totalPages;
   const handlePageChange = useCallback(
-    (page) => {
-      setFilters((previous) => ({
-        ...previous,
-        page: clampPage(page, totalPages),
-      }));
+    (nextPage) => {
+      setPage(clampPage(nextPage, totalPages));
     },
-    [totalPages],
+    [setPage, totalPages],
   );
 
   const handleOpenDetail = useCallback((row) => {
@@ -173,19 +179,20 @@ export default function FinanceJamaahPaymentPage() {
 
       const frozenFx = result?.transaction?.originalCurrency
         ? ` Kurs ${formatSarIdrPair(
-          result.transaction.originalAmount,
-          result.transaction.exchangeRate,
-        )} (${result.transaction.exchangeRateDate ?? '-'}).`
+            result.transaction.originalAmount,
+            result.transaction.exchangeRate,
+          )} (${result.transaction.exchangeRateDate ?? '-'}).`
         : '';
 
       setFeedback({
         tone: 'success',
         message: `${response?.message ?? 'Aksi pembayaran berhasil diproses.'}${frozenFx}`,
       });
+      captureScroll();
       refetch();
       refetchDetail();
     },
-    [applyDetailMutation, refetch, refetchDetail],
+    [applyDetailMutation, captureScroll, refetch, refetchDetail],
   );
 
   const handleRecordSubmit = useCallback(
@@ -365,6 +372,7 @@ export default function FinanceJamaahPaymentPage() {
             onReset={handleResetFilters}
             isFilterActive={isFilterActive}
             itemLabel="jamaah"
+            hint={FINANCE_TABLE_ACTION_HINT}
           />
         </>
       )}

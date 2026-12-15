@@ -50,6 +50,7 @@ export default function FinanceListSection({
   onReset,
   isFilterActive = false,
   itemLabel = 'data',
+  hint,
   emptyTitle,
   emptyDescription,
   emptyIcon,
@@ -125,6 +126,12 @@ export default function FinanceListSection({
     >
       {isBusy && (
         <FinanceBusyState label="Memperbarui data..." className="mb-2" />
+      )}
+
+      {hint && (
+        <p className="mb-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-[12px] leading-5 text-slate-500">
+          {hint}
+        </p>
       )}
 
       <div className="hidden md:block">

@@ -1,6 +1,8 @@
 import { useCallback, useState } from 'react';
 import { useAuth } from '../../features/auth/useAuth';
 import { useDebouncedValue } from '../../hooks/global/useDebouncedValue';
+import { usePreserveScrollPosition } from '../../hooks/global/usePreserveScrollPosition';
+import { useSearchPage } from '../../hooks/global/useSearchPage';
 import {
   useFinanceAdminOnlyApi,
   useFinanceMutations,
@@ -27,6 +29,7 @@ import {
   FINANCE_ALL_VALUE,
   FINANCE_DEFAULT_ORGANIZATION_FILTERS,
   FINANCE_ORG_TYPE_OPTIONS,
+  FINANCE_TABLE_ACTION_HINT,
 } from '../../utils/helpers/constant';
 import {
   clampPage,
@@ -53,6 +56,7 @@ export default function FinanceOrganizationPage() {
   const role = String(user?.role ?? '').toLowerCase();
   const isLeader = role === 'leader';
 
+  const [page, setPage] = useSearchPage('page');
   const [filters, setFilters] = useState(FINANCE_DEFAULT_ORGANIZATION_FILTERS);
   const [selectedRow, setSelectedRow] = useState(null);
   const [formState, setFormState] = useState(null);
@@ -81,9 +85,12 @@ export default function FinanceOrganizationPage() {
     type: filters.type,
     zone: isLeader ? FINANCE_ALL_VALUE : filters.zone,
     period: filters.period,
-    page: filters.page,
+    page,
     perPage: filters.perPage,
   });
+
+  // RESTORES THE VIEWPORT WHEN THE LIST REFETCHES AFTER A MUTATION
+  const captureScroll = usePreserveScrollPosition(isBusy);
 
   // WRITES GO THROUGH THE SHARED ACTION SET (MOCK-AWARE WHILE THE FLAG IS ON)
   const { actions } = useFinanceAdminOnlyApi();
@@ -106,24 +113,23 @@ export default function FinanceOrganizationPage() {
       if (isLeader && field === 'zone') return;
 
       setFilters((previous) => ({ ...previous, [field]: value, page: 1 }));
+      setPage(1);
     },
-    [isLeader],
+    [isLeader, setPage],
   );
 
   const handleResetFilters = useCallback(() => {
     setFilters(FINANCE_DEFAULT_ORGANIZATION_FILTERS);
-  }, []);
+    setPage(1);
+  }, [setPage]);
 
   // PAGE CHANGES ARE CLAMPED TO THE AVAILABLE RANGE BEFORE THEY REACH THE HOOK
   const totalPages = pagination?.totalPages;
   const handlePageChange = useCallback(
-    (page) => {
-      setFilters((previous) => ({
-        ...previous,
-        page: clampPage(page, totalPages),
-      }));
+    (nextPage) => {
+      setPage(clampPage(nextPage, totalPages));
     },
-    [totalPages],
+    [setPage, totalPages],
   );
 
   const openCreate = useCallback(() => {
@@ -177,9 +183,10 @@ export default function FinanceOrganizationPage() {
           response?.message ??
           'Transaksi keuangan organisasi berhasil disimpan.',
       });
+      captureScroll();
       refetch();
     },
-    [applyTransaction, refetch],
+    [applyTransaction, captureScroll, refetch],
   );
 
   const handleFormSubmit = useCallback(
@@ -193,9 +200,9 @@ export default function FinanceOrganizationPage() {
         request: () =>
           isEdit
             ? actions.updateOrganizationTransaction({
-              transactionId: formState.row.id,
-              ...values,
-            })
+                transactionId: formState.row.id,
+                ...values,
+              })
             : actions.recordOrganizationTransaction(values),
         onSuccess: handleMutationSuccess,
       });
@@ -325,6 +332,7 @@ export default function FinanceOrganizationPage() {
             onReset={handleResetFilters}
             isFilterActive={isFilterActive}
             itemLabel="transaksi"
+            hint={FINANCE_TABLE_ACTION_HINT}
           />
         </>
       )}

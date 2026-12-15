@@ -22,7 +22,9 @@ const numericInput = (value) => {
     return cleaned === '' ? undefined : Number(cleaned);
   }
 
-  return value === null ? undefined : value;
+  if (value === null || value === undefined) return undefined;
+
+  return typeof value === 'number' && Number.isNaN(value) ? undefined : value;
 };
 
 const hasAtMostDecimals = (value, digits) => {
@@ -73,9 +75,9 @@ const idrAmount = () =>
   z.preprocess(
     numericInput,
     z
-      .number({ error: 'amount harus bilangan bulat positif.' })
+      .number({ error: 'Nominal wajib diisi dan tidak boleh negatif' })
       .refine((value) => Number.isInteger(value) && value >= 1, {
-        message: 'amount harus bilangan bulat positif.',
+        message: 'Nominal wajib diisi dan tidak boleh negatif',
       }),
   );
 
@@ -93,8 +95,15 @@ const sarAmount = () =>
       }),
   );
 
-const optionalIdrAmount = () => idrAmount().nullable().optional();
-const optionalSarAmount = () => sarAmount().nullable().optional();
+// OPTIONAL MONEY: BLANK INPUT SKIPS THE INNER SCHEMA INSTEAD OF FAILING IT
+const blankToUndefined = (value) =>
+  value === '' || value === null || value === undefined ? undefined : value;
+
+const optionalIdrAmount = () =>
+  z.preprocess(blankToUndefined, idrAmount().optional());
+
+const optionalSarAmount = () =>
+  z.preprocess(blankToUndefined, sarAmount().optional());
 
 // PAYMENT CURRENCY — `IDR` SENDS `amount`, `SAR` SENDS `originalAmount` (§10.1)
 const currencySchema = () =>
@@ -141,7 +150,7 @@ const refineCurrencyAmounts = (data, ctx) => {
     ctx.addIssue({
       code: 'custom',
       path: ['amount'],
-      message: 'amount harus bilangan bulat positif.',
+      message: 'Nominal wajib diisi dan tidak boleh negatif',
     });
   }
 
@@ -172,23 +181,53 @@ export const paymentItemFormSchema = z.object({
   amount: idrAmount(),
 });
 
+// RAW FORM STATE IS NORMALIZED FIRST: BLANK STRINGS BECOME ABSENT OPTIONALS AND
+// IDS BECOME INTEGERS, SO A VALID FORM NEVER FAILS ON ITS OWN EMPTY FIELDS
+const normalizePaymentForm = (values) => {
+  const source = values && typeof values === 'object' ? values : {};
+
+  const text = (value) => {
+    if (typeof value !== 'string') return value;
+
+    const trimmed = value.trim();
+
+    return trimmed === '' ? undefined : trimmed;
+  };
+
+  return {
+    obligationId: numericInput(source.obligationId),
+    currency: source.currency,
+    amount: numericInput(source.amount),
+    originalAmount: numericInput(source.originalAmount),
+    paidAt: text(source.paidAt),
+    method: text(source.method),
+    notes: text(source.notes),
+    note: text(source.note),
+  };
+};
+
 // §10.1 — RECORD JAMAHA PAYMENT (PENDING ON INSERT, FX RESOLVED SERVER-SIDE)
-export const jamaahPaymentFormSchema = z
-  .object({
-    obligationId: positiveInteger('obligationId harus bilangan bulat positif.'),
-    currency: currencySchema(),
-    amount: optionalIdrAmount(),
-    originalAmount: optionalSarAmount(),
-    paidAt: requiredText(
-      30,
-      'Tanggal pembayaran wajib diisi.',
-      'Format tanggal pembayaran tidak valid.',
-    ),
-    method: optionalText(60, 'method maksimal 60 karakter.'),
-    notes: optionalText(255, 'notes maksimal 255 karakter.'),
-    note: optionalText(255, NOTE_MAX_MESSAGE),
-  })
-  .superRefine(refineCurrencyAmounts);
+export const jamaahPaymentFormSchema = z.preprocess(
+  normalizePaymentForm,
+  z
+    .object({
+      obligationId: positiveInteger(
+        'obligationId harus bilangan bulat positif.',
+      ),
+      currency: currencySchema(),
+      amount: optionalIdrAmount(),
+      originalAmount: optionalSarAmount(),
+      paidAt: requiredText(
+        30,
+        'Tanggal pembayaran wajib diisi.',
+        'Format tanggal pembayaran tidak valid.',
+      ),
+      method: optionalText(60, 'method maksimal 60 karakter.'),
+      notes: optionalText(255, 'notes maksimal 255 karakter.'),
+      note: optionalText(255, NOTE_MAX_MESSAGE),
+    })
+    .superRefine(refineCurrencyAmounts),
+);
 
 // §10.2 — CORRECT A PAYMENT (REASON IS MANDATORY, CURRENCY DEFAULTS TO STORED)
 export const jamaahPaymentCorrectionSchema = z
@@ -214,8 +253,8 @@ export const overrideObligationSchema = z.object({
   }),
   statusNote: requiredText(
     255,
-    'statusNote wajib diisi.',
-    'statusNote maksimal 255 karakter.',
+    'Deskripsi perubahan status wajib diisi.',
+    'Maksimal 255 karakter yang di perbolehkan.',
   ),
 });
 

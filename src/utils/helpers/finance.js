@@ -614,6 +614,36 @@ export const clampPage = (page, totalPages) => {
 };
 
 /**
+ * Numbered page window with ellipsis markers for the finance pagination footer.
+ * Always keeps the first and last page, plus the current page and its
+ * neighbours, so the control reads like `< 1 ... 17 18 >`.
+ * Example: getFinancePaginationItems(18, 18) → [1, '...', 17, 18]
+ */
+export const getFinancePaginationItems = (page, totalPages) => {
+  const total = Math.max(1, Math.trunc(toNumber(totalPages, 1)));
+  const current = clampPage(page, total);
+
+  // SHORT LISTS FIT WITHOUT ANY ELLIPSIS
+  if (total <= 5) {
+    return Array.from({ length: total }, (_, index) => index + 1);
+  }
+
+  const items = [1];
+  const start = Math.max(2, current - 1);
+  const end = Math.min(total - 1, current + 1);
+
+  if (start > 2) items.push('...');
+
+  for (let value = start; value <= end; value += 1) items.push(value);
+
+  if (end < total - 1) items.push('...');
+
+  items.push(total);
+
+  return items;
+};
+
+/**
  * Short Gregorian label for the next due date (no Hijri conversion).
  * Example: pickNextDueDateLabel('2025-04-14') → '14 Apr 2025'; null → '-'
  */
@@ -2245,35 +2275,35 @@ const formatAuditValue = (key, value) => {
   if (value === null || value === undefined || value === '') return '-';
 
   switch (key) {
-  case 'amount':
-    return formatIDR(value);
-  case 'originalAmount':
-    return formatSarAmount(value);
-  case 'exchangeRate':
-    return formatNumberID(value);
-  case 'paidAt':
-  case 'occurredAt':
-    return formatDateTimeWib(value);
-  case 'date':
-  case 'exchangeRateDate':
-    return formatShortDate(value);
-  case 'isActive':
-    return toBoolean(value) ? 'Ya' : 'Tidak';
-  case 'category':
-    return getCategoryMeta(value).label;
-  case 'type':
-    return getOrganizationTypeMeta(value).label;
-  case 'relatedUserId':
-  case 'obligationId':
-  case 'userId':
-    return formatNumberID(value);
-  case 'status':
-    return AUDIT_STATUS_LABELS[toText(value).toLowerCase()] ?? toText(value);
-  default:
-    if (Array.isArray(value)) return value.join(', ');
-    if (typeof value === 'object') return JSON.stringify(value);
+    case 'amount':
+      return formatIDR(value);
+    case 'originalAmount':
+      return formatSarAmount(value);
+    case 'exchangeRate':
+      return formatNumberID(value);
+    case 'paidAt':
+    case 'occurredAt':
+      return formatDateTimeWib(value);
+    case 'date':
+    case 'exchangeRateDate':
+      return formatShortDate(value);
+    case 'isActive':
+      return toBoolean(value) ? 'Ya' : 'Tidak';
+    case 'category':
+      return getCategoryMeta(value).label;
+    case 'type':
+      return getOrganizationTypeMeta(value).label;
+    case 'relatedUserId':
+    case 'obligationId':
+    case 'userId':
+      return formatNumberID(value);
+    case 'status':
+      return AUDIT_STATUS_LABELS[toText(value).toLowerCase()] ?? toText(value);
+    default:
+      if (Array.isArray(value)) return value.join(', ');
+      if (typeof value === 'object') return JSON.stringify(value);
 
-    return String(value);
+      return String(value);
   }
 };
 
@@ -2481,12 +2511,11 @@ export const getAuditLogDetailRows = (row = {}) => {
   ].map((entry) => ({ ...entry, badge: null }));
 };
 
-
 /**
  * Flatten the §4 `errors` object into `{ field: message }` for the forms.
  * The backend text is kept verbatim; an empty/invalid response maps to {}.
- * Example: mapFinanceFieldErrors({ errors: { amount: 'amount harus bilangan bulat positif.' } })
- *   → { amount: 'amount harus bilangan bulat positif.' }
+ * Example: mapFinanceFieldErrors({ errors: { amount: 'Nominal wajib diisi dan tidak boleh negatif' } })
+ *   → { amount: 'Nominal wajib diisi dan tidak boleh negatif' }
  */
 export const mapFinanceFieldErrors = (response) => {
   const source = asRecord(response);
