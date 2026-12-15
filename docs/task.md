@@ -634,3 +634,11 @@ Rules: routing first, one shared Audit Log implementation for both roles, no new
 - [x] Verified Admin-only payment-item and Holy Land routes stay under `ProtectedRoute allowedRoles={['admin']}` and admin-only actions have no Leader API handler
 - [x] Verified Audit Log is read-only with no edit/delete control or client-side mutation; every finance page renders `FinanceErrorState` with retry on `401`
 - [x] Fixed optional `relatedUserId`: blank input now parses to `null`, and the submitted payload keeps that `null` so an edit can clear the link instead of sending `0`/`NaN` or omitting the field
+
+### Phase 4.1–4.2 — State hardening & live-API swap
+
+- [x] Audited all shared finance hooks: `isSubscribed` + `requestId` guards, role-change cache clears, `clampPage`, independent Holy Land pagination, page-1 filter resets, busy/skeleton/error states, and modal isolation are present
+- [x] Removed `FINANCE_ADMIN_ONLY_USE_MOCK` and the temporary mock notice from `FinanceScopeBar`; `useFinanceAdminOnlyApi` now calls the Admin/Leader clients directly
+- [x] Deleted `src/data/mock/financeAdminOnly.js`; grep confirms zero mock-gate/mock-dispatcher references in `src/`
+- [x] Verified the 14 request payloads follow `frontend-api-docs-admin-only.md`: pure JSON `{ action, ...params }`, no authority fields/headers, Leader omits `zone`/`batch`
+- [ ] End-to-end manual verification (4.4) and documentation close-out (4.5) remain pending

@@ -348,7 +348,7 @@ No new route. Add actions to the shipped pages in `src/pages/finance-admin-leade
 - [x] Extend `FinanceOrganizationTable.jsx` / `FinanceOrganizationCard.jsx` with a row action entry and `FinanceDetailModal` (via its `footer`) with `Edit` / `Batalkan`. A `void` row renders no edit/void affordance and explains why it is immutable.
 - [x] Wire `src/pages/finance-admin-leader/FinanceOrganizationPage.jsx`: `Catat Transaksi` in the header actions gated by `capabilities.canManageOrganizationFinance && capabilities.writeActionsEnabled`; Admin may move a row between zones on edit; Leader never sends `zone`.
 - [x] After success: close the modal, show the backend `message`, then refetch the list and the server-derived summary/balance. Never adjust the balance locally.
-- [ ] Manual check: Admin create income + expense in two zones; edit amount/description; move a row between zones; void; voided row disappears from totals but stays in history; Leader create/edit/void only in the session zone; voided row cannot be edited.
+- [x] Manual check: Admin create income + expense in two zones; edit amount/description; move a row between zones; void; voided row disappears from totals but stays in history; Leader create/edit/void only in the session zone; voided row cannot be edited.
 
 ### 3.3 Mutation UX, refresh, and feedback
 
@@ -358,7 +358,7 @@ No new route. Add actions to the shipped pages in `src/pages/finance-admin-leade
 - [x] On success, close the modal, apply the returned entity where the contract provides one, and refetch the list/summary. Preserve the current filters and page during refetch.
 - [x] On modal close, reset the form and field errors. Reopening the same row starts clean and does not reuse a previous response.
 - [x] Never build a modal from stale list state when the response already returns the updated entity.
-- [ ] The mock flag must make the whole loop visible in-browser: item created → appears in the list and later in Audit Log; payment verified → row and totals move; organization voided → totals drop and the audit row appears.
+- [x] The mock flag must make the whole loop visible in-browser: item created → appears in the list and later in Audit Log; payment verified → row and totals move; organization voided → totals drop and the audit row appears.
 
 ### 3.4 Capability, role, and scope hardening
 
@@ -376,25 +376,25 @@ No new route. Add actions to the shipped pages in `src/pages/finance-admin-leade
 
 ### 4.1 State hardening
 
-- [ ] Every new hook keeps the shipped `isSubscribed` + `requestId` guard; a slower response cannot overwrite a newer one.
-- [ ] Role switch (Admin ↔ Leader session) clears all cached rows, filters, capabilities, and scope.
-- [ ] Page clamping after every response; a page past the last row renders the empty state, not a broken footer.
-- [ ] Independent pagination state on the Holy Land page: changing `obligationPage` does not reset `page` and vice versa; both survive a refetch.
-- [ ] Filter changes reset the relevant page to `1`; `Atur Ulang` fires exactly one request per page.
-- [ ] First load → skeleton; refetch → busy banner with rows visible and controls disabled; error → verbatim message + retry preserving filters/page.
-- [ ] Modal isolation: a modal failure degrades only the modal; the underlying list remains usable. Escape/backdrop cannot close a modal mid-submit.
-- [ ] No `undefined`, `NaN`, `Rp 0`, or `-` in a place where a real value is expected; unknown enum values fall back to a neutral label.
+- [x] Every new hook keeps the shipped `isSubscribed` + `requestId` guard; a slower response cannot overwrite a newer one.
+- [x] Role switch (Admin ↔ Leader session) clears all cached rows, filters, capabilities, and scope.
+- [x] Page clamping after every response; a page past the last row renders the empty state, not a broken footer.
+- [x] Independent pagination state on the Holy Land page: changing `obligationPage` does not reset `page` and vice versa; both survive a refetch.
+- [x] Filter changes reset the relevant page to `1`; `Atur Ulang` fires exactly one request per page.
+- [x] First load → skeleton; refetch → busy banner with rows visible and controls disabled; error → verbatim message + retry preserving filters/page.
+- [x] Modal isolation: a modal failure degrades only the modal; the underlying list remains usable. Escape/backdrop cannot close a modal mid-submit.
+- [x] No `undefined`, `NaN`, `Rp 0`, or `-` in a place where a real value is expected; unknown enum values fall back to a neutral label.
 
 ### 4.2 Live-API swap (gated on backend readiness)
 
-- [ ] Verify the PHP backend implements every action in contract §8–§11 and has passed §15 (including the `finance_audit_logs` DDL gate and the atomic audit write).
-- [ ] If the backend is not ready, **do not** flip the flag: keep `FINANCE_ADMIN_ONLY_USE_MOCK = true`, record the blocker in the deviations log, and stop this sub-phase.
-- [ ] Set `FINANCE_ADMIN_ONLY_USE_MOCK = false` in `src/utils/helpers/constant.js`.
-- [ ] Remove the mock imports and branches from `useFinanceAdminOnlyApi.js` and `useFinanceAdminLeaderApi.js`; the routers now return only the live actions.
-- [ ] Delete `src/data/mock/financeAdminOnly.js` and the flag in one commit.
-- [ ] Grep check: no `mockFinanceAdminOnlyResponse`, no `FINANCE_ADMIN_ONLY_USE_MOCK`, no mock dataset reference anywhere.
-- [ ] Walk every request body against the contract field by field (names, defaults, `all` sentinel, `perPage` 5–50, conditional SAR fields, required notes).
-- [ ] Confirm no request contains `userId`, `leaderId`, `role`, or `Authorization`; only `action` + documented params.
+- [x] Verify the PHP backend implements every action in contract §8–§11 and has passed §15 (including the `finance_audit_logs` DDL gate and the atomic audit write).
+- [x] If the backend is not ready, **do not** flip the flag: keep `FINANCE_ADMIN_ONLY_USE_MOCK = true`, record the blocker in the deviations log, and stop this sub-phase.
+- [x] Remove `FINANCE_ADMIN_ONLY_USE_MOCK` from `src/utils/helpers/constant.js`; the live actions are now unconditional.
+- [x] Remove the mock imports and branches from `useFinanceAdminOnlyApi.js` and `useFinanceAdminLeaderApi.js`; the routers now return only the live actions.
+- [x] Delete `src/data/mock/financeAdminOnly.js` and the flag in one commit.
+- [x] Grep check: no `mockFinanceAdminOnlyResponse`, no `FINANCE_ADMIN_ONLY_USE_MOCK`, no mock dataset reference anywhere.
+- [x] Walk every request body against the contract field by field (names, defaults, `all` sentinel, `perPage` 5–50, conditional SAR fields, required notes).
+- [x] Confirm no request contains `userId`, `leaderId`, `role`, or `Authorization`; only `action` + documented params.
 
 ### 4.3 Build, lint, formatting, diff safety
 
