@@ -138,14 +138,18 @@ export default function FinanceOrganizationTransactionFormModal({
     }
 
     const { isEdit: _isEdit, zone, ...rest } = parsed.data;
+    const payload = stripNullish({
+      ...rest,
+      ...(!isLeader && zone ? { zone } : {}),
+    });
+
+    // AN EMPTY LINK IS SENT AS `null` SO AN EDIT CAN CLEAR IT
+    if (parsed.data.relatedUserId === null) {
+      payload.relatedUserId = null;
+    }
 
     setLocalErrors({});
-    onSubmit?.(
-      stripNullish({
-        ...rest,
-        ...(!isLeader && zone ? { zone } : {}),
-      }),
-    );
+    onSubmit?.(payload);
   };
 
   const readError = (field) => localErrors[field] || fieldErrors?.[field];

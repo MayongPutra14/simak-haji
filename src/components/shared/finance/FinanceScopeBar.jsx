@@ -14,10 +14,10 @@ const buildScopeLabel = (value, prefix, emptyLabel) =>
  * Effective scope + capability strip shared by every Admin & Leader finance view.
  *
  * `scope` is the server-resolved scope (§6.2) and `capabilities` the role flags
- * (§6.1). Write actions default to the Phase 1 read-only gate
- * (`canManage && writeActionsEnabled`); a page can narrow the gate to one
- * capability with `actionCapability` or override it explicitly with
- * `canShowActions`. Omitted props therefore keep every existing page unchanged.
+ * (§6.1). Write actions default to any server-granted write capability combined
+ * with `writeActionsEnabled`; a page can narrow the gate to one capability with
+ * `actionCapability` or override it explicitly with `canShowActions` (the write
+ * flag still applies). Omitted props therefore keep every existing page unchanged.
  * While `FINANCE_ADMIN_ONLY_USE_MOCK` is on, a small simulation notice renders
  * so no one mistakes in-memory mutation results for live backend data.
  *
@@ -48,15 +48,22 @@ export default function FinanceScopeBar({
     'Semua Kloter',
   );
 
-  // PHASE 1 READ-ONLY DEFAULT — UNCHANGED FOR CALLERS THAT PASS NO GATE PROP
+  // DEFAULT GATE: ANY SERVER-GRANTED WRITE CAPABILITY, NEVER `canManage` ALONE
   const defaultCanShowActions = Boolean(
-    capabilitySource.canManage && capabilitySource.writeActionsEnabled,
+    capabilitySource.writeActionsEnabled &&
+    (capabilitySource.canManage ||
+      capabilitySource.canManagePaymentItems ||
+      capabilitySource.canRecordPayments ||
+      capabilitySource.canManageOrganizationFinance ||
+      capabilitySource.canOverrideObligationStatus),
   );
 
   let resolvedCanShowActions = defaultCanShowActions;
 
+  // AN EXPLICIT OVERRIDE STILL CANNOT BYPASS `writeActionsEnabled`
   if (typeof canShowActions === 'boolean') {
-    resolvedCanShowActions = canShowActions;
+    resolvedCanShowActions =
+      canShowActions && Boolean(capabilitySource.writeActionsEnabled);
   } else if (actionCapability) {
     resolvedCanShowActions = Boolean(
       capabilitySource[actionCapability] &&

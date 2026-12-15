@@ -54,6 +54,20 @@ const positiveInteger = (message) =>
       .refine((value) => Number.isInteger(value) && value >= 1, { message }),
   );
 
+// OPTIONAL ID: BLANK INPUT NORMALIZES TO `null`, NEVER `0` OR `NaN`
+const optionalPositiveInteger = (message) =>
+  z.preprocess(
+    (value) => {
+      if (value === '' || value === null || value === undefined) return null;
+
+      return numericInput(value);
+    },
+    z
+      .number({ error: message })
+      .refine((value) => Number.isInteger(value) && value >= 1, { message })
+      .nullable(),
+  );
+
 // IDR MONEY — INTEGER ≥ 1 (§5, §13)
 const idrAmount = () =>
   z.preprocess(
@@ -220,11 +234,9 @@ export const organizationTransactionFormSchema = z
       'description maksimal 255 karakter.',
     ),
     party: optionalText(150, 'party maksimal 150 karakter.'),
-    relatedUserId: positiveInteger(
+    relatedUserId: optionalPositiveInteger(
       'relatedUserId harus bilangan bulat positif.',
-    )
-      .nullable()
-      .optional(),
+    ),
     occurredAt: requiredText(
       30,
       'Tanggal transaksi wajib diisi.',

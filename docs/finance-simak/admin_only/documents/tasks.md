@@ -362,13 +362,13 @@ No new route. Add actions to the shipped pages in `src/pages/finance-admin-leade
 
 ### 3.4 Capability, role, and scope hardening
 
-- [ ] Every mutation trigger is gated on the response `capabilities`: `canManagePaymentItems`, `canRecordPayments`, `canManageOrganizationFinance`, `canOverrideObligationStatus`, `writeActionsEnabled`. Hiding the control is never the only defense.
-- [ ] `writeActionsEnabled === false` removes every write affordance on both roles, including direct modal triggers from a row.
-- [ ] Leader never sends `zone` / `batch` as authority for payments or organization cash; the session zone is rendered as a locked chip.
-- [ ] Admin-only pages are unreachable as Leader (existing guard) and admin-only actions are never wired into the Leader action set.
-- [ ] Audit Log has no write endpoint, no edit/delete control, and no client-side mutation of a row.
-- [ ] Direct URL access to a page as the wrong role is blocked by the existing guards; no new guard is added.
-- [ ] Session expiry on any page shows `FinanceErrorState` with retry, never a blank screen or a redirect loop.
+- [x] Every mutation trigger is gated on the response `capabilities`: `canManagePaymentItems`, `canRecordPayments`, `canManageOrganizationFinance`, `canOverrideObligationStatus`, `writeActionsEnabled`. Hiding the control is never the only defense.
+- [x] `writeActionsEnabled === false` removes every write affordance on both roles, including direct modal triggers from a row.
+- [x] Leader never sends `zone` / `batch` as authority for payments or organization cash; the session zone is rendered as a locked chip.
+- [x] Admin-only pages are unreachable as Leader (existing guard) and admin-only actions are never wired into the Leader action set.
+- [x] Audit Log has no write endpoint, no edit/delete control, and no client-side mutation of a row.
+- [x] Direct URL access to a page as the wrong role is blocked by the existing guards; no new guard is added.
+- [x] Session expiry on any page shows `FinanceErrorState` with retry, never a blank screen or a redirect loop.
 
 ---
 

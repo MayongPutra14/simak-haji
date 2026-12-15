@@ -625,3 +625,12 @@ Rules: routing first, one shared Audit Log implementation for both roles, no new
 - [x] Success applies the returned entity immediately (`applyItem` / `applyMutation` / `applyTransaction`) and then refetches the list/summary with filters and page preserved
 - [x] Form modals stay pending-locked and reset through unmount; reopen clears field errors and the page banner
 - [ ] In-browser mock loop (create → list/audit, verify → totals, void → totals/audit) needs a manual pass
+
+### Phase 3.4 — Capability, role, and scope hardening
+
+- [x] `FinanceScopeBar` default action gate now accepts any server-granted write capability (`canManagePaymentItems`, `canRecordPayments`, `canManageOrganizationFinance`, `canOverrideObligationStatus`) plus `writeActionsEnabled`; explicit `canShowActions` can no longer bypass the write flag
+- [x] Verified every header, row/card, and detail-footer trigger on the three mutation pages is capability-gated, so `writeActionsEnabled === false` removes all affordances
+- [x] Verified Leader request builders omit `zone`/`batch` for pilgrim payments, organization finance, and audit logs; the session zone stays a locked chip
+- [x] Verified Admin-only payment-item and Holy Land routes stay under `ProtectedRoute allowedRoles={['admin']}` and admin-only actions have no Leader API handler
+- [x] Verified Audit Log is read-only with no edit/delete control or client-side mutation; every finance page renders `FinanceErrorState` with retry on `401`
+- [x] Fixed optional `relatedUserId`: blank input now parses to `null`, and the submitted payload keeps that `null` so an edit can clear the link instead of sending `0`/`NaN` or omitting the field
