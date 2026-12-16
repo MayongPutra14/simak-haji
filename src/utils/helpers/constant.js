@@ -521,3 +521,140 @@ export const FINANCE_DEFAULT_HISTORY_FILTERS = Object.freeze({
   page: 1,
   perPage: FINANCE_ADMIN_LEADER_PER_PAGE,
 });
+
+// ADMIN-ONLY FINANCE — PAGE SIZES (CONTRACT §8.1, §9.1, §11.1)
+export const FINANCE_ADMIN_ONLY_PAYMENT_ITEM_PER_PAGE = 10;
+export const FINANCE_ADMIN_ONLY_HOLY_LAND_TX_PER_PAGE = 10;
+export const FINANCE_ADMIN_ONLY_HOLY_LAND_OBLIGATION_PER_PAGE = 10;
+
+export const FINANCE_ADMIN_ONLY_AUDIT_PER_PAGE = 10;
+
+// INTERACTION HINTS RENDERED ABOVE EVERY FINANCE TABLE / LIST
+export const FINANCE_TABLE_ACTION_HINT =
+  'Ketuk baris yang diinginkan atau gunakan tombol pada kolom Aksi untuk melihat rincian lengkap dan mengelola data.';
+
+export const FINANCE_TABLE_DETAIL_HINT =
+  'Ketuk salah satu baris data pada tabel di bawah ini untuk melihat rincian lengkap.';
+
+/* ---------------------------------------------------------------------------
+ * ADMIN-ONLY FINANCE — SUB-PHASE 1.3 CONSTANTS (APPEND-ONLY)
+ * Contract: docs/finance-simak/admin_only/documents/api-contract.md (enums §6).
+ * Existing exports above are reused; none of them is renamed or duplicated.
+ * ------------------------------------------------------------------------- */
+
+// PAYMENT ITEM STATUS — CONTRACT §6
+export const FINANCE_PAYMENT_ITEM_STATUS = {
+  ACTIVE: 'active',
+  INACTIVE: 'inactive',
+};
+
+export const FINANCE_PAYMENT_ITEM_STATUS_OPTIONS = [
+  { value: FINANCE_ALL_VALUE, label: 'Semua Status' },
+  { value: FINANCE_PAYMENT_ITEM_STATUS.ACTIVE, label: 'Aktif' },
+  { value: FINANCE_PAYMENT_ITEM_STATUS.INACTIVE, label: 'Tidak Aktif' },
+];
+
+// AUDIT ENTITY TYPE — CONTRACT §6.2 (LABELS ARE READY TO RENDER)
+export const FINANCE_AUDIT_ENTITY_TYPE = {
+  PAYMENT_ITEM: 'payment_item',
+  JAMAAH_PAYMENT: 'jamaah_payment',
+  JAMAAH_OBLIGATION: 'jamaah_obligation',
+  ORGANIZATION_TRANSACTION: 'organization_transaction',
+};
+
+export const FINANCE_AUDIT_ENTITY_TYPE_OPTIONS = [
+  { value: FINANCE_ALL_VALUE, label: 'Semua Entitas' },
+  { value: FINANCE_AUDIT_ENTITY_TYPE.PAYMENT_ITEM, label: 'Pos Tagihan' },
+  {
+    value: FINANCE_AUDIT_ENTITY_TYPE.JAMAAH_PAYMENT,
+    label: 'Pembayaran Jamaah',
+  },
+  {
+    value: FINANCE_AUDIT_ENTITY_TYPE.JAMAAH_OBLIGATION,
+    label: 'Kewajiban Jamaah',
+  },
+  {
+    value: FINANCE_AUDIT_ENTITY_TYPE.ORGANIZATION_TRANSACTION,
+    label: 'Kas Organisasi',
+  },
+];
+
+// AUDIT ACTION TYPE — CONTRACT §6.1 (LABELS ARE READY TO RENDER)
+export const FINANCE_AUDIT_ACTION_TYPE = {
+  CREATE: 'create',
+  UPDATE: 'update',
+  CORRECT: 'correct',
+  MANUAL_OVERRIDE: 'manual_override',
+  DEACTIVATE: 'deactivate',
+  REACTIVATE: 'reactivate',
+  VERIFY: 'verify',
+  REJECT: 'reject',
+  VOID: 'void',
+};
+
+export const FINANCE_AUDIT_ACTION_TYPE_OPTIONS = [
+  { value: FINANCE_ALL_VALUE, label: 'Semua Aksi' },
+  { value: FINANCE_AUDIT_ACTION_TYPE.CREATE, label: 'Pembuatan' },
+  { value: FINANCE_AUDIT_ACTION_TYPE.UPDATE, label: 'Pembaruan' },
+  { value: FINANCE_AUDIT_ACTION_TYPE.CORRECT, label: 'Koreksi' },
+  {
+    value: FINANCE_AUDIT_ACTION_TYPE.MANUAL_OVERRIDE,
+    label: 'Manual Override',
+  },
+  { value: FINANCE_AUDIT_ACTION_TYPE.DEACTIVATE, label: 'Penonaktifan' },
+  { value: FINANCE_AUDIT_ACTION_TYPE.REACTIVATE, label: 'Pengaktifan' },
+  { value: FINANCE_AUDIT_ACTION_TYPE.VERIFY, label: 'Verifikasi' },
+  { value: FINANCE_AUDIT_ACTION_TYPE.REJECT, label: 'Penolakan' },
+  { value: FINANCE_AUDIT_ACTION_TYPE.VOID, label: 'Pembatalan Transaksi' },
+];
+
+// AUDIT ZONE FILTER — `global` IS THE ADMIN-ONLY SENTINEL FOR `zone = null` ROWS
+export const FINANCE_AUDIT_GLOBAL_ZONE = 'global';
+
+export const FINANCE_AUDIT_ZONE_OPTIONS = [
+  { value: FINANCE_ALL_VALUE, label: 'Semua Zona' },
+  { value: FINANCE_AUDIT_GLOBAL_ZONE, label: 'Global' },
+  ...Object.keys(DISTRICT_BY_ZONE).map((zone) => ({
+    value: zone,
+    label: `Zona ${zone}`,
+  })),
+];
+
+// PAYMENT CURRENCY — CONTRACT §10.1 (`IDR` STORES `amount`, `SAR` STORES `originalAmount`)
+export const FINANCE_CURRENCY_OPTIONS = [
+  { value: 'IDR', label: 'IDR' },
+  { value: 'SAR', label: 'SAR' },
+];
+
+// PAGE FILTER DEFAULTS — ONE RESET TARGET PER NEW VIEW (CONTRACT §8.1, §9.1, §11.1)
+export const FINANCE_DEFAULT_PAYMENT_ITEM_FILTERS = Object.freeze({
+  search: '',
+  category: FINANCE_ALL_VALUE,
+  status: FINANCE_ALL_VALUE,
+  page: 1,
+  perPage: FINANCE_ADMIN_ONLY_PAYMENT_ITEM_PER_PAGE,
+});
+
+export const FINANCE_DEFAULT_HOLY_LAND_FILTERS = Object.freeze({
+  searchJamaah: '',
+  searchItem: '',
+  zone: FINANCE_ALL_VALUE,
+  status: FINANCE_ALL_VALUE,
+  startDate: FINANCE_ALL_VALUE,
+  endDate: FINANCE_ALL_VALUE,
+  page: 1,
+  perPage: FINANCE_ADMIN_ONLY_HOLY_LAND_TX_PER_PAGE,
+  obligationPage: 1,
+  obligationPerPage: FINANCE_ADMIN_ONLY_HOLY_LAND_OBLIGATION_PER_PAGE,
+});
+
+export const FINANCE_DEFAULT_AUDIT_FILTERS = Object.freeze({
+  search: '',
+  zone: FINANCE_ALL_VALUE,
+  entityType: FINANCE_ALL_VALUE,
+  actionType: FINANCE_ALL_VALUE,
+  startDate: FINANCE_ALL_VALUE,
+  endDate: FINANCE_ALL_VALUE,
+  page: 1,
+  perPage: FINANCE_ADMIN_ONLY_AUDIT_PER_PAGE,
+});

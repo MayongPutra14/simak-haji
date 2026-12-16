@@ -36,6 +36,35 @@ export const useFinanceJamaahPaymentDetail = ({
     [],
   );
 
+  // APPLY THE SERVER MUTATION RESULT IMMEDIATELY; REFETCH STILL RECONCILES TOTALS
+  const applyMutation = useCallback(({ obligation, transaction } = {}) => {
+    setDetail((previous) => {
+      if (!previous) return previous;
+
+      const obligations = obligation?.id
+        ? previous.obligations.map((row) =>
+          row.id === obligation.id ? { ...row, ...obligation } : row,
+        )
+        : previous.obligations;
+
+      let transactions = previous.transactions;
+
+      if (transaction?.id) {
+        const exists = previous.transactions.some(
+          (row) => row.id === transaction.id,
+        );
+
+        transactions = exists
+          ? previous.transactions.map((row) =>
+            row.id === transaction.id ? { ...row, ...transaction } : row,
+          )
+          : [transaction, ...previous.transactions];
+      }
+
+      return { ...previous, obligations, transactions };
+    });
+  }, []);
+
   useEffect(() => {
     let isSubscribed = true;
     const normalizedUserId = Number(userId) > 0 ? Number(userId) : 0;
@@ -115,5 +144,6 @@ export const useFinanceJamaahPaymentDetail = ({
     isLoading,
     error,
     refetch,
+    applyMutation,
   };
 };

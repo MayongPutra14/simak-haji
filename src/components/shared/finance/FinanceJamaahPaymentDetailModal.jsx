@@ -1,4 +1,4 @@
-import { useEffect, useId } from 'react';
+import { useEffect, useId, useState } from 'react';
 import { createPortal } from 'react-dom';
 import FinanceStatCards from '../../user/finance/FinanceStatCards';
 import { FinanceErrorState } from '../../user/finance/FinanceState';
@@ -75,8 +75,15 @@ export default function FinanceJamaahPaymentDetailModal({
   isLoading = false,
   error = null,
   onRetry,
+  capabilities = null,
+  onRecordPayment,
+  onCorrectPayment,
+  onVerifyPayment,
+  onRejectPayment,
+  onOverrideStatus,
 }) {
   const titleId = useId();
+  const [activeObligationId, setActiveObligationId] = useState(null);
 
   // ESCAPE / BODY SCROLL LOCK ONLY WHILE THE DIALOG IS MOUNTED
   useEffect(() => {
@@ -108,6 +115,26 @@ export default function FinanceJamaahPaymentDetailModal({
     ? detail.transactions
     : [];
   const transactionsTotal = Number(detail?.transactionsTotal) || 0;
+
+  // FRESH DETAIL CAPABILITIES WIN OVER THE LIST SNAPSHOT
+  const resolvedCapabilities = detail?.capabilities ?? capabilities;
+  const writeEnabled = Boolean(resolvedCapabilities?.writeActionsEnabled);
+  const canRecord =
+    writeEnabled && Boolean(resolvedCapabilities?.canRecordPayments);
+  const canOverride =
+    writeEnabled && Boolean(resolvedCapabilities?.canOverrideObligationStatus);
+  const activeObligation =
+    obligations.find((obligation) => obligation.id === activeObligationId) ??
+    obligations[0] ??
+    null;
+
+  // ONLY THE CURRENT TRANSACTION STATE DECIDES WHICH ACTIONS EXIST
+  const canCorrectTransaction = (transaction) =>
+    canRecord && transaction.status !== 'cancelled';
+  const canVerifyTransaction = (transaction) =>
+    canRecord && transaction.status === 'pending';
+  const canRejectTransaction = (transaction) =>
+    canRecord && transaction.status !== 'cancelled';
 
   const summaryCards = [
     {
@@ -298,6 +325,42 @@ export default function FinanceJamaahPaymentDetailModal({
                       {transaction.notes}
                     </p>
                   )}
+
+                  {(canCorrectTransaction(transaction) ||
+                    canVerifyTransaction(transaction) ||
+                    canRejectTransaction(transaction)) && (
+                    <div className="mt-2 flex flex-wrap gap-2 border-t border-slate-100 pt-2">
+                      {canCorrectTransaction(transaction) && (
+                        <button
+                          type="button"
+                          onClick={() => onCorrectPayment?.(transaction)}
+                          className="cursor-pointer rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-[12px] font-semibold text-slate-700 transition-colors hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-slate-300"
+                        >
+                          Koreksi
+                        </button>
+                      )}
+
+                      {canVerifyTransaction(transaction) && (
+                        <button
+                          type="button"
+                          onClick={() => onVerifyPayment?.(transaction)}
+                          className="cursor-pointer rounded-lg bg-sea-green-700 px-2.5 py-1 text-[12px] font-semibold text-white transition-colors hover:bg-sea-green-800 focus:outline-none focus:ring-2 focus:ring-sea-green-300"
+                        >
+                          Verifikasi
+                        </button>
+                      )}
+
+                      {canRejectTransaction(transaction) && (
+                        <button
+                          type="button"
+                          onClick={() => onRejectPayment?.(transaction)}
+                          className="cursor-pointer rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-1 text-[12px] font-semibold text-rose-700 transition-colors hover:bg-rose-100 focus:outline-none focus:ring-2 focus:ring-rose-300"
+                        >
+                          Tolak
+                        </button>
+                      )}
+                    </div>
+                  )}
                 </li>
               ))}
             </ul>
@@ -326,7 +389,7 @@ export default function FinanceJamaahPaymentDetailModal({
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        className="flex max-h-[92vh] w-[95%] max-w-4xl flex-col overflow-hidden rounded-t-2xl bg-white shadow-2xl sm:rounded-2xl"
+        className="flex max-h-[92vh] my-auto w-[95%] max-w-4xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl sm:rounded-2xl"
       >
         <header className="flex items-start justify-between gap-3 border-b border-slate-100 px-4 py-3 sm:px-5">
           <div className="min-w-0 space-y-0.5">
@@ -373,14 +436,62 @@ export default function FinanceJamaahPaymentDetailModal({
         </div>
 
         <footer className="border-t border-slate-100 px-4 py-3 sm:px-5">
-          <div className="flex justify-end">
-            <button
-              type="button"
-              onClick={onClose}
-              className="cursor-pointer rounded-lg bg-sea-green-700 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-sea-green-800 focus:outline-none focus:ring-2 focus:ring-sea-green-300"
-            >
-              Tutup
-            </button>
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+            {(canRecord || canOverride) && obligations.length > 0 ? (
+              <label className="flex min-w-0 flex-1 items-center gap-2">
+                <span className="shrink-0 text-[12px] font-semibold text-slate-500">
+                  Kewajiban
+                </span>
+                <select
+                  value={activeObligation?.id ?? ''}
+                  onChange={(event) =>
+                    setActiveObligationId(Number(event.target.value))
+                  }
+                  className="min-w-0 flex-1 rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-[12px] font-medium text-slate-700 focus:border-sea-green-500 focus:ring-2 focus:ring-sea-green-500/20 focus:outline-none"
+                >
+                  {obligations.map((obligation) => (
+                    <option key={obligation.id} value={obligation.id}>
+                      {obligation.name || '-'} · sisa{' '}
+                      {formatIDR(obligation.remainingAmount)}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            ) : (
+              <span className="text-[12px] text-slate-400">
+                Aksi tulis tidak tersedia untuk sesi ini.
+              </span>
+            )}
+
+            <div className="flex flex-wrap items-center justify-end gap-2">
+              {canRecord && activeObligation && (
+                <button
+                  type="button"
+                  onClick={() => onRecordPayment?.(activeObligation)}
+                  className="cursor-pointer rounded-lg bg-sea-green-700 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-sea-green-800 focus:outline-none focus:ring-2 focus:ring-sea-green-300"
+                >
+                  Catat Pembayaran
+                </button>
+              )}
+
+              {canOverride && activeObligation && (
+                <button
+                  type="button"
+                  onClick={() => onOverrideStatus?.(activeObligation)}
+                  className="cursor-pointer rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-slate-300"
+                >
+                  Override Status
+                </button>
+              )}
+
+              <button
+                type="button"
+                onClick={onClose}
+                className="cursor-pointer rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-600 transition-colors hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-slate-300"
+              >
+                Tutup
+              </button>
+            </div>
           </div>
         </footer>
       </div>

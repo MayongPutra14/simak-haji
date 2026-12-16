@@ -1,9 +1,5 @@
 import { FINANCE_ALL_VALUE } from '../../../utils/helpers/constant';
-import {
-  IconLock,
-  IconPerson,
-  IconQuestion,
-} from '../../../utils/helpers/decorations';
+import { IconLock, IconPerson } from '../../../utils/helpers/decorations';
 
 const CHIP_CLASS =
   'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[12px] font-semibold leading-4';
@@ -15,16 +11,26 @@ const buildScopeLabel = (value, prefix, emptyLabel) =>
  * Effective scope + capability strip shared by every Admin & Leader finance view.
  *
  * `scope` is the server-resolved scope (§6.2) and `capabilities` the role flags
- * (§6.1). Admin-only `actions` stay hidden unless the role can manage and write
- * actions are enabled, so Phase 1 never renders a write affordance.
+ * (§6.1). Write actions default to any server-granted write capability combined
+ * with `writeActionsEnabled`; a page can narrow the gate to one capability with
+ * `actionCapability` or override it explicitly with `canShowActions` (the write
+ * flag still applies). Omitted props therefore keep every existing page unchanged.
  *
  * Example:
- * <FinanceScopeBar capabilities={capabilities} scope={scope} />
+ * <FinanceScopeBar
+ *   capabilities={capabilities}
+ *   scope={scope}
+ *   actions={actions}
+ *   actionCapability="canManagePaymentItems"
+ * />
  */
 export default function FinanceScopeBar({
   capabilities,
   scope,
   actions,
+  canShowActions,
+  actionCapability,
+  hint,
   className = '',
 }) {
   const capabilitySource = capabilities ?? {};
@@ -36,9 +42,29 @@ export default function FinanceScopeBar({
     'Kloter',
     'Semua Kloter',
   );
-  const canShowAdminActions = Boolean(
-    capabilitySource.canManage && capabilitySource.writeActionsEnabled,
+
+  // DEFAULT GATE: ANY SERVER-GRANTED WRITE CAPABILITY, NEVER `canManage` ALONE
+  const defaultCanShowActions = Boolean(
+    capabilitySource.writeActionsEnabled &&
+    (capabilitySource.canManage ||
+      capabilitySource.canManagePaymentItems ||
+      capabilitySource.canRecordPayments ||
+      capabilitySource.canManageOrganizationFinance ||
+      capabilitySource.canOverrideObligationStatus),
   );
+
+  let resolvedCanShowActions = defaultCanShowActions;
+
+  // AN EXPLICIT OVERRIDE STILL CANNOT BYPASS `writeActionsEnabled`
+  if (typeof canShowActions === 'boolean') {
+    resolvedCanShowActions =
+      canShowActions && Boolean(capabilitySource.writeActionsEnabled);
+  } else if (actionCapability) {
+    resolvedCanShowActions = Boolean(
+      capabilitySource[actionCapability] &&
+      capabilitySource.writeActionsEnabled,
+    );
+  }
 
   return (
     <section
@@ -78,12 +104,13 @@ export default function FinanceScopeBar({
         )}
       </span>
 
-      <p className="flex items-center gap-1.5 text-[12px] leading-4 text-slate-500 sm:ml-auto">
-        <IconQuestion className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-        Aksi tulis dinonaktifkan pada Phase 1.
-      </p>
+      {hint && (
+        <p className="text-[12px] leading-4 text-slate-500 sm:ml-auto">
+          {hint}
+        </p>
+      )}
 
-      {actions && canShowAdminActions && (
+      {actions && resolvedCanShowActions && (
         <div className="flex flex-wrap items-center gap-2">{actions}</div>
       )}
     </section>

@@ -1,15 +1,10 @@
-import {
-  MdOutlineDeleteOutline as IconDelete,
-  MdOutlineRemoveRedEye as IconView,
-} from 'react-icons/md';
-import { FaRegEdit as IconEdit } from 'react-icons/fa';
 import ButtonsActionTable from '../../components/ui/global/ButtonsActionTable';
 import {
   StatusBadge,
   GetRoleBadge,
 } from '../../components/ui/global/StatusComponents';
 import { titleCase } from '../../utils/helpers/helpers';
-
+import { IconEye, IconEdit, IconTrash } from '../../utils/helpers/decorations';
 export const ListAdminUsersColumns = ({ onDelete, onViewDetail, onEdit }) => [
   {
     key: 'fullName',
@@ -140,7 +135,7 @@ export const ListAdminUsersColumns = ({ onDelete, onViewDetail, onEdit }) => [
           variant="default"
           title="Lihat detail"
           onClick={() => onViewDetail(user)}
-          icon={<IconView className="w-5 h-5" />}
+          icon={<IconEye className="w-5 h-5" />}
         />
 
         <ButtonsActionTable
@@ -152,9 +147,9 @@ export const ListAdminUsersColumns = ({ onDelete, onViewDetail, onEdit }) => [
 
         <ButtonsActionTable
           variant="rose"
-          title="Delete data"
+          title="Hapus data"
           onClick={() => onDelete(user)}
-          icon={<IconDelete className="w-5 h-5" />}
+          icon={<IconTrash className="w-4 h-4" />}
         />
       </div>
     ),

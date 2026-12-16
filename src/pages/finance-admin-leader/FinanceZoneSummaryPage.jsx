@@ -18,6 +18,7 @@ import {
 import {
   FINANCE_ALL_VALUE,
   FINANCE_DEFAULT_ZONE_SUMMARY_FILTERS,
+  FINANCE_TABLE_DETAIL_HINT,
 } from '../../utils/helpers/constant';
 import {
   buildFinancePeriodOptions,
@@ -138,7 +139,12 @@ export default function FinanceZoneSummaryPage() {
             </h2>
 
             {hasZones ? (
-              <FinanceZoneSummaryTable items={zones} summary={summary} />
+              <>
+                <p className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-[12px] leading-5 text-slate-500">
+                  {FINANCE_TABLE_DETAIL_HINT}
+                </p>
+                <FinanceZoneSummaryTable items={zones} summary={summary} />
+              </>
             ) : (
               <FinanceEmptyState
                 icon={IconReceiptOutline}

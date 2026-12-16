@@ -115,6 +115,8 @@ import {
   IoLogoYoutube as IconYoutube,
 } from 'react-icons/io5';
 import {
+  FaRegEdit as IconEdit,
+  FaRegTrashAlt as IconTrash,
   FaLandmark as IconLandmark,
   FaRegCalendarAlt as IconCalendarMonth,
   FaInstagramSquare as IconInstagram,
@@ -124,12 +126,13 @@ import {
   FaFileExcel as IconExcel,
   FaFileAlt as IconAlt,
   FaUpload as IconUpload,
-  FaTrashAlt as IconTrash,
   FaWhatsapp as IconWhatsapp,
   FaExternalLinkAlt as IconExternalLink,
   FaQuoteRight as IconQuote,
   FaRegComments as IconMessage,
   FaKaaba as IconMecah,
+  FaBan as IconBan,
+  FaLightbulb as IconBulb,
 } from 'react-icons/fa';
 
 export const bgImage = {
@@ -144,6 +147,9 @@ export const bgImage = {
 };
 
 export {
+  IconBulb,
+  IconBan,
+  IconEdit,
   IconDashboard,
   IconLandmark,
   IconSpreadsheet,

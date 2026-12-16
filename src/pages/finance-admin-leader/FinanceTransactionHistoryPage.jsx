@@ -1,6 +1,7 @@
 import { useCallback, useState } from 'react';
 import { useAuth } from '../../features/auth/useAuth';
 import { useDebouncedValue } from '../../hooks/global/useDebouncedValue';
+import { useSearchPage } from '../../hooks/global/useSearchPage';
 import { useFinanceTransactionHistory } from '../../hooks/shared/finance/index';
 import {
   FinanceDetailModal,
@@ -21,6 +22,7 @@ import {
   FINANCE_DEFAULT_HISTORY_FILTERS,
   FINANCE_HISTORY_STATUS_OPTIONS,
   FINANCE_HISTORY_TYPE_OPTIONS,
+  FINANCE_TABLE_DETAIL_HINT,
   FINANCE_ZONE_OPTIONS,
 } from '../../utils/helpers/constant';
 import { clampPage, getLedgerDetailRows } from '../../utils/helpers/finance';
@@ -59,6 +61,7 @@ export default function FinanceTransactionHistoryPage() {
   const role = String(user?.role ?? '').toLowerCase();
   const isLeader = role === 'leader';
 
+  const [page, setPage] = useSearchPage('page');
   const [filters, setFilters] = useState(FINANCE_DEFAULT_HISTORY_FILTERS);
   // THE LAST VALID FILTER SET THAT WAS ACTUALLY SENT TO THE ACTION
   const [appliedFilters, setAppliedFilters] = useState(
@@ -89,7 +92,7 @@ export default function FinanceTransactionHistoryPage() {
     status: appliedFilters.status,
     startDate: appliedFilters.startDate,
     endDate: appliedFilters.endDate,
-    page: appliedFilters.page,
+    page,
     perPage: appliedFilters.perPage,
   });
 
@@ -100,6 +103,7 @@ export default function FinanceTransactionHistoryPage() {
 
       const next = { ...filters, [field]: value, page: 1 };
       setFilters(next);
+      setPage(1);
 
       // AN INVALID RANGE BLOCKS ONLY THE DATE EDIT — THE LAST VALID RANGE STAYS APPLIED
       if (isDateRangeInvalid(next.startDate, next.endDate)) {
@@ -116,24 +120,22 @@ export default function FinanceTransactionHistoryPage() {
 
       setAppliedFilters(next);
     },
-    [filters, isLeader],
+    [filters, isLeader, setPage],
   );
 
   const handleResetFilters = useCallback(() => {
     setFilters(FINANCE_DEFAULT_HISTORY_FILTERS);
     setAppliedFilters(FINANCE_DEFAULT_HISTORY_FILTERS);
-  }, []);
+    setPage(1);
+  }, [setPage]);
 
   // PAGE CHANGES ARE CLAMPED TO THE AVAILABLE RANGE BEFORE THEY REACH THE HOOK
   const totalPages = pagination?.totalPages;
   const handlePageChange = useCallback(
-    (page) => {
-      const nextPage = clampPage(page, totalPages);
-
-      setFilters((previous) => ({ ...previous, page: nextPage }));
-      setAppliedFilters((previous) => ({ ...previous, page: nextPage }));
+    (nextPage) => {
+      setPage(clampPage(nextPage, totalPages));
     },
-    [totalPages],
+    [setPage, totalPages],
   );
 
   const isDateRangeError = isDateRangeInvalid(
@@ -156,12 +158,12 @@ export default function FinanceTransactionHistoryPage() {
   const zoneOptions =
     serverZones.length > 0
       ? [
-          { value: FINANCE_ALL_VALUE, label: 'Semua Zona' },
-          ...serverZones.map((zone) => ({
-            value: String(zone),
-            label: `Zona ${zone}`,
-          })),
-        ]
+        { value: FINANCE_ALL_VALUE, label: 'Semua Zona' },
+        ...serverZones.map((zone) => ({
+          value: String(zone),
+          label: `Zona ${zone}`,
+        })),
+      ]
       : FINANCE_ZONE_OPTIONS;
 
   // LEADER CHIPS MIRROR THE SERVER SCOPE, NOT THE LOCAL FILTER STATE
@@ -247,6 +249,7 @@ export default function FinanceTransactionHistoryPage() {
             onReset={handleResetFilters}
             isFilterActive={isFilterActive}
             itemLabel="transaksi"
+            hint={FINANCE_TABLE_DETAIL_HINT}
           />
         </>
       )}

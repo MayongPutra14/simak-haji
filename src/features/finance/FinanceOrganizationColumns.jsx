@@ -2,6 +2,8 @@ import FinanceAdminStatusBadge from '../../components/shared/finance/FinanceAdmi
 import FinanceOrganizationTypeBadge from '../../components/shared/finance/FinanceOrganizationTypeBadge';
 import { formatShortDate } from '../../utils/helpers/dateConversion';
 import { formatSignedIDR } from '../../utils/helpers/finance';
+import { IconEdit, IconTrash } from '../../utils/helpers/decorations';
+import ButtonsActionTable from '../../components/ui/global/ButtonsActionTable';
 
 // MONEY TONE MIRRORS THE SIGN PRODUCED BY formatSignedIDR
 const getAmountClass = (direction) =>
@@ -10,10 +12,15 @@ const getAmountClass = (direction) =>
 /**
  * Column config for the "Keuangan Zona Organisasi" desktop table (design 02).
  * Right-aligns the money cell and routes every amount through `formatSignedIDR`.
- * No action column: the whole row is clickable and opens the read-only modal.
- * Example: getFinanceOrganizationColumns()
+ * The optional action column is capability-gated; a cancelled row shows why it
+ * is immutable instead of edit/void buttons.
+ * Example: getFinanceOrganizationColumns({ canManage: true, onEdit, onVoid })
  */
-export const getFinanceOrganizationColumns = () => [
+export const getFinanceOrganizationColumns = ({
+  canManage = false,
+  onEdit,
+  onVoid,
+} = {}) => [
   {
     key: 'date',
     header: 'Tanggal',
@@ -89,4 +96,39 @@ export const getFinanceOrganizationColumns = () => [
     className: 'whitespace-nowrap',
     render: (row) => <FinanceAdminStatusBadge status={row.status} />,
   },
+  ...(canManage
+    ? [
+      {
+        key: 'actions',
+        header: 'Aksi',
+        align: 'center',
+        className: 'whitespace-nowrap',
+        render: (row) =>
+          row.status === 'cancelled' ? (
+            <span className="text-[12px] font-medium text-slate-400">
+                Dibatalkan — tidak dapat diubah
+            </span>
+          ) : (
+            <div
+              className="flex items-center justify-center gap-1.5"
+              onClick={(event) => event.stopPropagation()}
+            >
+              <ButtonsActionTable
+                variant="teal"
+                title="Edit Data"
+                onClick={() => onEdit?.(row)}
+                icon={<IconEdit className="w-4 h-4" />}
+              />
+
+              <ButtonsActionTable
+                variant="rose"
+                title="Hapus data"
+                onClick={() => onVoid?.(row)}
+                icon={<IconTrash className="w-4 h-4" />}
+              />
+            </div>
+          ),
+      },
+    ]
+    : []),
 ];

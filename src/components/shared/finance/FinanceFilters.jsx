@@ -1,5 +1,7 @@
 import {
   FINANCE_ALL_VALUE,
+  FINANCE_AUDIT_ACTION_TYPE_OPTIONS,
+  FINANCE_AUDIT_ENTITY_TYPE_OPTIONS,
   FINANCE_HISTORY_STATUS_OPTIONS,
   FINANCE_HISTORY_TYPE_OPTIONS,
   FINANCE_ZONE_OPTIONS,
@@ -19,10 +21,26 @@ const SELECT_FIELD_CONFIG = {
   },
   status: { options: FINANCE_HISTORY_STATUS_OPTIONS },
   type: { options: FINANCE_HISTORY_TYPE_OPTIONS },
+  entityType: { options: FINANCE_AUDIT_ENTITY_TYPE_OPTIONS },
+  actionType: { options: FINANCE_AUDIT_ACTION_TYPE_OPTIONS },
   period: {
     options: [{ value: FINANCE_ALL_VALUE, label: 'Semua Periode' }],
   },
 };
+
+// OPTIONAL SECONDARY SEARCHES — APPEND-ONLY, `search` KEEPS ITS CURRENT BEHAVIOR
+const ADDITIONAL_SEARCH_FIELDS = [
+  {
+    key: 'searchJamaah',
+    label: 'Cari Jamaah',
+    placeholder: 'Cari nama jamaah...',
+  },
+  {
+    key: 'searchItem',
+    label: 'Cari Item Pembayaran',
+    placeholder: 'Cari nama item pembayaran...',
+  },
+];
 
 // LOCKED FIELDS RENDER AS READ-ONLY SCOPE CHIPS (LEADER), NEVER AS SELECTS
 const LOCKED_FIELD_CONFIG = {
@@ -39,29 +57,6 @@ const DATE_FIELDS = [
 const toDateInputValue = (value) =>
   value && value !== FINANCE_ALL_VALUE ? value : '';
 
-/**
- * Config-driven finance filter bar.
- *
- * Only the fields listed in `fields` render, in the given order. The component
- * is fully controlled: `values` comes from the page, every edit calls
- * `onChange(field, value)`, and `Atur Ulang` calls `onReset`. Select fields are
- * handed to the existing global `InlineFilterBar`; `search` and the date range
- * use native controls because `InlineFilterBar` only renders selects. Fields in
- * `lockedFields` render as read-only scope chips instead of selects, so a
- * Leader never edits or sends `zone` / `batch`. When no `batch` options are
- * forwarded (the overview action has no option list), the batch field becomes a
- * free-text input because the contract accepts any trimmed text up to 20 chars.
- *
- * Example:
- * <FinanceFilters
- *   fields={['search', 'zone', 'batch', 'status']}
- *   values={filters}
- *   options={{ batch: filterOptions.batches.map(toOption) }}
- *   onChange={setFilter}
- *   onReset={resetFilters}
- *   isFilterActive={isFilterActive}
- * />
- */
 export default function FinanceFilters({
   fields = [],
   values = {},
@@ -71,16 +66,22 @@ export default function FinanceFilters({
   onReset,
   isFilterActive = false,
   searchPlaceholder = 'Cari data keuangan...',
+  searchPlaceholders = {},
   className = '',
 }) {
   const safeFields = Array.isArray(fields) ? fields : [];
   const safeValues = values ?? {};
   const safeOptions = options ?? {};
+  const safePlaceholders = searchPlaceholders ?? {};
   const lockedFieldSet = new Set(
     Array.isArray(lockedFields) ? lockedFields : [],
   );
   const hasSearch = safeFields.includes('search');
   const hasReset = typeof onReset === 'function';
+
+  const additionalSearchFields = ADDITIONAL_SEARCH_FIELDS.filter((field) =>
+    safeFields.includes(field.key),
+  );
 
   const visibleLockedFields = safeFields.filter(
     (field) => lockedFieldSet.has(field) && LOCKED_FIELD_CONFIG[field],
@@ -119,7 +120,7 @@ export default function FinanceFilters({
       aria-label="Filter keuangan"
       className={`mb-4 space-y-2 ${className}`}
     >
-      {(hasSearch || hasReset) && (
+      {(hasSearch || additionalSearchFields.length > 0 || hasReset) && (
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
           {hasSearch && (
             <label className="relative min-w-0 flex-1">
@@ -133,17 +134,34 @@ export default function FinanceFilters({
                 value={safeValues.search ?? ''}
                 onChange={(event) => onChange?.('search', event.target.value)}
                 placeholder={searchPlaceholder}
-                className="w-full rounded-xl border border-slate-200 bg-white py-2 pr-3 pl-9 text-xs font-medium text-slate-700 shadow-sm transition-colors placeholder:text-slate-400 focus:border-sea-green-500 focus:ring-2 focus:ring-sea-green-500/20 focus:outline-none"
+                className="w-full rounded-xl border border-slate-200 bg-white py-2.5 pr-3 pl-9 text-xs font-medium text-slate-700 shadow-sm transition-colors placeholder:text-slate-400 focus:border-sea-green-500 focus:ring-2 focus:ring-sea-green-500/20 focus:outline-none"
               />
             </label>
           )}
+
+          {additionalSearchFields.map((field) => (
+            <label key={field.key} className="relative min-w-0 flex-1">
+              <span className="sr-only">{field.label}</span>
+              <IconSearch
+                className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400"
+                aria-hidden="true"
+              />
+              <input
+                type="search"
+                value={safeValues[field.key] ?? ''}
+                onChange={(event) => onChange?.(field.key, event.target.value)}
+                placeholder={safePlaceholders[field.key] ?? field.placeholder}
+                className="w-full rounded-xl border border-slate-200 bg-white py-2 pr-3 pl-9 text-xs font-medium text-slate-700 shadow-sm transition-colors placeholder:text-slate-400 focus:border-sea-green-500 focus:ring-2 focus:ring-sea-green-500/20 focus:outline-none"
+              />
+            </label>
+          ))}
 
           {hasReset && (
             <button
               type="button"
               onClick={onReset}
               disabled={!isFilterActive}
-              className="inline-flex gap-2 shrink-0 items-center justify-center rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2 text-xs font-bold text-rose-600 shadow-sm transition-all hover:bg-rose-100 focus:outline-none focus:ring-2 focus:ring-rose-300 active:scale-95 disabled:cursor-not-allowed disabled:opacity-40 sm:ml-auto"
+              className="inline-flex gap-2 shrink-0 items-center justify-center rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-bold text-rose-600 shadow-sm transition-all hover:bg-rose-100 focus:outline-none focus:ring-2 focus:ring-rose-300 active:scale-95 disabled:cursor-not-allowed disabled:opacity-40 sm:ml-auto"
             >
               <IconRefresh className="w-4 h-4 " />
               Reset Filter

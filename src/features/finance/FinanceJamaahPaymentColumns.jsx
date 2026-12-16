@@ -3,6 +3,7 @@ import FinanceJamaahProgress from '../../components/shared/finance/FinanceJamaah
 import { formatShortDate } from '../../utils/helpers/dateConversion';
 import { formatIDR } from '../../utils/helpers/finance';
 import { IconEye } from '../../utils/helpers/decorations';
+import ButtonsActionTable from '../../components/ui/global/ButtonsActionTable';
 
 // OUTSTANDING MONEY IS ROSE ONLY WHEN SOMETHING IS ACTUALLY LEFT TO PAY
 const getOutstandingClass = (row) =>
@@ -110,19 +111,18 @@ export const getFinanceJamaahPaymentColumns = ({ onDetail } = {}) => [
     align: 'center',
     className: 'whitespace-nowrap',
     render: (row) => (
-      <button
-        type="button"
-        onClick={(event) => {
-          // THE ROW ITSELF ALSO OPENS THE MODAL — NEVER FIRE TWICE
-          event.stopPropagation();
-          onDetail?.(row);
-        }}
-        aria-label={`Lihat detail ${row.fullName || 'jamaah'}`}
-        className="inline-flex gap-2 cursor-pointer items-center rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-200 focus:outline-none focus:ring-2 focus:ring-slate-300"
-      >
-        <IconEye className="w-4 h-4" />
-        Detail
-      </button>
+      <div className="flex items-center justify-center gap-1">
+        <ButtonsActionTable
+          variant="default"
+          title="Lihat detail"
+          onClick={(event) => {
+            // THE ROW ITSELF ALSO OPENS THE MODAL — NEVER FIRE TWICE
+            event.stopPropagation();
+            onDetail?.(row);
+          }}
+          icon={<IconEye className="w-5 h-5" />}
+        />
+      </div>
     ),
   },
 ];

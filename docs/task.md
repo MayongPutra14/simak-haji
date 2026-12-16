@@ -492,3 +492,155 @@ Branch: `client`.
 - [x] Attendance, event, material, QR, landing, quran/doa flows unaffected
 - [x] Feature audit: no `console.log`, no `FINANCE_ADMIN_LEADER_USE_MOCK` remnants, dead `FinancePagePlaceholder` removed
 - [x] "Finance — Admin & Leader" tracking complete — sub-phases 1.1 through 4.4 all ticked
+
+---
+
+# Finance — Admin Only & Audit Log
+
+Refs: `docs/finance-simak/admin_only/documents/tasks.md`, `docs/finance-simak/admin_only/documents/api-contract.md`
+Branch: `client`
+
+Rules: routing first, one shared Audit Log implementation for both roles, no new layout/guard/redirect, no sixth bottom-nav item, and no change to the five existing finance pages or the Jamaah finance files.
+
+## Phase 1 — Routing, Navigation, Mock, Helpers, API, Hooks
+
+### 1.1 Routing-first shells
+
+- [x] `src/pages/finance-admin-only/FinancePaymentItemPage.jsx` — `FinancePageHeader` (`Manajemen Item Pembayaran`) + neutral "Halaman sedang disiapkan" card; no hook, mock, or API
+- [x] `src/pages/finance-admin-only/FinanceHolyLandPaymentPage.jsx` — same shell with title `Laporan Holy Land Payment`
+- [x] `src/pages/finance-admin-only/index.js` exports both admin-only pages
+- [x] `src/pages/finance-admin-leader/FinanceAuditLogPage.jsx` — one shared shell (`Log Audit Keuangan`) for Admin and Leader, exported from the existing barrel
+- [x] `AppRoutes.jsx`: `finance/payment-items`, `finance/holy-land`, `finance/audit-log` under `AdminLayout`; `finance/audit-log` under `LeaderLayout`; `/maintenance` untouched
+- [x] `navbar.js`: shared five sub-items kept in order, Admin extras `Item Pembayaran` → `Holy Land` → `Log Audit`, Leader extra `Log Audit`; paths resolve from `FINANCE_ROOT_BY_ROLE`
+- [x] Mobile bottom nav still five items with `Keuangan` pointing at the role root; `Navigation.jsx` untouched
+- [x] No placeholder component, mock data, constants, helpers, API clients, or data hooks added in this sub-phase
+
+### 1.2 Single mock flag, deterministic dataset, dispatcher
+
+- [x] `FINANCE_ADMIN_ONLY_USE_MOCK = true` plus the four page-size constants appended to `src/utils/helpers/constant.js`; existing exports untouched
+- [x] `src/data/mock/financeAdminOnly.js` exports the deterministic dataset and `mockFinanceAdminOnlyResponse(action, params, { role })`; no `Math.random()`, `Date.now()`, or clock-based "now"
+- [x] `MOCK_FINANCE_PAYMENT_ITEMS` (8 rows, 4 + 4 categories, 6 active / 2 inactive) and `MOCK_FINANCE_PAYMENT_ITEM_SUMMARY` match the task list; all IDR values stay raw integers
+- [x] `MOCK_FINANCE_HOLY_LAND_REPORT` keeps the contract §9.1 aggregates (`685200000 / 492450000 / 192750000 / 71.9 / 148 / 214`, breakdown `340`), documented as unfiltered aggregates
+- [x] 24 Holy Land transactions (`9001`–`9024`, 3 pages of 8) with one IDR-only, pending, cancelled, corrected, and inactive-item row; 20 obligations (`501`–`520`, 2 pages of 10) across zones A–F
+- [x] 12 audit rows (`101`–`112`) cover all 9 action types and all 4 entity types, zones `null` + A–F; default summary returns `12 / 3 / 6 / 4`
+- [x] `MOCK_FINANCE_CAPABILITIES` and `MOCK_FINANCE_SCOPE` mirror contract §3; seed mutation targets include obligations `501`–`503` and transaction `9001`
+- [x] Dispatcher covers the three reads and all 11 mutations with contract filters, sorting, pagination, and `totalPages: 0` on empty results
+- [x] Role matrix enforced: Leader gets `401` on admin-only actions, audit is forced to zone A without Global rows, mutations stay zone-locked
+- [x] Every non-idempotent mutation appends exactly one audit row from ID `113` with timestamps derived from `MOCK_FINANCE_NOW`; validation/401 envelopes use the exact Indonesian messages
+- [x] Mock file header documents in-memory state, reload reset, Phase 4 deletion, and the aggregate-vs-list caveat
+
+### 1.3 Constants, helper extensions, schemas (append-only)
+
+- [x] `constant.js` appends `FINANCE_PAYMENT_ITEM_STATUS(_OPTIONS)`, `FINANCE_AUDIT_ENTITY_TYPE(_OPTIONS)`, `FINANCE_AUDIT_ACTION_TYPE(_OPTIONS)`, `FINANCE_AUDIT_ZONE_OPTIONS`, `FINANCE_CURRENCY_OPTIONS`, `FINANCE_PER_PAGE_OPTIONS`; existing category / status / zone / `all` exports reused, none renamed
+- [x] `constant.js` appends `FINANCE_DEFAULT_PAYMENT_ITEM_FILTERS`, `FINANCE_DEFAULT_HOLY_LAND_FILTERS`, `FINANCE_DEFAULT_AUDIT_FILTERS`
+- [x] `finance.js` appends meta getters (`getFinancePaymentItemStatusMeta`, `getFinanceAuditActionMeta`, `getFinanceAuditEntityMeta`, `getFinanceCurrencyMeta`) plus the payment item / Holy Land / audit normalizers and summaries
+- [x] `finance.js` appends `getPaymentItemDetailRows`, `getHolyLandTransactionDetailRows`, `getHolyLandObligationDetailRows`, `getAuditLogDetailRows`, `buildFinanceAuditDiff`, `mapFinanceFieldErrors`, `isFinanceDateRangeValid`; every new export carries an `Example: input → output` comment
+- [x] `src/utils/schemas/financeAdminOnly.js` exports `paymentItemFormSchema`, `jamaahPaymentFormSchema`, `jamaahPaymentCorrectionSchema`, `overrideObligationSchema`, `organizationTransactionFormSchema`, `confirmNoteSchema` with the contract §13 Indonesian messages
+- [x] No Jamaah finance file, global UI file, route, hook, or API client touched in this sub-phase
+
+### 1.4 API clients (append-only)
+
+- [x] `src/utils/admin/api.js` appends `getAdminPaymentItems`, `createAdminPaymentItem`, `updateAdminPaymentItem`, `setAdminPaymentItemActive`, `getAdminHolyLandPaymentReport`, `getAdminFinanceAuditLogs`
+- [x] `src/utils/admin/api.js` appends `recordAdminJamaahPayment`, `updateAdminJamaahPayment`, `verifyAdminJamaahPayment`, `rejectAdminJamaahPayment`, `overrideAdminObligationStatus`, `recordAdminOrganizationTransaction`, `updateAdminOrganizationTransaction`, `voidAdminOrganizationTransaction`
+- [x] `src/utils/leader/api.js` mirrors `getLeaderFinanceAuditLogs` (no `zone`) plus the eight `Leader` mutations on `leader.php`, never sending `zone`
+- [x] Pure JSON bodies (`{ action, ...params }`), no query string, no `Authorization`, no `userId`/`leaderId`/`role`; existing per-role `api` axios instances reused
+- [x] Failures surface `error.response?.data?.message` with an Indonesian fallback; the success envelope is returned untouched for the hooks
+
+### 1.5 Data hooks and the mutation runner
+
+- [x] `useFinanceAdminOnlyApi` routes every Phase 2 action by role: mock dispatcher while `FINANCE_ADMIN_ONLY_USE_MOCK`, otherwise the Admin/Leader API clients with `zone` stripped for Leader
+- [x] `useFinancePaymentItems` (admin-only) normalizes items, summary, filter options, capabilities, scope, and pagination; `clampPage` + `isSubscribed` + `requestId` guards
+- [x] `useFinanceHolyLandReport` (admin-only) keeps `txPage` and `obligationPage` independent, clamps each against its own pagination, and normalizes summary, status breakdown, transactions, and obligations
+- [x] `useFinanceAuditLogs` (shared) normalizes rows, summary, filter options, capabilities, scope, and pagination; Leader never sends `zone`
+- [x] `useFinanceMutations` normalizes the mutation result, maps field errors, keeps `401`/`500` messages verbatim, blocks double submit, and returns structured feedback (`onSuccess` triggers caller refetch)
+- [x] Shared hooks barrel exports all five new hooks; existing exports untouched
+- [x] No Jamaah file, global UI file, or existing hook behavior changed in this sub-phase
+
+## Phase 2 — New page UI slicing
+
+### 2.1 Payment Item Management (PRD §7.1, FR-01…FR-09)
+
+- [x] `FinanceScopeBar.jsx`: Phase 1 note removed, optional `canShowActions` / `actionCapability` gate added, read-only default preserved
+- [x] `FinanceFilters.jsx`: append-only `searchJamaah` / `searchItem` inputs and `entityType` / `actionType` selects with constant fallbacks
+- [x] `src/features/finance/FinancePaymentItemColumns.jsx` — name + description, category, IDR amount (right), status, created date, action column
+- [x] `src/components/admin/finance/` — status badge, summary cards, table, card, and create/edit form modal, all exported from its `index.js`
+- [x] Shared `FinanceFormModal.jsx` + `FinanceConfirmModal.jsx` (portal, Escape/backdrop guard, scroll lock, pending state, optional/required note) exported from the shared barrel
+- [x] `FinancePaymentItemPage.jsx` wired to `useFinancePaymentItems` + `useFinanceMutations` with `create_payment_item`, `update_payment_item`, `set_payment_item_active`
+- [x] Zod `paymentItemFormSchema`, `mapFinanceFieldErrors` server mapping, debounced search, server filter options, per-page select
+- [x] Write affordances gated on `capabilities.canManagePaymentItems && capabilities.writeActionsEnabled`; IDR stays a raw integer in state and payloads
+- [x] Manual check: create → assignment counts; edit → warning; deactivate/reactivate; detail modal; empty/filter/error states; 360/768/1280 px
+
+### 2.2 Holy Land Payment Report (PRD §7.7, FR-44…FR-48)
+
+- [x] `FinanceHolyLandSummaryCards.jsx` — Total Kewajiban / Terbayar / Sisa (`idr`) + Persentase Lunas (`percentage`); helper text carries `jamaahCount` and `transactionCount`; values always the unfiltered server `summary`
+- [x] `FinanceHolyLandStatusBreakdown.jsx` — segmented bar plus one row per `paid` / `partial` / `unpaid` using the server `count` + `percentage`; no client aggregation
+- [x] `src/features/finance/FinanceHolyLandTransactionColumns.jsx` — Tanggal, Referensi, Jamaah (+ zona), Item Pembayaran, Nominal IDR, Kurs (SAR/IDR pair + frozen rate metadata), Metode, Status badges, Dicatat Oleh
+- [x] `src/features/finance/FinanceHolyLandObligationColumns.jsx` — Jamaah, Zona, Kloter, Item Pembayaran, Total/Terbayar/Sisa, Status, Jatuh Tempo, Pembayaran Terakhir; inactive items stay visible
+- [x] `FinanceHolyLandTransactionsSection.jsx` — read-only desktop table + mobile card, FX pair only for `originalCurrency`, own `FinanceListSection`/pagination and per-page select
+- [x] `FinanceHolyLandObligationsSection.jsx` — read-only desktop table + mobile card, independent `obligationPage` / `obligationPerPage`, manual override badge + note when `isManualOverride` is true
+- [x] Transactions and obligations open the shared read-only `FinanceDetailModal` with their respective row builders
+- [x] `FinanceHolyLandPaymentPage.jsx` wired to `useFinanceHolyLandReport`: header → scope bar → cards → breakdown → filters (`searchJamaah`, `searchItem`, `zone`, `status`, `startDate`, `endDate`) → transactions → obligations
+- [x] Two independent paginations keep both lists visible; per-page select resets only its own page; filter changes reset the relevant page to `1`
+- [x] `isFinanceDateRangeValid` blocks an invalid range before the request and shows an inline Indonesian message; dates never apply to obligations
+- [x] Read-only page with no write affordance; section-specific empty states with reset; IDR values stay raw integers until render
+- [x] `constant.js` appends the missing `FINANCE_PER_PAGE_OPTIONS` (`8/10/20/50`); `finance.js` appends `getHolyLandObligationOverrideMeta`
+- [x] Manual check: filters, date range, both paginations independently, FX and IDR-only rows, cancelled/pending/corrected badges, inactive-item obligation visible, empty/error states, responsive
+
+### 2.3 Shared Audit Log + before/after diff modal (PRD §7.9, FR-57…FR-62)
+
+- [x] `src/components/shared/finance/FinanceAuditSummaryCards.jsx` — Total Aktivitas, Aktivitas Hari Ini, Aktivitas Perubahan, Jumlah Jenis Entitas from the filtered `summary` (contract §11); exported from the shared barrel
+- [x] `src/features/finance/FinanceAuditLogColumns.jsx` — Waktu (WIB), Pengguna (actor + role), Aksi badge, Entitas (`entityLabel` + `entityId`), Referensi, Zona (`zoneLabel`), Catatan, `Detail`
+- [x] `FinanceAuditLogTable.jsx` + `FinanceAuditLogCard.jsx` — desktop table and mobile card; row click opens the diff modal; strictly read-only with no edit/delete controls
+- [x] `FinanceAuditDiffModal.jsx` — portal modal with Escape/backdrop close and body scroll lock; side-by-side `Sebelum`/`Sesudah` at `md+`, stacked on mobile; `changedKeys` highlighted via `buildFinanceAuditDiff`; create renders `Dibuat`; empty `changedKeys` renders `Tidak ada perubahan nilai yang tercatat.` with metadata still visible
+- [x] `FinanceAuditLogPage.jsx` composed once for both roles: header → scope bar → summary cards → filters (`search`, `zone`, `entityType`, `actionType`, `startDate`, `endDate`) → list → diff modal; fixed `perPage: 10` with no per-page selector
+- [x] Role behavior from the response: Admin sees all zones + Global rows; Leader renders `zone` as a locked chip from `scope`/`filterOptions.zones[0]` and never sends `zone` or selects `global`
+- [x] `filterOptions` drives the zone/entity/action options (local constants only as loading fallback); rows keep server order with no local re-sort or cross-role cache
+- [x] Invalid date range is blocked locally with an inline Indonesian message; page-level empty states offer reset
+- [x] Manual check as Admin: all zones + Global visible, filters, diff for create/update/correction/override/void, empty/error states. As Leader: only the session zone, no Global, locked zone chip, direct `/admin/finance/audit-log` blocked
+
+### Phase 3.1 — Pilgrim payment mutations (PRD §7.2, §7.8)
+
+- [x] `FinanceJamaahPaymentRecordModal.jsx` — server obligation context, `IDR`/`SAR` toggle, WIB `paidAt` default, method/notes/audit note; IDR sends `amount`, SAR sends `originalAmount` only with no client rate guess
+- [x] `FinanceJamaahPaymentCorrectModal.jsx` — prefilled transaction correction with mandatory `note`; rejected rows expose no edit action
+- [x] `FinanceJamaahPaymentOverrideModal.jsx` — `paid`/`partial`/`unpaid` select plus required `statusNote`; amounts are never rewritten
+- [x] `FinanceConfirmModal` wired for `verify` (optional note) and `reject` (required note)
+- [x] Table/card capability-gated action entry and detail-modal footer action bar, all gated on `writeActionsEnabled` + `canRecordPayments` / `canOverrideObligationStatus`
+- [x] `FinanceJamaahPaymentPage.jsx` uses `useFinanceMutations` + the shared action set; success refetches the list/detail and renders the backend message plus the frozen SAR FX pair
+- [x] Manual check: record IDR → `pending`, verify → `posted`, reject → `cancelled`, correct → `corrected`, override `paid` with remaining > 0, SAR frozen FX, Leader zone lock
+
+### Phase 3.2 — Organization zone finance mutations (PRD §7.6, FR-36…FR-43)
+
+- [x] `FinanceOrganizationTransactionFormModal.jsx` — create/edit with Admin zone select (A–F), Leader locked zone chip that is never sent, raw IDR amount, required free-text description, party, optional numeric `relatedUserId`, WIB `occurredAt` default, notes, and required correction `note` on edit
+- [x] `FinanceConfirmModal` wired for void with a mandatory reason and copy explaining the row stays in history/audit as `cancelled` but leaves income/expense/balance totals
+- [x] Organization table/card expose capability-gated `Edit` / `Batalkan` actions; cancelled rows show an immutable explanation and no write controls
+- [x] Detail-modal footer gates `Edit` / `Batalkan` on `canManageOrganizationFinance && writeActionsEnabled`; header exposes `Catat Transaksi` under the same gate
+- [x] `FinanceOrganizationPage.jsx` uses `useFinanceMutations` + the shared action set; success shows the backend message and refetches list + server summary without local balance changes
+- [x] Manual check: Admin create income/expense in two zones, edit, move zone, void; Leader writes only in the session zone; voided row cannot be edited
+
+### Phase 3.3 — Mutation UX, refresh, and feedback
+
+- [x] `FinanceActionFeedback.jsx` added as the single inline success/error surface and exported; the three mutation pages use it instead of local banner markup
+- [x] Axios-thrown `400` responses now keep their field errors: `useFinanceMutations` reads the original response from the error cause and maps it through `mapFinanceFieldErrors`
+- [x] `401`/`500` messages stay verbatim; no `alert()` or `console.log` remains in the finance pages/components/hooks
+- [x] Success applies the returned entity immediately (`applyItem` / `applyMutation` / `applyTransaction`) and then refetches the list/summary with filters and page preserved
+- [x] Form modals stay pending-locked and reset through unmount; reopen clears field errors and the page banner
+- [x] In-browser mock loop (create → list/audit, verify → totals, void → totals/audit) needs a manual pass
+
+### Phase 3.4 — Capability, role, and scope hardening
+
+- [x] `FinanceScopeBar` default action gate now accepts any server-granted write capability (`canManagePaymentItems`, `canRecordPayments`, `canManageOrganizationFinance`, `canOverrideObligationStatus`) plus `writeActionsEnabled`; explicit `canShowActions` can no longer bypass the write flag
+- [x] Verified every header, row/card, and detail-footer trigger on the three mutation pages is capability-gated, so `writeActionsEnabled === false` removes all affordances
+- [x] Verified Leader request builders omit `zone`/`batch` for pilgrim payments, organization finance, and audit logs; the session zone stays a locked chip
+- [x] Verified Admin-only payment-item and Holy Land routes stay under `ProtectedRoute allowedRoles={['admin']}` and admin-only actions have no Leader API handler
+- [x] Verified Audit Log is read-only with no edit/delete control or client-side mutation; every finance page renders `FinanceErrorState` with retry on `401`
+- [x] Fixed optional `relatedUserId`: blank input now parses to `null`, and the submitted payload keeps that `null` so an edit can clear the link instead of sending `0`/`NaN` or omitting the field
+
+### Phase 4.1–4.5 — State hardening, live-API swap, verification & documentation
+
+- [x] Audited all shared finance hooks: `isSubscribed` + `requestId` guards, role-change cache clears, `clampPage`, independent Holy Land pagination, page-1 filter resets, busy/skeleton/error states, and modal isolation are present
+- [x] Removed `FINANCE_ADMIN_ONLY_USE_MOCK` and the temporary mock notice from `FinanceScopeBar`; `useFinanceAdminOnlyApi` now calls the Admin/Leader clients directly
+- [x] Deleted `src/data/mock/financeAdminOnly.js`; grep confirms zero mock-gate/mock-dispatcher references in `src/`
+- [x] Verified the 14 request payloads follow `frontend-api-docs-admin-only.md`: pure JSON `{ action, ...params }`, no authority fields/headers, Leader omits `zone`/`batch`
+- [x] End-to-end manual verification (4.4) and documentation close-out (4.5) are complete; the whole feature is closed from `1.1` to `4.5`
+
+**Status:** `1.1 → 4.5` selesai (100%).

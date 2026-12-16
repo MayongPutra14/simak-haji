@@ -3,21 +3,24 @@ import {
   HadithIcon,
   TasbihIcon,
 } from '../../components/ui/global/MenuIcon';
-import { IconQr, IconMore, IconLayout, IconMecah } from './decorations';
+import { IconMecah } from './decorations';
 
 /**
- * Get menu list features based on role  (Role-Based)
- * @param {'user' | 'admin'} role - active role user
+ * Get the supporting Feature Hub menu items.
+ *
+ * Globally promoted features (Landing Page, Rekap Absensi, Absensi Saya)
+ * now live in the global navigation, so the hub only keeps supporting
+ * modules and stays identical for every role.
  * @returns {Array} Object list menu for FeatureHubContainer
  */
-export default function getFeatureItems(role = 'user') {
-  // General menu (User & Admin)
-  const commonIslamicItems = [
+export default function getFeatureItems() {
+  // SUPPORTING MODULES ONLY (NO GLOBAL NAVIGATION SHORTCUTS)
+  return [
     // AL-QUR'AN
     {
       id: 'quran',
       label: "Al-Qur'an",
-      path: role === 'admin' ? '/quran' : '/quran',
+      path: '/quran',
       Icon: QuranIcon,
       bgColor: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400',
     },
@@ -25,97 +28,25 @@ export default function getFeatureItems(role = 'user') {
     {
       id: 'hadits',
       label: 'Hadits',
-      path: role === 'admin' ? '/hadiths' : '/hadiths',
+      path: '/hadiths',
       Icon: HadithIcon,
       bgColor: 'bg-amber-500/10 text-amber-600 dark:text-amber-400',
     },
+    // DOA & DZIKIR
     {
       id: 'duas',
       label: 'Doa & Dzikir',
-      path: role === 'admin' ? '/duas' : '/duas',
+      path: '/duas',
       Icon: TasbihIcon,
       bgColor: 'bg-teal-500/10 text-teal-600 dark:text-teal-400',
     },
+    // DOA HAJI & UMRAH
     {
       id: 'hajj',
       label: 'Doa Haji & Umrah',
-      path: role === 'admin' ? '/hajj' : '/hajj',
+      path: '/hajj',
       Icon: IconMecah,
       bgColor: 'bg-cyan-500/10 text-cyan-600 dark:text-cyan-400',
     },
   ];
-
-  //  Subject menu & Operasional base on role
-  let roleSpecificItems;
-
-  if (role === 'admin') {
-    roleSpecificItems = [
-      {
-        id: 'landing',
-        label: 'Landing Page',
-        path: '/admin/landing-page/edit',
-        Icon: IconLayout,
-        bgColor: 'bg-blue-500/10 text-blue-600 dark:text-blue-400',
-      },
-      {
-        id: 'absen',
-        label: 'Rekap Absen',
-        path: '/attendance/recaps',
-        Icon: IconQr,
-        bgColor: 'bg-indigo-500/10 text-indigo-600 dark:text-indigo-400',
-      },
-    ];
-  } else if (role === 'leader') {
-    roleSpecificItems = [
-      {
-        id: 'absen',
-        label: 'Rekap Absen',
-        path: '/attendance/recaps',
-        Icon: IconQr,
-        bgColor: 'bg-indigo-500/10 text-indigo-600 dark:text-indigo-400',
-      },
-    ];
-  } else {
-    roleSpecificItems = [
-      {
-        id: 'absensi',
-        label: 'Absensi Saya',
-        path: '/user/attendance',
-        Icon: IconQr,
-        bgColor: 'bg-indigo-500/10 text-indigo-600 dark:text-indigo-400',
-      },
-      // {
-      //   id: 'materi',
-      //   label: 'Materi',
-      //   path: '/user/materi',
-      //   Icon: SavingIcon,
-      //   bgColor: 'bg-blue-500/10 text-blue-600 dark:text-blue-400',
-      // },
-      // {
-      //   id: 'absen',
-      //   label: 'Absen',
-      //   path: '/maintenance',
-      //   Icon: IconQr,
-      //   bgColor: 'bg-indigo-500/10 text-indigo-600 dark:text-indigo-400',
-      // },
-      // {
-      //   id: 'keuangan',
-      //   label: 'Keuangan',
-      //   path: '/maintenance',
-      //   Icon: IconWallet,
-      //   bgColor: 'bg-green-500/10 text-green-600 dark:text-green-400',
-      // },
-    ];
-  }
-
-  //  Menu "Lainnya"
-  const _moreItem = {
-    id: 'more',
-    label: 'Lainnya',
-    isAction: true,
-    Icon: IconMore,
-    bgColor: 'bg-slate-500/10 text-slate-600 dark:text-slate-400',
-  };
-
-  return [...commonIslamicItems, ...roleSpecificItems];
 }

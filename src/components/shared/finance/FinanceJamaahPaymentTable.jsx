@@ -26,7 +26,9 @@ export default function FinanceJamaahPaymentTable({
   className = '',
 }) {
   const rows = Array.isArray(items) ? items : [];
-  const columns = getFinanceJamaahPaymentColumns({ onDetail });
+  const columns = getFinanceJamaahPaymentColumns({
+    onDetail,
+  });
 
   return (
     <div className={className}>

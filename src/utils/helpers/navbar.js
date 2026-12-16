@@ -13,10 +13,13 @@ import {
   IconPeopleFill,
   IconPeople,
   IconReceiptOutline,
+  IconMecah,
   IconHistoryArrow,
   IconSpreadsheet,
   IconLandmark,
   IconDashboard,
+  IconLayout,
+  IconLayoutFIll,
 } from './decorations';
 
 // JAMAAH FINANCE SUBMENU (USER / JAMAAH ONLY)
@@ -42,38 +45,78 @@ const FINANCE_SUB_ITEMS = [
 ];
 
 // ADMIN & LEADER FINANCE SUBMENU (DESKTOP ONLY) — PATHS RESOLVED PER ROLE BELOW
-const FINANCE_ADMIN_LEADER_SUB_ITEM_CONFIG = [
-  {
+const FINANCE_ADMIN_LEADER_SUB_ITEM_MAP = {
+  overview: {
     id: 'finance-overview',
     label: 'Ringkasan',
     segment: '',
     IconOutline: IconDashboard,
   },
-  {
-    id: 'finance-organization',
-    label: 'Keuangan Zona',
-    segment: 'zones',
-    IconOutline: IconLandmark,
+  paymentItems: {
+    id: 'finance-payment-items',
+    label: 'Item Pembayaran',
+    segment: 'payment-items',
+    IconOutline: IconReceiptOutline,
   },
-  {
+  holyLand: {
+    id: 'finance-holy-land',
+    label: 'Tanah Suci',
+    segment: 'holy-land',
+    IconOutline: IconMecah,
+  },
+  jamaah: {
     id: 'finance-jamaah',
-    label: 'Iuran Jamaah',
+    label: 'Transaksi Jamaah',
     segment: 'jamaah',
     IconOutline: IconPeople,
   },
-  {
-    id: 'finance-zone-summary',
-    label: 'Laporan Zona',
-    segment: 'zone-summary',
-    IconOutline: IconSpreadsheet,
-  },
-  {
+  transactionHistory: {
     id: 'finance-transaction-history',
     label: 'Riwayat Transaksi',
     segment: 'history',
     IconOutline: IconHistoryArrow,
   },
-];
+  organization: {
+    id: 'finance-organization',
+    label: 'Keuangan Zona',
+    segment: 'zones',
+    IconOutline: IconLandmark,
+  },
+  zoneSummary: {
+    id: 'finance-zone-summary',
+    label: 'Laporan Zona',
+    segment: 'zone-summary',
+    IconOutline: IconSpreadsheet,
+  },
+  auditLog: {
+    id: 'finance-audit-log',
+    label: 'Audit Log',
+    segment: 'audit-log',
+    IconOutline: IconHistoryArrow,
+  },
+};
+
+// ONE ORDER PER ROLE: LEADER DROPS THE ADMIN-ONLY PAYMENT ITEMS AND HOLY LAND
+const FINANCE_ADMIN_LEADER_SUB_ITEM_ORDER = {
+  admin: [
+    'overview',
+    'paymentItems',
+    'holyLand',
+    'jamaah',
+    'transactionHistory',
+    'organization',
+    'zoneSummary',
+    'auditLog',
+  ],
+  leader: [
+    'overview',
+    'jamaah',
+    'transactionHistory',
+    'organization',
+    'zoneSummary',
+    'auditLog',
+  ],
+};
 
 // FINANCE ROOT PER ROLE — KEEPS THE MOBILE BOTTOM NAV ON A SINGLE LINK
 const FINANCE_ROOT_BY_ROLE = {
@@ -82,16 +125,21 @@ const FINANCE_ROOT_BY_ROLE = {
   user: '/user/finance',
 };
 
-// BUILD ROLE-AWARE FINANCE SUB-ITEMS FOR ADMIN & LEADER
+// BUILD ROLE-AWARE FINANCE SUB-ITEMS IN THE ORDER ABOVE
 const getFinanceAdminLeaderSubItems = (role) => {
   const rootPath = FINANCE_ROOT_BY_ROLE[role] ?? FINANCE_ROOT_BY_ROLE.leader;
+  const order =
+    FINANCE_ADMIN_LEADER_SUB_ITEM_ORDER[role] ??
+    FINANCE_ADMIN_LEADER_SUB_ITEM_ORDER.leader;
 
-  return FINANCE_ADMIN_LEADER_SUB_ITEM_CONFIG.map(
-    ({ segment, ...subItem }) => ({
+  return order.map((key) => {
+    const { segment, ...subItem } = FINANCE_ADMIN_LEADER_SUB_ITEM_MAP[key];
+
+    return {
       ...subItem,
       path: segment ? `${rootPath}/${segment}` : rootPath,
-    }),
-  );
+    };
+  });
 };
 
 export default function getNavItems(role) {
@@ -120,6 +168,20 @@ export default function getNavItems(role) {
       IconOutline: IconCalendarOutline,
       IconFill: IconCalendarFill,
     },
+    // ATTENDANCE: RECAP FOR ADMIN/LEADER, PERSONAL ATTENDANCE FOR JAMAAH
+    attendance: {
+      id: 'attendance',
+      label:
+        role === 'admin' || role === 'leader'
+          ? 'Rekap Absensi'
+          : 'Absensi Saya',
+      path:
+        role === 'admin' || role === 'leader'
+          ? '/attendance/recaps'
+          : '/user/attendance',
+      IconOutline: IconQrOutline,
+      IconFill: IconQrFill,
+    },
     finance: {
       id: 'finance',
       label: 'Keuangan',
@@ -143,19 +205,17 @@ export default function getNavItems(role) {
       IconOutline: IconPersonOutline,
       IconFill: IconPersonFill,
     },
+    // LANDING PAGE MANAGEMENT (ADMIN ONLY)
+    landing: {
+      id: 'landing',
+      label: 'Landing Page',
+      path: '/admin/landing-page/edit',
+      IconOutline: IconLayout,
+      IconFill: IconLayoutFIll,
+    },
   };
 
-  // MENU SCAN QR (only for jamaah / user)
-  const qrItem = {
-    id: 'scan-qr',
-    label: 'Scan QR',
-    path: '/user/scan',
-    IconOutline: IconQrOutline,
-    IconFill: IconQrFill,
-    isPrimary: true, // Floating button for mobile
-  };
-
-  // MENU JAMAAH (only for admin)
+  // MENU JAMAAH (only for admin & leader)
   const jamaahItem = {
     id: 'jamaah',
     label: 'Jamaah',
@@ -169,12 +229,16 @@ export default function getNavItems(role) {
     IconFill: IconPeopleFill,
   };
 
+  // STANDARD GLOBAL ORDERING: BERANDA, JAMAAH, EVENT, REKAP ABSENSI, KEUANGAN,
+  // LANDING PAGE (ADMIN ONLY), PROFIL
   if (role === 'admin') {
     return [
       commonItems.home,
       jamaahItem,
       commonItems.schedule,
+      commonItems.attendance,
       commonItems.finance,
+      commonItems.landing,
       commonItems.profile,
     ];
   }
@@ -184,16 +248,17 @@ export default function getNavItems(role) {
       commonItems.home,
       jamaahItem,
       commonItems.schedule,
+      commonItems.attendance,
       commonItems.finance,
       commonItems.profile,
     ];
   }
 
-  // DEFAULT ROLE = USER / JAMAAH
+  // DEFAULT ROLE = USER / JAMAAH (JAMAAH MENU HIDDEN, SCAN QR IS A SEPARATE FAB)
   return [
     commonItems.home,
     commonItems.schedule,
-    qrItem,
+    commonItems.attendance,
     commonItems.finance,
     commonItems.profile,
   ];

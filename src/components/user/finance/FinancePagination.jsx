@@ -2,16 +2,23 @@ import {
   IconChevronBack,
   IconChevronNext,
 } from '../../../utils/helpers/decorations';
-import { formatNumberID } from '../../../utils/helpers/finance';
+import {
+  formatNumberID,
+  getFinancePaginationItems,
+} from '../../../utils/helpers/finance';
 
 const NAV_BUTTON_CLASS =
   'flex h-9 items-center justify-center gap-1.5 rounded-xl border px-3 text-xs font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-40';
+const PAGE_BUTTON_CLASS =
+  'flex h-9 min-w-9 items-center justify-center rounded-xl border px-2 text-xs font-bold transition-colors disabled:cursor-not-allowed disabled:opacity-40';
 
 /**
  * Pagination footer for the finance list pages.
  *
  * `pagination` is the normalized contract object { page, perPage, total, totalPages }.
- * Counts are rendered through finance.js so no number is formatted inline.
+ * Counts are rendered through finance.js so no number is formatted inline. The
+ * page control is a numbered window with ellipsis markers (`1 ... 17 18`) and
+ * never offers a per-page selector: every finance table is fixed at 10 rows.
  */
 export default function FinancePagination({
   pagination,
@@ -35,6 +42,7 @@ export default function FinancePagination({
 
   const hasPreviousPage = page > 1;
   const hasNextPage = totalPages > 0 && page < totalPages;
+  const pageItems = getFinancePaginationItems(page, Math.max(totalPages, 1));
 
   const goToPage = (target) => {
     if (isLoading || !onPageChange || target === page) return;
@@ -59,7 +67,7 @@ export default function FinancePagination({
         {itemLabel}
       </p>
 
-      <div className="flex items-center gap-2">
+      <div className="flex flex-wrap items-center justify-center gap-1.5">
         <button
           type="button"
           onClick={() => goToPage(page - 1)}
@@ -72,20 +80,33 @@ export default function FinancePagination({
           <span className="hidden sm:inline">Sebelumnya</span>
         </button>
 
-        <p
-          aria-live="polite"
-          className="flex items-center gap-1 text-xs text-slate-500"
-        >
-          <span>Halaman</span>
-          <span
-            aria-current="page"
-            aria-label={`Halaman ${page} dari ${formatNumberID(totalPages)}`}
-            className="inline-flex h-7 min-w-7 items-center justify-center rounded-lg bg-sea-green-600 px-2 text-xs font-bold text-white shadow-xs"
-          >
-            {formatNumberID(page)}
-          </span>
-          <span>dari {formatNumberID(Math.max(totalPages, 1))}</span>
-        </p>
+        {pageItems.map((item, index) =>
+          typeof item === 'number' ? (
+            <button
+              key={item}
+              type="button"
+              onClick={() => goToPage(item)}
+              disabled={isLoading}
+              aria-current={item === page ? 'page' : undefined}
+              aria-label={`Halaman ${formatNumberID(item)}`}
+              className={`${PAGE_BUTTON_CLASS} ${
+                item === page
+                  ? 'border-sea-green-600 bg-sea-green-600 text-white shadow-xs'
+                  : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-100'
+              }`}
+            >
+              {formatNumberID(item)}
+            </button>
+          ) : (
+            <span
+              key={`ellipsis-${index}`}
+              aria-hidden="true"
+              className="px-1 text-xs font-semibold text-slate-400"
+            >
+              &hellip;
+            </span>
+          ),
+        )}
 
         <button
           type="button"

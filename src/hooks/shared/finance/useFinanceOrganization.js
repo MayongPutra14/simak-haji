@@ -69,6 +69,17 @@ export const useFinanceOrganization = ({
     [],
   );
 
+  // APPLY THE RETURNED ENTITY IMMEDIATELY; THE REFETCH RECONCILES THE SUMMARY
+  const applyTransaction = useCallback((transaction) => {
+    if (!transaction?.id) return;
+
+    setItems((previous) =>
+      previous.map((row) =>
+        row.id === transaction.id ? { ...row, ...transaction } : row,
+      ),
+    );
+  }, []);
+
   useEffect(() => {
     let isSubscribed = true;
 
@@ -149,5 +160,6 @@ export const useFinanceOrganization = ({
     isBusy,
     error,
     refetch,
+    applyTransaction,
   };
 };
