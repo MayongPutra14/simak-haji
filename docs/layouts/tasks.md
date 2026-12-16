@@ -195,26 +195,26 @@ Notes:
 
 ### 3.1 Add role-specific bottom-nav composition metadata
 
-- [ ] Extend `getNavItems(role)` (or add a filtered selector helper) to mark which items render in Bottom Navigation per the approved Phase 1 composition.
-- [ ] Keep one centralized config; do not duplicate menus in mobile components.
-- [ ] Ensure Bottom Navigation is never empty for any role.
-- [ ] Files: `src/utils/helpers/navbar.js`, `src/utils/helpers/navigation.js`.
+- [x] Extend `getNavItems(role)` (or add a filtered selector helper) to mark which items render in Bottom Navigation per the approved Phase 1 composition.
+- [x] Keep one centralized config; do not duplicate menus in mobile components.
+- [x] Ensure Bottom Navigation is never empty for any role.
+- [x] Files: `src/utils/helpers/navbar.js`, `src/utils/helpers/navigation.js`.
 
 ### 3.2 Update Bottom Navigation rendering and safe-area handling
 
-- [ ] Render only bottom-nav-marked items in the mobile bottom bar; exclude `Keuangan` submenus as separate items (link to finance root).
-- [ ] Keep concise labels, recognizable icons, active indicators, and `aria-current`/focus styles.
-- [ ] Account for mobile safe-area insets (`pb-safe`) and ensure fixed bar does not obscure page content.
-- [ ] Add bottom padding on shared layouts/main content if needed (coordinate with 4.1).
-- [ ] Files: `src/components/ui/global/Navigation.jsx`.
+- [x] Render only bottom-nav-marked items in the mobile bottom bar; exclude `Keuangan` submenus as separate items (link to finance root).
+- [x] Keep concise labels, recognizable icons, active indicators, and `aria-current`/focus styles.
+- [x] Account for mobile safe-area insets (`pb-safe`) and ensure fixed bar does not obscure page content.
+- [x] Add bottom padding on shared layouts/main content if needed (coordinate with 4.1).
+- [x] Files: `src/components/ui/global/Navigation.jsx`.
 
 ### 3.3 Preserve floating Scan QR as a standalone FAB
 
-- [ ] Move the mobile Scan QR rendering into a dedicated floating action component (e.g., `ScanQrFab.jsx`) or an isolated floating block that is not a child item of the Bottom Navigation list.
-- [ ] Keep it visible only where currently available (Jamaah), with existing route `/user/scan`, active styling, behavior, and accessible label.
-- [ ] Position above the Bottom Navigation accounting for safe-area; do not obscure essential controls.
-- [ ] Keep it out of the Sidebar and Hamburger Drawer.
-- [ ] Files: `src/components/ui/global/ScanQrFab.jsx` (new), `src/components/ui/global/Navigation.jsx`.
+- [x] Move the mobile Scan QR rendering into a dedicated floating action component (e.g., `ScanQrFab.jsx`) or an isolated floating block that is not a child item of the Bottom Navigation list.
+- [x] Keep it visible only where currently available (Jamaah), with existing route `/user/scan`, active styling, behavior, and accessible label.
+- [x] Position above the Bottom Navigation accounting for safe-area; do not obscure essential controls.
+- [x] Keep it out of the Sidebar and Hamburger Drawer.
+- [x] Files: `src/components/ui/global/ScanQrFab.jsx` (new), `src/components/ui/global/Navigation.jsx`.
 
 ### 3.4 Create shared mobile navigation drawer component
 

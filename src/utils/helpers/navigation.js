@@ -1,8 +1,11 @@
+import getNavItems from './navbar';
+
 /**
- * PURE ROUTE ACTIVE-STATE HELPERS
+ * SHARED NAVIGATION HELPERS
  *
- * Shared by every navigation surface (desktop sidebar now, mobile drawer
- * later) so active-state logic is never duplicated between them.
+ * Pure route active-state checks and menu selectors used by every
+ * navigation surface (desktop sidebar, mobile bottom bar, mobile drawer)
+ * so navigation logic is never duplicated between them.
  */
 
 // NORMALIZE PATHS: KEEP A LEADING SLASH, DROP TRAILING SLASHES
@@ -54,4 +57,19 @@ export function isParentGroupActive(subItems = [], parentPath, pathname) {
   return subItems.some((subItem) =>
     isChildRouteActive(subItem.path, parentPath, pathname),
   );
+}
+
+// FALLBACK IDS THAT ALWAYS EXIST FOR EVERY ROLE (KEEPS THE BOTTOM BAR NON-EMPTY)
+const BOTTOM_NAV_FALLBACK_IDS = ['home', 'schedule', 'finance', 'profile'];
+
+// approved bottom navigation composition per role; scan qr is a separate fab
+export function getBottomNavItems(role) {
+  const navItems = getNavItems(role);
+  const bottomNavItems = navItems.filter(
+    (item) => item.isBottomNav && item.id !== 'scan-qr',
+  );
+
+  if (bottomNavItems.length > 0) return bottomNavItems;
+
+  return navItems.filter((item) => BOTTOM_NAV_FALLBACK_IDS.includes(item.id));
 }
