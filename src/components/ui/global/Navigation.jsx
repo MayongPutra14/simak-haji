@@ -40,7 +40,7 @@ export default function Navigation({ role = 'user' }) {
     <>
       {/* DESKTOP SIDEBAR (md size ke atas) */}
       <aside
-        className="fixed top-0 bottom-0 left-0 z-40 hidden h-screen w-55 flex-col border-r bg-sea-green-900 p-4 shadow-2xl border-sea-green-800/80 md:flex"
+        className="fixed top-0 bottom-0 left-0 z-40 hidden h-screen w-64 shrink-0 flex-col border-r bg-sea-green-900 p-4 shadow-2xl border-sea-green-800/80 md:flex"
         aria-label="Navigasi utama desktop"
       >
         {/* SIDEBAR HEADER (FIXED) */}
@@ -66,7 +66,7 @@ export default function Navigation({ role = 'user' }) {
 
         {/* SIDEBAR NAVIGATION AREA (INDEPENDENTLY SCROLLABLE) */}
         <nav
-          className="min-h-0 flex-1 space-y-2 overflow-y-auto"
+          className="min-h-0 flex-1 space-y-2 overflow-y-auto overflow-x-hidden sidebar-scrollbar"
           aria-label="Menu navigasi"
         >
           {navItems.map((item) => (
@@ -163,7 +163,7 @@ function SidebarNavGroup({ item }) {
           'flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm transition-all duration-300',
           SIDEBAR_FOCUS_CLASS,
           hasActiveChild
-            ? 'bg-linear-to-r from-sea-green-600 to-sea-green-400 text-white shadow-lg shadow-sea-green-950/50 ring-1 ring-inset ring-sea-green-300/70'
+            ? 'bg-linear-to-r from-sea-green-600 to-sea-green-400 text-white shadow-lg shadow-sea-green-950/50'
             : 'text-sea-green-200/80 hover:bg-sea-green-900/60 hover:text-white',
         )}
       >
@@ -198,11 +198,11 @@ function SidebarNavGroup({ item }) {
                   end={subItem.path === path}
                   aria-current={isSubItemActive ? 'page' : undefined}
                   className={joinClass(
-                    'flex items-center gap-2 rounded-lg border-l-4 px-3 py-2 text-xs transition-colors',
+                    'flex items-center gap-2 rounded-none border-l-2 px-3 py-2 text-xs transition-colors',
                     SIDEBAR_CHILD_FOCUS_CLASS,
                     isSubItemActive
-                      ? 'border-sea-green-400 bg-sea-green-800/60 font-medium text-white'
-                      : 'border-transparent text-sea-green-200/80 hover:bg-sea-green-900/60 hover:text-white',
+                      ? 'border-sea-green-400 bg-sea-green-800/40 font-medium text-white'
+                      : 'border-slate-600/50 text-sea-green-200/70 hover:bg-sea-green-900/60 hover:text-white',
                   )}
                 >
                   <span>

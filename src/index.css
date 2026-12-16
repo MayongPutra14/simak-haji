@@ -44,6 +44,30 @@
   padding-bottom: env(safe-area-inset-bottom);
 }
 
+/* CUSTOM SLIM SCROLLBAR FOR NAVIGATION PANELS */
+@utility sidebar-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-sea-green-700) transparent;
+
+  &::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background-color: var(--color-sea-green-700);
+    border-radius: 9999px;
+  }
+
+  &::-webkit-scrollbar-thumb:hover {
+    background-color: var(--color-sea-green-400);
+  }
+}
+
 /* poppins-regular - latin */
 @font-face {
   font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */

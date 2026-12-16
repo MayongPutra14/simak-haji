@@ -35,7 +35,7 @@ export default function NavigationShell({ role = 'user', children }) {
     <>
       <Navigation role={role} />
 
-      <div className="flex flex-col flex-1 min-w-0 transition-all duration-300 md:pl-55">
+      <div className="flex flex-col flex-1 min-w-0 transition-all duration-300 md:pl-64">
         <Header onOpenDrawer={openDrawer} isDrawerOpen={isDrawerOpen} />
         {children}
       </div>

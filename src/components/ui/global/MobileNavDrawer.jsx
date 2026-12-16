@@ -125,7 +125,7 @@ export default function MobileNavDrawer({
         {/* DRAWER NAVIGATION AREA (INDEPENDENTLY SCROLLABLE) */}
         <nav
           aria-label="Menu navigasi seluler"
-          className="min-h-0 flex-1 space-y-1 overflow-y-auto px-3 py-4"
+          className="min-h-0 flex-1 space-y-1 overflow-y-auto overflow-x-hidden px-3 py-4 sidebar-scrollbar"
         >
           {navItems.map((item) =>
             item.subItems?.length ? (
@@ -163,10 +163,10 @@ function DrawerNavLink({ item, onNavigate }) {
       onClick={onNavigate}
       aria-current={isActive ? 'page' : undefined}
       className={joinClass(
-        'flex items-center gap-3 rounded-xl border-l-4 px-3 py-3 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sea-green-300',
+        'flex items-center gap-3 rounded-xl px-3 py-3 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sea-green-300',
         isActive
-          ? 'border-sea-green-400 bg-sea-green-800/60 font-medium text-white'
-          : 'border-transparent text-sea-green-200/80 hover:bg-sea-green-900/60 hover:text-white',
+          ? 'bg-linear-to-r from-sea-green-600 to-sea-green-400 font-medium text-white shadow-lg shadow-sea-green-950/50'
+          : 'text-sea-green-200/80 hover:bg-sea-green-900/60 hover:text-white',
       )}
     >
       <Icon className="h-5 w-5 shrink-0" aria-hidden="true" />
@@ -204,7 +204,7 @@ function DrawerNavGroup({ item, onNavigate }) {
         className={joinClass(
           'flex w-full items-center gap-3 rounded-xl px-3 py-3 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sea-green-300',
           hasActiveChild
-            ? 'bg-sea-green-800/60 font-medium text-white ring-1 ring-inset ring-sea-green-300/70'
+            ? 'bg-linear-to-r from-sea-green-600 to-sea-green-400 font-medium text-white shadow-lg shadow-sea-green-950/50'
             : 'text-sea-green-200/80 hover:bg-sea-green-900/60 hover:text-white',
         )}
       >
@@ -236,10 +236,10 @@ function DrawerNavGroup({ item, onNavigate }) {
                   onClick={onNavigate}
                   aria-current={isSubItemActive ? 'page' : undefined}
                   className={joinClass(
-                    'flex items-center gap-2 rounded-lg border-l-4 px-3 py-3 text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-sea-green-300',
+                    'flex items-center gap-2 rounded-none border-l-2 px-3 py-3 text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-sea-green-300',
                     isSubItemActive
-                      ? 'border-sea-green-400 bg-sea-green-800/60 font-medium text-white'
-                      : 'border-transparent text-sea-green-200/80 hover:bg-sea-green-900/60 hover:text-white',
+                      ? 'border-sea-green-400 bg-sea-green-800/40 font-medium text-white'
+                      : 'border-slate-600/50 text-sea-green-200/70 hover:bg-sea-green-900/60 hover:text-white',
                   )}
                 >
                   <span>
