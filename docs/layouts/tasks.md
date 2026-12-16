@@ -284,16 +284,16 @@ Notes:
 
 ### 4.4 Remove duplicated Feature Hub shortcuts
 
-- [ ] Remove `Landing Page` and `Rekap Absen` from Admin Feature Hub items; remove `Rekap Absen` from Leader Feature Hub items; remove `Absensi Saya` from Jamaah Feature Hub items.
-- [ ] Retain supporting modules: `Al-Qur'an`, `Hadits`, `Doa & Dzikir`, `Doa Haji & Umrah`.
-- [ ] Preserve Feature Hub layout, icon/grid rendering, and navigation behavior; clean unused imports.
-- [ ] Files: `src/utils/helpers/featureMenu.js`.
+- [x] Remove `Landing Page` and `Rekap Absen` from Admin Feature Hub items; remove `Rekap Absen` from Leader Feature Hub items; remove `Absensi Saya` from Jamaah Feature Hub items.
+- [x] Retain supporting modules: `Al-Qur'an`, `Hadits`, `Doa & Dzikir`, `Doa Haji & Umrah`.
+- [x] Preserve Feature Hub layout, icon/grid rendering, and navigation behavior; clean unused imports.
+- [x] Files: `src/utils/helpers/featureMenu.js`.
 
 ### 4.5 Verify global navigation availability and Feature Hub rendering
 
-- [ ] Confirm `FeatureHubMenu.jsx` still renders correctly for each role after shortcut removal and that all authenticated pages show their navigation surfaces.
-- [ ] Confirm Scan QR remains a FAB on authenticated mobile pages and is not duplicated in drawer/sidebar.
-- [ ] Files verified: `src/components/ui/global/FeatureHubMenu.jsx`, `src/pages/user/UserHomePages.jsx`, `src/pages/leader/LeaderHome.jsx`, `src/fragments/admin/HomeFragment.jsx`.
+- [x] Confirm `FeatureHubMenu.jsx` still renders correctly for each role after shortcut removal and that all authenticated pages show their navigation surfaces.
+- [x] Confirm Scan QR remains a FAB on authenticated mobile pages and is not duplicated in drawer/sidebar.
+- [x] Files verified: `src/components/ui/global/FeatureHubMenu.jsx`, `src/pages/user/UserHomePages.jsx`, `src/pages/leader/LeaderHome.jsx`, `src/fragments/admin/HomeFragment.jsx`.
 
 ---
 
