@@ -6,6 +6,7 @@ import {
 } from '../../../utils/helpers/decorations';
 import getNavItems from '../../../utils/helpers/navbar';
 import {
+  isChildRouteActive,
   isHomeRoute,
   isParentGroupActive,
 } from '../../../utils/helpers/navigation';
@@ -21,6 +22,12 @@ const SIDEBAR_ITEM_ACTIVE_CLASS =
   'bg-linear-to-r from-sea-green-600 to-sea-green-400 text-white shadow-lg shadow-sea-green-950/50 scale-[1.02]';
 const SIDEBAR_ITEM_IDLE_CLASS =
   'text-sea-green-200/80 hover:bg-sea-green-900/60 hover:text-white';
+
+// VISIBLE KEYBOARD FOCUS FOR EVERY DESKTOP SIDEBAR CONTROL
+const SIDEBAR_FOCUS_CLASS =
+  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sea-green-300 focus-visible:ring-offset-2 focus-visible:ring-offset-sea-green-900';
+const SIDEBAR_CHILD_FOCUS_CLASS =
+  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-sea-green-300';
 
 const PRIMARY_ITEM_BASE_CLASS =
   'relative flex flex-col items-center justify-center transition-transform duration-200 ease-in-out cursor-pointer group -top-6 active:scale-95';
@@ -71,7 +78,7 @@ export default function Navigation({ role = 'user' }) {
         </nav>
 
         {/* SIDEBAR FOOTER (FIXED LOGOUT) */}
-        <div className="shrink-0 pt-4 border-t border-sea-green-800/60">
+        <div className="mt-4 shrink-0 border-t border-sea-green-800/60 pt-4">
           <LogoutNavItem />
         </div>
       </aside>
@@ -112,6 +119,7 @@ function SidebarNavItem({ item }) {
       className={({ isActive }) =>
         joinClass(
           SIDEBAR_ITEM_BASE_CLASS,
+          SIDEBAR_FOCUS_CLASS,
           isActive ? SIDEBAR_ITEM_ACTIVE_CLASS : SIDEBAR_ITEM_IDLE_CLASS,
         )
       }
@@ -159,8 +167,9 @@ function SidebarNavGroup({ item }) {
         aria-controls={submenuId}
         className={joinClass(
           'flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm transition-all duration-300',
+          SIDEBAR_FOCUS_CLASS,
           hasActiveChild
-            ? 'bg-linear-to-r from-sea-green-600 to-sea-green-400 text-white shadow-lg shadow-sea-green-950/50'
+            ? 'bg-linear-to-r from-sea-green-600 to-sea-green-400 text-white shadow-lg shadow-sea-green-950/50 ring-1 ring-inset ring-sea-green-300/70'
             : 'text-sea-green-200/80 hover:bg-sea-green-900/60 hover:text-white',
         )}
       >
@@ -181,27 +190,35 @@ function SidebarNavGroup({ item }) {
 
       {isOpen && (
         <ul id={submenuId} className="mt-1 space-y-1 pl-4">
-          {subItems.map((subItem) => (
-            <li key={subItem.id}>
-              <NavLink
-                to={subItem.path}
-                end={subItem.path === path}
-                className={({ isActive }) =>
-                  joinClass(
-                    'flex items-center gap-2  px-3 py-2 text-xs transition-colors',
-                    isActive
-                      ? 'border-l-4 border-sea-green-400  text-white'
-                      : 'text-sea-green-200/80 hover:bg-sea-green-900/60 hover:text-white',
-                  )
-                }
-              >
-                <>
-                  <span>{<subItem.IconOutline />}</span>
+          {subItems.map((subItem) => {
+            const isSubItemActive = isChildRouteActive(
+              subItem.path,
+              path,
+              pathname,
+            );
+
+            return (
+              <li key={subItem.id}>
+                <NavLink
+                  to={subItem.path}
+                  end={subItem.path === path}
+                  aria-current={isSubItemActive ? 'page' : undefined}
+                  className={joinClass(
+                    'flex items-center gap-2 rounded-lg border-l-4 px-3 py-2 text-xs transition-colors',
+                    SIDEBAR_CHILD_FOCUS_CLASS,
+                    isSubItemActive
+                      ? 'border-sea-green-400 bg-sea-green-800/60 font-medium text-white'
+                      : 'border-transparent text-sea-green-200/80 hover:bg-sea-green-900/60 hover:text-white',
+                  )}
+                >
+                  <span>
+                    <subItem.IconOutline />
+                  </span>
                   <span>{subItem.label}</span>
-                </>
-              </NavLink>
-            </li>
-          ))}
+                </NavLink>
+              </li>
+            );
+          })}
         </ul>
       )}
     </div>
@@ -222,8 +239,9 @@ function LogoutNavItem() {
 
   return (
     <button
+      type="button"
       onClick={handleLogout}
-      className="flex items-center w-full gap-3 px-4 py-3 text-sm text-left text-red-400 transition-all duration-200 cursor-pointer  rounded-xl hover:bg-red-500/10 hover:text-red-300 active:bg-linear-to-r active:from-red-600 active:to-red-500 active:text-white group"
+      className="group flex w-full items-center gap-3 rounded-xl px-4 py-3 text-left text-sm text-red-400 transition-all duration-200 cursor-pointer hover:bg-red-500/10 hover:text-red-300 active:bg-linear-to-r active:from-red-600 active:to-red-500 active:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400 focus-visible:ring-offset-2 focus-visible:ring-offset-sea-green-900"
     >
       <IconLogout className="w-5 h-5 text-red-400 transition-colors group-active:text-white" />
       <span>Keluar</span>
