@@ -86,7 +86,7 @@ export default function MobileNavDrawer({
   const navItems = getNavItems(role);
 
   return (
-    <div className="fixed inset-0 z-[60] md:hidden">
+    <div className="fixed inset-0 z-60 md:hidden">
       {/* BACKDROP (CLOSES THE DRAWER) */}
       <div
         className="absolute inset-0 bg-black/60 backdrop-blur-sm"
@@ -109,7 +109,7 @@ export default function MobileNavDrawer({
             id={`${MOBILE_NAV_DRAWER_ID}-title`}
             className="text-base font-bold text-white"
           >
-            Menu Navigasi
+            SIMAK Navigasi
           </h2>
           <button
             ref={closeButtonRef}
@@ -163,14 +163,14 @@ function DrawerNavLink({ item, onNavigate }) {
       onClick={onNavigate}
       aria-current={isActive ? 'page' : undefined}
       className={joinClass(
-        'flex items-center gap-3 rounded-xl px-3 py-3 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sea-green-300',
+        'flex w-full min-w-0 items-center gap-3 rounded-xl px-3 py-3 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sea-green-300',
         isActive
           ? 'bg-linear-to-r from-sea-green-600 to-sea-green-400 font-medium text-white shadow-lg shadow-sea-green-950/50'
           : 'text-sea-green-200/80 hover:bg-sea-green-900/60 hover:text-white',
       )}
     >
       <Icon className="h-5 w-5 shrink-0" aria-hidden="true" />
-      <span>{label}</span>
+      <span className="min-w-0 truncate">{label}</span>
     </NavLink>
   );
 }
@@ -202,14 +202,14 @@ function DrawerNavGroup({ item, onNavigate }) {
         aria-expanded={isOpen}
         aria-controls={submenuId}
         className={joinClass(
-          'flex w-full items-center gap-3 rounded-xl px-3 py-3 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sea-green-300',
+          'flex w-full min-w-0 items-center gap-3 rounded-xl px-3 py-3 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sea-green-300',
           hasActiveChild
             ? 'bg-linear-to-r from-sea-green-600 to-sea-green-400 font-medium text-white shadow-lg shadow-sea-green-950/50'
             : 'text-sea-green-200/80 hover:bg-sea-green-900/60 hover:text-white',
         )}
       >
         <Icon className="h-5 w-5 shrink-0" aria-hidden="true" />
-        <span className="flex-1 text-left">{label}</span>
+        <span className="min-w-0 flex-1 truncate text-left">{label}</span>
         <IconChevronDown
           className={joinClass(
             'h-4 w-4 shrink-0 transition-transform duration-200',
@@ -220,7 +220,7 @@ function DrawerNavGroup({ item, onNavigate }) {
       </button>
 
       {isOpen && (
-        <ul id={submenuId} className="mt-1 space-y-1 pl-4">
+        <ul id={submenuId} className="mt-1 w-full min-w-0 space-y-1 pl-4">
           {subItems.map((subItem) => {
             const isSubItemActive = isChildRouteActive(
               subItem.path,
@@ -229,23 +229,23 @@ function DrawerNavGroup({ item, onNavigate }) {
             );
 
             return (
-              <li key={subItem.id}>
+              <li key={subItem.id} className="min-w-0">
                 <NavLink
                   to={subItem.path}
                   end={subItem.path === path}
                   onClick={onNavigate}
                   aria-current={isSubItemActive ? 'page' : undefined}
                   className={joinClass(
-                    'flex items-center gap-2 rounded-none border-l-2 px-3 py-3 text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-sea-green-300',
+                    'flex w-full min-w-0 items-center gap-2 rounded-none border-l-2 px-3 py-3 text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-sea-green-300',
                     isSubItemActive
                       ? 'border-sea-green-400 bg-sea-green-800/40 font-medium text-white'
                       : 'border-slate-600/50 text-sea-green-200/70 hover:bg-sea-green-900/60 hover:text-white',
                   )}
                 >
-                  <span>
+                  <span className="shrink-0">
                     <subItem.IconOutline aria-hidden="true" />
                   </span>
-                  <span>{subItem.label}</span>
+                  <span className="min-w-0 truncate">{subItem.label}</span>
                 </NavLink>
               </li>
             );

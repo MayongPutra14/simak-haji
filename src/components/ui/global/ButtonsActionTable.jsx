@@ -1,4 +1,4 @@
-const ButtonsActionTable= ({
+const ButtonsActionTable = ({
   icon: Icon,
   variant = 'default',
   onClick,

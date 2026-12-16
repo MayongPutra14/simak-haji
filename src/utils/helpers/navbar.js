@@ -155,7 +155,6 @@ export default function getNavItems(role) {
             : '/user/home',
       IconOutline: IconHomeOutline,
       IconFill: IconHomeFill,
-      isBottomNav: true,
     },
     schedule: {
       id: 'schedule',
@@ -168,20 +167,20 @@ export default function getNavItems(role) {
             : '/user/events',
       IconOutline: IconCalendarOutline,
       IconFill: IconCalendarFill,
-      isBottomNav: true,
     },
     // ATTENDANCE: RECAP FOR ADMIN/LEADER, PERSONAL ATTENDANCE FOR JAMAAH
     attendance: {
       id: 'attendance',
       label:
-        role === 'admin' || role === 'leader' ? 'Rekap Absensi' : 'Absensi Saya',
+        role === 'admin' || role === 'leader'
+          ? 'Rekap Absensi'
+          : 'Absensi Saya',
       path:
         role === 'admin' || role === 'leader'
           ? '/attendance/recaps'
           : '/user/attendance',
       IconOutline: IconQrOutline,
       IconFill: IconQrFill,
-      isBottomNav: true,
     },
     finance: {
       id: 'finance',
@@ -189,7 +188,6 @@ export default function getNavItems(role) {
       path: FINANCE_ROOT_BY_ROLE[role] ?? FINANCE_ROOT_BY_ROLE.leader,
       IconOutline: IconWalletOutline,
       IconFill: IconWalletFill,
-      isBottomNav: true,
       subItems:
         role === 'user'
           ? FINANCE_SUB_ITEMS
@@ -229,7 +227,6 @@ export default function getNavItems(role) {
           : '',
     IconOutline: IconPeopleOutline,
     IconFill: IconPeopleFill,
-    isBottomNav: true,
   };
 
   // STANDARD GLOBAL ORDERING: BERANDA, JAMAAH, EVENT, REKAP ABSENSI, KEUANGAN,

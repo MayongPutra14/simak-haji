@@ -378,3 +378,9 @@ Notes:
 - Build, lint, and Prettier were executed by the user locally, not by the agent; the pre-existing baseline (6 `react-hooks/set-state-in-effect` errors, `bedgeVariants` export warning, >500 kB chunk) is unchanged and unrelated to this work.
 
 **Backend:** no backend, PHP, SQL, or API files were modified, and no route paths or guards were changed.
+
+**Post-review product decisions (supersede the bottom-navigation items above):**
+
+- The mobile Bottom Navigation was removed completely with client approval. Mobile navigation now relies on the hamburger `MobileNavDrawer` (nested Finance groups, footer `Keluar`) plus the Jamaah-only floating `ScanQrFab`; Scan QR stays out of both the sidebar and the drawer.
+- `getBottomNavItems`, the `isBottomNav` menu metadata, and the bottom-nav reservation padding were removed (`pb-20` → `pb-8` in all four layouts). `ScanQrFab` now sits at `bottom-5` above `env(safe-area-inset-bottom)`.
+- Active-pill clipping in the sidebar and drawer was fixed by removing the active item `scale-[1.02]`, adding `w-full min-w-0` and `truncate` to items, and keeping gradient fills only on top-level/parent items while submenu items use a sharp, radius-free left border with a flat tint.

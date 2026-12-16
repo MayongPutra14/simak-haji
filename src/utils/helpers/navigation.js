@@ -1,5 +1,3 @@
-import getNavItems from './navbar';
-
 /**
  * SHARED NAVIGATION HELPERS
  *
@@ -57,19 +55,4 @@ export function isParentGroupActive(subItems = [], parentPath, pathname) {
   return subItems.some((subItem) =>
     isChildRouteActive(subItem.path, parentPath, pathname),
   );
-}
-
-// FALLBACK IDS THAT ALWAYS EXIST FOR EVERY ROLE (KEEPS THE BOTTOM BAR NON-EMPTY)
-const BOTTOM_NAV_FALLBACK_IDS = ['home', 'schedule', 'finance', 'profile'];
-
-// approved bottom navigation composition per role; scan qr is a separate fab
-export function getBottomNavItems(role) {
-  const navItems = getNavItems(role);
-  const bottomNavItems = navItems.filter(
-    (item) => item.isBottomNav && item.id !== 'scan-qr',
-  );
-
-  if (bottomNavItems.length > 0) return bottomNavItems;
-
-  return navItems.filter((item) => BOTTOM_NAV_FALLBACK_IDS.includes(item.id));
 }
