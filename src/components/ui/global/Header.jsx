@@ -1,25 +1,20 @@
-import { useNavigate } from 'react-router';
 import { useAuth } from '../../../features/auth/useAuth';
-import { MdLogout as IconLogout } from 'react-icons/md';
+import { MdMenu as IconMenu } from 'react-icons/md';
 import { titleCase } from '../../../utils/helpers/helpers';
+import { MOBILE_NAV_DRAWER_ID } from './MobileNavDrawer';
+
 const DEFAULT_PROFILE = {
   nama_lengkap: 'Guest User',
   role: 'guest',
 };
 
-export default function Header() {
-  const navigate = useNavigate();
-  const { user, logout } = useAuth();
+export default function Header({ onOpenDrawer, isDrawerOpen = false }) {
+  const { user } = useAuth();
   const profile = user || DEFAULT_PROFILE;
 
   const encodedName = encodeURIComponent(profile.fullName);
   const uiAvatarUrl = `https://ui-avatars.com/api/?name=${encodedName}&background=random&color=fff&bold=true`;
   const avatarSrc = profile.photoUrl || uiAvatarUrl;
-
-  const handleLogout = () => {
-    logout();
-    navigate('/login', { replace: true });
-  };
 
   return (
     <header className="sticky top-0 z-40 px-4 py-3 text-white border-b shadow-md bg-sea-green-900 border-sea-green-700/30 md:py-5">
@@ -48,14 +43,17 @@ export default function Header() {
           </div>
         </div>
 
-        {/* RIGHT SIDE: BADGE ROLE & TOMBOL LOGOUT */}
-        <div className="flex items-center gap-1">
+        {/* RIGHT SIDE: MOBILE HAMBURGER MENU TRIGGER (LOGOUT LIVES IN THE DRAWER) */}
+        <div className="flex items-center gap-1 md:hidden">
           <button
-            onClick={handleLogout}
-            className="flex items-center gap-0.5 px-3 py-1.5 text-xs font-medium text-white bg-red-600 hover:bg-red-800 rounded-lg transition-colors shadow-sm focus:outline-none focus:ring-2 focus:ring-red-400 cursor-pointer md:hidden"
+            type="button"
+            onClick={onOpenDrawer}
+            aria-label="Buka menu navigasi"
+            aria-expanded={isDrawerOpen}
+            aria-controls={MOBILE_NAV_DRAWER_ID}
+            className="rounded-lg p-2 text-white transition-colors hover:bg-sea-green-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sea-green-300"
           >
-            <IconLogout />
-            Keluar
+            <IconMenu className="w-6 h-6" aria-hidden="true" />
           </button>
         </div>
       </div>

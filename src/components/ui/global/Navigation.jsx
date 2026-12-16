@@ -13,7 +13,6 @@ import {
   isParentGroupActive,
   isRouteActive,
 } from '../../../utils/helpers/navigation';
-import ScanQrFab from './ScanQrFab';
 import SimakLogo from '../../../assets/images/simak-logo.webp';
 import { useAuth } from '../../../features/auth/useAuth';
 
@@ -92,9 +91,6 @@ export default function Navigation({ role = 'user' }) {
           ))}
         </div>
       </nav>
-
-      {/* FLOATING SCAN QR ACTION (OUTSIDE THE BOTTOM NAV LIST) */}
-      <ScanQrFab role={role} />
     </>
   );
 }

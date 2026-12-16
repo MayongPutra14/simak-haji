@@ -218,33 +218,33 @@ Notes:
 
 ### 3.4 Create shared mobile navigation drawer component
 
-- [ ] Build `MobileNavDrawer` using the same `getNavItems(role)` config and standard ordering.
-- [ ] Render standalone items and expandable nested groups (Finance submenus) with active route highlighting and auto-expand for active child.
-- [ ] Make the menu list independently scrollable (`min-h-0 flex-1 overflow-y-auto`) with a fixed footer containing separated `Keluar` action (same logout behavior).
-- [ ] Support close button, backdrop click, Escape key, focus handling/focus return, background scroll lock/inert behavior, and `aria-modal` semantics; close on route selection.
-- [ ] Prevent horizontal overflow and ensure usable at short viewport heights.
-- [ ] Files: `src/components/ui/global/MobileNavDrawer.jsx` (new), `src/utils/helpers/navigation.js`, `src/utils/helpers/navbar.js` (if metadata needed).
+- [x] Build `MobileNavDrawer` using the same `getNavItems(role)` config and standard ordering.
+- [x] Render standalone items and expandable nested groups (Finance submenus) with active route highlighting and auto-expand for active child.
+- [x] Make the menu list independently scrollable (`min-h-0 flex-1 overflow-y-auto`) with a fixed footer containing separated `Keluar` action (same logout behavior).
+- [x] Support close button, backdrop click, Escape key, focus handling/focus return, background scroll lock/inert behavior, and `aria-modal` semantics; close on route selection.
+- [x] Prevent horizontal overflow and ensure usable at short viewport heights.
+- [x] Files: `src/components/ui/global/MobileNavDrawer.jsx` (new), `src/utils/helpers/navigation.js`, `src/utils/helpers/navbar.js` (if metadata needed).
 
 ### 3.5 Add Hamburger button to mobile Header
 
-- [ ] Add a recognizable icon-only hamburger button with Indonesian accessible label (e.g., `Buka menu navigasi`) visible on `<md` screens.
-- [ ] Wire button to open the mobile drawer via shared navigation state; preserve existing Header profile/logout layout (review existing mobile logout button placement vs PRD mobile logout in drawer).
-- [ ] Add focus-visible styling and `aria-controls` / `aria-expanded` attributes.
-- [ ] Files: `src/components/ui/global/Header.jsx`.
+- [x] Add a recognizable icon-only hamburger button with Indonesian accessible label (e.g., `Buka menu navigasi`) visible on `<md` screens.
+- [x] Wire button to open the mobile drawer via shared navigation state; preserve existing Header profile/logout layout (review existing mobile logout button placement vs PRD mobile logout in drawer).
+- [x] Add focus-visible styling and `aria-controls` / `aria-expanded` attributes.
+- [x] Files: `src/components/ui/global/Header.jsx`.
 
 ### 3.6 Coordinate drawer state across authenticated layouts
 
-- [ ] Introduce lightweight shared navigation shell/state (e.g., `AppShell`/`NavigationProvider`) that owns drawer open state and renders `Navigation`, `Header`, and `MobileNavDrawer` consistently.
-- [ ] Keep existing layout wrapper responsibilities (main content padding, background) intact.
-- [ ] Update layouts to use the shared shell/state so the drawer closes on route change and navigation remains global.
-- [ ] Files: `src/components/ui/global/NavigationShell.jsx` (new), `src/layouts/AdminLayout.jsx`, `src/layouts/LeaderLayout.jsx`, `src/layouts/UserLayout.jsx`, `src/layouts/AttendanceLayout.jsx`.
+- [x] Introduce lightweight shared navigation shell/state (e.g., `AppShell`/`NavigationProvider`) that owns drawer open state and renders `Navigation`, `Header`, and `MobileNavDrawer` consistently.
+- [x] Keep existing layout wrapper responsibilities (main content padding, background) intact.
+- [x] Update layouts to use the shared shell/state so the drawer closes on route change and navigation remains global.
+- [x] Files: `src/components/ui/global/NavigationShell.jsx` (new), `src/layouts/AdminLayout.jsx`, `src/layouts/LeaderLayout.jsx`, `src/layouts/UserLayout.jsx`, `src/layouts/AttendanceLayout.jsx`.
 
 ### 3.7 Mobile active states, nested drawer interaction, and styling parity
 
-- [ ] Verify active standalone, active submenu, active parent, and expanded states in Bottom Nav and Drawer are derived from the current route.
-- [ ] Ensure expanded/collapsed indicators are not color-only; add `aria-expanded`, `aria-controls`, `aria-current`, and visible focus rings.
-- [ ] Ensure selecting a route closes the drawer; verify nested links are individually clickable with adequate tap targets.
-- [ ] Files: `src/components/ui/global/MobileNavDrawer.jsx`, `src/components/ui/global/Navigation.jsx`.
+- [x] Verify active standalone, active submenu, active parent, and expanded states in Bottom Nav and Drawer are derived from the current route.
+- [x] Ensure expanded/collapsed indicators are not color-only; add `aria-expanded`, `aria-controls`, `aria-current`, and visible focus rings.
+- [x] Ensure selecting a route closes the drawer; verify nested links are individually clickable with adequate tap targets.
+- [x] Files: `src/components/ui/global/MobileNavDrawer.jsx`, `src/components/ui/global/Navigation.jsx`.
 
 ---
 
