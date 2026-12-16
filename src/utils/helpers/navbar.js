@@ -18,6 +18,8 @@ import {
   IconSpreadsheet,
   IconLandmark,
   IconDashboard,
+  IconLayout,
+  IconLayoutFIll,
 } from './decorations';
 
 // JAMAAH FINANCE SUBMENU (USER / JAMAAH ONLY)
@@ -166,6 +168,18 @@ export default function getNavItems(role) {
       IconOutline: IconCalendarOutline,
       IconFill: IconCalendarFill,
     },
+    // ATTENDANCE: RECAP FOR ADMIN/LEADER, PERSONAL ATTENDANCE FOR JAMAAH
+    attendance: {
+      id: 'attendance',
+      label:
+        role === 'admin' || role === 'leader' ? 'Rekap Absensi' : 'Absensi Saya',
+      path:
+        role === 'admin' || role === 'leader'
+          ? '/attendance/recaps'
+          : '/user/attendance',
+      IconOutline: IconQrOutline,
+      IconFill: IconQrFill,
+    },
     finance: {
       id: 'finance',
       label: 'Keuangan',
@@ -188,6 +202,14 @@ export default function getNavItems(role) {
             : '/user/profile',
       IconOutline: IconPersonOutline,
       IconFill: IconPersonFill,
+    },
+    // LANDING PAGE MANAGEMENT (ADMIN ONLY)
+    landing: {
+      id: 'landing',
+      label: 'Landing Page',
+      path: '/admin/landing-page/edit',
+      IconOutline: IconLayout,
+      IconFill: IconLayoutFIll,
     },
   };
 
@@ -215,12 +237,16 @@ export default function getNavItems(role) {
     IconFill: IconPeopleFill,
   };
 
+  // STANDARD GLOBAL ORDERING: BERANDA, JAMAAH, EVENT, REKAP ABSENSI, KEUANGAN,
+  // LANDING PAGE (ADMIN ONLY), PROFIL
   if (role === 'admin') {
     return [
       commonItems.home,
       jamaahItem,
       commonItems.schedule,
+      commonItems.attendance,
       commonItems.finance,
+      commonItems.landing,
       commonItems.profile,
     ];
   }
@@ -230,16 +256,18 @@ export default function getNavItems(role) {
       commonItems.home,
       jamaahItem,
       commonItems.schedule,
+      commonItems.attendance,
       commonItems.finance,
       commonItems.profile,
     ];
   }
 
-  // DEFAULT ROLE = USER / JAMAAH
+  // DEFAULT ROLE = USER / JAMAAH (JAMAAH MENU HIDDEN, SCAN QR KEPT AS PRIMARY)
   return [
     commonItems.home,
     commonItems.schedule,
     qrItem,
+    commonItems.attendance,
     commonItems.finance,
     commonItems.profile,
   ];

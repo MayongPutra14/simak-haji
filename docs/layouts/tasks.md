@@ -136,23 +136,23 @@ Notes:
 ## Phase 2 — Desktop Sidebar Improvements
 
 ### 2.1 Centralize global menu ordering and new entries in `navbar.js`
-- [ ] Reorder menu config to the standard order: `Beranda`, `Jamaah`, `Event`, `Rekap Absensi`/`Absensi Saya`, `Keuangan`, `Landing Page` (Admin), `Profil`.
-- [ ] Add `Rekap Absensi` (`/attendance/recaps`) for Admin/Leader; add `Absensi Saya` (`/user/attendance`) for Jamaah.
-- [ ] Add Admin-only `Landing Page` (`/admin/landing-page/edit`); keep it hidden for Leader/Jamaah.
-- [ ] Preserve existing finance submenu structures, labels, paths, and role filtering; add icons from `decorations.js` if needed.
-- [ ] Files: `src/utils/helpers/navbar.js`, `src/utils/helpers/decorations.js` (only if new icons are required).
+- [x] Reorder menu config to the standard order: `Beranda`, `Jamaah`, `Event`, `Rekap Absensi`/`Absensi Saya`, `Keuangan`, `Landing Page` (Admin), `Profil`.
+- [x] Add `Rekap Absensi` (`/attendance/recaps`) for Admin/Leader; add `Absensi Saya` (`/user/attendance`) for Jamaah.
+- [x] Add Admin-only `Landing Page` (`/admin/landing-page/edit`); keep it hidden for Leader/Jamaah.
+- [x] Preserve existing finance submenu structures, labels, paths, and role filtering; add icons from `decorations.js` if needed.
+- [x] Files: `src/utils/helpers/navbar.js`, `src/utils/helpers/decorations.js` (only if new icons are required).
 
 ### 2.2 Extract pure route active-state helpers
-- [ ] Create pure helpers for: exact route matching (home routes), child-route active matching, and active parent group detection from `useLocation().pathname`.
-- [ ] Support dynamic nested routes (e.g., `/attendance/recaps/:eventId`, `/admin/users/detail/:userId`, `/admin/landing-page/edit/:sectionKey`).
-- [ ] Files: `src/utils/helpers/navigation.js` (new), `src/components/ui/global/Navigation.jsx` (use helper).
+- [x] Create pure helpers for: exact route matching (home routes), child-route active matching, and active parent group detection from `useLocation().pathname`.
+- [x] Support dynamic nested routes (e.g., `/attendance/recaps/:eventId`, `/admin/users/detail/:userId`, `/admin/landing-page/edit/:sectionKey`).
+- [x] Files: `src/utils/helpers/navigation.js` (new), `src/components/ui/global/Navigation.jsx` (use helper).
 
 ### 2.3 Restructure desktop Sidebar into 3 fixed-height zones
-- [ ] Make the `<aside>` a full-viewport-height flex column (`h-screen`, `flex flex-col`, hidden below `md`) that does not grow beyond the viewport.
-- [ ] Keep the brand/logo block fixed as the sidebar header.
-- [ ] Wrap the menu list in a `min-h-0 flex-1 overflow-y-auto` region; use semantic `<nav>` with accessible label.
-- [ ] Render the logout block as a non-shrinking footer outside the scroll container.
-- [ ] Files: `src/components/ui/global/Navigation.jsx`.
+- [x] Make the `<aside>` a full-viewport-height flex column (`h-screen`, `flex flex-col`, hidden below `md`) that does not grow beyond the viewport.
+- [x] Keep the brand/logo block fixed as the sidebar header.
+- [x] Wrap the menu list in a `min-h-0 flex-1 overflow-y-auto` region; use semantic `<nav>` with accessible label.
+- [x] Render the logout block as a non-shrinking footer outside the scroll container.
+- [x] Files: `src/components/ui/global/Navigation.jsx`.
 
 ### 2.4 Finalize fixed Logout footer styling and behavior
 - [ ] Anchor `Keluar` in the fixed sidebar footer with a top divider and `shrink-0`; keep existing `logout()` + `navigate('/login', { replace: true })` behavior.

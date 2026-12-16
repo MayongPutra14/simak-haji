@@ -5,6 +5,10 @@ import {
   IconLogout,
 } from '../../../utils/helpers/decorations';
 import getNavItems from '../../../utils/helpers/navbar';
+import {
+  isHomeRoute,
+  isParentGroupActive,
+} from '../../../utils/helpers/navigation';
 import SimakLogo from '../../../assets/images/simak-logo.webp';
 import { useAuth } from '../../../features/auth/useAuth';
 
@@ -32,10 +36,11 @@ export default function Navigation({ role = 'user' }) {
     <>
       {/* DESKTOP SIDEBAR (md size ke atas) */}
       <aside
-        className="fixed top-0 bottom-0 left-0 z-40 flex-col justify-between hidden min-h-screen p-4 border-r shadow-2xl w-55 md:flex bg-sea-green-900 border-sea-green-800/80"
-        aria-label="Desktop Navigation"
+        className="fixed top-0 bottom-0 left-0 z-40 hidden h-screen w-55 flex-col border-r bg-sea-green-900 p-4 shadow-2xl border-sea-green-800/80 md:flex"
+        aria-label="Navigasi utama desktop"
       >
-        <div>
+        {/* SIDEBAR HEADER (FIXED) */}
+        <div className="shrink-0">
           {/* BRAND & LOGO SIDEBAR */}
           <div className="flex items-center gap-3 px-3 py-4 mb-6 border-b border-sea-green-800/60">
             <img
@@ -53,17 +58,20 @@ export default function Navigation({ role = 'user' }) {
               </h1>
             </div>
           </div>
-
-          {/* LINKS SIDEBAR MENU */}
-          <nav className="space-y-2">
-            {navItems.map((item) => (
-              <SidebarNavItem key={item.id} item={item} />
-            ))}
-          </nav>
         </div>
 
-        {/* LOGOUT BUTTON (only appear in dekstop) */}
-        <div className="pt-4 border-t border-sea-green-800/60">
+        {/* SIDEBAR NAVIGATION AREA (INDEPENDENTLY SCROLLABLE) */}
+        <nav
+          className="min-h-0 flex-1 space-y-2 overflow-y-auto"
+          aria-label="Menu navigasi"
+        >
+          {navItems.map((item) => (
+            <SidebarNavItem key={item.id} item={item} />
+          ))}
+        </nav>
+
+        {/* SIDEBAR FOOTER (FIXED LOGOUT) */}
+        <div className="shrink-0 pt-4 border-t border-sea-green-800/60">
           <LogoutNavItem />
         </div>
       </aside>
@@ -97,13 +105,10 @@ function SidebarNavItem({ item }) {
     return <SidebarNavGroup item={item} />;
   }
 
-  const isExact =
-    path === '/admin/home' || path === '/leader/home' || path === '/user/home';
-
   return (
     <NavLink
       to={path}
-      end={isExact}
+      end={isHomeRoute(path)}
       className={({ isActive }) =>
         joinClass(
           SIDEBAR_ITEM_BASE_CLASS,
@@ -126,13 +131,6 @@ function SidebarNavItem({ item }) {
   );
 }
 
-// A CHILD PATH IS ACTIVE ON ITS EXACT ROUTE; NESTED PATHS ALSO MATCH, EXCEPT THE PARENT'S OWN PATH
-function isChildRouteActive(childPath, parentPath, pathname) {
-  if (pathname === childPath) return true;
-
-  return childPath !== parentPath && pathname.startsWith(`${childPath}/`);
-}
-
 /**
  * EXPANDABLE DESKTOP SIDEBAR GROUP (ITEMS WITH `subItems`)
  */
@@ -146,9 +144,7 @@ function SidebarNavGroup({ item }) {
     isOpen: false,
   });
 
-  const hasActiveChild = subItems.some((subItem) =>
-    isChildRouteActive(subItem.path, path, pathname),
-  );
+  const hasActiveChild = isParentGroupActive(subItems, path, pathname);
   const isFollowingRoute = manualState.pathname !== pathname;
   const isOpen = isFollowingRoute ? hasActiveChild : manualState.isOpen;
   const Icon = hasActiveChild ? IconFill : IconOutline;
@@ -240,13 +236,11 @@ function LogoutNavItem() {
  */
 function StandardNavItem({ item }) {
   const { path, label, IconOutline, IconFill } = item;
-  const isExact =
-    path === '/admin/home' || path === '/leader/home' || path === '/user/home';
 
   return (
     <NavLink
       to={path}
-      end={isExact}
+      end={isHomeRoute(path)}
       className={({ isActive }) => `
         group relative flex flex-col items-center justify-center min-w-14 px-2 py-3 rounded-xl
         transition-all duration-200 ease-in-out select-none cursor-pointer
