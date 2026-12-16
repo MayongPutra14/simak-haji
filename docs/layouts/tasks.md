@@ -252,23 +252,35 @@ Notes:
 
 ### 4.1 Normalize authenticated layout shells
 
-- [ ] Ensure Admin, Leader, User, and Attendance layouts consistently render the global navigation shell (Sidebar, Header, Bottom Nav, Drawer) while retaining role-specific wrappers.
-- [ ] Fix insufficient bottom padding in `AttendanceLayout` so fixed Bottom Navigation does not hide content.
-- [ ] Preserve public/guest/unauthenticated page behavior (no authenticated navigation on landing/login/register).
-- [ ] Files: `src/layouts/AttendanceLayout.jsx`, `src/layouts/AdminLayout.jsx`, `src/layouts/LeaderLayout.jsx`, `src/layouts/UserLayout.jsx` (plus `NavigationShell.jsx` if introduced).
+- [x] Ensure Admin, Leader, User, and Attendance layouts consistently render the global navigation shell (Sidebar, Header, Bottom Nav, Drawer) while retaining role-specific wrappers.
+- [x] Fix insufficient bottom padding in `AttendanceLayout` so fixed Bottom Navigation does not hide content.
+- [x] Preserve public/guest/unauthenticated page behavior (no authenticated navigation on landing/login/register).
+- [x] Files: `src/layouts/AttendanceLayout.jsx`, `src/layouts/AdminLayout.jsx`, `src/layouts/LeaderLayout.jsx`, `src/layouts/UserLayout.jsx` (plus `NavigationShell.jsx` if introduced).
 
 ### 4.2 Review standalone authenticated pages and layout boundaries
 
-- [ ] Individually review `/user/materi/:id` (fullscreen PDF), `/user/form` (incomplete onboarding), and `/hajj/*` routes.
-- [ ] Integrate global navigation only where the PRD requires and where it does not break fullscreen/onboarding flows; document decisions in this file.
-- [ ] Verify submenu and detail routes keep the shell via existing layouts (Landing Page edit, attendance detail/history, user/event detail/edit).
-- [ ] Files: `src/routes/AppRoutes.jsx`, `src/layouts/AttendanceLayout.jsx` or relevant wrapper if a change is approved.
+- [x] Individually review `/user/materi/:id` (fullscreen PDF), `/user/form` (incomplete onboarding), and `/hajj/*` routes.
+- [x] Integrate global navigation only where the PRD requires and where it does not break fullscreen/onboarding flows; document decisions in this file.
+- [x] Verify submenu and detail routes keep the shell via existing layouts (Landing Page edit, attendance detail/history, user/event detail/edit).
+- [x] Files: `src/routes/AppRoutes.jsx`, `src/layouts/AttendanceLayout.jsx` or relevant wrapper if a change is approved.
+
+#### Phase 4.2 Standalone Page Decisions
+
+- `/user/materi/:id` (`UserMaterialPage`, guarded by `MaterialGuardRoute`): keep standalone. It is a fullscreen PDF reader with its own back-to-dashboard action and watermark; the global shell would shrink the reading area. No change.
+- `/user/form` (`IdentityPage`, guarded by `RequiredInCompletedIdentity`): keep standalone. It is a forced onboarding step for incomplete profiles; adding navigation would let users leave the onboarding flow. No change.
+- `/hajj/*` (`HajjDuasPage`, `HajjDuaListPage`, `HajjDuaDetailPage`): keep standalone. All three are self-contained fullscreen content flows with their own sticky headers, back buttons, and a quick-navigation panel, styled on a distinct emerald theme. Global navigation is not required by PRD §10 and would conflict with their layout and nested drawers. No change.
+- Nested routes confirmed to keep the shell through their layouts: `/admin/landing-page/edit/:sectionKey`, `/attendance/recaps` and `/attendance/recaps/:eventId`, `/attendance/members/:userId`, `/admin/users/*`, `/admin/events/*`, `/leader/*`, and `/user/*` (including `/user/finance/*`).
 
 ### 4.3 Verify Landing Page CMS horizontal navigation stays untouched
 
-- [ ] Confirm Admin `Landing Page` menu entry routes to `/admin/landing-page/edit` and opens the existing CMS without altering its horizontal section navigation, labels, fields, or editing workflows.
-- [ ] Make no changes to Landing Page CMS internal components unless a navigation regression requires a minimal fix.
-- [ ] Files reviewed (no planned edits): `src/pages/admin` Landing Page CMS files, `src/components/admin/...` landing sections.
+- [x] Confirm Admin `Landing Page` menu entry routes to `/admin/landing-page/edit` and opens the existing CMS without altering its horizontal section navigation, labels, fields, or editing workflows.
+- [x] Make no changes to Landing Page CMS internal components unless a navigation regression requires a minimal fix.
+- [x] Files reviewed (no planned edits): `src/pages/admin` Landing Page CMS files, `src/components/admin/...` landing sections.
+
+#### Phase 4.3 Verification Notes
+
+- `/admin/landing-page/edit` redirects to `hero`; `EditLandingPage` renders `LandingPageNav` (horizontal, sticky, scrollable `NavLink` list driven by `SECTIONS_LANDING_PAGE`) above the per-`sectionKey` section editors (`hero`, `about`, `statistics`, `testimonials`, `documentation`, `faq`, `footer`).
+- Navbar `Landing Page` entry (`/admin/landing-page/edit`) was added by Phase 2; no Landing Page CMS component, label, field, or editing workflow was modified in this project.
 
 ### 4.4 Remove duplicated Feature Hub shortcuts
 
