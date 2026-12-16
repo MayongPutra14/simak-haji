@@ -82,9 +82,9 @@ Finance submenus (unchanged):
 - **Admin:** `Ringkasan`, `Item Pembayaran`, `Tanah Suci`, `Transaksi Jamaah`, `Riwayat Transaksi`, `Keuangan Zona`, `Laporan Zona`, `Audit Log`.
 - **Leader:** `Ringkasan`, `Transaksi Jamaah`, `Riwayat Transaksi`, `Keuangan Zona`, `Laporan Zona`, `Audit Log`.
 
-- [ ] Verify every mapped path exists in `src/routes/AppRoutes.jsx` and that Finance paths match existing role routes.
-- [ ] Confirm `Landing Page` is Admin-only and `Rekap Absensi` appears only for Admin/Leader.
-- [ ] Confirm Jamaah cannot see Admin/Leader management items or other users' attendance.
+- [x] Verify every mapped path exists in `src/routes/AppRoutes.jsx` and that Finance paths match existing role routes.
+- [x] Confirm `Landing Page` is Admin-only and `Rekap Absensi` appears only for Admin/Leader.
+- [x] Confirm Jamaah cannot see Admin/Leader management items or other users' attendance.
 
 ### 1.4 Confirm proposed role-based Bottom Navigation composition
 
@@ -101,14 +101,35 @@ Notes:
 - Drawer ordering follows the standard global ordering with unauthorized items filtered out.
 - `Keuangan` remains an expandable group in both Sidebar and Drawer.
 
-- [ ] Review and approve the bottom-nav composition above with the client before Phase 3.
-- [ ] Confirm the floating Scan QR FAB remains separate and Jamaah-only.
+- [x] Review and approve the bottom-nav composition above with the client before Phase 3.
+- [x] Confirm the floating Scan QR FAB remains separate and Jamaah-only.
+
+#### Phase 1.3–1.4 Verification Notes
+
+**1.3 Route mapping (verified against `src/routes/AppRoutes.jsx`)**
+- All mapped paths exist with the expected guards: `/admin/*` under `ProtectedRoute(['admin'])`, `/leader/*` under `ProtectedRoute(['leader'])`, `/user/*` under `ProtectedRoute(['user'])` + `RequiredCompletedIdentity`, `/attendance/*` under `ProtectedRoute(['admin','leader'])`.
+- Finance paths match: Admin `/admin/finance` + `zones, jamaah, zone-summary, history, payment-items, holy-land, audit-log`; Leader `/leader/finance` + `zones, jamaah, zone-summary, history, audit-log`; Jamaah `/user/finance`, `/user/finance/obligations`, `/user/finance/history`.
+- `Landing Page` (`/admin/landing-page/edit`) is Admin-only; `Rekap Absensi` (`/attendance/recaps`) is Admin/Leader-only; `Absensi Saya` (`/user/attendance`) is Jamaah-only. Jamaah's `Jamaah` item stays hidden (empty path, not returned for the role).
+- Note: the `/attendance/*` guard is route-level; `JamaahAttendanceHistoryPage` (`/attendance/members/:userId`) is reachable only by Admin/Leader, so Jamaah cannot see other users' attendance.
+
+**1.4 Bottom-nav composition (approved 2026-12-16 via this request)**
+- Approved: Admin `Beranda, Jamaah, Event, Rekap Absensi, Keuangan`; Leader `Beranda, Jamaah, Event, Rekap Absensi, Keuangan`; Jamaah `Beranda, Event, Absensi Saya, Keuangan` + separate floating `Scan QR`.
+- Decision: `Scan QR` stays an isolated Jamaah-only FAB, never in Bottom Nav, drawer, or sidebar. Current code still renders it inside the Bottom Nav as `PrimaryNavItem`; extraction is planned in 3.3.
+- Caveat: client sign-off is recorded from this request; the agent cannot independently verify it.
 
 ### 1.5 Confirm shared component architecture and file boundaries
-- [ ] Confirm `getNavItems(role)` remains the central configuration; add only presentation metadata (e.g., bottom-nav surface flag) if needed.
-- [ ] Confirm shared helpers/subcomponents for route active-state checks and nested menu rendering to avoid desktop/mobile duplication.
-- [ ] Confirm mobile drawer state ownership between `Header` (hamburger trigger) and layouts/navigation shells.
-- [ ] Files reviewed: `src/components/ui/global/Navigation.jsx`, `src/components/ui/global/Header.jsx`, `src/layouts/*.jsx` (read-only).
+- [x] Confirm `getNavItems(role)` remains the central configuration; add only presentation metadata (e.g., bottom-nav surface flag) if needed.
+- [x] Confirm shared helpers/subcomponents for route active-state checks and nested menu rendering to avoid desktop/mobile duplication.
+- [x] Confirm mobile drawer state ownership between `Header` (hamburger trigger) and layouts/navigation shells.
+- [x] Files reviewed: `src/components/ui/global/Navigation.jsx`, `src/components/ui/global/Header.jsx`, `src/layouts/*.jsx` (read-only).
+
+#### Phase 1.5 Architecture Notes
+
+- **Single config:** `getNavItems(role)` in `navbar.js` already feeds both the desktop sidebar and mobile bottom nav. Keep it as the only menu source; Phase 3.1 may add presentation-only metadata (e.g., a bottom-nav surface flag) without duplicating menus.
+- **Active-state duplication:** `isExact` (hardcoded home paths) is repeated in `SidebarNavItem` and `StandardNavItem`, and `isChildRouteActive` lives inside `SidebarNavGroup`. Extract these pure helpers into `src/utils/helpers/navigation.js` (2.2) and reuse them for the drawer (3.4).
+- **Nested rendering:** only `SidebarNavGroup` renders submenus; the mobile bottom nav ignores `subItems` (parent links to the finance root). The drawer needs its own nested renderer built on the shared helpers, not a copy of the sidebar markup.
+- **Drawer state ownership:** no drawer exists today. `Header.jsx` renders the avatar and a mobile-only `Keluar` button (no hamburger), and each layout renders `Header` + `Navigation` independently. Decision: a shared shell (`NavigationShell`/`NavigationProvider`, 3.6) owns the drawer open state; `Header` only triggers open/close, and the drawer is rendered once at layout level.
+- **Layout inconsistency:** `AdminLayout`/`LeaderLayout`/`UserLayout` add `pb-20` for the fixed bottom nav; `AttendanceLayout` does not (Phase 4.1). Header mobile logout should be reconciled with the drawer footer logout (3.5).
 
 ---
 
