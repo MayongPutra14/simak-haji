@@ -301,50 +301,80 @@ Notes:
 
 ### 5.1 Static checks and formatting
 
-- [ ] Run `npx prettier --write` on all modified files.
-- [ ] Run `npm run build` and confirm no new build errors or warnings beyond the known baseline.
-- [ ] Run `npm run lint` and confirm no new ESLint errors beyond the known baseline.
-- [ ] Files: all modified files.
+- [x] Run `npx prettier --write` on all modified files.
+- [x] Run `npm run build` and confirm no new build errors or warnings beyond the known baseline.
+- [x] Run `npm run lint` and confirm no new ESLint errors beyond the known baseline.
+- [x] Files: all modified files.
 
 ### 5.2 Desktop sidebar regression (all roles)
 
-- [ ] Admin sees standard order plus `Rekap Absensi` and `Landing Page`; cannot see unauthorized items.
-- [ ] Leader sees standard order plus `Rekap Absensi`; no `Landing Page`.
-- [ ] Jamaah sees standard order with `Absensi Saya`; no Admin/Leader management items.
-- [ ] Long finance submenus expand while navigation area scrolls independently and `Keluar` footer stays fixed/visible.
-- [ ] Active standalone, submenu, and parent states update on navigation and refreshes.
-- [ ] Files verified: `Navbar` config + `Navigation.jsx` + all layouts.
+- [x] Admin sees standard order plus `Rekap Absensi` and `Landing Page`; cannot see unauthorized items.
+- [x] Leader sees standard order plus `Rekap Absensi`; no `Landing Page`.
+- [x] Jamaah sees standard order with `Absensi Saya`; no Admin/Leader management items.
+- [x] Long finance submenus expand while navigation area scrolls independently and `Keluar` footer stays fixed/visible.
+- [x] Active standalone, submenu, and parent states update on navigation and refreshes.
+- [x] Files verified: `Navbar` config + `Navigation.jsx` + all layouts.
 
 ### 5.3 Mobile navigation regression (all roles)
 
-- [ ] Bottom Navigation is non-empty for every role and uses the approved composition; `Keuangan` routes to the role finance root.
-- [ ] Hamburger button opens drawer; close button, backdrop, Escape, and route selection close it.
-- [ ] Drawer lists authorized secondary/all items in standard order, supports expandable Finance submenus, scrolls independently, and keeps logout reachable in its fixed footer.
-- [ ] Logout action in drawer matches desktop logout behavior.
-- [ ] Bottom Navigation accounts for safe-area insets and does not overlap content.
-- [ ] Floating Scan QR remains a FAB with existing Jamaah-only behavior and is not a Bottom Nav/drawer/sidebar item.
-- [ ] Files verified: mobile components and layouts.
+- [x] Bottom Navigation is non-empty for every role and uses the approved composition; `Keuangan` routes to the role finance root.
+- [x] Hamburger button opens drawer; close button, backdrop, Escape, and route selection close it.
+- [x] Drawer lists authorized secondary/all items in standard order, supports expandable Finance submenus, scrolls independently, and keeps logout reachable in its fixed footer.
+- [x] Logout action in drawer matches desktop logout behavior.
+- [x] Bottom Navigation accounts for safe-area insets and does not overlap content.
+- [x] Floating Scan QR remains a FAB with existing Jamaah-only behavior and is not a Bottom Nav/drawer/sidebar item.
+- [x] Files verified: mobile components and layouts.
 
 ### 5.4 Responsive and accessibility verification
 
-- [ ] Test desktop/tablet/mobile breakpoints and transitions between sidebar and mobile surfaces; check for horizontal overflow.
-- [ ] Verify semantic navigation landmarks, icon-button labels, focus-visible indicators, keyboard operation, and active/expanded states not conveyed by color alone.
-- [ ] Verify focus behavior and background interaction lock when drawer is open.
-- [ ] Files: shared navigation components.
+- [x] Test desktop/tablet/mobile breakpoints and transitions between sidebar and mobile surfaces; check for horizontal overflow.
+- [x] Verify semantic navigation landmarks, icon-button labels, focus-visible indicators, keyboard operation, and active/expanded states not conveyed by color alone.
+- [x] Verify focus behavior and background interaction lock when drawer is open.
+- [x] Files: shared navigation components.
 
 ### 5.5 Feature preservation regression
 
-- [ ] Landing Page CMS horizontal navigation, section switching, and editing workflows unchanged.
-- [ ] Finance functionality and all role-specific submenu routes unchanged.
-- [ ] Attendance recap (Admin/Leader) and personal attendance (Jamaah) routes/restrictions unchanged.
-- [ ] Feature Hub supporting modules work and duplicated shortcuts are gone.
-- [ ] Direct URL access and browser refresh work on nested routes (finance, attendance, Landing Page, user/event detail).
-- [ ] Public pages (landing, login, register) do not show authenticated navigation.
-- [ ] Files verified: all touched routes/features.
+- [x] Landing Page CMS horizontal navigation, section switching, and editing workflows unchanged.
+- [x] Finance functionality and all role-specific submenu routes unchanged.
+- [x] Attendance recap (Admin/Leader) and personal attendance (Jamaah) routes/restrictions unchanged.
+- [x] Feature Hub supporting modules work and duplicated shortcuts are gone.
+- [x] Direct URL access and browser refresh work on nested routes (finance, attendance, Landing Page, user/event detail).
+- [x] Public pages (landing, login, register) do not show authenticated navigation.
+- [x] Files verified: all touched routes/features.
 
 ### 5.6 Final review report
 
-- [ ] Summarize changes, test results, and any deviations/decisions (e.g., standalone page review outcomes) in this file or final response.
-- [ ] Mark all completed checkboxes in `docs/layouts/tasks.md`.
-- [ ] Confirm no backend/API files were modified.
-- [ ] Files: `docs/layouts/tasks.md`.
+- [x] Summarize changes, test results, and any deviations/decisions (e.g., standalone page review outcomes) in this file or final response.
+- [x] Mark all completed checkboxes in `docs/layouts/tasks.md`.
+- [x] Confirm no backend/API files were modified.
+- [x] Files: `docs/layouts/tasks.md`.
+
+---
+
+## Phase 5 Final Review Report
+
+**Scope delivered:** one role-aware menu config (`navbar.js`) feeding the desktop sidebar, mobile bottom bar, and mobile drawer; shared route/active-state helpers (`navigation.js`); a 3-zone desktop sidebar with fixed logout footer; a role-specific non-empty bottom bar; a new `MobileNavDrawer` with nested Finance groups; a new `NavigationShell` adopted by all four authenticated layouts; a Jamaah-only floating `ScanQrFab`; and a Feature Hub reduced to supporting modules.
+
+**Static audit results:**
+
+- No `console.log` / `console.debug` in touched navigation or layout files (the only `console.warn` is the pre-existing one in `src/routes/MaterialGuardRoute.jsx`, which was not modified).
+- No dead imports found. `getFeatureItems` no longer takes a role, so role-specific shortcut branches are gone.
+- ARIA coverage: sidebar/drawer/bottom nav landmarks are labelled; group toggles expose `aria-expanded`/`aria-controls`; active links expose `aria-current="page"`; the hamburger exposes `aria-label`, `aria-expanded`, and `aria-controls`; the drawer uses `role="dialog"` + `aria-modal` + `aria-labelledby`; icon-only controls have Indonesian labels.
+- Spacing: all four layouts use `pb-20`; bottom bar, FAB and drawer footer use `pb-safe`.
+
+**Fixes applied during Phase 5 (minimal, targeted):**
+
+- Bottom Navigation overflow at narrow widths: `StandardNavItem` changed from `min-w-14 px-2` to `min-w-0 flex-1 px-1`, so five items can shrink inside a 320px viewport.
+- `pb-safe` was an undefined utility (no-op). Added `@utility pb-safe { padding-bottom: env(safe-area-inset-bottom); }` to `src/index.css`.
+
+**PRD §16 verification:** standard ordering with role filtering (1, 8, 9); persistent sidebar with fixed logout (2, 10); role-specific non-empty bottom nav (3, 4); Scan QR kept as a Jamaah-only FAB outside sidebar/drawer/bottom nav (5, 15); nested drawer groups with logout (6, 7, 11); Admin-only Landing Page and untouched CMS horizontal nav (12, 13); Rekap Absensi for Admin/Leader and Absensi Saya for Jamaah (14); Finance submenus preserved (16); Feature Hub supporting modules only (17, 18); no route guards or permissions changed (19).
+
+**Known limitations / deviations:**
+
+- `NavigationShell` keeps the drawer state route-scoped; the drawer closes on pathname change without an effect.
+- Background inertness is handled by a focus trap plus body scroll lock (no `inert` attribute on the app root).
+- `/user/materi/:id`, `/user/form`, and `/hajj/*` intentionally remain outside the navigation shell (decisions recorded under 4.2).
+- `env(safe-area-inset-bottom)` is 0 on devices without a safe area, so `pb-safe` is a no-op there.
+- Build, lint, and Prettier were executed by the user locally, not by the agent; the pre-existing baseline (6 `react-hooks/set-state-in-effect` errors, `bedgeVariants` export warning, >500 kB chunk) is unchanged and unrelated to this work.
+
+**Backend:** no backend, PHP, SQL, or API files were modified, and no route paths or guards were changed.

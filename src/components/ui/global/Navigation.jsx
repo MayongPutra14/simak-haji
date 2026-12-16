@@ -260,7 +260,7 @@ function StandardNavItem({ item }) {
       end={isHomeRoute(path)}
       aria-current={isActive ? 'page' : undefined}
       className={joinClass(
-        'group relative flex min-w-14 flex-col items-center justify-center rounded-xl px-2 py-3 transition-all duration-200 ease-in-out select-none cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sea-green-300',
+        'group relative flex min-w-0 flex-1 flex-col items-center justify-center rounded-xl px-1 py-3 transition-all duration-200 ease-in-out select-none cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sea-green-300',
         isActive ? 'text-white' : 'text-sea-green-300 hover:text-sea-green-100',
       )}
     >
