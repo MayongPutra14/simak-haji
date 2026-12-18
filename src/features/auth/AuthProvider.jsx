@@ -1,5 +1,6 @@
 import { useState, useMemo, useCallback } from 'react';
 import { api } from '../../utils/user/api';
+import { clearAuthTokens } from './authTokenStore';
 import { AuthContext } from './AuthContext';
 
 export default function AuthProvider({ children }) {
@@ -27,6 +28,7 @@ export default function AuthProvider({ children }) {
     } catch (error) {
       console.error('Failed delete session from server:', error);
     } finally {
+      clearAuthTokens();
       setUser(null);
       localStorage.removeItem('user_data');
       localStorage.removeItem('user');

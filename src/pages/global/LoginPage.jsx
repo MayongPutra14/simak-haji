@@ -50,7 +50,11 @@ export default function LoginPage() {
       const result = await mutateLogin(data);
 
       if (result && result.status === 'success') {
-        const userData = result.data;
+        const {
+          accessToken: _accessToken,
+          csrfToken: _csrfToken,
+          ...userData
+        } = result.data || {};
 
         authLogin(userData);
 

@@ -212,11 +212,11 @@ Frontend stack (planned at the bottom): React.js + Vite + Axios.
 > Detailed frontend tasks will be expanded from `docs/security-update/fe-security-documentation.md` before implementation.
 
 ### F1 — Centralized API Client
-- [ ] Implement centralized Axios instance with `withCredentials: true` for cookie endpoints and base URL from environment configuration.
-- [ ] Add request interceptor that attaches `Authorization: Bearer <accessToken>` from application memory only.
-- [ ] Add response interceptor that detects HTTP 401, performs refresh, retries the original request once, and does not refresh on HTTP 403.
-- [ ] Implement single-flight refresh protection for concurrent 401 responses and prevent infinite retry loops.
-- [ ] Ensure refresh failure clears auth state and redirects to login.
+- [x] Implement centralized Axios instance with `withCredentials: true` for cookie endpoints and base URL from environment configuration.
+- [x] Add request interceptor that attaches `Authorization: Bearer <accessToken>` from application memory only.
+- [x] Add response interceptor that detects HTTP 401, performs refresh, retries the original request once, and does not refresh on HTTP 403.
+- [x] Implement single-flight refresh protection for concurrent 401 responses and prevent infinite retry loops.
+- [x] Ensure refresh failure clears auth state and redirects to login.
 
 ### F2 — Authentication State & Routes
 - [ ] Implement centralized authentication state (`initializing`, `authenticated`, `unauthenticated`, `refreshing`).

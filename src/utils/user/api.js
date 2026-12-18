@@ -1,15 +1,12 @@
-import axios from 'axios';
 import { FINANCE_ALL_VALUE, FINANCE_PER_PAGE } from '../helpers/constant';
+import { api } from '../api/client';
+import {
+  readCsrfCookie,
+  setAccessToken,
+  setCsrfToken,
+} from '../../features/auth/authTokenStore';
 
-const BASE_URL = import.meta.env.VITE_API_BASE_URL;
-
-export const api = axios.create({
-  baseURL: BASE_URL,
-  withCredentials: true,
-  headers: {
-    'Content-Type': 'application/json',
-  },
-});
+export { api };
 
 export const loginApi = async (user) => {
   try {
@@ -19,10 +16,30 @@ export const loginApi = async (user) => {
     };
 
     const response = await api.post('login.php', payload);
-    return response.data;
+    const responseData = response.data;
+    const loginData = responseData?.data;
+
+    if (responseData?.status === 'success' && loginData?.accessToken) {
+      setAccessToken(loginData.accessToken);
+      setCsrfToken(loginData.csrfToken || readCsrfCookie());
+    }
+
+    return responseData;
   } catch (error) {
+    const rawRetryAfter = error.response?.headers?.['retry-after'];
+    const parsedRetryAfter = Number(rawRetryAfter);
+    const retryAfter =
+      rawRetryAfter !== undefined &&
+      rawRetryAfter !== null &&
+      rawRetryAfter !== '' &&
+      Number.isFinite(parsedRetryAfter)
+        ? parsedRetryAfter
+        : null;
+
     return {
       status: 'failed',
+      statusCode: error.response?.status ?? null,
+      retryAfter,
       message: error.response?.data?.message || 'Login gagal.',
     };
   }
