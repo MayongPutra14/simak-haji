@@ -1,26 +1,27 @@
 import { Navigate, Outlet, useLocation } from 'react-router';
 import { useAuth } from '../features/auth/useAuth';
+import AuthLoadingScreen from '../components/ui/global/AuthLoadingScreen';
 
 const ProtectedRoute = ({ allowedRoles }) => {
   const location = useLocation();
-  const { user } = useAuth();
+  const { user, status } = useAuth();
 
-  // Redirect unauthenticated users to landing page
-  if (!user) {
-    return <Navigate to="/" state={{ from: location }} replace />;
+  if (status === 'initializing' || status === 'refreshing') {
+    return <AuthLoadingScreen />;
   }
 
-  // Normalize user role to lowercase string
+  if (status !== 'authenticated' || !user) {
+    return <Navigate to="/login" state={{ from: location }} replace />;
+  }
+
   const currentRole = String(user.role || '')
     .toLowerCase()
     .trim();
 
-  // Normalize allowedRoles array to lowercase
   const normalizedAllowedRoles = allowedRoles?.map((role) =>
     String(role).toLowerCase().trim(),
   );
 
-  // Check if current role is authorized
   if (normalizedAllowedRoles && !normalizedAllowedRoles.includes(currentRole)) {
     if (currentRole === 'admin') {
       return <Navigate to="/admin/home" replace />;

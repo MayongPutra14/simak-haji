@@ -34,3 +34,52 @@
 
 - `npx eslint` on all changed files: passed (0 errors, 0 warnings).
 - `npm run build`: passed; only existing chunk-size warning.
+
+## Frontend Phase F2 — Authentication State & Routes (2026-12-18)
+
+### Files touched
+
+- Updated `src/features/auth/authTokenStore.js`
+  - Added refresh-state listeners (`subscribeRefreshing`, `notifyRefreshing`).
+- Updated `src/utils/api/client.js`
+  - `refreshAccessToken({ notifyOnFailure })` emits refresh start/end; bootstrap refresh failure clears tokens without triggering auth-failure redirect.
+  - Mid-session refresh failure clears tokens and notifies auth-failure subscribers.
+- Updated `src/features/auth/AuthProvider.jsx`
+  - Central auth state: `initializing`, `authenticated`, `refreshing`, `unauthenticated`.
+  - App start: ignores localStorage profile; calls `POST refresh.php` (CSRF from memory/cookie), stores `accessToken` + `csrfToken` in memory, calls `GET check-auth.php` with Bearer token, maps only `{ id, fullName, portionNumber, role, zone, photoUrl, isCompleted }` into profile state. 401/failure clears tokens/profile and sets `unauthenticated`.
+  - Subscribes to auth-failure events: clears profile/tokens, sets `unauthenticated`, navigates to `/login`.
+  - `login` accepts `{ accessToken, csrfToken, user }` from `POST login.php`, stores tokens in memory only, normalizes role, exposes limited profile fields.
+  - `logout` calls `POST logout.php` (CSRF via interceptor), always clears tokens/profile/legacy auth keys and navigates to `/login`.
+  - Removes legacy localStorage keys `user_data`, `user`, `token` on start and logout; no auth persistence added.
+  - Removed legacy localStorage writes from `completeIdentity` (updates in-memory profile only).
+- Updated `src/App.jsx`
+  - `AuthProvider` now wraps inside `BrowserRouter` so logout/auth-failure redirects can use router navigation.
+- Added `src/components/ui/global/AuthLoadingScreen.jsx`
+  - Loading UI for `initializing` / `refreshing` auth states.
+- Updated `src/routes/ProtectedRoute.jsx`, `PublicRoute.jsx`, `IdentityGuard.jsx`
+  - Guards wait during `initializing`/`refreshing`; unauthenticated users redirect to `/login`; role redirects preserved with normalized lowercase roles; identity completion checks preserve boolean/0/1 handling.
+- Updated `src/utils/user/api.js`
+  - `loginApi` now returns `response.data` directly and exposes `statusCode` plus numeric `retryAfter` (`Retry-After`, fallback 30s on 429); no token persistence in the API helper.
+  - Removed unused legacy `getUserGlobalProfile` localStorage reader.
+- Updated `src/pages/global/LoginPage.jsx`, `src/fragments/LoginFormFragment.jsx`, `src/components/ui/form/LoginForm.jsx`
+  - Login uses `data.accessToken`, `data.csrfToken`, `data.user`.
+  - On 429, disables submit and shows countdown from `Retry-After`; no auto-retry; submit handler also ignores input while countdown is active.
+  - Replaced legacy profile persistence with in-memory `AuthProvider.login`.
+- Updated `src/pages/user/IdentityPage.jsx`
+  - Reads auth user id from `useAuth()`; removed direct localStorage `user_data` read.
+- Updated `src/components/ui/global/Navigation.jsx`, `MobileNavDrawer.jsx`, `src/components/ui/inputs/UpdatePasswordCard.jsx`
+  - Logout delegates navigation to `AuthProvider.logout`; password update awaits logout before continuing.
+
+### API behavior
+
+- App start/reload: `POST refresh.php` (cookies + `X-CSRF-Token`) → `GET check-auth.php` (Bearer access token). Refresh failure does not retry and lands on unauthenticated state.
+- Login: `POST login.php` with `{ nomor_porsi, password }`; success stores tokens in memory and profile from `data.user`; 400 shows generic error; 429 disables submit with countdown.
+- Logout: `POST logout.php` with cookies + `X-CSRF-Token`; in-memory tokens/profile/state cleared regardless of response, then redirects to `/login`.
+- Preserved non-auth storage: `identity_form_draft_*`, `profile_cards_order`, `scrollPosition`, admin/leader create-user draft session keys.
+
+### Verification
+
+- `npx prettier --write` on changed files: completed.
+- `npx eslint` on all F2 changed files: passed (0 errors, 0 warnings).
+- `npm run build`: passed; only existing chunk-size warning.
+- No F3/F4 changes made.

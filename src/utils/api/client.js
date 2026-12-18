@@ -5,7 +5,9 @@ import {
   readCsrfCookie,
   setAccessToken,
   setCsrfToken,
+  clearAuthTokens,
   clearAuthAndNotify,
+  notifyRefreshing,
 } from '../../features/auth/authTokenStore';
 
 const BASE_URL = import.meta.env.VITE_API_BASE_URL;
@@ -58,9 +60,10 @@ const refreshClient = axios.create({
 
 let refreshPromise = null;
 
-export const refreshAccessToken = () => {
+export const refreshAccessToken = ({ notifyOnFailure = true } = {}) => {
   if (refreshPromise) return refreshPromise;
 
+  notifyRefreshing(true);
   refreshPromise = (async () => {
     try {
       const csrfToken = getCsrfToken() || readCsrfCookie();
@@ -80,10 +83,15 @@ export const refreshAccessToken = () => {
       setCsrfToken(data.csrfToken || readCsrfCookie());
       return data.accessToken;
     } catch (error) {
-      clearAuthAndNotify();
+      if (notifyOnFailure) {
+        clearAuthAndNotify();
+      } else {
+        clearAuthTokens();
+      }
       throw error;
     } finally {
       refreshPromise = null;
+      notifyRefreshing(false);
     }
   })();
 

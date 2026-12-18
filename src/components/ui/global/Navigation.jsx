@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { NavLink, useLocation, useNavigate } from 'react-router';
+import { NavLink, useLocation } from 'react-router';
 import {
   IconChevronDown,
   IconLogout,
@@ -208,11 +208,9 @@ function SidebarNavGroup({ item }) {
  *
  */
 function LogoutNavItem() {
-  const navigate = useNavigate();
   const { logout } = useAuth();
   const handleLogout = () => {
     logout();
-    navigate('/login', { replace: true });
   };
 
   return (

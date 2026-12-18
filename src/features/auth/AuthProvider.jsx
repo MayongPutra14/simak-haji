@@ -1,55 +1,141 @@
-import { useState, useMemo, useCallback } from 'react';
-import { api } from '../../utils/user/api';
-import { clearAuthTokens } from './authTokenStore';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useNavigate } from 'react-router';
+import { api, refreshAccessToken } from '../../utils/api/client';
+import {
+  clearAuthTokens,
+  readCsrfCookie,
+  setAccessToken,
+  setCsrfToken,
+  subscribeAuthFailure,
+  subscribeRefreshing,
+} from './authTokenStore';
 import { AuthContext } from './AuthContext';
 
-export default function AuthProvider({ children }) {
-  // TAKE USER DATA IF USER HAS LOGGED
-  const [user, setUser] = useState(() => {
-    try {
-      const savedUser = localStorage.getItem('user_data');
-      return savedUser ? JSON.parse(savedUser) : null;
-    } catch (_error) {
-      localStorage.removeItem('user_data');
-      return null;
-    }
-  });
+const PROFILE_FIELDS = [
+  'id',
+  'fullName',
+  'portionNumber',
+  'role',
+  'zone',
+  'photoUrl',
+  'isCompleted',
+];
 
-  // LOGIN FUNCTION
-  const login = useCallback((userData) => {
-    setUser(userData);
-    localStorage.setItem('user_data', JSON.stringify(userData));
+const pickProfile = (profile) => {
+  if (!profile) return null;
+  const picked = {};
+  PROFILE_FIELDS.forEach((field) => {
+    picked[field] = profile[field] ?? null;
+  });
+  picked.role = String(picked.role || '').toLowerCase();
+  if (picked.isCompleted === null) picked.isCompleted = false;
+  return picked;
+};
+
+const clearLegacyAuthStorage = () => {
+  if (typeof localStorage === 'undefined') return;
+  ['user_data', 'user', 'token'].forEach((key) => localStorage.removeItem(key));
+};
+
+export default function AuthProvider({ children }) {
+  const navigate = useNavigate();
+  const [user, setUser] = useState(null);
+  const [status, setStatus] = useState('initializing');
+
+  useEffect(() => {
+    let active = true;
+    clearLegacyAuthStorage();
+
+    const bootstrap = async () => {
+      try {
+        await refreshAccessToken({ notifyOnFailure: false });
+        const response = await api.get('check-auth.php');
+        const payload = response.data;
+
+        if (!active) return;
+
+        if (
+          payload?.status === 'success' &&
+          payload?.authenticated &&
+          payload?.data
+        ) {
+          setUser(pickProfile(payload.data));
+          setStatus('authenticated');
+        } else {
+          clearAuthTokens();
+          setUser(null);
+          setStatus('unauthenticated');
+        }
+      } catch (_error) {
+        if (!active) return;
+        clearAuthTokens();
+        setUser(null);
+        setStatus('unauthenticated');
+      }
+    };
+
+    bootstrap();
+
+    return () => {
+      active = false;
+    };
   }, []);
 
-  //  LOGOUT FUNCTION
+  useEffect(() => {
+    return subscribeAuthFailure(() => {
+      clearAuthTokens();
+      setUser(null);
+      setStatus('unauthenticated');
+      navigate('/login', { replace: true });
+    });
+  }, [navigate]);
+
+  useEffect(() => {
+    return subscribeRefreshing((isRefreshing) => {
+      if (isRefreshing) {
+        setStatus((prev) => (prev === 'authenticated' ? 'refreshing' : prev));
+      } else {
+        setStatus((prev) => (prev === 'refreshing' ? 'authenticated' : prev));
+      }
+    });
+  }, []);
+
+  const login = useCallback((authData) => {
+    const { accessToken, csrfToken, user: profile } = authData || {};
+    if (!accessToken || !profile) return null;
+
+    setAccessToken(accessToken);
+    setCsrfToken(csrfToken || readCsrfCookie());
+    const nextUser = pickProfile(profile);
+    setUser(nextUser);
+    setStatus('authenticated');
+    return nextUser;
+  }, []);
+
   const logout = useCallback(async () => {
     try {
       await api.post('logout.php');
     } catch (error) {
-      console.error('Failed delete session from server:', error);
+      console.error('Failed to logout:', error?.message || error);
     } finally {
       clearAuthTokens();
-      setUser(null);
-      localStorage.removeItem('user_data');
-      localStorage.removeItem('user');
-      localStorage.removeItem('token');
+      clearLegacyAuthStorage();
       localStorage.removeItem('identity_form_draft_guest');
+      setUser(null);
+      setStatus('unauthenticated');
+      navigate('/login', { replace: true });
     }
-  }, []);
+  }, [navigate]);
 
-  // FUNCTION TO CHANGE is_complete TO true AFTER FILL THE FORM
   const completeIdentity = useCallback(() => {
-    setUser((prevUser) => {
-      if (!prevUser) return null;
-      const updatedUser = { ...prevUser, isCompleted: true };
-      localStorage.setItem('user_data', JSON.stringify(updatedUser));
-      return updatedUser;
-    });
+    setUser((prevUser) =>
+      prevUser ? { ...prevUser, isCompleted: true } : prevUser,
+    );
   }, []);
 
   const contextValue = useMemo(
-    () => ({ user, login, logout, completeIdentity }),
-    [user, login, logout, completeIdentity],
+    () => ({ user, status, login, logout, completeIdentity }),
+    [user, status, login, logout, completeIdentity],
   );
 
   return (

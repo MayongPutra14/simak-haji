@@ -14,8 +14,7 @@ const IdentityPage = () => {
   const [isLoading, setIsLoading] = useState(false);
   const navigate = useNavigate();
 
-  const currentUser = JSON.parse(localStorage.getItem('user_data')) || {};
-  const userId = currentUser.id || currentUser.data?.id || user?.id;
+  const userId = user?.id;
 
   const [modal, setModal] = useState({
     isOpen: false,

@@ -1,10 +1,5 @@
 import { FINANCE_ALL_VALUE, FINANCE_PER_PAGE } from '../helpers/constant';
 import { api } from '../api/client';
-import {
-  readCsrfCookie,
-  setAccessToken,
-  setCsrfToken,
-} from '../../features/auth/authTokenStore';
 
 export { api };
 
@@ -16,17 +11,12 @@ export const loginApi = async (user) => {
     };
 
     const response = await api.post('login.php', payload);
-    const responseData = response.data;
-    const loginData = responseData?.data;
-
-    if (responseData?.status === 'success' && loginData?.accessToken) {
-      setAccessToken(loginData.accessToken);
-      setCsrfToken(loginData.csrfToken || readCsrfCookie());
-    }
-
-    return responseData;
+    return response.data;
   } catch (error) {
-    const rawRetryAfter = error.response?.headers?.['retry-after'];
+    const statusCode = error.response?.status ?? null;
+    const rawRetryAfter =
+      error.response?.headers?.['retry-after'] ??
+      error.response?.headers?.get?.('retry-after');
     const parsedRetryAfter = Number(rawRetryAfter);
     const retryAfter =
       rawRetryAfter !== undefined &&
@@ -34,11 +24,13 @@ export const loginApi = async (user) => {
       rawRetryAfter !== '' &&
       Number.isFinite(parsedRetryAfter)
         ? parsedRetryAfter
-        : null;
+        : statusCode === 429
+          ? 30
+          : null;
 
     return {
       status: 'failed',
-      statusCode: error.response?.status ?? null,
+      statusCode,
       retryAfter,
       message: error.response?.data?.message || 'Login gagal.',
     };
@@ -122,18 +114,6 @@ export const updateProfileIdentity = async (userId, formData) => {
   }
 
   return response.data;
-};
-
-export const getUserGlobalProfile = () => {
-  const globalProfile = localStorage.getItem('user');
-  if (!globalProfile) return null;
-
-  try {
-    return JSON.parse(globalProfile);
-  } catch (error) {
-    console.error('Error fetching global data:', error);
-    return globalProfile;
-  }
 };
 
 export const getUserProfile = async (userId) => {

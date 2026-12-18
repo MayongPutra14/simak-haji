@@ -1,10 +1,15 @@
 import { Navigate, Outlet } from 'react-router';
 import { useAuth } from '../features/auth/useAuth';
+import AuthLoadingScreen from '../components/ui/global/AuthLoadingScreen';
 
 export default function PublicRoute() {
-  const { user } = useAuth();
+  const { user, status } = useAuth();
 
-  if (user) {
+  if (status === 'initializing' || status === 'refreshing') {
+    return <AuthLoadingScreen />;
+  }
+
+  if (status === 'authenticated' && user) {
     const currentRole = String(user.role || '')
       .toLowerCase()
       .trim();

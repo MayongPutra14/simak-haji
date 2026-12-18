@@ -219,12 +219,12 @@ Frontend stack (planned at the bottom): React.js + Vite + Axios.
 - [x] Ensure refresh failure clears auth state and redirects to login.
 
 ### F2 — Authentication State & Routes
-- [ ] Implement centralized authentication state (`initializing`, `authenticated`, `unauthenticated`, `refreshing`).
-- [ ] Establish authentication from a valid Access Token or successful refresh; never trust Local Storage profile data as authentication.
-- [ ] Update protected routes and role-based navigation using centralized auth state while preserving existing route structures.
-- [ ] Update login and logout flows to use the new endpoints, cookie/CSRF behavior, and in-memory Access Token storage.
-- [ ] Remove Local Storage/Session Storage/IndexedDB storage of authentication credentials and obsolete legacy auth logic.
-- [ ] Keep only permitted non-sensitive profile fields for UI rendering and clear stale profile data on auth failure.
+- [x] Implement centralized authentication state (`initializing`, `authenticated`, `unauthenticated`, `refreshing`).
+- [x] Establish authentication from a valid Access Token or successful refresh; never trust Local Storage profile data as authentication.
+- [x] Update protected routes and role-based navigation using centralized auth state while preserving existing route structures.
+- [x] Update login and logout flows to use the new endpoints, cookie/CSRF behavior, and in-memory Access Token storage.
+- [x] Remove Local Storage/Session Storage/IndexedDB storage of authentication credentials and obsolete legacy auth logic.
+- [x] Keep only permitted non-sensitive profile fields for UI rendering and clear stale profile data on auth failure.
 
 ### F3 — Frontend XSS & Security Hardening
 - [ ] Audit unsafe HTML rendering and sanitize rich text/content where required.

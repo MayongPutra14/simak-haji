@@ -1,6 +1,7 @@
 let accessToken = null;
 let csrfToken = null;
 const authFailureListeners = new Set();
+const refreshingListeners = new Set();
 
 export const getAccessToken = () => accessToken;
 
@@ -40,6 +41,21 @@ export const clearAuthAndNotify = () => {
   authFailureListeners.forEach((listener) => {
     try {
       listener();
+    } catch (_error) {
+      // Ignore listener errors so all subscribers are notified.
+    }
+  });
+};
+
+export const subscribeRefreshing = (listener) => {
+  refreshingListeners.add(listener);
+  return () => refreshingListeners.delete(listener);
+};
+
+export const notifyRefreshing = (isRefreshing) => {
+  refreshingListeners.forEach((listener) => {
+    try {
+      listener(isRefreshing);
     } catch (_error) {
       // Ignore listener errors so all subscribers are notified.
     }

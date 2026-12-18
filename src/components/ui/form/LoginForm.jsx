@@ -7,7 +7,11 @@ import { loginSchema } from '../../../utils/schemas/loginSchema';
 import Button from '../global/Button.jsx';
 import { IconIdCard, IconLock } from '../../../utils/helpers/decorations.js';
 
-export default function LoginForm({ onSubmit }) {
+export default function LoginForm({
+  onSubmit,
+  disabled = false,
+  rateLimitSeconds = 0,
+}) {
   const [showPassword, setShowPassword] = useState(false);
 
   const {
@@ -62,10 +66,22 @@ export default function LoginForm({ onSubmit }) {
         type="submit"
         variant="primary"
         isLoading={isSubmitting}
+        disabled={disabled}
         className="w-full mt-2 py-3 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold rounded-xl shadow-lg shadow-emerald-950/50 transition-all duration-200 active:scale-[0.98]"
       >
-        {isSubmitting ? 'Mengecek...' : 'Masuk'}
+        {isSubmitting
+          ? 'Mengecek...'
+          : disabled
+            ? `Tunggu ${rateLimitSeconds} detik`
+            : 'Masuk'}
       </Button>
+
+      {rateLimitSeconds > 0 && (
+        <p className="text-sm text-center text-amber-300">
+          Terlalu banyak percobaan login. Coba lagi dalam {rateLimitSeconds}{' '}
+          detik.
+        </p>
+      )}
 
       {/* LINK TO REGISTER */}
       <div className="mt-4 text-sm text-center text-slate-300">
