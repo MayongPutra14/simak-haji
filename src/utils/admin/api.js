@@ -295,9 +295,11 @@ export const deleteEventAPI = async (eventId) => {
 // LANDING PAGE
 
 export const getLandingContentAPI = async () => {
-  const response = await api.post('admin.php', {
-    action: 'get_landing_content',
-  });
+  const response = await api.post(
+    'admin.php',
+    { action: 'get_landing_content' },
+    { skipAuthRefresh: true },
+  );
 
   return response.data;
 };

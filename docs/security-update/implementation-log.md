@@ -118,3 +118,19 @@
 - `npx eslint` on changed files: 0 errors on new/changed code; the pre-existing baseline `react-hooks/set-state-in-effect` error remains at `src/components/ui/global/ProfileDetail.jsx:284` (line untouched).
 - `npm run build` passed with existing warning only.
 - No commit created; F4 not started.
+
+## Frontend Phase F4 — Frontend Testing & Verification (2026-12-18)
+
+### Static / code verification
+
+- **Credential storage audit:** `localStorage` writes are limited to `identity_form_draft_*` and `profile_cards_order`; `sessionStorage` writes are limited to `draft_user_id`, `current_step`, and `scrollPosition`. No `IndexedDB` usage. `AuthProvider` only removes legacy keys (`user_data`, `user`, `token`) and never reads profile/tokens from storage. Access/CSRF tokens remain in-memory in `authTokenStore.js`.
+- **API client audit:** all backend calls use `src/utils/api/client.js`; both `api` and `refreshClient` use `import.meta.env.VITE_API_BASE_URL` with `withCredentials: true`. External direct `fetch`/Axios calls are only Cloudinary uploads, Nominatim search, equran.id, and material download fallback.
+- **SEC-016 (XSS):** ran a temporary headless-Chrome harness against `src/utils/helpers/security.js` (outside repo, removed after test): 21/21 assertions passed. `sanitizeRichTextHtml()` removed `<script>`, `<img onerror>`, `onclick`, `javascript:` hrefs, `<svg>`, `<iframe>`, `<style>`, and `<form>` while preserving safe tags; `sanitizeUrl()` blocked `javascript:` (mixed-case/newline), `data:text/html`, `vbscript:`, and protocol-relative URLs while allowing `https:`, `mailto:`, and local paths; `sanitizeImageUrl()` blocked SVG data URIs and `javascript:` while allowing PNG data URIs; `validateImageFile()` rejected disguised HTML/oversized files and accepted PNG. Only dynamic `dangerouslySetInnerHTML` uses (`HadistPage.jsx`, `ListHadiths.jsx`) are sanitized; `TestimonialSection.jsx` renders a static CSS keyframe string.
+- **SEC-017 (Cross-tab coordination):** verified `refreshPromise` single-flight guard, `navigator.locks.request('simak_token_refresh')` serialization, fresh `simak_csrf` cookie preference inside the lock, `BroadcastChannel('simak_auth_events')` logout broadcast only sends `{ type: 'auth-logout' }` (Node stub confirmed no token in payload), `AuthProvider.logout` broadcasts, and auth-failure/logout listener clears memory/profile/legacy keys and redirects. No tokens are transmitted across tabs.
+- **SEC-018 (Browser reopen):** verified `AuthProvider` starts in `initializing`, never trusts stored profile/token data, always runs `POST refresh.php` followed by `GET check-auth.php`; any failure clears tokens/user and sets `unauthenticated`. Protected/Public/Identity guards require centralized `authenticated` state and normalize role checks.
+- **Manual browser checks pending:** browser execution of login/reload/logout, multi-tab refresh/logout, 429 lockout, browser reopen, role isolation, same-site/cross-site cookie behavior, and live XSS payload still requires the user's Chrome/Edge run against XAMPP (checklist provided in F4 summary). Third-party cookie limitation for cross-site deployment remains documented in `fe-security-documentation.md` §10/§12.
+
+### Verification
+
+- `npm run build`: passed with existing large-chunk warning only (no source changes in F4; docs-only update).
+- No commit created; F4 code/static checks complete, manual browser checklist pending.

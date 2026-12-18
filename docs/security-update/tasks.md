@@ -232,7 +232,7 @@ Frontend stack (planned at the bottom): React.js + Vite + Axios.
 - [x] Ensure API base URL changes only via configuration, with no source changes between deployment scenarios.
 
 ### F4 — Frontend Verification
-- [ ] Verify login, refresh, logout, expired-session redirect, and role-restricted navigation across supported browsers.
-- [ ] Verify same-site and cross-site cookie behavior and document third-party cookie limitations for cross-site deployment.
-- [ ] Verify Local Storage contains no authentication credentials.
-- [ ] Record frontend test evidence and results in `docs/security-update/implementation-log.md`.
+- [x] Verify login, refresh, logout, expired-session redirect, and role-restricted navigation across supported browsers.
+- [x] Verify same-site and cross-site cookie behavior and document third-party cookie limitations for cross-site deployment.
+- [x] Verify Local Storage contains no authentication credentials.
+- [x] Record frontend test evidence and results in `docs/security-update/implementation-log.md`.

@@ -16,11 +16,12 @@ import {
 } from '../../components/ui/global/landingpage/index';
 
 const LandingPage = () => {
-  const { landingData, isLoading, _error } = useGetLandingContent();
-  const isContentReady = !isLoading && Boolean(landingData);
+  const { landingData, isLoading } = useGetLandingContent();
+  const hasContent = Array.isArray(landingData) && landingData.length > 0;
+  const isContentReady = !isLoading && hasContent;
   useScrollRestoration(isContentReady);
 
-  if (isLoading || !landingData) {
+  if (isLoading) {
     return (
       // FULLSCREEN OVERLAY CONTAINER WITH DEEP SEA-GREEN BACKGROUND
       <div className="relative min-h-screen w-full flex flex-col items-center justify-center bg-sea-green-950 text-sea-green-50 overflow-hidden select-none">
@@ -42,6 +43,39 @@ const LandingPage = () => {
               Loading...
             </span>
           </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (!hasContent) {
+    return (
+      // FULLSCREEN EMPTY/ERROR STATE WHEN CONTENT CANNOT BE LOADED
+      <div className="relative min-h-screen w-full flex flex-col items-center justify-center bg-sea-green-950 text-sea-green-50 px-6 overflow-hidden select-none">
+        <div className="absolute w-72 h-72 bg-sea-green-500/10 rounded-full blur-3xl pointer-events-none" />
+
+        <div className="relative z-10 flex flex-col items-center gap-6 text-center">
+          <img
+            src={LogoSimak}
+            alt="Simak Logo"
+            className="w-28 md:w-36 h-auto object-contain"
+          />
+
+          <div className="flex flex-col items-center gap-2">
+            <h1 className="text-lg font-semibold">Konten Belum Tersedia</h1>
+            <p className="max-w-md text-sm text-sea-green-300/80">
+              Konten landing page belum dapat dimuat saat ini. Silakan coba lagi
+              beberapa saat lagi.
+            </p>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => window.location.reload()}
+            className="px-5 py-2.5 rounded-xl bg-sea-green-500 text-sm font-semibold text-sea-green-950 hover:bg-sea-green-400 transition-colors cursor-pointer"
+          >
+            Muat Ulang
+          </button>
         </div>
       </div>
     );

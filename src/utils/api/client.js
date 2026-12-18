@@ -143,6 +143,7 @@ api.interceptors.response.use(
       error.response?.status !== 401 ||
       !originalRequest ||
       originalRequest._retry ||
+      originalRequest.skipAuthRefresh ||
       NO_REFRESH_ENDPOINTS.has(endpoint)
     ) {
       return Promise.reject(error);
