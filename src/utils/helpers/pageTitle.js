@@ -91,7 +91,7 @@ const PATTERN_TITLES = [
   [/^\/user\/materi\/[^/]+$/, formatPageTitle('Materi')],
 ];
 
-const normalizePath = (pathname = '') => {
+export const normalizePath = (pathname = '') => {
   const [path] = String(pathname).split(/[?#]/);
   const withLeadingSlash = path.startsWith('/') ? path : `/${path}`;
 

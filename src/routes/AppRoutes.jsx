@@ -23,6 +23,7 @@ import {
   HajjDuaDetailPage,
 } from '../pages/global/index';
 import useDocumentTitle from '../hooks/global/useDocumentTitle';
+import useDocumentMeta from '../hooks/global/useDocumentMeta';
 
 // ADMIN
 import {
@@ -101,6 +102,7 @@ import {
 
 export default function AppRoutes() {
   useDocumentTitle();
+  useDocumentMeta();
 
   return (
     <Routes>

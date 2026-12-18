@@ -84,12 +84,14 @@ const LandingPage = () => {
   return (
     <LandingPageFragment>
       <Navbar />
-      <HeroSection content={JSONParser(landingData[0].content)} />
-      <AboutSection content={JSONParser(landingData[1].content)} />
-      <StatisticsSection content={JSONParser(landingData[2].content)} />
-      <TestimonialSection content={JSONParser(landingData[3].content)} />
-      <GallerySection content={JSONParser(landingData[4].content)} />
-      <FAQSection content={JSONParser(landingData[5].content)} />
+      <main>
+        <HeroSection content={JSONParser(landingData[0].content)} />
+        <AboutSection content={JSONParser(landingData[1].content)} />
+        <StatisticsSection content={JSONParser(landingData[2].content)} />
+        <TestimonialSection content={JSONParser(landingData[3].content)} />
+        <GallerySection content={JSONParser(landingData[4].content)} />
+        <FAQSection content={JSONParser(landingData[5].content)} />
+      </main>
       <FooterSection content={JSONParser(landingData[6].content)} />
     </LandingPageFragment>
   );
