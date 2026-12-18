@@ -3,6 +3,7 @@ import { motion } from 'motion/react';
 import * as motionFrame from '../../../../utils/helpers/motion';
 import { parseHeadlineWithQuotes } from '../../../../utils/helpers/helpers';
 import { openWa } from '../../../../utils/helpers/helpers';
+import { sanitizeImageUrl } from '../../../../utils/helpers/security';
 import {
   IconWhatsapp,
   IconExternalLink,
@@ -29,7 +30,7 @@ const HeroSection = ({ content }) => {
       */}
 
       <img
-        src={content.background.image_url}
+        src={sanitizeImageUrl(content.background.image_url)}
         alt={content.background.alt}
         className="absolute inset-0 object-cover object-right w-full h-full md:object-center"
         loading="eager"

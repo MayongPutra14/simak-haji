@@ -5,6 +5,8 @@ import {
   getLeaderUserDetail,
   leaderUpdateUserProfile,
 } from '../../../utils/leader/api';
+import { logSafeError } from '../../../utils/helpers/logger';
+import { validateImageFile } from '../../../utils/helpers/security';
 
 // CLOUDINARY CONFIGURATION
 const CLOUD_NAME = 'llp0te3a';
@@ -43,7 +45,7 @@ export default function useLeaderEditUser(leaderId, zone) {
         const data = await getLeaderUserDetail(userId, leaderId, zone);
         if (data) setInitialData(data);
       } catch (err) {
-        console.error('Gagal memuat profil jamaah:', err);
+        logSafeError('Gagal memuat profil jamaah', err);
         setError(err.message || 'Gagal memuat data');
       } finally {
         setIsLoading(false);
@@ -69,6 +71,11 @@ export default function useLeaderEditUser(leaderId, zone) {
 
       // Upload new image to Cloudinary if provided as a File instance
       if (rawImageFile instanceof File) {
+        const validation = validateImageFile(rawImageFile);
+        if (!validation.valid) {
+          throw new Error(validation.message);
+        }
+
         const cloudinaryForm = new FormData();
         cloudinaryForm.append('file', rawImageFile);
         cloudinaryForm.append('upload_preset', UPLOAD_PRESET);

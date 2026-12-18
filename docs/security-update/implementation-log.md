@@ -83,3 +83,38 @@
 - `npx eslint` on all F2 changed files: passed (0 errors, 0 warnings).
 - `npm run build`: passed; only existing chunk-size warning.
 - No F3/F4 changes made.
+
+## Frontend Phase F3 — XSS & Security Hardening (2026-12-18)
+
+### Files touched
+
+- Added `src/utils/helpers/security.js`
+  - `sanitizeRichTextHtml()` allowlist DOM sanitizer (drops scripts/embeds/media/forms/styles, removes all attributes) for remote rich text.
+  - `sanitizeUrl()` / `sanitizeImageUrl()` restrict links/media to safe protocols (`http:`, `https:`, `mailto:`, `tel:`, local paths, optional `blob:` / `data:image/*`).
+  - `validateImageFile()` client-side image type/extension/size validation (JPG/JPEG/PNG/WEBP, max 5 MB).
+- Added `src/utils/helpers/logger.js`
+  - `getSafeErrorMessage()` and `logSafeError()` log only safe message strings, never full Axios errors/config/headers/payloads.
+- Sanitized rich text rendering in `src/pages/global/HadistPage.jsx` and `src/pages/global/ListHadiths.jsx` (`hadith.terjemah`).
+- Hardened dynamic URLs in `FooterSection.jsx` (validated social links, skip unknown icon config), `HeroSection.jsx`, `AboutSection.jsx`, `GallerySection.jsx`, `Header.jsx`, `ProfileDetail.jsx`, `ListAdminUsersColumns.jsx`, `ListLeaderUsersColumns.jsx`, `AttendanceAvatar.jsx`, `Step6Review.jsx`, `InputImage.jsx`, `InputFile.jsx`, and `handleDownloadMaterial()` (URL validation, `response.ok` check, `noopener,noreferrer` fallback).
+- Replaced raw `console.error`/`console.warn` error-object logging across API clients, hooks, auth/provider, pages, and helpers with safe logging; replaced Cloudinary raw error pass-through in admin/leader create-user, edit-user, landing upload, and identity flows; applied image validation before uploads.
+- Updated `src/utils/api/client.js`
+  - Refresh serialized across tabs with `navigator.locks` (`simak_token_refresh`) when available, with per-tab single-flight retained.
+  - CSRF header prefers fresh `simak_csrf` cookie before in-memory value for refresh/logout.
+  - Refresh failure broadcasts logout to other tabs.
+- Updated `src/features/auth/authTokenStore.js`
+  - Added `BroadcastChannel` (`simak_auth_events`) logout event to clear in-memory tokens/state in other tabs without transferring any tokens; no token storage added.
+- Updated `src/features/auth/AuthProvider.jsx`
+  - Auth-failure/logout listener clears legacy auth keys, guest draft, in-memory profile, and navigates to `/login`; logout broadcasts to other tabs.
+
+### API / configuration behavior
+
+- All backend calls still go through `src/utils/api/client.js` with `withCredentials: true`; external direct `fetch` calls are limited to Cloudinary uploads, Nominatim search, and file download fallback.
+- Backend base URL remains read only from `VITE_API_BASE_URL`; no hardcoded deployment URLs in source.
+- Cross-tab logout/auth failure clears in-memory access token and profile in all tabs; refresh rotation is coordinated across tabs to avoid concurrent refresh races.
+
+### Verification
+
+- `npx prettier --write` on changed files.
+- `npx eslint` on changed files: 0 errors on new/changed code; the pre-existing baseline `react-hooks/set-state-in-effect` error remains at `src/components/ui/global/ProfileDetail.jsx:284` (line untouched).
+- `npm run build` passed with existing warning only.
+- No commit created; F4 not started.

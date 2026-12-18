@@ -1,5 +1,6 @@
 import axios from 'axios';
 import { api } from '../api/client';
+import { logSafeError } from './logger';
 
 /**
  * Utility To get the prayer time schedule from API equran.id
@@ -37,7 +38,7 @@ export const fetchPraySchedules = async (
     throw new Error(result.message || 'Gagal mengambil data jadwal shalat');
   } catch (error) {
     const errorMessage = error.response?.data?.message || error.message;
-    console.error('Error in fetchPraySchedules:', errorMessage);
+    logSafeError('Error in fetchPraySchedules', error);
     throw new Error(errorMessage, { cause: error });
   }
 };

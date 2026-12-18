@@ -4,6 +4,7 @@ import {
   GetRoleBadge,
 } from '../../components/ui/global/StatusComponents';
 import { titleCase } from '../../utils/helpers/helpers';
+import { sanitizeImageUrl } from '../../utils/helpers/security';
 import { IconEye, IconTrash, IconEdit } from '../../utils/helpers/decorations';
 
 export const ListAdminUsersColumns = ({ onDelete, onViewDetail, onEdit }) => [
@@ -14,7 +15,7 @@ export const ListAdminUsersColumns = ({ onDelete, onViewDetail, onEdit }) => [
     render: (user) => {
       const encodedName = encodeURIComponent(user.fullName);
       const avatarFallback = `https://ui-avatars.com/api/?name=${encodedName}&background=random&color=fff&bold=false`;
-      const avatarSrc = user.photoUrl || avatarFallback;
+      const avatarSrc = sanitizeImageUrl(user.photoUrl) || avatarFallback;
 
       return (
         <div className="max-w-28 md:max-w-md flex items-center gap-3">

@@ -5,6 +5,7 @@ import LoginFormFragment from '../../fragments/LoginFormFragment';
 import Modal from '../../components/ui/global/Modal';
 import { IoCloseOutline as IconClose } from 'react-icons/io5';
 import { useLogin } from '../../hooks/user/useLogin';
+import { getSafeErrorMessage, logSafeError } from '../../utils/helpers/logger';
 import BgFormLogReg from '../../assets/images/decorations/mekah.webp';
 import { motion } from 'motion/react';
 
@@ -102,10 +103,12 @@ export default function LoginPage() {
         showErrorModal(result?.message || 'Login Gagal');
       }
     } catch (error) {
-      console.error('Internal Server Error', error);
+      logSafeError('Internal Server Error', error);
       showErrorModal(
-        error.response?.data?.message ||
+        getSafeErrorMessage(
+          error,
           'Terjadi kesalahan jaringan atau server. Coba lagi nanti.',
+        ),
       );
     }
   };

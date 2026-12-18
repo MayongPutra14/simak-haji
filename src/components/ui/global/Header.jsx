@@ -1,6 +1,7 @@
 import { useAuth } from '../../../features/auth/useAuth';
 import { MdMenu as IconMenu } from 'react-icons/md';
 import { titleCase } from '../../../utils/helpers/helpers';
+import { sanitizeImageUrl } from '../../../utils/helpers/security';
 import { MOBILE_NAV_DRAWER_ID } from './MobileNavDrawer';
 
 const DEFAULT_PROFILE = {
@@ -14,7 +15,7 @@ export default function Header({ onOpenDrawer, isDrawerOpen = false }) {
 
   const encodedName = encodeURIComponent(profile.fullName);
   const uiAvatarUrl = `https://ui-avatars.com/api/?name=${encodedName}&background=random&color=fff&bold=true`;
-  const avatarSrc = profile.photoUrl || uiAvatarUrl;
+  const avatarSrc = sanitizeImageUrl(profile.photoUrl) || uiAvatarUrl;
 
   return (
     <header className="sticky top-0 z-40 px-4 py-3 text-white border-b shadow-md bg-sea-green-900 border-sea-green-700/30 md:py-5">

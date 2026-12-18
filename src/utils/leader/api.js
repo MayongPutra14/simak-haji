@@ -1,4 +1,5 @@
 import { api } from '../api/client';
+import { logSafeError } from '../helpers/logger';
 
 export const getLeaderUsersData = async (leaderId, zone) => {
   try {
@@ -14,7 +15,7 @@ export const getLeaderUsersData = async (leaderId, zone) => {
 
     return response.data;
   } catch (error) {
-    console.error('Error fetching leader users data:', error);
+    logSafeError('Error fetching leader users data', error);
     throw error;
   }
 };
@@ -32,7 +33,7 @@ export const getLeaderUserDetail = async (userId, leaderId, zone) => {
 
     return response.data?.data || null;
   } catch (error) {
-    console.error('Failed to get jamaah profile:', error);
+    logSafeError('Failed to get jamaah profile', error);
     throw new Error('Gagal mengambil data profil jamaah', { cause: error });
   }
 };
@@ -62,7 +63,7 @@ export const leaderCreateBasicAccount = async (formData, leaderId, zone) => {
       error.message ||
       'Gagal membuat akun baru';
 
-    console.error('Error creating user account:', errorMessage);
+    logSafeError('Error creating user account', errorMessage);
 
     throw new Error(errorMessage, {
       cause: error,
@@ -123,7 +124,7 @@ export const leaderUpdateDocuments = async (
     }
     return response.data;
   } catch (error) {
-    console.error('Error updating documents:', error);
+    logSafeError('Error updating documents', error);
     throw error;
   }
 };
@@ -156,7 +157,7 @@ export const leaderUpdateUserProfile = async (
 
     return response.data;
   } catch (error) {
-    console.error('Error updating users data:', error);
+    logSafeError('Error updating users data', error);
     throw error;
   }
 };
@@ -183,7 +184,7 @@ export const leaderDeleteUserData = async (userId, leaderId, zone) => {
 
     return response.data;
   } catch (error) {
-    console.error('Error deleting users data:', error);
+    logSafeError('Error deleting users data', error);
     throw error;
   }
 };

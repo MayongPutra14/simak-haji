@@ -58,6 +58,16 @@ const refreshClient = axios.create({
   },
 });
 
+const REFRESH_LOCK_NAME = 'simak_token_refresh';
+
+// serialize refresh across tabs so rotated cookies are not raced
+const withRefreshLock = (task) => {
+  if (typeof navigator !== 'undefined' && navigator.locks?.request) {
+    return navigator.locks.request(REFRESH_LOCK_NAME, task);
+  }
+  return task();
+};
+
 let refreshPromise = null;
 
 export const refreshAccessToken = ({ notifyOnFailure = true } = {}) => {
@@ -66,25 +76,30 @@ export const refreshAccessToken = ({ notifyOnFailure = true } = {}) => {
   notifyRefreshing(true);
   refreshPromise = (async () => {
     try {
-      const csrfToken = getCsrfToken() || readCsrfCookie();
-      const headers = {};
-      if (csrfToken) headers['X-CSRF-Token'] = csrfToken;
+      const accessToken = await withRefreshLock(async () => {
+        // prefer the fresh cookie because another tab may have rotated it
+        const csrfToken = readCsrfCookie() || getCsrfToken();
+        const headers = {};
+        if (csrfToken) headers['X-CSRF-Token'] = csrfToken;
 
-      const response = await refreshClient.post('refresh.php', undefined, {
-        headers,
+        const response = await refreshClient.post('refresh.php', undefined, {
+          headers,
+        });
+        const data = response.data?.data;
+
+        if (!data?.accessToken) {
+          throw new Error('Token refresh failed');
+        }
+
+        setAccessToken(data.accessToken);
+        setCsrfToken(data.csrfToken || readCsrfCookie());
+        return data.accessToken;
       });
-      const data = response.data?.data;
 
-      if (!data?.accessToken) {
-        throw new Error('Token refresh failed');
-      }
-
-      setAccessToken(data.accessToken);
-      setCsrfToken(data.csrfToken || readCsrfCookie());
-      return data.accessToken;
+      return accessToken;
     } catch (error) {
       if (notifyOnFailure) {
-        clearAuthAndNotify();
+        clearAuthAndNotify({ broadcast: true });
       } else {
         clearAuthTokens();
       }
@@ -109,7 +124,7 @@ api.interceptors.request.use((config) => {
   }
 
   if (CSRF_ENDPOINTS.has(endpoint)) {
-    const csrfToken = getCsrfToken() || readCsrfCookie();
+    const csrfToken = readCsrfCookie() || getCsrfToken();
     if (csrfToken) {
       setHeader(config.headers, 'X-CSRF-Token', csrfToken);
     }

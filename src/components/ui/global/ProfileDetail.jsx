@@ -18,6 +18,7 @@ import {
   SkeletonCardProfileDetail,
 } from '../global/skeletons/index';
 import Button from './Button';
+import { sanitizeImageUrl } from '../../../utils/helpers/security';
 
 // Main Component: UserProfileDetail
 export default function ProfileDetail({ data, isLoading = false }) {
@@ -272,8 +273,8 @@ export default function ProfileDetail({ data, isLoading = false }) {
         return parsedIds
           .map((id) => DEFAULT_CARDS.find((card) => card.id === id))
           .filter(Boolean);
-      } catch (e) {
-        console.error('failed to parse saved order:', e);
+      } catch (_error) {
+        console.error('failed to parse saved order');
       }
     }
     return DEFAULT_CARDS;
@@ -366,7 +367,7 @@ export default function ProfileDetail({ data, isLoading = false }) {
         <div className="relative group shrink-0">
           <img
             src={
-              user.photoUrl ||
+              sanitizeImageUrl(user.photoUrl) ||
               'https://i.pinimg.com/736x/11/46/dc/1146dc1a7b950533b67192e623c339ce.jpg'
             }
             alt={user.fullName || 'User Avatar'}

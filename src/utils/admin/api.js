@@ -1,4 +1,5 @@
 import { api } from '../api/client';
+import { logSafeError } from '../helpers/logger';
 
 export const getAdminUsersData = async () => {
   try {
@@ -12,7 +13,7 @@ export const getAdminUsersData = async () => {
 
     return response.data;
   } catch (error) {
-    console.error('Error fetching users data:', error);
+    logSafeError('Error fetching users data', error);
     throw error;
   }
 };
@@ -28,7 +29,7 @@ export const getUserDetail = async (userId) => {
 
     return response.data?.data || null;
   } catch (error) {
-    console.error('Failed to get jamaah profile:', error);
+    logSafeError('Failed to get jamaah profile', error);
     throw new Error('Gagal mengambil data profil jamaah', { cause: error });
   }
 };
@@ -51,7 +52,7 @@ export const createBasicAccount = async (formData) => {
 
     return response.data;
   } catch (error) {
-    console.error('Error creating user account:', error);
+    logSafeError('Error creating user account', error);
     throw error;
   }
 };
@@ -99,7 +100,7 @@ export const updateDocuments = async (userId, payload) => {
     }
     return response.data;
   } catch (error) {
-    console.error('Error updating documents:', error);
+    logSafeError('Error updating documents', error);
     throw error;
   }
 };
@@ -124,7 +125,7 @@ export const deleteAdminUserData = async (userId) => {
 
     return response.data;
   } catch (error) {
-    console.error('Error deleting users data:', error);
+    logSafeError('Error deleting users data', error);
     throw error;
   }
 };
@@ -149,7 +150,7 @@ export const updateUserProfile = async (userId, formData) => {
 
     return response.data;
   } catch (error) {
-    console.error('Error updating users data:', error);
+    logSafeError('Error updating users data', error);
     throw error;
   }
 };

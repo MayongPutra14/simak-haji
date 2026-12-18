@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { titleCase } from '../../utils/helpers/helpers';
+import { sanitizeRichTextHtml } from '../../utils/helpers/security';
 import { useParams, useNavigate } from 'react-router';
 import { useHadithByKitab } from '../../hooks/global/useHadith';
 import { BOOKS_NAME, KITAB_METADATA } from '../../utils/helpers/constant';
@@ -93,7 +94,9 @@ function HadithCard({ hadith, index, titleCase }) {
 
         <div className="relative">
           <div
-            dangerouslySetInnerHTML={{ __html: hadith.terjemah }}
+            dangerouslySetInnerHTML={{
+              __html: sanitizeRichTextHtml(hadith.terjemah),
+            }}
             className={`prose prose-invert max-w-none text-emerald-100/90 [&>p]:mb-3 [&>h1]:text-base [&>h1]:font-bold [&>h1]:mb-2 ${
               !isTranslationExpanded ? 'line-clamp-3' : ''
             }`}

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ATTENDANCE_STATUS } from '../../../utils/helpers/constant';
 import { getInitials } from '../../../utils/helpers/attendanceRecap';
+import { sanitizeImageUrl } from '../../../utils/helpers/security';
 
 const AVATAR_BASE =
   'flex shrink-0 items-center justify-center overflow-hidden border font-bold';
@@ -30,7 +31,8 @@ export default function AttendanceAvatar({
   textClassName = 'text-xs',
 }) {
   const [failedPhotoUrl, setFailedPhotoUrl] = useState(null);
-  const showPhoto = Boolean(photoUrl) && failedPhotoUrl !== photoUrl;
+  const safePhotoUrl = sanitizeImageUrl(photoUrl);
+  const showPhoto = Boolean(safePhotoUrl) && failedPhotoUrl !== safePhotoUrl;
 
   return (
     <span
@@ -38,12 +40,12 @@ export default function AttendanceAvatar({
     >
       {showPhoto ? (
         <img
-          src={photoUrl}
+          src={safePhotoUrl}
           alt={fullName || 'Avatar'}
           // fill parent dimensions without forcing aspect ratio inside img
           className="h-full w-full object-cover"
           loading="lazy"
-          onError={() => setFailedPhotoUrl(photoUrl)}
+          onError={() => setFailedPhotoUrl(safePhotoUrl)}
         />
       ) : (
         getInitials(fullName)

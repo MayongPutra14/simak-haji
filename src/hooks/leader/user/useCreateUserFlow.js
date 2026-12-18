@@ -7,6 +7,7 @@ import {
   getUserSession,
   deleteUserSession,
 } from '../../../utils/helpers/sessionStorage';
+import { validateImageFile } from '../../../utils/helpers/security';
 
 // CLOUDINARY CONFIGURATION
 const CLOUD_NAME = 'llp0te3a';
@@ -99,6 +100,11 @@ export const useLeaderCreateUserFlow = (leaderId, zone) => {
 
       // upload profile image to cloudinary if profile image is a file instance
       if (data.profileImage instanceof File) {
+        const validation = validateImageFile(data.profileImage);
+        if (!validation.valid) {
+          throw new Error(validation.message);
+        }
+
         const cloudinaryForm = new FormData();
         cloudinaryForm.append('file', data.profileImage);
         cloudinaryForm.append('upload_preset', UPLOAD_PRESET);
@@ -110,10 +116,7 @@ export const useLeaderCreateUserFlow = (leaderId, zone) => {
         const cloudData = await cloudRes.json();
 
         if (!cloudRes.ok || !cloudData.secure_url) {
-          throw new Error(
-            cloudData?.error?.message ||
-              'Gagal mengunggah foto profil ke Cloudinary.',
-          );
+          throw new Error('Gagal mengunggah foto profil ke Cloudinary.');
         }
 
         // get secure url from cloudinary response

@@ -1,4 +1,5 @@
 import { FINANCE_ALL_VALUE, FINANCE_PER_PAGE } from '../helpers/constant';
+import { logSafeError } from '../helpers/logger';
 import { api } from '../api/client';
 
 export { api };
@@ -125,7 +126,7 @@ export const getUserProfile = async (userId) => {
 
     return response.data;
   } catch (error) {
-    console.error('Error fetching profile data:', error);
+    logSafeError('Error fetching profile data', error);
     return null;
   }
 };
@@ -161,7 +162,7 @@ export const getSchedules = async (userId) => {
 
     return response.data;
   } catch (error) {
-    console.error('Error fetching schedules:', error);
+    logSafeError('Error fetching schedules', error);
     throw new Error('Gagal mengambil jadwal', { cause: error });
   }
 };

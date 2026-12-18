@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate, useParams } from 'react-router';
 import { normalizePrayerData } from '../../../utils/helpers/helpers';
+import { logSafeError } from '../../../utils/helpers/logger';
 import {
   CATEGORY_CONFIG,
   CATEGORY_ORDER,
@@ -290,7 +291,7 @@ export default function HajjDuaDetailPage() {
           }
         }
       } catch (err) {
-        console.error('Failed to load prayer data:', err);
+        logSafeError('Failed to load prayer data', err);
         if (isMounted)
           setError('Gagal memuat data doa. Pastikan file JSON tersedia.');
       } finally {
@@ -345,7 +346,7 @@ export default function HajjDuaDetailPage() {
             navigate(`/hajj/categories/${targetCategoryId}/${targetPrayerId}`);
           }
         } catch (err) {
-          console.error('Failed to load target category data:', err);
+          logSafeError('Failed to load target category data', err);
         } finally {
           setIsLoading(false);
         }

@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { api, refreshAccessToken } from '../../utils/api/client';
+import { logSafeError } from '../../utils/helpers/logger';
 import {
+  broadcastLogout,
   clearAuthTokens,
   readCsrfCookie,
   setAccessToken,
@@ -84,6 +86,8 @@ export default function AuthProvider({ children }) {
   useEffect(() => {
     return subscribeAuthFailure(() => {
       clearAuthTokens();
+      clearLegacyAuthStorage();
+      localStorage.removeItem('identity_form_draft_guest');
       setUser(null);
       setStatus('unauthenticated');
       navigate('/login', { replace: true });
@@ -116,11 +120,12 @@ export default function AuthProvider({ children }) {
     try {
       await api.post('logout.php');
     } catch (error) {
-      console.error('Failed to logout:', error?.message || error);
+      logSafeError('Failed to logout', error);
     } finally {
       clearAuthTokens();
       clearLegacyAuthStorage();
       localStorage.removeItem('identity_form_draft_guest');
+      broadcastLogout();
       setUser(null);
       setStatus('unauthenticated');
       navigate('/login', { replace: true });

@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
 import { motion } from 'motion/react';
+import { sanitizeImageUrl } from '../../../../utils/helpers/security';
 import { IoChevronBackOutline, IoChevronForwardOutline } from 'react-icons/io5';
 import * as motionFrames from '../../../../utils/helpers/motion';
 import { DESKTOP_SPANS } from '../../../../utils/helpers/constant';
@@ -88,7 +89,7 @@ export default function GallerySection({ content }) {
                   initial="hidden"
                   whileInView="visible"
                   viewport={{ once: true, amount: 0.3 }}
-                  src={item.image.url}
+                  src={sanitizeImageUrl(item.image.url)}
                   alt={item.image.alt}
                   loading="lazy"
                   className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04] group-hover:rotate-[0.5deg]"
@@ -121,7 +122,7 @@ export default function GallerySection({ content }) {
                 className="relative w-full h-full shrink-0"
               >
                 <img
-                  src={item.image.url}
+                  src={sanitizeImageUrl(item.image.url)}
                   alt={item.image.alt}
                   className="object-cover w-full h-full"
                 />

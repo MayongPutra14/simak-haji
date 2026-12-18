@@ -227,9 +227,9 @@ Frontend stack (planned at the bottom): React.js + Vite + Axios.
 - [x] Keep only permitted non-sensitive profile fields for UI rendering and clear stale profile data on auth failure.
 
 ### F3 — Frontend XSS & Security Hardening
-- [ ] Audit unsafe HTML rendering and sanitize rich text/content where required.
-- [ ] Review upload input validation and secure frontend rendering of user-generated content.
-- [ ] Ensure API base URL changes only via configuration, with no source changes between deployment scenarios.
+- [x] Audit unsafe HTML rendering and sanitize rich text/content where required.
+- [x] Review upload input validation and secure frontend rendering of user-generated content.
+- [x] Ensure API base URL changes only via configuration, with no source changes between deployment scenarios.
 
 ### F4 — Frontend Verification
 - [ ] Verify login, refresh, logout, expired-session redirect, and role-restricted navigation across supported browsers.
