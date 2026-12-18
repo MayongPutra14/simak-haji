@@ -1,4 +1,6 @@
 import axios from 'axios';
+import { api } from '../api/client';
+import { logSafeError } from './logger';
 
 /**
  * Utility To get the prayer time schedule from API equran.id
@@ -36,7 +38,7 @@ export const fetchPraySchedules = async (
     throw new Error(result.message || 'Gagal mengambil data jadwal shalat');
   } catch (error) {
     const errorMessage = error.response?.data?.message || error.message;
-    console.error('Error in fetchPraySchedules:', errorMessage);
+    logSafeError('Error in fetchPraySchedules', error);
     throw new Error(errorMessage, { cause: error });
   }
 };
@@ -61,14 +63,9 @@ export const getSurahByIdAPI = async (surahId) => {
   return response.data;
 };
 
-const ahmadsanusi = axios.create({
-  baseURL: import.meta.env.VITE_API_BASE_URL,
-  headers: { 'Content-Type': 'application/json' },
-});
-
 // GET HADITH BOOKS API SERVICE
 export const getHadithBooksAPI = async () => {
-  const response = await ahmadsanusi.get('user.php', {
+  const response = await api.get('user.php', {
     params: { action: 'get_hadith_books' },
   });
 
@@ -94,7 +91,7 @@ export const searchHadithAPI = async (
     };
   }
 
-  const response = await ahmadsanusi.post('user.php', {
+  const response = await api.post('user.php', {
     action: 'search_hadith',
     q: query,
     kitab: kitab,
@@ -114,7 +111,7 @@ export const getHadithByKitabAPI = async (kitab = '', page = 1, limit = 5) => {
     };
   }
 
-  const response = await ahmadsanusi.post('user.php', {
+  const response = await api.post('user.php', {
     action: 'get_hadith_by_books',
     kitab: kitab,
     page: page,
@@ -128,7 +125,7 @@ export const getHadithByKitabAPI = async (kitab = '', page = 1, limit = 5) => {
 export const searchDoaByQueryAPI = async (query = '', limit = 5) => {
   const trimmedQuery = query ? query.trim() : '';
 
-  const response = await ahmadsanusi.get('user.php', {
+  const response = await api.get('user.php', {
     params: {
       action: 'search_doa_by_query',
       q: trimmedQuery,
@@ -141,7 +138,7 @@ export const searchDoaByQueryAPI = async (query = '', limit = 5) => {
 
 // GET DOA CATEGORY
 export const getDoaCategoriesAPI = async () => {
-  const response = await ahmadsanusi.get('user.php', {
+  const response = await api.get('user.php', {
     params: {
       action: 'get_doa_categories',
     },
@@ -158,7 +155,7 @@ export const getDoaByCategory = async (slug = '', page = 1, limit = 5) => {
     };
   }
 
-  const response = await ahmadsanusi.get('user.php', {
+  const response = await api.get('user.php', {
     params: {
       action: 'get_doa_by_category',
       slug: slug,

@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { logSafeError } from '../../utils/helpers/logger';
 
 const EXPIRATION_TIME = 24 * 60 * 60 * 1000;
 
@@ -56,7 +57,7 @@ const useFormDraft = (userId) => {
       // PERSIST SANITIZED DATA TO LOCAL STORAGE
       localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
     } catch (error) {
-      console.error('Failed to save data into localstorage:', error);
+      logSafeError('Failed to save data into localstorage', error);
     }
   }, [formState, currentStep, STORAGE_KEY]);
 

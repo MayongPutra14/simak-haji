@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { sanitizeImageUrl } from '../../../utils/helpers/security';
 
 const InputImage = React.forwardRef(
   (
@@ -52,7 +53,7 @@ const InputImage = React.forwardRef(
 
       // HANDLE STRING URL OR BASE64 STRING (E.G. EXISTING IMAGE FROM DATABASE OR LOCALSTORAGE)
       if (typeof value === 'string' && value.trim() !== '') {
-        setPreviewUrl(value);
+        setPreviewUrl(sanitizeImageUrl(value) || null);
         // CHECK IF IT IS BASE64 DATA URL OR REGULAR URL TO SET DISPLAY NAME ACCORDINGLY
         if (value.startsWith('data:image/')) {
           setFileName('Gambar terunggah (Saved)');

@@ -1,6 +1,7 @@
 import { motion } from 'motion/react';
 import Button from '../Button';
 import { openWa } from '../../../../utils/helpers/helpers';
+import { sanitizeImageUrl } from '../../../../utils/helpers/security';
 import { CardValue } from '../HelperComponents';
 import * as motionFrames from '../../../../utils/helpers/motion';
 import {
@@ -104,7 +105,7 @@ export default function AboutSection({ content }) {
           <div className="relative">
             <div className="relative overflow-hidden bg-white border shadow-lg rounded-2xl border-sea-green-100">
               <motion.img
-                src={mediaAbout.image_url}
+                src={sanitizeImageUrl(mediaAbout.image_url)}
                 alt={mediaAbout.alt}
                 variants={motionFrames.imageBlurVariants}
                 initial="hidden"
@@ -139,7 +140,7 @@ export default function AboutSection({ content }) {
             {/* IMAGE */}
             <div className="relative overflow-hidden bg-white border shadow-lg rounded-2xl border-sea-green-100">
               <motion.img
-                src={mediaHistory.image_url}
+                src={sanitizeImageUrl(mediaHistory.image_url)}
                 alt={mediaHistory.alt}
                 variants={motionFrames.imageBlurVariants}
                 initial="hidden"

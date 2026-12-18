@@ -1,10 +1,11 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { useAuth } from '../../features/auth/useAuth';
 import LoginFormFragment from '../../fragments/LoginFormFragment';
 import Modal from '../../components/ui/global/Modal';
 import { IoCloseOutline as IconClose } from 'react-icons/io5';
 import { useLogin } from '../../hooks/user/useLogin';
+import { getSafeErrorMessage, logSafeError } from '../../utils/helpers/logger';
 import BgFormLogReg from '../../assets/images/decorations/mekah.webp';
 import { motion } from 'motion/react';
 
@@ -12,6 +13,15 @@ export default function LoginPage() {
   const navigate = useNavigate();
   const { login: authLogin } = useAuth();
   const { mutateLogin } = useLogin();
+  const [retryAfter, setRetryAfter] = useState(0);
+
+  useEffect(() => {
+    if (retryAfter <= 0) return undefined;
+    const timer = setInterval(() => {
+      setRetryAfter((prev) => (prev > 0 ? prev - 1 : 0));
+    }, 1000);
+    return () => clearInterval(timer);
+  }, [retryAfter]);
 
   const [modal, setModal] = useState({
     isOpen: false,
@@ -46,15 +56,27 @@ export default function LoginPage() {
   };
 
   const handleLogin = async (data) => {
+    if (retryAfter > 0) return;
+
     try {
       const result = await mutateLogin(data);
 
       if (result && result.status === 'success') {
-        const userData = result.data;
+        const loginData = result.data || {};
+        const loggedInUser = authLogin({
+          accessToken: loginData.accessToken,
+          csrfToken: loginData.csrfToken,
+          user: loginData.user,
+        });
 
-        authLogin(userData);
+        if (!loggedInUser) {
+          showErrorModal('Login gagal. Silakan coba lagi.');
+          return;
+        }
 
-        switch (userData.role) {
+        setRetryAfter(0);
+
+        switch (loggedInUser.role) {
         case 'admin':
           navigate('/admin/home');
           break;
@@ -71,13 +93,22 @@ export default function LoginPage() {
           break;
         }
       } else {
+        if (result?.statusCode === 429) {
+          const seconds =
+            Number.isFinite(result.retryAfter) && result.retryAfter > 0
+              ? result.retryAfter
+              : 30;
+          setRetryAfter(Math.ceil(seconds));
+        }
         showErrorModal(result?.message || 'Login Gagal');
       }
     } catch (error) {
-      console.error('Internal Server Error', error);
+      logSafeError('Internal Server Error', error);
       showErrorModal(
-        error.response?.data?.message ||
+        getSafeErrorMessage(
+          error,
           'Terjadi kesalahan jaringan atau server. Coba lagi nanti.',
+        ),
       );
     }
   };
@@ -98,7 +129,11 @@ export default function LoginPage() {
 
       {/* Main Content Container */}
       <div className="relative z-10 w-full ">
-        <LoginFormFragment onSubmit={handleLogin} />
+        <LoginFormFragment
+          onSubmit={handleLogin}
+          disabled={retryAfter > 0}
+          rateLimitSeconds={retryAfter}
+        />
       </div>
 
       <Modal

@@ -1,3 +1,6 @@
+import { logSafeError } from './logger';
+import { sanitizeUrl } from './security';
+
 // Change the words to titleCase
 export function titleCase(text) {
   if (!text || text === undefined || text === null) return null;
@@ -44,7 +47,8 @@ export function handleDownloadQR(qrRef, eventName) {
 export async function handleDownloadMaterial(material, eventName, BASE_URL) {
   if (!material) return;
 
-  const fileUrl = `${BASE_URL}/${material}`;
+  const fileUrl = sanitizeUrl(`${BASE_URL}/${material}`);
+  if (!fileUrl) return;
 
   // Get the original file extension (e.g., pdf, docx)
   const fileExtension = material.split('.').pop();
@@ -55,6 +59,9 @@ export async function handleDownloadMaterial(material, eventName, BASE_URL) {
   try {
     // 1. Fetch the file as Blob data
     const response = await fetch(fileUrl);
+    if (!response.ok) {
+      throw new Error('Failed to download material');
+    }
     const blob = await response.blob();
 
     // 2. Create a temporary URL object from the Blob
@@ -71,14 +78,16 @@ export async function handleDownloadMaterial(material, eventName, BASE_URL) {
     document.body.removeChild(link);
     window.URL.revokeObjectURL(blobUrl);
   } catch (error) {
-    console.error('Failed to download file:', error);
+    logSafeError('Failed to download file', error);
     // Fallback: If fetch fails (e.g., CORS issues), open the file in a new tab
-    window.open(fileUrl, '_blank');
+    window.open(fileUrl, '_blank', 'noopener,noreferrer');
   }
 }
 
 export function openWa(number) {
-  const cleanNumber = number.replace(/^0+/, '');
+  const cleanNumber = String(number || '')
+    .replace(/\D/g, '')
+    .replace(/^0+/, '');
   const text =
     "Assalamu'alaikum, Admin SIMAK. Saya ingin berkonsultasi mengenai program SIMAK ini.";
 

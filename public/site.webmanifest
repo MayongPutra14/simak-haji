@@ -1,6 +1,11 @@
 {
   "name": "Simak Indonesia",
   "short_name": "Simak Indonesia",
+  "description": "Sistem informasi manajemen haji & umrah untuk jamaah, leader, dan admin.",
+  "lang": "id",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
   "icons": [
     {
       "src": "/android-chrome-192x192.png",
@@ -13,7 +18,7 @@
       "type": "image/png"
     }
   ],
-  "theme_color": "#ffffff",
-  "background_color": "#ffffff",
+  "theme_color": "#022c22",
+  "background_color": "#022c22",
   "display": "standalone"
 }

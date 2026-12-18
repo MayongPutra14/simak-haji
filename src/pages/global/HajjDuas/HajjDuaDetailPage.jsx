@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate, useParams } from 'react-router';
 import { normalizePrayerData } from '../../../utils/helpers/helpers';
+import { logSafeError } from '../../../utils/helpers/logger';
 import {
   CATEGORY_CONFIG,
   CATEGORY_ORDER,
@@ -13,6 +14,8 @@ import {
   IconLoading,
   IconAdjust,
 } from '../../../utils/helpers/decorations';
+import useDocumentTitle from '../../../hooks/global/useDocumentTitle';
+import { formatPageTitle } from '../../../utils/helpers/pageTitle';
 
 // 1. HEADER COMPONENT
 const PrayerReadingHeader = ({ onNavigateBack, onOpenNavigation }) => (
@@ -259,6 +262,15 @@ export default function HajjDuaDetailPage() {
   const prayerRefs = useRef({});
   const category = CATEGORY_CONFIG[categoryId];
   const currentCategoryIndex = CATEGORY_ORDER.indexOf(categoryId);
+  const activePrayer = prayers.find(
+    (prayer) => String(prayer.id) === String(activePrayerId),
+  );
+
+  useDocumentTitle(
+    activePrayer?.name
+      ? formatPageTitle(`Detail Doa — ${activePrayer.name}`)
+      : null,
+  );
 
   // Fetch prayer data whenever categoryId route parameter changes
   useEffect(() => {
@@ -290,7 +302,7 @@ export default function HajjDuaDetailPage() {
           }
         }
       } catch (err) {
-        console.error('Failed to load prayer data:', err);
+        logSafeError('Failed to load prayer data', err);
         if (isMounted)
           setError('Gagal memuat data doa. Pastikan file JSON tersedia.');
       } finally {
@@ -345,7 +357,7 @@ export default function HajjDuaDetailPage() {
             navigate(`/hajj/categories/${targetCategoryId}/${targetPrayerId}`);
           }
         } catch (err) {
-          console.error('Failed to load target category data:', err);
+          logSafeError('Failed to load target category data', err);
         } finally {
           setIsLoading(false);
         }

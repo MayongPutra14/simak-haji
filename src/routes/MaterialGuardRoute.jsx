@@ -20,7 +20,7 @@ const LoadingScreen = () => (
  */
 export const MaterialGuardRoute = () => {
   const { user } = useAuth();
-  const { isLoading, isAllowed, errorMessage } = useMaterialAccess(user?.id);
+  const { isLoading, isAllowed } = useMaterialAccess(user?.id);
 
   // SHOW LOADING SCREEN WHILE VALIDATING
   if (isLoading) {
@@ -30,7 +30,7 @@ export const MaterialGuardRoute = () => {
   // REDIRECT TO DASHBOARD IF ACCESS IS DENIED
   if (!isAllowed) {
     // log access violation attempt silently
-    console.warn('Access denied to material page:', errorMessage);
+    console.warn('Access denied to material page');
     return <Navigate to="/user/home" replace />;
   }
 

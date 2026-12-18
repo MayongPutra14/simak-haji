@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { NavLink, useLocation, useNavigate } from 'react-router';
+import { NavLink, useLocation } from 'react-router';
 import {
   IconChevronDown,
   IconClose,
@@ -260,12 +260,10 @@ function DrawerNavGroup({ item, onNavigate }) {
  * DRAWER LOGOUT ACTION (SAME BEHAVIOR AS DESKTOP)
  */
 function LogoutDrawerItem() {
-  const navigate = useNavigate();
   const { logout } = useAuth();
 
   const handleLogout = () => {
     logout();
-    navigate('/login', { replace: true });
   };
 
   return (

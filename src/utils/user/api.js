@@ -1,15 +1,8 @@
-import axios from 'axios';
 import { FINANCE_ALL_VALUE, FINANCE_PER_PAGE } from '../helpers/constant';
+import { logSafeError } from '../helpers/logger';
+import { api } from '../api/client';
 
-const BASE_URL = import.meta.env.VITE_API_BASE_URL;
-
-export const api = axios.create({
-  baseURL: BASE_URL,
-  withCredentials: true,
-  headers: {
-    'Content-Type': 'application/json',
-  },
-});
+export { api };
 
 export const loginApi = async (user) => {
   try {
@@ -21,8 +14,25 @@ export const loginApi = async (user) => {
     const response = await api.post('login.php', payload);
     return response.data;
   } catch (error) {
+    const statusCode = error.response?.status ?? null;
+    const rawRetryAfter =
+      error.response?.headers?.['retry-after'] ??
+      error.response?.headers?.get?.('retry-after');
+    const parsedRetryAfter = Number(rawRetryAfter);
+    const retryAfter =
+      rawRetryAfter !== undefined &&
+      rawRetryAfter !== null &&
+      rawRetryAfter !== '' &&
+      Number.isFinite(parsedRetryAfter)
+        ? parsedRetryAfter
+        : statusCode === 429
+          ? 30
+          : null;
+
     return {
       status: 'failed',
+      statusCode,
+      retryAfter,
       message: error.response?.data?.message || 'Login gagal.',
     };
   }
@@ -107,18 +117,6 @@ export const updateProfileIdentity = async (userId, formData) => {
   return response.data;
 };
 
-export const getUserGlobalProfile = () => {
-  const globalProfile = localStorage.getItem('user');
-  if (!globalProfile) return null;
-
-  try {
-    return JSON.parse(globalProfile);
-  } catch (error) {
-    console.error('Error fetching global data:', error);
-    return globalProfile;
-  }
-};
-
 export const getUserProfile = async (userId) => {
   try {
     const response = await api.post('user.php', {
@@ -128,7 +126,7 @@ export const getUserProfile = async (userId) => {
 
     return response.data;
   } catch (error) {
-    console.error('Error fetching profile data:', error);
+    logSafeError('Error fetching profile data', error);
     return null;
   }
 };
@@ -164,7 +162,7 @@ export const getSchedules = async (userId) => {
 
     return response.data;
   } catch (error) {
-    console.error('Error fetching schedules:', error);
+    logSafeError('Error fetching schedules', error);
     throw new Error('Gagal mengambil jadwal', { cause: error });
   }
 };

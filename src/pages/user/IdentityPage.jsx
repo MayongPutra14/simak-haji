@@ -4,6 +4,7 @@ import IdentityFormFragment from '../../fragments/user/IndentityFormFragment';
 import Modal from '../../components/ui/global/Modal';
 import { useAuth } from '../../features/auth/useAuth';
 import { updateProfileIdentity } from '../../utils/user/api';
+import { validateImageFile } from '../../utils/helpers/security';
 import {
   IoCloseOutline as IconClose,
   IoCheckmark as IconCheck,
@@ -14,8 +15,7 @@ const IdentityPage = () => {
   const [isLoading, setIsLoading] = useState(false);
   const navigate = useNavigate();
 
-  const currentUser = JSON.parse(localStorage.getItem('user_data')) || {};
-  const userId = currentUser.id || currentUser.data?.id || user?.id;
+  const userId = user?.id;
 
   const [modal, setModal] = useState({
     isOpen: false,
@@ -75,6 +75,11 @@ const IdentityPage = () => {
 
       // IF PROFILE IMAGE IS AN INSTANCE OF FILE, UPLOAD TO CLOUDINARY FIRST
       if (formData.profileImage instanceof File) {
+        const validation = validateImageFile(formData.profileImage);
+        if (!validation.valid) {
+          throw new Error(validation.message);
+        }
+
         const cloudinaryForm = new FormData();
         cloudinaryForm.append('file', formData.profileImage);
         cloudinaryForm.append('upload_preset', UPLOAD_PRESET);
@@ -87,9 +92,7 @@ const IdentityPage = () => {
         const cloudData = await cloudRes.json();
 
         if (!cloudRes.ok || !cloudData.secure_url) {
-          throw new Error(
-            cloudData?.error?.message || 'Gagal mengunggah foto profil.',
-          );
+          throw new Error('Gagal mengunggah foto profil.');
         }
 
         // ASSIGN CLOUDINARY SECURE URL

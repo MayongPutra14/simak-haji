@@ -1,4 +1,5 @@
 import Button from '../../ui/global/Button';
+import { sanitizeImageUrl } from '../../../utils/helpers/security';
 
 const Step6Review = ({
   onBack,
@@ -28,16 +29,11 @@ const Step6Review = ({
     }
 
     // PERBAIKAN 1: Cek apakah nilai berupa string Base64 Gambar atau URL Gambar
-    if (
-      typeof value === 'string' &&
-      (value.startsWith('data:image/') ||
-        value.startsWith('http') ||
-        value.startsWith('/'))
-    ) {
+    if (typeof value === 'string' && sanitizeImageUrl(value)) {
       return (
         <div className="mt-1">
           <img
-            src={value}
+            src={sanitizeImageUrl(value)}
             alt="Preview Foto Profile"
             className="object-cover w-24 h-24 border border-gray-300 rounded-md shadow-sm"
           />

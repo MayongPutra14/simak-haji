@@ -7,6 +7,8 @@ import {
   compressAndConvertToWebP,
   processAndUploadFiles,
 } from '../../../utils/helpers/helpers';
+import { logSafeError } from '../../../utils/helpers/logger';
+import { validateImageFile } from '../../../utils/helpers/security';
 
 // CLOUDINARY CONFIG
 const CLOUD_NAME = 'llp0te3a';
@@ -41,6 +43,11 @@ export function useEditLandingSection() {
   const uploadToCloudinary = async (file) => {
     if (!file) return null;
 
+    const validation = validateImageFile(file);
+    if (!validation.valid) {
+      throw new Error(validation.message);
+    }
+
     try {
       // 1. Compress and convert the file to .webp format first
       const compressedWebPFile = await compressAndConvertToWebP(file);
@@ -59,9 +66,7 @@ export function useEditLandingSection() {
 
       const data = await response.json();
       if (!response.ok) {
-        throw new Error(
-          data.error?.message || 'Failed to upload image to Cloudinary',
-        );
+        throw new Error('Gagal mengunggah gambar ke Cloudinary.');
       }
 
       return {
@@ -69,7 +74,7 @@ export function useEditLandingSection() {
         public_id: data.public_id,
       };
     } catch (error) {
-      console.error('Cloudinary compression & upload error:', error);
+      logSafeError('Cloudinary compression & upload error', error);
       throw error;
     }
   };
@@ -95,7 +100,7 @@ export function useEditLandingSection() {
       const result = await updateLandingPageAPI(finalPayload);
       return result;
     } catch (error) {
-      console.error('Error saving landing section:', error);
+      logSafeError('Error saving landing section', error);
       return {
         status: 'failed',
         message: error.message || 'Terjadi kesalahan saat menyimpan data.',

@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router';
 import { CATEGORY_CONFIG } from '../../../utils/helpers/constant';
 import { normalizePrayerData } from '../../../utils/helpers/helpers';
+import { logSafeError } from '../../../utils/helpers/logger';
 import {
   IconArrowLeft,
   IconBookClose,
@@ -103,7 +104,7 @@ export default function HajjDuaListPage() {
           setPrayers(normalizedData);
         }
       } catch (err) {
-        console.error('Failed to load prayer data:', err);
+        logSafeError('Failed to load prayer data', err);
         if (isMounted) {
           // If you are missing the JSON files initially during build,
           // this catches the dynamic import failure gracefully.

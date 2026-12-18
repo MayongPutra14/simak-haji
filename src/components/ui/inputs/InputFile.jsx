@@ -8,6 +8,7 @@ import {
   IconUpload,
   IconEye,
 } from '../../../utils/helpers/decorations';
+import { sanitizeImageUrl } from '../../../utils/helpers/security';
 
 const InputFile = React.forwardRef(
   (
@@ -115,7 +116,7 @@ const InputFile = React.forwardRef(
 
       // HANDLE STRING URL (FILE DARI DATABASE / LOCALSTORAGE)
       if (typeof value === 'string' && value.trim() !== '') {
-        setPreviewUrl(value);
+        setPreviewUrl(sanitizeImageUrl(value) || null);
         setFileName('File yang disimpan');
         setFileType(value);
         return;

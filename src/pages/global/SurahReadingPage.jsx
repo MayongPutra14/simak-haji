@@ -12,6 +12,8 @@ import {
   IconAlertCircle,
   IconChevronDown,
 } from '../../utils/helpers/decorations';
+import useDocumentTitle from '../../hooks/global/useDocumentTitle';
+import { formatPageTitle } from '../../utils/helpers/pageTitle';
 
 export default function SurahReadingPage() {
   const { surahId } = useParams();
@@ -19,6 +21,12 @@ export default function SurahReadingPage() {
   const { surahData, isLoading, error } = useSurahById(surahId);
   const [currentSurahId, setCurrentSurahId] = useState(surahId);
   const [activeVerse, setActiveVerse] = useState(null);
+
+  useDocumentTitle(
+    surahData?.nama_latin
+      ? formatPageTitle(`Baca Surah — ${surahData.nama_latin}`)
+      : null,
+  );
 
   if (isLoading || !surahData || !surahId) return <ReadSurahSkeleton />;
 

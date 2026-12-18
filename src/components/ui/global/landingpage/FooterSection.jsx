@@ -1,13 +1,14 @@
 import { SOCIAL_MEDIA_CONFIG } from '../../../../utils/helpers/constant';
+import { sanitizeUrl } from '../../../../utils/helpers/security';
 import LogoSimak from '../../../../assets/images/simak-logo.webp';
 import { IconLocationFill } from '../../../../utils/helpers/decorations';
 
 export default function FooterSection({ content }) {
   const { slogan, address, social_media = [] } = content || {};
 
-  // FILTER ITEMS WITH VALID URL
+  // FILTER ITEMS WITH SAFE URL
   const validSocialMedia = social_media.filter(
-    (item) => item?.url && item.url.trim() !== '',
+    (item) => sanitizeUrl(item?.url) !== '',
   );
 
   return (
@@ -43,13 +44,14 @@ export default function FooterSection({ content }) {
               {validSocialMedia.map((item, index) => {
                 const normalizedKey = item.name?.toLowerCase().trim();
                 const config = SOCIAL_MEDIA_CONFIG[normalizedKey];
+                if (!config) return null;
                 const IconComponent = config.icon;
 
                 return (
                   <li key={index}>
                     <a
                       className={`inline-flex items-center gap-3 p-1 transition-colors duration-200 rounded-lg group text-sea-green-100 ${config.hoverColor} focus:outline-none focus-visible:ring-2 focus-visible:ring-sea-green-500`}
-                      href={item.url}
+                      href={sanitizeUrl(item.url)}
                       rel="noopener noreferrer"
                       target="_blank"
                     >

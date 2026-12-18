@@ -10,6 +10,8 @@ import {
   IconPerson,
   IconArrowLeft,
 } from '../../utils/helpers/decorations';
+import useDocumentTitle from '../../hooks/global/useDocumentTitle';
+import { formatPageTitle } from '../../utils/helpers/pageTitle';
 
 /**
  * page component to display protected event reading material
@@ -18,6 +20,12 @@ const UserMaterialPage = () => {
   const navigate = useNavigate();
   const { user } = useAuth();
   const { isLoading, eventData, errorMessage } = useMaterialAccess(user?.id);
+
+  useDocumentTitle(
+    eventData?.eventName
+      ? formatPageTitle(`Materi — ${eventData.eventName}`)
+      : null,
+  );
 
   // construct dynamic watermark text from user credentials
   const watermarkText = user

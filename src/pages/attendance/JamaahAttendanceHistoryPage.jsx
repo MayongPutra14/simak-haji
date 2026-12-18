@@ -25,6 +25,8 @@ import {
   IconEventBusy,
   IconTrendingUp,
 } from '../../utils/helpers/decorations';
+import useDocumentTitle from '../../hooks/global/useDocumentTitle';
+import { formatPageTitle } from '../../utils/helpers/pageTitle';
 
 const DEFAULT_FILTERS = {
   search: '',
@@ -68,6 +70,12 @@ export default function JamaahAttendanceHistoryPage() {
     filters.search.trim() !== '' ||
     filters.month !== ATTENDANCE_ALL_VALUE ||
     filters.status !== ATTENDANCE_ALL_VALUE;
+
+  useDocumentTitle(
+    jamaah?.fullName
+      ? formatPageTitle(`Riwayat Absensi — ${jamaah.fullName}`)
+      : null,
+  );
 
   const handleFilterChange = useCallback((key, value) => {
     setFilters((previous) => ({ ...previous, [key]: value }));

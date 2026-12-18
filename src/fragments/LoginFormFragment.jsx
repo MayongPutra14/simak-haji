@@ -2,7 +2,11 @@ import LoginForm from '../components/ui/form/LoginForm';
 import LogoSimak from '../components/ui/global/LogoSimak';
 import { motion } from 'motion/react';
 
-export default function LoginFormFragment({ onSubmit }) {
+export default function LoginFormFragment({
+  onSubmit,
+  disabled = false,
+  rateLimitSeconds = 0,
+}) {
   return (
     <motion.div
       initial={{ y: 40 }}
@@ -16,7 +20,11 @@ export default function LoginFormFragment({ onSubmit }) {
       />
 
       {/* Form Section */}
-      <LoginForm onSubmit={onSubmit} />
+      <LoginForm
+        onSubmit={onSubmit}
+        disabled={disabled}
+        rateLimitSeconds={rateLimitSeconds}
+      />
     </motion.div>
   );
 }

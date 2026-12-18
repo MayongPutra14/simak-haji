@@ -2,6 +2,8 @@ import { useState, useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router';
 import { useModal } from '../../global/useModal';
 import { getUserDetail, updateUserProfile } from '../../../utils/admin/api';
+import { logSafeError } from '../../../utils/helpers/logger';
+import { validateImageFile } from '../../../utils/helpers/security';
 
 // CLOUDINARY CONFIGURATION
 const CLOUD_NAME = 'llp0te3a';
@@ -40,7 +42,7 @@ export default function useEditUser() {
         const data = await getUserDetail(userId);
         if (data) setInitialData(data);
       } catch (err) {
-        console.error('Gagal memuat profil jamaah:', err);
+        logSafeError('Gagal memuat profil jamaah', err);
         setError(err.message || 'Gagal memuat data');
       } finally {
         setIsLoading(false);
@@ -66,6 +68,11 @@ export default function useEditUser() {
 
       // Upload new image to Cloudinary if provided as a File instance
       if (rawImageFile instanceof File) {
+        const validation = validateImageFile(rawImageFile);
+        if (!validation.valid) {
+          throw new Error(validation.message);
+        }
+
         const cloudinaryForm = new FormData();
         cloudinaryForm.append('file', rawImageFile);
         cloudinaryForm.append('upload_preset', UPLOAD_PRESET);

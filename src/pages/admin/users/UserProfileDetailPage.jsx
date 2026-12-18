@@ -2,11 +2,19 @@ import { useParams, useNavigate } from 'react-router';
 import UserDetailFragment from '../../../fragments/admin/users/UserDetailFragment';
 import useGetUserDetail from '../../../hooks/admin/user/useGetUserDetail';
 import Button from '../../../components/ui/global/Button';
+import useDocumentTitle from '../../../hooks/global/useDocumentTitle';
+import { formatPageTitle } from '../../../utils/helpers/pageTitle';
 
 export default function UserDetailPage() {
   const navigate = useNavigate();
   const { userId } = useParams();
   const { userData, isLoading, error } = useGetUserDetail(userId);
+
+  useDocumentTitle(
+    userData?.fullName
+      ? formatPageTitle(`Detail Jamaah — ${userData.fullName}`)
+      : null,
+  );
 
   if (error) {
     return (

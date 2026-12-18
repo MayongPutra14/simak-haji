@@ -31,7 +31,7 @@ export default function UpdatePasswordCard({ userId, logout }) {
     if (response.status === 'success') {
       alert(response.message);
       reset();
-      logout();
+      await logout();
     } else {
       alert(response.message);
     }

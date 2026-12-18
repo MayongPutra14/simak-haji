@@ -4,6 +4,8 @@ import useGetUserDetail from '../../../hooks/leader/user/useGetUserDetail';
 import ProfileDetail from '../../../components/ui/global/ProfileDetail';
 import Button from '../../../components/ui/global/Button';
 import BackButton from '../../../components/ui/global/BackButton';
+import useDocumentTitle from '../../../hooks/global/useDocumentTitle';
+import { formatPageTitle } from '../../../utils/helpers/pageTitle';
 
 const UserDetailFragment = ({ children }) => {
   return <>{children}</>;
@@ -17,6 +19,12 @@ export default function LeaderUserDetailPage() {
     userId,
     user?.id,
     user?.zone,
+  );
+
+  useDocumentTitle(
+    userData?.fullName
+      ? formatPageTitle(`Detail Jamaah — ${userData.fullName}`)
+      : null,
   );
 
   if (!user) return null;
