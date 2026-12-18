@@ -22,6 +22,7 @@ import {
   HajjDuaListPage,
   HajjDuaDetailPage,
 } from '../pages/global/index';
+import useDocumentTitle from '../hooks/global/useDocumentTitle';
 
 // ADMIN
 import {
@@ -99,6 +100,8 @@ import {
 } from '../pages/leader/index';
 
 export default function AppRoutes() {
+  useDocumentTitle();
+
   return (
     <Routes>
       <Route path="/" element={<LandingPage />} />

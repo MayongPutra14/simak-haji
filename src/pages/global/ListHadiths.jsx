@@ -13,6 +13,8 @@ import {
   IconRefresh,
   IconBookClose,
 } from '../../utils/helpers/decorations';
+import useDocumentTitle from '../../hooks/global/useDocumentTitle';
+import { formatPageTitle } from '../../utils/helpers/pageTitle';
 
 // HEADER COMPONENT
 function Header({ onBack }) {
@@ -148,6 +150,10 @@ export default function HadithListingPage() {
     goToPrevPage,
     refetch,
   } = useHadithByKitab(slug, 1, 5);
+
+  useDocumentTitle(
+    displayName ? formatPageTitle(`Daftar Hadits — ${displayName}`) : null,
+  );
 
   // RENDER LOADING STATE
   if (isLoading && hadiths.length === 0) {

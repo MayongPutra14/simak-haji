@@ -37,6 +37,8 @@ import {
   IconPeople,
   IconTrendingUp,
 } from '../../utils/helpers/decorations';
+import useDocumentTitle from '../../hooks/global/useDocumentTitle';
+import { formatPageTitle } from '../../utils/helpers/pageTitle';
 
 const DEFAULT_FILTERS = {
   search: '',
@@ -91,6 +93,12 @@ export default function EventAttendanceDetailPage() {
     });
 
   const fromPath = `${location.pathname}${location.search}`;
+
+  useDocumentTitle(
+    event?.eventName
+      ? formatPageTitle(`Detail Rekap Absensi — ${event.eventName}`)
+      : null,
+  );
 
   const isFilterActive =
     filters.search.trim() !== '' ||

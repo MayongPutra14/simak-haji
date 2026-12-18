@@ -4,6 +4,8 @@ import { useGetEventDetail } from '../../../hooks/leader/event/useGetEventDetail
 import DetailEvent from '../../../components/leader/event/DetailEvent';
 import Button from '../../../components/ui/global/Button';
 import BackButton from '../../../components/ui/global/BackButton';
+import useDocumentTitle from '../../../hooks/global/useDocumentTitle';
+import { formatPageTitle } from '../../../utils/helpers/pageTitle';
 
 function DetailEventFragment({ children }) {
   return <>{children}</>;
@@ -17,6 +19,12 @@ export default function LeaderDetailEventPage() {
     Number(eventId),
     user?.id,
     user?.zone,
+  );
+
+  useDocumentTitle(
+    eventData?.eventName
+      ? formatPageTitle(`Detail Event — ${eventData.eventName}`)
+      : null,
   );
 
   if (error) {

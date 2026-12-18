@@ -14,6 +14,8 @@ import {
   IconLoading,
   IconAdjust,
 } from '../../../utils/helpers/decorations';
+import useDocumentTitle from '../../../hooks/global/useDocumentTitle';
+import { formatPageTitle } from '../../../utils/helpers/pageTitle';
 
 // 1. HEADER COMPONENT
 const PrayerReadingHeader = ({ onNavigateBack, onOpenNavigation }) => (
@@ -260,6 +262,15 @@ export default function HajjDuaDetailPage() {
   const prayerRefs = useRef({});
   const category = CATEGORY_CONFIG[categoryId];
   const currentCategoryIndex = CATEGORY_ORDER.indexOf(categoryId);
+  const activePrayer = prayers.find(
+    (prayer) => String(prayer.id) === String(activePrayerId),
+  );
+
+  useDocumentTitle(
+    activePrayer?.name
+      ? formatPageTitle(`Detail Doa — ${activePrayer.name}`)
+      : null,
+  );
 
   // Fetch prayer data whenever categoryId route parameter changes
   useEffect(() => {
